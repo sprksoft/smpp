@@ -7653,6 +7653,16 @@ quick-reply {
 .searchInputField {
   background-color: var(--color-base01) !important;
 }
+:has(> #tomain),
+#tomain,
+#toco {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.compose_title,
+.compose_title label {
+  color: var(--color-text) !important;
+}
 #smscTopContainer {
   z-index: auto !important;
   top: 0 !important;

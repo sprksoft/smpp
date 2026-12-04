@@ -166,6 +166,19 @@ quick-reply {
   background-color: var(--color-base01) !important;
 }
 
+/* Compose: wrapper around the recipient fields + subject kept Smartschool's light grey */
+:has(> #tomain),
+#tomain,
+#toco {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.compose_title,
+.compose_title label {
+  color: var(--color-text) !important;
+}
+
 #smscTopContainer {
   z-index: auto !important;
   top: 0 !important;
