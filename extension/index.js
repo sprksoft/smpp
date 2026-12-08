@@ -4957,63 +4957,6 @@ Is it scaring you off?`,
     });
   };
 
-  // src/common/theme-file.ts
-  var MAX_THEME_FILE_SIZE = 20 * 1024 * 1024;
-  var colorKeys = [
-    "--color-accent",
-    "--color-text",
-    "--color-base00",
-    "--color-base01",
-    "--color-base02",
-    "--color-base03",
-    "--color-homepage-sidebars-bg",
-    "--color-splashtext",
-    "--darken-background"
-  ];
-  function isRecord(value) {
-    return typeof value === "object" && value !== null && !Array.isArray(value);
-  }
-  function validateThemeFile(value) {
-    if (!isRecord(value) || value["format"] !== "smpp-theme" || value["version"] !== 1) {
-      throw new Error("Bestand of versie wordt niet ondersteund.");
-    }
-    const theme = value["theme"];
-    if (!isRecord(theme) || typeof theme["displayName"] !== "string" || !theme["displayName"].trim() || theme["displayName"].length > 200 || !isRecord(theme["cssProperties"])) {
-      throw new Error("Invalid theme name or colors.");
-    }
-    const colors = theme["cssProperties"];
-    if (Object.keys(colors).some((key) => !colorKeys.includes(key))) {
-      throw new Error("Dit thema bevat kleurinstellingen die niet worden ondersteund.");
-    }
-    const cssProperties = {};
-    for (const key of colorKeys) {
-      const color = colors[key];
-      if (typeof color !== "string" || color.length > 100 || !w(color).isValid()) {
-        throw new Error("Het thema bevat ontbrekende of ongeldige kleuren.");
-      }
-      cssProperties[key] = color;
-    }
-    let background = null;
-    if (value["background"] !== null) {
-      const image = value["background"];
-      if (!isRecord(image) || typeof image["imageData"] !== "string" || image["imageData"].length > MAX_THEME_FILE_SIZE || !/^data:image\/(png|jpeg|webp|gif|avif|bmp|x-icon);base64,[A-Za-z0-9+/]+={0,2}$/.test(
-        image["imageData"]
-      )) {
-        throw new Error("De achtergrond moet een ingesloten afbeelding zijn.");
-      }
-      background = {
-        metaData: { type: "file", link: "Imported background" },
-        imageData: image["imageData"]
-      };
-    }
-    return {
-      format: "smpp-theme",
-      version: 1,
-      theme: { displayName: theme["displayName"].trim(), cssProperties },
-      background
-    };
-  }
-
   // node_modules/colord/plugins/lch.mjs
   var r3 = { grad: 0.9, turn: 360, rad: 360 / (2 * Math.PI) };
   var t3 = function(r5) {
@@ -5087,6 +5030,72 @@ Is it scaring you off?`,
       return r6 = p2(y2(this.rgba)), t6 = r6.l, a5 = r6.c, n4 = r6.h, (u4 = r6.a) < 1 ? "lch(" + t6 + "% " + a5 + " " + n4 + " / " + u4 + ")" : "lch(" + t6 + "% " + a5 + " " + n4 + ")";
       var r6, t6, a5, n4, u4;
     }, t5.string.push([s3, "lch"]), t5.object.push([v2, "lch"]);
+  }
+
+  // src/common/theme-file.ts
+  k([lch_default]);
+  var MAX_THEME_FILE_SIZE = 20 * 1024 * 1024;
+  var defaultColors = {
+    "--color-accent": "#4a9eff",
+    "--color-text": "#e0e0e0",
+    "--color-base00": "#1a1a1a",
+    "--color-base01": "#2a2a2a",
+    "--color-base02": "#3a3a3a",
+    "--color-base03": "#5a5a5a"
+  };
+  function isValidColor(value) {
+    return typeof value === "string" && value.length <= 100 && w(value).isValid();
+  }
+  function repairThemeColors(colors) {
+    const result = {};
+    for (const key of Object.keys(defaultColors)) {
+      const color = colors[key];
+      result[key] = isValidColor(color) ? color : defaultColors[key];
+    }
+    const text = w(result["--color-text"]);
+    const base00 = w(result["--color-base00"]);
+    const derived = {
+      "--color-splashtext": text.toHex(),
+      "--darken-background": base00.alpha(0.3).toHex(),
+      "--color-homepage-sidebars-bg": base00.alpha(0.1).toHex()
+    };
+    for (const key of Object.keys(derived)) {
+      const color = colors[key];
+      result[key] = isValidColor(color) ? color : derived[key];
+    }
+    return result;
+  }
+  function isRecord(value) {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+  }
+  function validateThemeFile(value) {
+    if (!isRecord(value) || value["format"] !== "smpp-theme" || value["version"] !== 1) {
+      throw new Error("Bestand of versie wordt niet ondersteund.");
+    }
+    const theme = value["theme"];
+    if (!isRecord(theme) || typeof theme["displayName"] !== "string" || !theme["displayName"].trim() || theme["displayName"].length > 200 || !isRecord(theme["cssProperties"])) {
+      throw new Error("Invalid theme name or colors.");
+    }
+    const cssProperties = repairThemeColors(theme["cssProperties"]);
+    let background = null;
+    if (value["background"] != null) {
+      const image = value["background"];
+      if (!isRecord(image) || typeof image["imageData"] !== "string" || image["imageData"].length > MAX_THEME_FILE_SIZE || !/^data:image\/(png|jpeg|webp|gif|avif|bmp|x-icon);base64,[A-Za-z0-9+/]+={0,2}$/.test(
+        image["imageData"]
+      )) {
+        throw new Error("De achtergrond moet een ingesloten afbeelding zijn.");
+      }
+      background = {
+        metaData: { type: "file", link: "Imported background" },
+        imageData: image["imageData"]
+      };
+    }
+    return {
+      format: "smpp-theme",
+      version: 1,
+      theme: { displayName: theme["displayName"].trim(), cssProperties },
+      background
+    };
   }
 
   // node_modules/colord/plugins/mix.mjs

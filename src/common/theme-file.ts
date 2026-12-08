@@ -1,19 +1,10 @@
-import { colord } from "colord";
+import { colord, extend } from "colord";
+import lchPlugin from "colord/plugins/lch";
 import type { Theme } from "../main-features/appearance/themes.js";
 import type { SMPPImage } from "../main-features/modules/images.js";
+extend([lchPlugin]);
 
 export const MAX_THEME_FILE_SIZE = 20 * 1024 * 1024;
-const colorKeys = [
-  "--color-accent",
-  "--color-text",
-  "--color-base00",
-  "--color-base01",
-  "--color-base02",
-  "--color-base03",
-  "--color-homepage-sidebars-bg",
-  "--color-splashtext",
-  "--darken-background",
-];
 
 export type ThemeFile = {
   format: "smpp-theme";
@@ -21,6 +12,49 @@ export type ThemeFile = {
   theme: Theme;
   background: SMPPImage | null;
 };
+
+// dit is voor moest er toch nog iets fout gaan met de themes van te oude versies krijgen die gwn de basics kleuren
+const defaultColors: Record<string, string> = {
+  "--color-accent": "#4a9eff",
+  "--color-text": "#e0e0e0",
+  "--color-base00": "#1a1a1a",
+  "--color-base01": "#2a2a2a",
+  "--color-base02": "#3a3a3a",
+  "--color-base03": "#5a5a5a",
+};
+
+function isValidColor(value: unknown): value is string {
+  return (
+    typeof value === "string" && value.length <= 100 && colord(value).isValid()
+  );
+}
+
+// dus omdat veel mensen custom themes nog hebben gemaakt op de vorige versies van smpp heb ik hier een blok tegevoegd dat nu ook die theme formats compatibel maken met te downloaden
+function repairThemeColors(
+  colors: Record<string, unknown>,
+): Record<string, string> {
+  const result: Record<string, string> = {};
+
+  for (const key of Object.keys(defaultColors)) {
+    const color = colors[key];
+    result[key] = isValidColor(color) ? color : defaultColors[key]!;
+  }
+
+  const text = colord(result["--color-text"]!);
+  const base00 = colord(result["--color-base00"]!);
+
+  const derived: Record<string, string> = {
+    "--color-splashtext": text.toHex(),
+    "--darken-background": base00.alpha(0.3).toHex(),
+    "--color-homepage-sidebars-bg": base00.alpha(0.1).toHex(),
+  };
+  for (const key of Object.keys(derived)) {
+    const color = colors[key];
+    result[key] = isValidColor(color) ? color : derived[key]!;
+  }
+
+  return result;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -46,27 +80,10 @@ export function validateThemeFile(value: unknown): ThemeFile {
     throw new Error("Invalid theme name or colors.");
   }
 
-  const colors = theme["cssProperties"];
-  if (Object.keys(colors).some((key) => !colorKeys.includes(key))) {
-    throw new Error("Dit thema bevat kleurinstellingen die niet worden ondersteund.");
-  }
-
-  const cssProperties: Record<string, string> = {};
-  for (const key of colorKeys) {
-    const color = colors[key];
-    if (
-      typeof color !== "string" ||
-      color.length > 100 ||
-      !colord(color).isValid()
-    ) {
-      throw new Error("Het thema bevat ontbrekende of ongeldige kleuren.");
-    }
-
-    cssProperties[key] = color;
-  }
+  const cssProperties = repairThemeColors(theme["cssProperties"]);
 
   let background: SMPPImage | null = null;
-  if (value["background"] !== null) {
+  if (value["background"] != null) {
     const image = value["background"];
 
     if (
@@ -93,3 +110,4 @@ export function validateThemeFile(value: unknown): ThemeFile {
     background,
   };
 }
+
