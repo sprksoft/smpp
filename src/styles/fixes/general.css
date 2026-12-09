@@ -451,9 +451,12 @@ smsc-inlineeditor.smsc-table__cell--inlineeditor {
 }
 
 #result-table {
-  color: var(--color-text, black);
+  color: var(--color-text) !important;
 }
 
+#result-table td {
+  color: var(--color-text) !important;
+}
 .smsc-contextmenu__content {
   background-color: var(--color-base01) !important;
 }
