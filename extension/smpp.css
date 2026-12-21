@@ -4382,11 +4382,7 @@ button.open-theme-editor-button:hover {
 
 /* src/styles/core/assignments.css */
 .assignment__item {
-  transition-property:
-    background-color,
-    margin-left,
-    padding-left;
-  transition: 0.3s ease;
+  transition: all 0.2s ease;
 }
 .assignment__item {
   position: relative;
@@ -4394,14 +4390,75 @@ button.open-theme-editor-button:hover {
   overflow: visible;
   display: flex;
   align-items: stretch;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
+  padding: 0.25rem 0 0.25rem 0.25rem;
 }
 .assignment__item:hover {
-  margin-left: 0.25rem;
-  padding-left: 0.25rem;
-  background-color: var(--color-base00);
+  background-color: var(--color-base02);
   cursor: pointer;
+}
+.assignment__item > .listview__cell:not(.abvr__div) {
+  flex: 1;
+  min-width: 0;
+}
+.assignment__check {
+  flex-shrink: 0;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0 0.5rem 0 0.25rem;
+  padding: 0;
+  border: 2px solid var(--color-base03);
+  border-radius: 0.4rem;
+  background-color: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.assignment__check polyline {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.2s ease;
+}
+.assignment__item:hover .assignment__check,
+.assignment__check:focus-visible {
+  opacity: 1;
+}
+.assignment__check:hover,
+.assignment__check:focus-visible {
+  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+.assignment__check:hover polyline,
+.assignment__check:focus-visible polyline {
+  stroke-dashoffset: 0;
+}
+.assignment__item--done .assignment__check {
+  opacity: 1;
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-base00);
+}
+.assignment__item--done .assignment__check polyline {
+  stroke-dashoffset: 0;
+  color: var(--color-base01);
+}
+.assignment__item--done .assignment__check:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+.assignment__item--done .abvr__div,
+.assignment__item--done .listview__cell:not(.abvr__div) {
+  opacity: 0.5;
+}
+.assignment__item--done .task-description:first-child {
+  text-decoration: line-through;
 }
 .abvr__div {
   max-width: fit-content;

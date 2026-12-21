@@ -13019,6 +13019,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   registerWidget(new TutorialWidget());
 
   // src/widgets/assignments.ts
+  var checkmarkSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
   var TakenWidget = class extends WidgetBase {
     defaultSettings() {
       return {
@@ -13077,13 +13078,13 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
           return sendDebug("[AS]", "User ID not found.");
         }
         fetchPlannerData2().then(async (data) => {
-          data = data.filter((element) => element.resolvedStatus !== "resolved");
           if (!data) {
             TasksContainer.innerHTML = "Er is iets ernstig misgegaan :(";
             return console.error("No planner data, Did something go wrong?");
           } else if (DEBUG) {
             sendDebug("[AS]", "Planner data fetched successfully.");
           }
+          data = data.filter((element) => element.resolvedStatus !== "resolved");
           if (!Array.isArray(data) || data.length === 0) {
             let noDataContainer = document.createElement("div");
             noDataContainer.classList.add("blue-ghost-96");
@@ -13209,15 +13210,44 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
               }
               detailsDiv.appendChild(countdownSpan);
             }
-            rowDiv.append(abbreviationDiv, detailsDiv);
-            rowDiv.addEventListener("click", () => {
-              markAsFinished(element.id, element.courses?.[0]?.name);
+            const checkButton = document.createElement("button");
+            checkButton.type = "button";
+            checkButton.classList.add("assignment__check");
+            checkButton.innerHTML = checkmarkSvg;
+            let resolved = false;
+            let busy = false;
+            const renderResolved = () => {
+              rowDiv.classList.toggle("assignment__item--done", resolved);
+              const label = resolved ? "Markeer als niet afgewerkt" : "Markeer als afgewerkt";
+              checkButton.title = label;
+              checkButton.setAttribute("aria-label", label);
+              checkButton.setAttribute("aria-pressed", String(resolved));
+            };
+            renderResolved();
+            checkButton.addEventListener("click", async (e5) => {
+              e5.stopPropagation();
+              if (busy) return;
+              busy = true;
+              resolved = !resolved;
+              renderResolved();
+              if (!await setResolved(element, resolved)) {
+                resolved = !resolved;
+                renderResolved();
+              }
+              busy = false;
             });
-            rowDiv.addEventListener("mouseenter", () => {
-              titleSpan.style.textDecoration = "line-through";
+            rowDiv.append(abbreviationDiv, detailsDiv, checkButton);
+            const plannerUrl = getPlannerUrl(element);
+            rowDiv.title = "Openen in planner";
+            rowDiv.addEventListener("click", (e5) => {
+              if (e5.ctrlKey || e5.metaKey) {
+                window.open(plannerUrl, "_blank");
+              } else {
+                window.location.href = plannerUrl;
+              }
             });
-            rowDiv.addEventListener("mouseleave", () => {
-              titleSpan.style.textDecoration = "none";
+            rowDiv.addEventListener("auxclick", (e5) => {
+              if (e5.button === 1) window.open(plannerUrl, "_blank");
             });
             TasksContainer.append(rowDiv);
           });
@@ -13260,83 +13290,37 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     if (days <= 3) return { text: `Nog ${days} dagen`, urgency: "upcoming" };
     return { text: `Nog ${days} dagen`, urgency: "normal" };
   }
-  async function markAsFinished(as_ID, name) {
+  function toDateKey(date) {
+    const pad = (n4) => String(n4).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+      date.getDate()
+    )}`;
+  }
+  function getPlannerUrl(element) {
     const schoolName = getSchoolName();
     const userId = getUserId();
-    if (!schoolName || !userId) {
-      console.error(
-        "SMPP: Could not retrieve school name or user ID. Cannot mark assignment as finished."
-      );
+    const date = toDateKey(new Date(element.period.dateTimeFrom));
+    return `https://${schoolName}.smartschool.be/planner/main/user/${userId}/${date}/${element.plannedElementType}/${element.platformId}/${element.id}`;
+  }
+  async function setResolved(element, resolved) {
+    const schoolName = getSchoolName();
+    if (!schoolName) {
+      console.error("SMPP: Could not retrieve school name.");
       return false;
     }
-    let as_type = name ? "assignment" : "to-do";
-    const url = `https://${schoolName}.smartschool.be/planner/api/v1/planned-${as_type}s/${userId}/${as_ID}/resolve`;
+    const action = resolved ? "resolve" : "unresolve";
+    const url = `https://${schoolName}.smartschool.be/planner/api/v1/${element.plannedElementType}/${element.platformId}/${element.id}/${action}`;
     try {
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({})
-      });
+      const response = await fetch(url, { method: "POST" });
       if (!response.ok) {
-        const errorData = await response.text();
         throw new Error(
-          `Failed to mark assignment ${as_ID} as finished: ${response.status} ${response.statusText}. Response: ${errorData}`
+          `${action} failed for ${element.id}: ${response.status} ${response.statusText}`
         );
       }
-      sendDebug("[AS]", `Assignment ${as_ID} marked as finished successfully.`);
-      const assignmentElement = document.querySelector(`[data-id="${as_ID}"]`);
-      if (assignmentElement) {
-        const parentContainer = assignmentElement.parentElement;
-        let dayHeader = assignmentElement.previousElementSibling;
-        while (dayHeader && (!dayHeader.classList.contains("date-header-assignments") || dayHeader.tagName !== "H3")) {
-          dayHeader = dayHeader.previousElementSibling;
-        }
-        assignmentElement.remove();
-        if (dayHeader) {
-          let hasMoreAssignmentsForThisDay = false;
-          let nextSibling = dayHeader.nextElementSibling;
-          while (nextSibling) {
-            if (nextSibling.classList.contains("assignment__item")) {
-              hasMoreAssignmentsForThisDay = true;
-              break;
-            }
-            if (nextSibling.classList.contains("date-header-assignments") && nextSibling.tagName === "H3") {
-              break;
-            }
-            nextSibling = nextSibling.nextElementSibling;
-          }
-          if (!hasMoreAssignmentsForThisDay) {
-            dayHeader.remove();
-          }
-        }
-        const remainingAssignmentsInWidget = parentContainer.querySelectorAll(".assignment__item");
-        if (remainingAssignmentsInWidget.length === 0) {
-          const doneMessage = document.createElement("p");
-          doneMessage.classList.add("as_all_done");
-          if (randomChance(1 / 5)) {
-            doneMessage.innerText = "You're all done! You deserve a break \u{1F49C}";
-          } else {
-            doneMessage.innerText = "You're all done!";
-          }
-          parentContainer.appendChild(doneMessage);
-          const allDateHeaders = parentContainer.querySelectorAll(
-            ".date-header-assignments"
-          );
-          allDateHeaders.forEach((header) => header.remove());
-        }
-      } else {
-        console.warn(
-          `SMPP: Assignment element with data-id="${as_ID}" not found :/ this is good?`
-        );
-      }
+      sendDebug("[AS]", `Assignment ${element.id} ${action}d.`);
       return true;
     } catch (error) {
-      console.error(
-        `SMPP: Error marking assignment ${as_ID} as finished:`,
-        error
-      );
+      console.error("SMPP:", error);
       return false;
     }
   }
