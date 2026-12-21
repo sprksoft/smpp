@@ -5572,19 +5572,6 @@ option:hover {
   color: var(--color-text) !important;
   opacity: 0.7 !important;
 }
-.st1,
-.st2 {
-  fill: var(--color-accent) !important;
-}
-.text-color-fill {
-  fill: var(--color-text) !important;
-}
-.st5 {
-  fill: var(--color-text) !important;
-}
-.st4 {
-  stroke: var(--color-accent) !important;
-}
 .header.js-header.overview-page__header.header--single-line {
   flex: auto !important;
 }
@@ -6704,6 +6691,21 @@ span.empty-state__label.js-empty-state-label {
 }
 #quickSettingsButton {
   color: var(--color-accent) !important;
+}
+
+/* src/styles/core/icons.css */
+.st1,
+.st2 {
+  fill: var(--color-accent) !important;
+}
+.text-color-fill {
+  fill: var(--color-text) !important;
+}
+.st5 {
+  fill: var(--color-text) !important;
+}
+.st4 {
+  stroke: var(--color-accent) !important;
 }
 
 /* src/styles/core/general.css */

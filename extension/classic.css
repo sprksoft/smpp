@@ -4862,6 +4862,21 @@ html {
   --surface-blur: blur(30px);
 }
 
+/* src/styles/core/icons.css */
+.st1,
+.st2 {
+  fill: var(--color-accent) !important;
+}
+.text-color-fill {
+  fill: var(--color-text) !important;
+}
+.st5 {
+  fill: var(--color-text) !important;
+}
+.st4 {
+  stroke: var(--color-accent) !important;
+}
+
 /* src/styles/core/general.css */
 .popupinput {
   background-color: var(--color-base01) !important;
@@ -6080,10 +6095,19 @@ html {
   justify-content: center;
 }
 #global_chat_button svg,
-#smpp-widget-edit-mode-btn svg {
+#smpp-widget-edit-mode-btn svg,
+#quickSettingsButton svg {
   width: 22px;
   height: 22px;
-  fill: currentColor;
+  fill: currentColor !important;
+}
+#global_chat_button svg path[style] {
+  fill: var(--color-accent) !important;
+}
+#quickSettingsButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 #smpp-widget-edit-mode-btn .edit_button {
   fill: none;

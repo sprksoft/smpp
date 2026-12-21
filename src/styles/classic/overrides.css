@@ -74,10 +74,22 @@
 }
 
 #global_chat_button svg,
-#smpp-widget-edit-mode-btn svg {
+#smpp-widget-edit-mode-btn svg,
+#quickSettingsButton svg {
   width: 22px;
   height: 22px;
-  fill: currentColor;
+  fill: currentColor !important; /* beats the .st1 accent fill */
+}
+
+/* The "S++" in the global chat bubble is cut out in the topnav color. */
+#global_chat_button svg path[style] {
+  fill: var(--color-accent) !important;
+}
+
+#quickSettingsButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #smpp-widget-edit-mode-btn .edit_button {

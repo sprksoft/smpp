@@ -219,7 +219,16 @@ export function applyTopNav(data: Settings["topNav"]) {
   let topNav = document.querySelector(".topnav") as HTMLElement;
   if (!topNav) return;
 
-  if (!isSmartschoolLook()) updateTopNavIcons(data.icons);
+  if (isSmartschoolLook()) {
+    // Smartschool's own buttons stay untouched, ours always use an icon.
+    const settingsButton = document.getElementById("quickSettingsButton");
+    if (settingsButton) {
+      settingsButton.innerHTML = settingsIconSvg;
+      settingsButton.title = "Smartschool++ settings";
+    }
+  } else {
+    updateTopNavIcons(data.icons);
+  }
   updateTopButtons(data.buttons);
 
   let linksButton = document.querySelector("[data-links]") as HTMLButtonElement;

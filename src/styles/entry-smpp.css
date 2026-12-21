@@ -22,6 +22,7 @@
 @import "./core/countdown.css";
 @import "./core/tokens.css";
 @import "./smpp/general.css";
+@import "./core/icons.css";
 @import "./core/general.css";
 @import "./smpp/login.css";
 @import "./smpp/messages.css";

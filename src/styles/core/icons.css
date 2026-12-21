@@ -1,0 +1,17 @@
+/* Color helpers used inside our SVG icons (see fixes-utils/svgs.ts). */
+.st1,
+.st2 {
+  fill: var(--color-accent) !important;
+}
+
+.text-color-fill {
+  fill: var(--color-text) !important;
+}
+
+.st5 {
+  fill: var(--color-text) !important;
+}
+
+.st4 {
+  stroke: var(--color-accent) !important;
+}

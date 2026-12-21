@@ -16799,7 +16799,15 @@ ${code}`;
   function applyTopNav(data) {
     let topNav = document.querySelector(".topnav");
     if (!topNav) return;
-    if (!isSmartschoolLook()) updateTopNavIcons(data.icons);
+    if (isSmartschoolLook()) {
+      const settingsButton = document.getElementById("quickSettingsButton");
+      if (settingsButton) {
+        settingsButton.innerHTML = settingsIconSvg;
+        settingsButton.title = "Smartschool++ settings";
+      }
+    } else {
+      updateTopNavIcons(data.icons);
+    }
     updateTopButtons(data.buttons);
     let linksButton = document.querySelector("[data-links]");
     let coursesButton = document.querySelector(
