@@ -78,6 +78,10 @@
 #quickSettingsButton svg {
   width: 22px;
   height: 22px;
+}
+
+#global_chat_button svg,
+#quickSettingsButton svg {
   fill: currentColor !important; /* beats the .st1 accent fill */
 }
 
@@ -92,6 +96,7 @@
   justify-content: center;
 }
 
+/* Edit icon: an outlined box with a filled pencil */
 #smpp-widget-edit-mode-btn .edit_button {
   fill: none;
   stroke: currentColor;

@@ -6099,6 +6099,9 @@ html {
 #quickSettingsButton svg {
   width: 22px;
   height: 22px;
+}
+#global_chat_button svg,
+#quickSettingsButton svg {
   fill: currentColor !important;
 }
 #global_chat_button svg path[style] {
