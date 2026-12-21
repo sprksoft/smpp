@@ -390,8 +390,7 @@ export class SettingsWindow extends BaseWindow {
         ) as HTMLInputElement | null;
 
         if (randomThemeButton) {
-          randomThemeButton.checked =
-            settings.appearance.randomTheme;
+          randomThemeButton.checked = settings.appearance.randomTheme;
         }
 
         const randomThemeIntervalSection = document.getElementById(
@@ -404,8 +403,8 @@ export class SettingsWindow extends BaseWindow {
             : "none";
         }
 
-        const randomThemeInterval = settings.appearance
-          .randomThemeInterval ?? "day";
+        const randomThemeInterval =
+          settings.appearance.randomThemeInterval ?? "day";
         const randomThemeIntervalInput = document.querySelector(
           `input[name="settings-page-random-background-interval"][value="${randomThemeInterval}"]`
         ) as HTMLInputElement | null;
@@ -825,8 +824,7 @@ export class SettingsWindow extends BaseWindow {
         const randomThemeIntervalChanged =
           previousSettings.appearance.randomThemeInterval !==
           newRandomThemeInterval;
-        settings.appearance.randomThemeInterval =
-          newRandomThemeInterval;
+        settings.appearance.randomThemeInterval = newRandomThemeInterval;
 
         settings.appearance.topNavBackgroundHidden = (
           document.getElementById(
@@ -1313,19 +1311,6 @@ export class SettingsWindow extends BaseWindow {
       case "appearance":
         this.settingsPage.appendChild(createMainTitle("Appearance"));
 
-        this.settingsPage.appendChild(createSectionTitle("Smartschool look"));
-        this.settingsPage.appendChild(
-          createDescription(
-            "Keep the original Smartschool look and only add the Smartschool++ features. The page will reload."
-          )
-        );
-        this.settingsPage.appendChild(
-          createSettingsButtonWithLabel(
-            "settings-page-smartschool-look-button",
-            "Smartschool look"
-          )
-        );
-
         const smppLookOnlyAppearanceStart = this.settingsPage.children.length;
         this.settingsPage.appendChild(this.themeSelector.render());
         this.settingsPage.appendChild(createSectionTitle("Wallpaper"));
@@ -1341,9 +1326,7 @@ export class SettingsWindow extends BaseWindow {
           this.backgroundImageSelector.fullContainer
         );
 
-        this.settingsPage.appendChild(
-          createSectionTitle("Random theme")
-        );
+        this.settingsPage.appendChild(createSectionTitle("Random theme"));
         this.settingsPage.appendChild(
           createDescription("Choose a random built-in theme.")
         );
@@ -1568,6 +1551,19 @@ export class SettingsWindow extends BaseWindow {
           )
         );
 
+        this.settingsPage.appendChild(
+          createSectionTitle("Original Smartschool Look")
+        );
+        this.settingsPage.appendChild(
+          createDescription("Keep the original Smartschool look.")
+        );
+        this.settingsPage.appendChild(
+          createSettingsButtonWithLabel(
+            "settings-page-smartschool-look-button",
+            "Original Smartschool look"
+          )
+        );
+
         break;
       case "topNav":
         this.settingsPage.appendChild(createMainTitle("Navigation"));
@@ -1704,9 +1700,7 @@ export class SettingsWindow extends BaseWindow {
 
         this.settingsPage.appendChild(createSectionTitle("Pomodoro"));
         this.settingsPage.appendChild(
-          createDescription(
-            "Show a warning before starting a focus session."
-          )
+          createDescription("Show a warning before starting a focus session.")
         );
         this.settingsPage.appendChild(
           createSettingsButtonWithLabel(

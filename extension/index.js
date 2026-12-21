@@ -6643,18 +6643,6 @@ Is it scaring you off?`,
           break;
         case "appearance":
           this.settingsPage.appendChild(createMainTitle("Appearance"));
-          this.settingsPage.appendChild(createSectionTitle("Smartschool look"));
-          this.settingsPage.appendChild(
-            createDescription(
-              "Keep the original Smartschool look and only add the Smartschool++ features. The page will reload."
-            )
-          );
-          this.settingsPage.appendChild(
-            createSettingsButtonWithLabel(
-              "settings-page-smartschool-look-button",
-              "Smartschool look"
-            )
-          );
           const smppLookOnlyAppearanceStart = this.settingsPage.children.length;
           this.settingsPage.appendChild(this.themeSelector.render());
           this.settingsPage.appendChild(createSectionTitle("Wallpaper"));
@@ -6667,9 +6655,7 @@ Is it scaring you off?`,
           this.settingsPage.appendChild(
             this.backgroundImageSelector.fullContainer
           );
-          this.settingsPage.appendChild(
-            createSectionTitle("Random theme")
-          );
+          this.settingsPage.appendChild(createSectionTitle("Random theme"));
           this.settingsPage.appendChild(
             createDescription("Choose a random built-in theme.")
           );
@@ -6861,6 +6847,18 @@ Is it scaring you off?`,
               "Show news"
             )
           );
+          this.settingsPage.appendChild(
+            createSectionTitle("Original Smartschool Look")
+          );
+          this.settingsPage.appendChild(
+            createDescription("Keep the original Smartschool look.")
+          );
+          this.settingsPage.appendChild(
+            createSettingsButtonWithLabel(
+              "settings-page-smartschool-look-button",
+              "Original Smartschool look"
+            )
+          );
           break;
         case "topNav":
           this.settingsPage.appendChild(createMainTitle("Navigation"));
@@ -6986,9 +6984,7 @@ Is it scaring you off?`,
           );
           this.settingsPage.appendChild(createSectionTitle("Pomodoro"));
           this.settingsPage.appendChild(
-            createDescription(
-              "Show a warning before starting a focus session."
-            )
+            createDescription("Show a warning before starting a focus session.")
           );
           this.settingsPage.appendChild(
             createSettingsButtonWithLabel(
