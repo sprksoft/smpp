@@ -2194,3 +2194,7 @@ span.empty-state__label.js-empty-state-label {
 #show-grid-label {
   display: none !important;
 }
+
+#quickSettingsButton {
+  color: var(--color-accent) !important;
+}

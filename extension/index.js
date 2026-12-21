@@ -5564,12 +5564,6 @@ Is it scaring you off?`,
     if (performanceModeToggle) {
       data.other.performanceMode = performanceModeToggle.checked;
     }
-    const smartschoolLookToggle = document.getElementById(
-      "smartschool-look-toggle"
-    );
-    if (smartschoolLookToggle) {
-      data.appearance.smartschoolLook = smartschoolLookToggle.checked;
-    }
     await browser.runtime.sendMessage({ action: "setSettingsData", data });
     await loadQuickSettings();
     if (settingsWindow) {
@@ -5595,12 +5589,6 @@ Is it scaring you off?`,
     );
     if (performanceModeToggle) {
       performanceModeToggle.checked = data.other.performanceMode;
-    }
-    const smartschoolLookToggle = document.getElementById(
-      "smartschool-look-toggle"
-    );
-    if (smartschoolLookToggle) {
-      smartschoolLookToggle.checked = data.appearance.smartschoolLook;
     }
     const performanceModeInfo = document.getElementById("performance-mode-info");
     if (performanceModeInfo) {
@@ -5682,14 +5670,9 @@ Is it scaring you off?`,
     themeContainer.appendChild(themeHeading);
     themeContainer.appendChild(compactThemeSelector.element);
     parent.appendChild(performanceModeTooltipLabel);
-    if (!isSmartschoolLook()) {
-      parent.appendChild(themeContainer);
-      parent.appendChild(wallpaperTopContainer);
-    }
+    parent.appendChild(themeContainer);
+    parent.appendChild(wallpaperTopContainer);
     parent.appendChild(performanceModeInfo);
-    parent.appendChild(
-      createButtonWithLabel("smartschool-look-toggle", "Smartschool look")
-    );
     parent.appendChild(extraSettingsButton);
     return parent;
   }
@@ -5739,7 +5722,10 @@ Is it scaring you off?`,
     quickSettingsButton.id = "quickSettingsButton";
     quickSettingsButton.classList.add("topnav__btn");
     quickSettingsButton.innerText = "Settings";
-    quickSettingsButton.addEventListener("click", toggleQuickSettings);
+    quickSettingsButton.addEventListener(
+      "click",
+      (e5) => isSmartschoolLook() ? openSettingsWindow(e5) : toggleQuickSettings()
+    );
     quickSettingsButtonWrapper.appendChild(quickSettingsButton);
     return quickSettingsButtonWrapper;
   }
@@ -7982,6 +7968,16 @@ Is it scaring you off?`,
   }
   async function setSmartschoolLookTheme(themeName) {
     currentThemeName = themeName;
+    const topNav = document.querySelector("nav.topnav");
+    if (topNav) {
+      const schoolColor = w(getComputedStyle(topNav).backgroundColor);
+      if (schoolColor.isValid() && schoolColor.alpha() > 0) {
+        document.documentElement.style.setProperty(
+          "--color-accent",
+          schoolColor.alpha(1).toHex()
+        );
+      }
+    }
     const tokenNames = Object.keys((await getTheme("default")).cssProperties);
     const computed = getComputedStyle(document.documentElement);
     const cssProperties = {};
@@ -17059,7 +17055,7 @@ ${code}`;
       );
       if (!isSmartschoolLook()) searchButton.innerHTML = searchButtonSvg;
     }
-    createQuickSettings();
+    if (!isSmartschoolLook()) createQuickSettings();
     let pushRight = topNav.childNodes[2];
     if (!pushRight) return;
     if (!liteMode && globalChatEnabled) {

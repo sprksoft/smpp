@@ -6702,6 +6702,9 @@ span.empty-state__label.js-empty-state-label {
 #show-grid-label {
   display: none !important;
 }
+#quickSettingsButton {
+  color: var(--color-accent) !important;
+}
 
 /* src/styles/core/general.css */
 .popupinput {
@@ -6794,9 +6797,6 @@ input:checked + .slider:before {
 }
 .ridge #quickSettings {
   border: none !important;
-}
-#quickSettingsButton {
-  color: var(--color-accent) !important;
 }
 #quickSettings {
   top: 110%;

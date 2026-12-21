@@ -113,6 +113,20 @@ export async function setTheme(themeName: ThemeId) {
 // reads theme colors (games, global chat, widgets) keeps working.
 export async function setSmartschoolLookTheme(themeName: ThemeId) {
   currentThemeName = themeName;
+
+  // Use the school's own topnav color as accent (schools pick their own),
+  // classic/tokens.css has the fallback for pages without a topnav.
+  const topNav = document.querySelector("nav.topnav");
+  if (topNav) {
+    const schoolColor = colord(getComputedStyle(topNav).backgroundColor);
+    if (schoolColor.isValid() && schoolColor.alpha() > 0) {
+      document.documentElement.style.setProperty(
+        "--color-accent",
+        schoolColor.alpha(1).toHex()
+      );
+    }
+  }
+
   const tokenNames = Object.keys((await getTheme("default")).cssProperties);
   const computed = getComputedStyle(document.documentElement);
   const cssProperties: { [key: string]: string } = {};

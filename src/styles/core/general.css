@@ -112,10 +112,6 @@ input:checked + .slider:before {
   border: none !important;
 }
 
-#quickSettingsButton {
-  color: var(--color-accent) !important;
-}
-
 #quickSettings {
   top: 110%;
   left: 50%;

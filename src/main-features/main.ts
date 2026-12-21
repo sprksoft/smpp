@@ -566,7 +566,7 @@ function createTopButtons() {
     );
     if (!isSmartschoolLook()) searchButton.innerHTML = searchButtonSvg;
   }
-  createQuickSettings();
+  if (!isSmartschoolLook()) createQuickSettings();
 
   let pushRight = topNav.childNodes[2];
   if (!pushRight) return;

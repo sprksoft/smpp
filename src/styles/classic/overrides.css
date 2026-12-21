@@ -62,3 +62,29 @@
   background: var(--color-base00) !important;
   backdrop-filter: none !important;
 }
+
+/* Topnav: our buttons look like Smartschool's own (Start, bell, logout, ...).
+   They have the topnav__btn class, so Smartschool's styles give them the
+   native text color; the icons follow that color. */
+#global_chat_button,
+#smpp-widget-edit-mode-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#global_chat_button svg,
+#smpp-widget-edit-mode-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+#smpp-widget-edit-mode-btn .edit_button {
+  fill: none;
+  stroke: currentColor;
+}
+
+#smpp-widget-edit-mode-btn svg .pencil {
+  fill: currentColor;
+}
