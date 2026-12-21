@@ -2211,8 +2211,9 @@ body:not(.smpp-news-editmode).glass .smpp-widget-insertion-point.smpp-widget-ins
   max-height: unset;
   margin: 0px;
 }
-.smpp-widget-dragging-something .smpp-widget-insertion-point-targeted {
-  background-color: transparent !important;
+body.smpp-widget-dragging-something:not(.smpp-news-editmode) .smpp-widget-insertion-point.smpp-widget-insertion-point-targeted {
+  background-color: var(--color-accent) !important;
+  box-shadow: 0 0 8px var(--color-accent);
 }
 .smpp-widget-edit-mode {
   user-select: none;
@@ -6051,15 +6052,6 @@ html {
   box-shadow: none;
   padding: 1rem;
 }
-.smpp-widget-header {
-  margin: -1rem -1rem 1rem;
-  padding: 0.6rem 1rem;
-  background-color: var(--color-base01);
-  border-bottom: 1px solid var(--color-base03);
-  border-radius: 4px 4px 0 0;
-  font-weight: 600;
-  font-size: 1rem;
-}
 .smpp-widget:has(> .smpp-widget-smartschool) {
   padding: 0;
   overflow: hidden;
@@ -6233,6 +6225,14 @@ html {
 }
 .delijnAttest {
   color: var(--color-accent);
+}
+.game-container {
+  height: auto;
+  aspect-ratio: 1;
+}
+.game-canvas {
+  display: block;
+  border-radius: 3px;
 }
 
 /* src/styles/entry-classic.css */

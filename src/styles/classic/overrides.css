@@ -5,23 +5,13 @@
    !important where the core rule uses it too. */
 
 /* Widgets: look like Smartschool's own homepage blocks. Flat white block,
-   thin grey border, and an optional title header (WidgetBase.headerTitle). */
+   thin grey border. */
 .smpp-widget {
   background-color: var(--color-base00);
   border: 1px solid var(--color-base03);
   border-radius: 4px;
   box-shadow: none;
   padding: 1rem;
-}
-
-.smpp-widget-header {
-  margin: -1rem -1rem 1rem;
-  padding: 0.6rem 1rem;
-  background-color: var(--color-base01);
-  border-bottom: 1px solid var(--color-base03);
-  border-radius: 4px 4px 0 0;
-  font-weight: 600;
-  font-size: 1rem;
 }
 
 /* Smartschool's own blocks keep their native look inside our frame. */
@@ -247,4 +237,17 @@
 
 .delijnAttest {
   color: var(--color-accent);
+}
+
+/* Games: the canvas is square and follows the widget width. The SMPP look's
+   fixed 260px height clips its bottom row (the breakout paddle) here because
+   the classic widget frame is thinner. */
+.game-container {
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.game-canvas {
+  display: block;
+  border-radius: 3px;
 }

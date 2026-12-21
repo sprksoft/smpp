@@ -166,8 +166,12 @@ body:not(.smpp-news-editmode).glass
   margin: 0px;
 }
 
-.smpp-widget-dragging-something .smpp-widget-insertion-point-targeted {
-  background-color: transparent !important;
+/* Drop indicator: the spot where the dragged widget will land. The selector
+   is as specific as the transparent .glass rule above so it also shows there. */
+body.smpp-widget-dragging-something:not(.smpp-news-editmode)
+  .smpp-widget-insertion-point.smpp-widget-insertion-point-targeted {
+  background-color: var(--color-accent) !important;
+  box-shadow: 0 0 8px var(--color-accent);
 }
 
 /* EDITMODE */

@@ -7157,18 +7157,6 @@ Is it scaring you off?`,
       this.#preview = false;
       this.#aboutToDel = false;
     }
-    // Title shown in a header above the widget in the Smartschool look, like
-    // Smartschool's own homepage blocks. Only for widgets that don't already
-    // show their own title.
-    get headerTitle() {
-      return null;
-    }
-    #createTitleHeader() {
-      let header = document.createElement("div");
-      header.classList.add("smpp-widget-header");
-      header.innerText = this.headerTitle;
-      return header;
-    }
     createWidgetErrorContent(name) {
       let p4 = document.createElement("p");
       p4.classList.add("smpp-error-widget");
@@ -7242,9 +7230,6 @@ Is it scaring you off?`,
       this.#content = newContent;
       this.element.dataset.widgetName = this.name;
       this.element.innerHTML = "";
-      if (!preview && this.headerTitle && isSmartschoolLook()) {
-        this.element.appendChild(this.#createTitleHeader());
-      }
       this.element.appendChild(this.#content);
       this.#preview = preview;
     }
@@ -13517,9 +13502,6 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     container.appendChild(delijnAttestElement);
   }
   var DelijnWidget = class extends WidgetBase {
-    get headerTitle() {
-      return "De Lijn";
-    }
     constructor() {
       super();
       this.searchResultLimit = 5;
@@ -14235,9 +14217,6 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     container.appendChild(card);
   }
   var NmbsWidget = class extends WidgetBase {
-    get headerTitle() {
-      return "NMBS";
-    }
     searchResultLimit;
     currentStationSearchAbortController;
     currentLiveboardAbortController;

@@ -534,10 +534,6 @@ async function createDepartureCard(
 }
 
 class NmbsWidget extends WidgetBase {
-  override get headerTitle() {
-    return "NMBS";
-  }
-
   searchResultLimit: number;
   currentStationSearchAbortController: AbortController | null;
   currentLiveboardAbortController: AbortController | null;

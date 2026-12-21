@@ -223,10 +223,6 @@ function addDelijnAttest(container) {
 }
 
 class DelijnWidget extends WidgetBase {
-  get headerTitle() {
-    return "De Lijn";
-  }
-
   constructor() {
     super();
     this.searchResultLimit = 5;
