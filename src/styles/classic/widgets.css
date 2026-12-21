@@ -291,3 +291,165 @@
   display: block;
   border-radius: 3px;
 }
+
+/* Other widgets: same idea as above. Thin 1px borders, small radii, normal
+   font weights, no shadows or gradients. Selectors mirror the core/ rules
+   they override; round things that are round on purpose (clock face, avatar
+   icons, slider thumbs) stay round. */
+
+/* Weather */
+.weather-location-input {
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px;
+}
+
+/* Clock */
+.digital-time,
+.clock-widget-preview .digital-time {
+  font-weight: 600;
+}
+
+.clock-hand {
+  box-shadow: none;
+}
+
+/* Calendar */
+.calendar-widget,
+.calendar-widget-preview {
+  border-radius: 3px;
+}
+
+.calendar-prev,
+.calendar-next,
+.calendar-day {
+  border-radius: 3px;
+}
+
+/* Planner */
+.planner-element {
+  border-radius: 3px !important;
+}
+
+#forward_button_planner,
+#back_button_planner {
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+
+/* Punten */
+.punten-overall-value {
+  font-weight: 600;
+}
+
+.punten-vak-bar-container,
+.punten-vak-bar {
+  border-radius: 2px;
+}
+
+/* Notes */
+.notes-button,
+.notes-preview-line {
+  border-radius: 3px;
+}
+
+.notes-textarea {
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+
+/* Countdown */
+.countdown-edit-button,
+.countdown-input,
+.countdown-button,
+.countdown-unit {
+  border-radius: 3px;
+}
+
+.countdown-input,
+.countdown-button {
+  border: 1px solid var(--color-base03);
+}
+
+.countdown-unit-value,
+.countdown-done-message {
+  font-weight: 600;
+}
+
+/* Pomodoro */
+.smpp-pomo-timer,
+.pomo-seg .pomo-edit-input {
+  font-weight: 600;
+}
+
+.smpp-pomo-btn {
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+
+.pomo-seg {
+  border-radius: 3px;
+}
+
+/* Plant */
+#watering_button,
+#removeplantButton,
+#glass-container {
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+
+#remove_button_info {
+  border: 1px solid var(--color-base03);
+}
+
+#plant_remove_info_text {
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+#plant_streak {
+  font-weight: 600 !important;
+}
+
+/* Assignments (ours and the one inside Smartschool's block) */
+.assignment__item,
+.assignment__item .assignment-countdown,
+.wrapperdiv {
+  border-radius: 3px;
+}
+
+.date-header-assignments {
+  border-bottom: 1px solid var(--color-base03);
+}
+
+h2.assignments-title {
+  font-weight: 600;
+}
+
+/* Volgende vak */
+.volgende-vak-card {
+  border-left: 3px solid var(--color-accent);
+  border-radius: 3px;
+}
+
+/* Tutorial */
+.smpp-widget:has(#tutorial-widget) {
+  background: var(--color-base00) !important;
+}
+
+#english-tutorial-lang,
+#dutch-tutorial-lang {
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+}
+
+/* Games menu */
+.game-title {
+  font-weight: 700;
+}
+
+.game-slider {
+  height: 6px;
+  border-radius: 3px;
+}
