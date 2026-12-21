@@ -6011,8 +6011,71 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
 }
 
 /* src/styles/classic/tokens.css */
+html {
+  --color-accent: #1b96f1;
+  --color-text: #444444;
+  --color-base00: #ffffff;
+  --color-base01: #f8f8f8;
+  --color-base02: #ececec;
+  --color-base03: #dddddd;
+  --color-homepage-sidebars-bg: transparent;
+  --color-splashtext: #1b96f1;
+  --darken-background: rgba(0, 0, 0, 0.04);
+  --color-shadow: rgba(0, 0, 0, 0.08);
+  --border-size: 1px;
+  --font-family: initial;
+  --background-blur: none;
+  --small-blur: none;
+  --medium-blur: none;
+  --large-blur: none;
+  --surface-blur: none;
+}
 
 /* src/styles/classic/overrides.css */
+.smpp-widget {
+  background-color: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px var(--color-shadow);
+}
+.smpp-widget-bag-handle {
+  border: 1px solid var(--color-base03);
+}
+.base-window {
+  border: 1px solid var(--color-base03);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+#quickSettings {
+  background-color: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px var(--color-shadow) !important;
+}
+.dmenu {
+  border: 1px solid var(--color-base03);
+  border-radius: 8px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+.smpp-popup-card {
+  background: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+.smpp-toast {
+  background: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 6px;
+}
+.smpp-tooltip {
+  border: 1px solid var(--color-base03);
+  border-radius: 4px;
+}
+.glass .smpp-widget {
+  background: var(--color-base00) !important;
+  backdrop-filter: none !important;
+}
 
 /* src/styles/entry-classic.css */
 html {

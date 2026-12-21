@@ -1,1 +1,64 @@
-/* Smartschool look: rule overrides where tokens are not enough. Filled in step 4. */
+/* Smartschool look: overrides for the things tokens can't express.
+   Smartschool uses flat, white cards with thin light-grey borders, small
+   radii and subtle shadows; core/ uses big rounded, thick-bordered surfaces.
+   This file is loaded after core/, so same-specificity rules win. Only use
+   !important where the core rule uses it too. */
+
+/* Widgets */
+.smpp-widget {
+  background-color: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px var(--color-shadow);
+}
+
+.smpp-widget-bag-handle {
+  border: 1px solid var(--color-base03);
+}
+
+/* Windows (settings, global chat, games) and dialogs */
+.base-window {
+  border: 1px solid var(--color-base03);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Quick settings dropdown, styled like Smartschool's topnav menus */
+#quickSettings {
+  background-color: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px var(--color-shadow) !important;
+}
+
+/* Quick menu */
+.dmenu {
+  border: 1px solid var(--color-base03);
+  border-radius: 8px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Popups, toasts, tooltips */
+.smpp-popup-card {
+  background: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.smpp-toast {
+  background: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 6px;
+}
+
+.smpp-tooltip {
+  border: 1px solid var(--color-base03);
+  border-radius: 4px;
+}
+
+/* Glass never applies in the Smartschool look */
+.glass .smpp-widget {
+  background: var(--color-base00) !important;
+  backdrop-filter: none !important;
+}

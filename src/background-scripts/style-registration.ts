@@ -35,9 +35,13 @@ async function registerStylesheet(mode: StyleMode) {
   try {
     await browser.scripting.registerContentScripts([script]);
   } catch (err) {
-    // Older browsers don't know matchOriginAsFallback, retry without it.
-    console.warn("Registering stylesheet failed, retrying without matchOriginAsFallback", err);
+    // Older browsers don't support every option, retry with the required
+    // ones only. Without persistAcrossSessions the registration is redone by
+    // initStyleRegistration() on every startup, and a page that loaded before
+    // that reloads itself once (see ensureStyleMode).
+    console.warn("Registering stylesheet failed, retrying with fewer options", err);
     delete script.matchOriginAsFallback;
+    delete script.persistAcrossSessions;
     await browser.scripting.registerContentScripts([script]);
   }
 }

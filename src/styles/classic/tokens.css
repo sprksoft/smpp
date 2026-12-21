@@ -1,1 +1,28 @@
-/* Smartschool look: design tokens matching Smartschool. Filled in step 4. */
+/* Smartschool look: design tokens matching Smartschool's own palette
+   (the silver and blue colors from Smartschool's color classes, see smpp/root.css).
+   These are read by setSmartschoolLookTheme() for games, global chat and widgets,
+   so keep the color tokens as plain hex values. */
+html {
+  --color-accent: #1b96f1; /* blue 500 */
+  --color-text: #444444; /* text on silver */
+  --color-base00: #ffffff; /* windows, cards */
+  --color-base01: #f8f8f8; /* silver 100: inputs, secondary surfaces */
+  --color-base02: #ececec; /* silver 300: borders, hover */
+  --color-base03: #dddddd; /* silver 500: stronger borders */
+  --color-homepage-sidebars-bg: transparent;
+  --color-splashtext: #1b96f1;
+  --darken-background: rgba(0, 0, 0, 0.04);
+  --color-shadow: rgba(0, 0, 0, 0.08);
+
+  --border-size: 1px;
+
+  /* Unset: our elements inherit Smartschool's own font. */
+  --font-family: initial;
+
+  /* No blur, Smartschool's surfaces are opaque. */
+  --background-blur: none;
+  --small-blur: none;
+  --medium-blur: none;
+  --large-blur: none;
+  --surface-blur: none;
+}

@@ -2687,8 +2687,9 @@
     try {
       await browser.scripting.registerContentScripts([script]);
     } catch (err) {
-      console.warn("Registering stylesheet failed, retrying without matchOriginAsFallback", err);
+      console.warn("Registering stylesheet failed, retrying with fewer options", err);
       delete script.matchOriginAsFallback;
+      delete script.persistAcrossSessions;
       await browser.scripting.registerContentScripts([script]);
     }
   }
