@@ -173,14 +173,6 @@ input.input.bootstrap__input.search-input {
   flex-wrap: wrap;
 }
 
-#buis-stats {
-  display: flex;
-  flex-basis: 100%;
-  height: 1px;
-  justify-content: flex-end !important;
-  margin-top: 1em;
-}
-
 .contentContainer {
   background-color: transparent !important;
 }
@@ -394,31 +386,6 @@ textarea,
 
 .separator {
   background-color: var(--color-base02) !important;
-}
-
-.buis-stats-title {
-  font-weight: bold;
-}
-
-.buis-stats-box {
-  margin-right: 0.667rem;
-  background-color: var(--color-base01);
-  margin-bottom: 0px !important;
-  border-radius: 50px;
-  padding: 4px;
-  border: 2px solid var(--color-base02);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-}
-
-.buis-stats-value {
-  padding: 0px 4px 0px 4px;
-  font-size: 17px;
-  font-weight: bold;
-  margin-bottom: 0px !important;
-  color: var(--color-accent) !important;
 }
 
 .blob__text,

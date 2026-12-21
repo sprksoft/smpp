@@ -18,3 +18,11 @@ The build produces two stylesheets, and only one of them is injected into Smarts
 - `extension/classic.css` (entry `src/styles/entry-classic.css`): the "Smartschool look", meaning only our features, styled to match Smartschool.
 
 They are not listed in `manifest.json`. The background script registers the right one as a dynamic content script (`src/background-scripts/style-registration.ts`), based on the `appearance.smartschoolLook` setting.
+
+Where CSS goes, in `src/styles/`:
+
+- `core/`: styles for elements Smartschool++ creates itself (widgets, windows, settings, quick menu, popups, ...). Used by both looks, so only use the design tokens (`var(--color-base01)`, ...) for colors.
+- `smpp/`: everything that restyles Smartschool's own pages. Only used in the normal look.
+- `classic/`: token values and overrides that make `core/` match Smartschool. Only used in the Smartschool look.
+
+Rule of thumb: if the element also exists without Smartschool++, the rule belongs in `smpp/`. If Smartschool++ created it, the rule belongs in `core/`.

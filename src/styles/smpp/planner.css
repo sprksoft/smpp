@@ -881,77 +881,6 @@ button.icon-label-btn.js-icon-label-btn.icon-label-btn--linkbutton:hover {
   box-shadow: none !important;
 }
 
-.planner-element {
-  border: 1px solid var(--color-base00) !important;
-  border-radius: 10px !important;
-  padding: 4px !important;
-  margin-bottom: 15px;
-  position: absolute;
-  overflow: hidden;
-  font-size: 10px;
-  min-height: 23px;
-  margin: 1px !important;
-}
-
-.enableAnimations .planner-element {
-  transition: ease-in;
-  transition-duration: 100ms;
-}
-
-.planner-container {
-  display: flex !important;
-  width: 100%;
-  position: relative !important;
-  flex-direction: column;
-}
-
-.no-bottom-margin {
-  margin-bottom: 0px !important;
-}
-
-.planner-title-startpage {
-  display: flex;
-  flex-direction: row;
-  text-align: center !important;
-  width: 100%;
-}
-
-.planning-container {
-  position: relative;
-}
-
-#back_button_planner {
-  background-image: url(https://static6.smart-school.net/smsc/svg/chevron_left/chevron_left_12x12.svg);
-}
-
-#forward_button_planner {
-  background-image: url(https://static6.smart-school.net/smsc/svg/chevron_right/chevron_right_12x12.svg);
-}
-
-#forward_button_planner,
-#back_button_planner {
-  background-position: 50%;
-  background-repeat: no-repeat;
-  height: 2.5rem;
-  appearance: none;
-  padding: 4px 12px;
-  border: 2px solid var(--color-base02);
-  border-radius: 8px;
-  background-color: var(--color-base01);
-}
-
-.enableAnimations #forward_button_planner,
-.enableAnimations #back_button_planner {
-  transition: ease-in-out;
-  transition-duration: 0.2s;
-}
-
-#forward_button_planner:hover,
-#back_button_planner:hover {
-  background-color: var(--color-base02);
-  border-color: var(--color-accent);
-}
-
 .todo-column-container {
   border-left: 0px !important;
 }
@@ -1263,30 +1192,6 @@ button.filter-btn.c-red-combo-hover--100:hover {
   border-radius: 25px !important;
 }
 
-.planner-preview-title {
-  text-align: center;
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
-.assignments-icon-160-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.assignments-icon-160 {
-  height: 160px;
-}
-
-.assignments-preview-title {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  text-align: center;
-}
-
 .icon-label-btn.icon-label-btn--tile.icon-label-btn:hover {
   border-color: transparent !important;
   background-color: var(--color-base02);
@@ -1447,10 +1352,6 @@ button.filter-btn.c-red-combo-hover--100:hover {
 
 .lintActionButton-xJeoX:hover {
   background-color: var(--color-base03) !important;
-}
-
-.js-splitdetail-timegrid-container .personal-profile-picture {
-  width: 4rem !important;
 }
 
 .tileItem-ap6ee:hover {

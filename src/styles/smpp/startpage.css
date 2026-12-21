@@ -11,11 +11,6 @@ body {
   transition: none;
 }
 
-.homepage {
-  display: block !important;
-  height: 100% !important;
-}
-
 body.modern-ui .homepage__center {
   min-width: 0px !important;
 }

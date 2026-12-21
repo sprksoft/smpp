@@ -1,0 +1,45 @@
+.wallpaper-quick-settings-container {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch; /* make children take full width */
+  width: fit-content; /* shrink to content size */
+  max-width: 100%; /* avoid overflowing parent */
+}
+
+.performanceModeTooltipLabel:active {
+  scale: 0.95;
+}
+
+.performanceModeTooltipLabel {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+  padding: 2px;
+  background-color: var(--color-base01);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  fill: var(--color-text) !important;
+  box-shadow: 0px 2px 10px 0px var(--color-shadow);
+}
+
+.enableAnimations .performanceModeTooltipLabel {
+  transition-property: border-color, opacity, height, width, scale;
+  transition: 0.2s ease-in-out;
+}
+
+.performanceModeTooltipLabel input {
+  opacity: 0;
+  height: 0px;
+  width: 0px;
+}
+
+#performance-mode-toggle:checked + svg {
+  fill: var(--color-accent) !important;
+}
+
+.performanceModeTooltipLabel:hover {
+  border-color: var(--color-base03) !important;
+  background-color: var(--color-base02) !important;
+}

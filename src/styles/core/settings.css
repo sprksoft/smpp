@@ -1577,20 +1577,6 @@ button.open-theme-editor-button:hover {
   filter: saturate(70%);
   pointer-events: none;
 }
-.arrow-_JyEf {
-  display: none;
-}
-
-.tooltip-TtRmZ {
-  border-radius: 1000rem !important;
-  background: var(--color-base01) !important;
-  border: 2px solid var(--color-base02) !important;
-  box-shadow: 0px 5px 10px 0px var(--color-shadow) !important;
-  padding: 0.5rem 1rem !important;
-  font-size: 1.2rem !important;
-  font-weight: 600 !important;
-  color: var(--color-text) !important;
-}
 
 .smpp-tooltip {
   line-height: 1 !important;
@@ -2063,7 +2049,6 @@ button.open-theme-editor-button:hover {
   background-color: var(--color-accent);
   color: var(--color-base00);
 }
-
 
 /* Settings that only apply to the SMPP look are hidden in the Smartschool look */
 #settings-page.settings-page-smartschool-look .smpp-look-only {

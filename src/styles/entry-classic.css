@@ -1,25 +1,35 @@
-/* Smartschool look: our features only, styled to match Smartschool. */
-@import "./smpp-styles/dmenu.css";
-@import "./smpp-styles/smpp.css";
-@import "./smpp-styles/ui.css";
-@import "./smpp-styles/games.css";
-@import "./smpp-styles/weather.css";
-@import "./smpp-styles/delijn.css";
-@import "./smpp-styles/nmbs.css";
-@import "./smpp-styles/plant.css";
-@import "./smpp-styles/clock.css";
-@import "./smpp-styles/calendar.css";
-@import "./smpp-styles/widgets.css";
-@import "./smpp-styles/tutorial-widget.css";
-@import "./smpp-styles/settings.css";
-@import "./smpp-styles/assignments.css";
-@import "./smpp-styles/profile.css";
-@import "./smpp-styles/punten.css";
-@import "./smpp-styles/notes.css";
-@import "./smpp-styles/volgende-vak.css";
-@import "./smpp-styles/countdown.css";
-@import "./smpp-styles/pomodoro.css";
-@import "./smpp-styles/popup.css";
+/* Smartschool look: our features (core/) styled to match Smartschool (classic/).
+   Smartschool itself is left untouched. Keep core/ in the same order as entry-smpp.css. */
+@import "./core/dmenu.css";
+@import "./core/smpp.css";
+@import "./core/ui.css";
+@import "./core/games.css";
+@import "./core/weather.css";
+@import "./core/delijn.css";
+@import "./core/nmbs.css";
+@import "./core/plant.css";
+@import "./core/clock.css";
+@import "./core/calendar.css";
+@import "./core/widgets.css";
+@import "./core/tutorial-widget.css";
+@import "./core/settings.css";
+@import "./core/assignments.css";
+@import "./core/profile.css";
+@import "./core/punten.css";
+@import "./core/notes.css";
+@import "./core/volgende-vak.css";
+@import "./core/countdown.css";
+@import "./core/tokens.css";
+@import "./core/general.css";
+@import "./core/navigation.css";
+@import "./core/planner.css";
+@import "./core/results.css";
+@import "./core/startpage.css";
+@import "./core/smartschool-widgets.css";
+@import "./core/pomodoro.css";
+@import "./core/popup.css";
+@import "./classic/tokens.css";
+@import "./classic/overrides.css";
 
 /* Lets the content script see which stylesheet was injected. */
 html {

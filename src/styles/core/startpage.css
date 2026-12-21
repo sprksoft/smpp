@@ -1,0 +1,5 @@
+/* The widget system replaces #container.homepage's content, it needs to fill the page. */
+.homepage {
+  display: block !important;
+  height: 100% !important;
+}
