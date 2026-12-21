@@ -16589,3 +16589,8 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
     opacity: 1;
   }
 }
+
+/* src/styles/entry-smpp.css */
+html {
+  --smpp-style-mode: smpp;
+}

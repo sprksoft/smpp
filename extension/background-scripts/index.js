@@ -2665,7 +2665,62 @@
     }
   }
 
+  // src/background-scripts/style-registration.ts
+  var STYLE_SCRIPT_ID = "smpp-style";
+  async function getStyleMode() {
+    const settings = await getSettingsData();
+    return settings["appearance"]?.["smartschoolLook"] ? "classic" : "smpp";
+  }
+  async function registerStylesheet(mode) {
+    const mainScript = browser.runtime.getManifest().content_scripts[0];
+    const script = {
+      id: STYLE_SCRIPT_ID,
+      matches: mainScript.matches,
+      excludeMatches: mainScript.exclude_matches,
+      css: [`${mode}.css`],
+      runAt: "document_start",
+      allFrames: true,
+      persistAcrossSessions: true,
+      matchOriginAsFallback: true
+      // equivalent of match_about_blank
+    };
+    try {
+      await browser.scripting.registerContentScripts([script]);
+    } catch (err) {
+      console.warn("Registering stylesheet failed, retrying without matchOriginAsFallback", err);
+      delete script.matchOriginAsFallback;
+      await browser.scripting.registerContentScripts([script]);
+    }
+  }
+  async function doSync() {
+    const mode = await getStyleMode();
+    const existing = await browser.scripting.getRegisteredContentScripts({
+      ids: [STYLE_SCRIPT_ID]
+    });
+    if (existing.length > 0) {
+      if (existing[0].css?.length === 1 && existing[0].css[0] === `${mode}.css`) {
+        return;
+      }
+      await browser.scripting.unregisterContentScripts({ ids: [STYLE_SCRIPT_ID] });
+    }
+    await registerStylesheet(mode);
+    console.log(`Registered ${mode}.css`);
+  }
+  var queue = Promise.resolve();
+  function syncStyleRegistration() {
+    queue = queue.then(doSync).catch((err) => console.error("Failed to sync stylesheet registration:", err));
+    return queue;
+  }
+  function initStyleRegistration() {
+    syncStyleRegistration();
+    browser.runtime.onInstalled.addListener(() => syncStyleRegistration());
+    browser.storage.onChanged.addListener((changes, area) => {
+      if (area === "local" && changes.settingsData) syncStyleRegistration();
+    });
+  }
+
   // src/background-scripts/index.ts
+  initStyleRegistration();
   browser.runtime.onMessage.addListener(
     (message, _sender, sendResponse) => {
       handleMessage(message, sendResponse);
@@ -2802,6 +2857,7 @@
         const settingsData = await getSettingsData();
         setByPath(settingsData, message.name, message.data);
         await setSettingsData(settingsData);
+        await syncStyleRegistration();
         console.log(settingsData);
         sendResponse({ success: true });
       }
@@ -2812,6 +2868,7 @@
       }
       if (message.action === "setSettingsData") {
         await setSettingsData(message.data);
+        await syncStyleRegistration();
         sendResponse({ success: true });
         console.log("Settings data saved.");
       }

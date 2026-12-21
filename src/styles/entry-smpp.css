@@ -1,0 +1,38 @@
+/* SMPP look: our features + full Smartschool restyle. Order matters. */
+@import "./smpp-styles/dmenu.css";
+@import "./smpp-styles/smpp.css";
+@import "./smpp-styles/ui.css";
+@import "./smpp-styles/games.css";
+@import "./smpp-styles/weather.css";
+@import "./smpp-styles/delijn.css";
+@import "./smpp-styles/nmbs.css";
+@import "./smpp-styles/plant.css";
+@import "./smpp-styles/clock.css";
+@import "./smpp-styles/calendar.css";
+@import "./smpp-styles/widgets.css";
+@import "./smpp-styles/tutorial-widget.css";
+@import "./smpp-styles/settings.css";
+@import "./smpp-styles/assignments.css";
+@import "./smpp-styles/profile.css";
+@import "./smpp-styles/punten.css";
+@import "./smpp-styles/notes.css";
+@import "./smpp-styles/volgende-vak.css";
+@import "./smpp-styles/countdown.css";
+@import "./fixes/general.css";
+@import "./fixes/login.css";
+@import "./fixes/messages.css";
+@import "./fixes/navigation.css";
+@import "./fixes/notification.css";
+@import "./fixes/planner.css";
+@import "./fixes/results.css";
+@import "./fixes/startpage.css";
+@import "./fixes/agenda.css";
+@import "./fixes/root.css";
+@import "./fixes/smartschool-widgets.css";
+@import "./smpp-styles/pomodoro.css";
+@import "./smpp-styles/popup.css";
+
+/* Lets the content script see which stylesheet was injected. */
+html {
+  --smpp-style-mode: smpp;
+}

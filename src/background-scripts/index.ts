@@ -32,6 +32,12 @@ import {
   getSharedTheme,
   purgeThemeShareCache,
 } from "./themes.js";
+import {
+  initStyleRegistration,
+  syncStyleRegistration,
+} from "./style-registration.js";
+
+initStyleRegistration();
 
 browser.runtime.onMessage.addListener(
   (message: any, _sender: any, sendResponse: (resp: any) => void) => {
@@ -191,6 +197,7 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
       const settingsData = await getSettingsData();
       setByPath(settingsData, message.name, message.data);
       await setSettingsData(settingsData);
+      await syncStyleRegistration();
       console.log(settingsData);
       sendResponse({ success: true });
     }
@@ -201,6 +208,8 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
     }
     if (message.action === "setSettingsData") {
       await setSettingsData(message.data);
+      // Wait so a page that reloads right after saving gets the right stylesheet.
+      await syncStyleRegistration();
       sendResponse({ success: true });
       console.log("Settings data saved.");
     }
