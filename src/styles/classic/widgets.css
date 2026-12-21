@@ -1,0 +1,293 @@
+/* Smartschool look: the inside of our widgets. Loaded after core/ and
+   classic/overrides.css. */
+
+/* Controls inside widgets: like Smartschool's own buttons and fields
+   (the "Sorteren" button): rectangular, thin grey border, white. */
+.smpp-widget .popupinput {
+  background-color: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+}
+
+.smpp-widget .popupinput:focus-visible {
+  border-color: var(--color-accent) !important;
+}
+
+.delijnSearchButton,
+.nmbsSearchButton {
+  background: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+}
+
+.delijnSearchButton:hover,
+.nmbsSearchButton:hover {
+  background-color: var(--color-base01) !important;
+  border-color: var(--color-base03) !important;
+}
+
+.game-button,
+.showMoreHaltesButton,
+.showMoreStationsButton,
+.showMoreTrainsButton,
+.expandStopsButton {
+  background: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+  font-weight: 400;
+}
+
+.game-button:hover,
+.showMoreHaltesButton:hover,
+.showMoreStationsButton:hover,
+.showMoreTrainsButton:hover,
+.expandStopsButton:hover {
+  background: var(--color-base01) !important;
+  border-color: var(--color-base03) !important;
+  font-weight: 400;
+  scale: 1;
+}
+
+.game-button {
+  font-size: 1.2rem !important;
+}
+
+.showMoreHaltesButton,
+.showMoreStationsButton,
+.showMoreTrainsButton {
+  font-size: 1rem !important;
+}
+
+/* De Lijn and NMBS: departures as flat list rows with dividers, like
+   Smartschool's message list, laid out on a grid so everything lines up:
+
+     [36]  Leuven Station        2 Min.
+           16:37               On time
+*/
+#delijnBottomContainer,
+#nmbsBottomContainer {
+  gap: 0;
+}
+
+.lijnCard,
+.trainCard {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-base02);
+  border-radius: 0;
+  padding: 0.75rem 0.25rem;
+  --card-radius: 0px;
+}
+
+.enableAnimations .lijnCard,
+.enableAnimations .trainCard,
+.enableAnimations .showMoreHaltesButton {
+  animation: none;
+}
+
+/* De Lijn departure row */
+.lijnCard:not(.lijnCardHalte) {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "number destination until"
+    "number time        deviation";
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  align-items: baseline;
+}
+
+.lijnCard:not(.lijnCardHalte) .lijnCardTop,
+.lijnCard:not(.lijnCardHalte) .lijnCardBottom {
+  display: contents;
+}
+
+.lijnCard .lijnNumber {
+  grid-area: number;
+  align-self: center;
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 3px;
+  padding: 0.3rem 0;
+  font-size: 0.95rem;
+}
+
+.lijnCard .lijnDestination,
+.lijnCard .lijnDestination.lijnDestinationLong {
+  grid-area: destination;
+  margin: 0;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lijnCard .timeUntilDeparture {
+  grid-area: until;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lijnCard .time {
+  grid-area: time;
+  font-size: 0.85rem;
+  color: #777777;
+}
+
+.lijnCard .arrivalTimeDeviation {
+  grid-area: deviation;
+  height: auto;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lijnCard.lijnCardCancelled .lijnCardBottom .time,
+.lijnCard.lijnCardCancelled .lijnCardTop .lijnDestination {
+  text-decoration-thickness: 1px;
+}
+
+/* De Lijn stop search results */
+.lijnCardHalte:hover,
+.trainCardStation:hover {
+  background-color: var(--color-base01) !important;
+}
+
+.enableAnimations .lijnCardHalte:hover,
+.enableAnimations .trainCardStation:hover {
+  transform: none;
+}
+
+.lijnNumber.halteLijnNumber {
+  border: none;
+  border-radius: 3px;
+}
+
+/* NMBS departure row */
+.trainCard:not(.trainCardStation) {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "badge destination time"
+    "badge info        status"
+    "separator separator separator"
+    "route route route";
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  align-items: baseline;
+}
+
+.trainCard:not(.trainCardStation) .trainCardTop,
+.trainCard:not(.trainCardStation) .trainCardLeft,
+.trainCard:not(.trainCardStation) .trainCardCenter,
+.trainCard:not(.trainCardStation) .trainCardRight {
+  display: contents;
+}
+
+.trainCard .trainTypeBadge {
+  grid-area: badge;
+  align-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.3rem 0;
+  border-width: 1px;
+  border-radius: 3px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.trainCard .trainDestination {
+  grid-area: destination;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.trainCard .time {
+  grid-area: time;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.trainCard .trainCardBottom {
+  grid-area: info;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  width: auto;
+}
+
+.trainCard .platformLabel {
+  font-size: 0.85rem;
+  color: #777777;
+}
+
+.trainCard .occupancy-box {
+  margin: 0;
+}
+
+.trainCard .statusLabel {
+  grid-area: status;
+  font-size: 0.85rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.trainCard .trainCardSeparator {
+  grid-area: separator;
+  height: 1px;
+  border-radius: 0;
+}
+
+.trainCard .routePreview {
+  grid-area: route;
+  padding: 0.25rem 0 0;
+}
+
+.stationDetail {
+  border-width: 1px;
+  border-radius: 3px;
+}
+
+.showMoreHaltesButton,
+.showMoreStationsButton,
+.showMoreTrainsButton {
+  margin-top: 0.75rem;
+}
+
+.delijnInfoContainerVisible,
+.nmbsInfoContainerVisible {
+  background-color: var(--color-base01);
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+
+.delijnAttest {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-accent);
+}
+
+#delijnTopContainer,
+#nmbsTopContainer {
+  gap: 0.5rem !important;
+  margin-bottom: 0.25rem;
+}
+
+/* Games: the canvas is square and follows the widget width. The SMPP look's
+   fixed 260px height clips its bottom row (the breakout paddle) here because
+   the classic widget frame is thinner. */
+.game-container {
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.game-canvas {
+  display: block;
+  border-radius: 3px;
+}
