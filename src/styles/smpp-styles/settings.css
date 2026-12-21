@@ -2064,3 +2064,8 @@ button.open-theme-editor-button:hover {
   color: var(--color-base00);
 }
 
+
+/* Settings that only apply to the SMPP look are hidden in the Smartschool look */
+#settings-page.settings-page-smartschool-look .smpp-look-only {
+  display: none !important;
+}

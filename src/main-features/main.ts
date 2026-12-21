@@ -80,9 +80,11 @@ import { updateLoginPanel } from "../fixes-utils/login.js";
 import { buisStats } from "../fixes-utils/results.js";
 import {
   currentThemeName,
+  setSmartschoolLookTheme,
   setTheme,
   updateCurrentThemeName,
 } from "./appearance/themes.js";
+import { ensureStyleMode, isSmartschoolLook } from "./appearance/style-mode.js";
 import { setBackground } from "./appearance/background-image.js";
 import { updateNews } from "../widgets/widgets.js";
 import { updateSplashText } from "../fixes-utils/login.js";
@@ -217,7 +219,7 @@ export function applyTopNav(data: Settings["topNav"]) {
   let topNav = document.querySelector(".topnav") as HTMLElement;
   if (!topNav) return;
 
-  updateTopNavIcons(data.icons);
+  if (!isSmartschoolLook()) updateTopNavIcons(data.icons);
   updateTopButtons(data.buttons);
 
   let linksButton = document.querySelector("[data-links]") as HTMLButtonElement;
@@ -444,6 +446,18 @@ export async function applyAppearance(
   appearance: Settings["appearance"],
   forceRandomTheme = false
 ) {
+  // Switching between the SMPP look and the Smartschool look reloads the page.
+  if (ensureStyleMode(appearance.smartschoolLook)) return;
+
+  if (isSmartschoolLook()) {
+    // No glass, transparent topbar, theme colors or backgrounds.
+    setGlobalGlass(false);
+    await setSmartschoolLookTheme(appearance.theme);
+    updateNews(appearance.news);
+    updateTabLogo(appearance.tabLogo);
+    return;
+  }
+
   let style = document.documentElement.style;
   if (appearance.glass) {
     document.body.classList.add("glass");
@@ -474,7 +488,7 @@ export async function applyAppearance(
 }
 
 export function applyOther(other: Settings["other"]) {
-  if (window.location.href.split("/")[3] == "login")
+  if (window.location.href.split("/")[3] == "login" && !isSmartschoolLook())
     updateSplashText(other.splashText);
 
   keybinds = other.keybinds;
@@ -497,19 +511,24 @@ export function applyProfile(profile: Settings["profile"]) {
 }
 
 function applyFixes() {
-  changeFont();
   fixCoursesSearch();
   titleFix();
   addToastContainer();
+
+  if (window.location.pathname.startsWith("/results/main/results")) {
+    buisStats();
+  }
+
+  // Everything below only changes how Smartschool looks.
+  if (isSmartschoolLook()) return;
+
+  changeFont();
 
   let notifsToggleLabel = document.getElementById(
     "notifsToggleLabel"
   ) as HTMLLabelElement;
   if (notifsToggleLabel) notifsToggleLabel.innerText = "Toon pop-ups";
 
-  if (window.location.pathname.startsWith("/results/main/results")) {
-    buisStats();
-  }
   if (document.querySelector(".login-app__left")) updateLoginPanel();
 }
 
@@ -535,7 +554,7 @@ function createTopButtons() {
   if (!topNav) return;
 
   let logoutButton = document.querySelector(".js-btn-logout");
-  if (logoutButton) {
+  if (logoutButton && !isSmartschoolLook()) {
     logoutButton.innerHTML = changeLogoutText();
   }
 
@@ -545,7 +564,7 @@ function createTopButtons() {
       createQuickSettingsButton(),
       searchButton.parentElement
     );
-    searchButton.innerHTML = searchButtonSvg;
+    if (!isSmartschoolLook()) searchButton.innerHTML = searchButtonSvg;
   }
   createQuickSettings();
 

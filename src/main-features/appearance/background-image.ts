@@ -1,8 +1,11 @@
 import { browser, getExtensionImage } from "../../common/utils.js";
 import { isValidImage } from "../../fixes-utils/utils.js";
 import { getImageURL, type SMPPImage } from "../modules/images.js";
+import { isSmartschoolLook } from "./style-mode.js";
 
 export async function setBackground(themeName: string) {
+  // Smartschool keeps its own background in the Smartschool look.
+  if (isSmartschoolLook()) return;
   function displayBackgroundImage(imageSrc: string | null) {
     document.documentElement.style.setProperty(
       "--background-color",

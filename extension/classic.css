@@ -4374,6 +4374,9 @@ button.open-theme-editor-button:hover {
   background-color: var(--color-accent);
   color: var(--color-base00);
 }
+#settings-page.settings-page-smartschool-look .smpp-look-only {
+  display: none !important;
+}
 
 /* src/styles/smpp-styles/assignments.css */
 .assignment__item {

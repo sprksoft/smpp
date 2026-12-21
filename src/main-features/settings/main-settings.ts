@@ -21,6 +21,10 @@ import { globalChatEnabled } from "../globalchat.js";
 import { createTextInput, createButton } from "../appearance/ui.js";
 import { applyProfilePicture } from "../profile.js";
 import { ThemeSelector } from "../appearance/themes.js";
+import {
+  ensureStyleMode,
+  isSmartschoolLook,
+} from "../appearance/style-mode.js";
 import type { Quicks } from "../quick-menu/config.js";
 import type { Keybind } from "../keybinds.js";
 
@@ -31,6 +35,7 @@ export type Settings = {
   };
   appearance: {
     theme: string;
+    smartschoolLook: boolean;
     randomTheme: boolean;
     randomThemeInterval: "week" | "day" | "afternoon" | "hour";
     topNavBackgroundHidden: boolean;
@@ -105,6 +110,10 @@ export class SettingsWindow extends BaseWindow {
     let content = document.createElement("div");
     let settingsSideBar = await this.createSettingsSideBar();
     this.settingsPage.id = "settings-page";
+    this.settingsPage.classList.toggle(
+      "settings-page-smartschool-look",
+      isSmartschoolLook()
+    );
     this.settingsPage.addEventListener("change", (e) => this.storePage());
 
     content.classList.add("settingsWindow");
@@ -361,6 +370,13 @@ export class SettingsWindow extends BaseWindow {
       }
 
       case "appearance": {
+        const smartschoolLookButton = document.getElementById(
+          "settings-page-smartschool-look-button"
+        ) as HTMLInputElement | null;
+        if (smartschoolLookButton) {
+          smartschoolLookButton.checked = settings.appearance.smartschoolLook;
+        }
+
         // Theme
         if (shouldReloadTheme) {
           await this.themeSelector.updateImages(false);
@@ -822,6 +838,17 @@ export class SettingsWindow extends BaseWindow {
           "settings-page-glass-button"
         );
 
+        settings.appearance.smartschoolLook = getCheckboxValue(
+          "settings-page-smartschool-look-button"
+        );
+        // Switching looks reloads the page once the settings are saved below.
+        if (
+          settings.appearance.smartschoolLook !==
+          previousSettings.appearance.smartschoolLook
+        ) {
+          break;
+        }
+
         await applyAppearance(
           settings.appearance,
           justEnabledRandomTheme || randomThemeIntervalChanged
@@ -1007,6 +1034,7 @@ export class SettingsWindow extends BaseWindow {
     });
 
     console.log("Successfully stored main settings: \n", settings);
+    if (ensureStyleMode(settings.appearance.smartschoolLook)) return;
     loadQuickSettings();
     await this.loadPage();
   }
@@ -1224,6 +1252,14 @@ export class SettingsWindow extends BaseWindow {
       return image;
     }
 
+    // Marks every element added to the page since `from` as only relevant
+    // for the SMPP look, those get hidden in the Smartschool look.
+    const markSmppLookOnly = (from: number) => {
+      Array.from(this.settingsPage.children)
+        .slice(from)
+        .forEach((element) => element.classList.add("smpp-look-only"));
+    };
+
     function createDescription(text: string) {
       let description = document.createElement("p");
       description.innerText = text;
@@ -1277,6 +1313,20 @@ export class SettingsWindow extends BaseWindow {
       case "appearance":
         this.settingsPage.appendChild(createMainTitle("Appearance"));
 
+        this.settingsPage.appendChild(createSectionTitle("Smartschool look"));
+        this.settingsPage.appendChild(
+          createDescription(
+            "Keep the original Smartschool look and only add the Smartschool++ features. The page will reload."
+          )
+        );
+        this.settingsPage.appendChild(
+          createSettingsButtonWithLabel(
+            "settings-page-smartschool-look-button",
+            "Smartschool look"
+          )
+        );
+
+        const smppLookOnlyAppearanceStart = this.settingsPage.children.length;
         this.settingsPage.appendChild(this.themeSelector.render());
         this.settingsPage.appendChild(createSectionTitle("Wallpaper"));
         this.settingsPage.appendChild(
@@ -1478,6 +1528,8 @@ export class SettingsWindow extends BaseWindow {
             )
           );
         }
+        markSmppLookOnly(smppLookOnlyAppearanceStart);
+
         this.settingsPage.appendChild(createSectionTitle("Icon"));
         this.settingsPage.appendChild(
           createDescription("Choose the icon displayed in your browser tab.")
@@ -1557,6 +1609,7 @@ export class SettingsWindow extends BaseWindow {
             createSettingsButtonWithLabel("settings-page-go-button", "GO")
           );
 
+        const smppLookOnlyIconsStart = this.settingsPage.children.length;
         this.settingsPage.appendChild(createSectionTitle("Icons"));
         this.settingsPage.appendChild(
           createDescription(
@@ -1588,6 +1641,7 @@ export class SettingsWindow extends BaseWindow {
             "Settings"
           )
         );
+        markSmppLookOnly(smppLookOnlyIconsStart);
 
         break;
       case "widgets":
@@ -1693,6 +1747,7 @@ export class SettingsWindow extends BaseWindow {
           )
         );
 
+        const smppLookOnlyLoginStart = this.settingsPage.children.length;
         this.settingsPage.appendChild(createSectionTitle("Login"));
         this.settingsPage.appendChild(
           createDescription("Change the login page configuration.")
@@ -1703,6 +1758,7 @@ export class SettingsWindow extends BaseWindow {
             "Splash-text"
           )
         );
+        markSmppLookOnly(smppLookOnlyLoginStart);
 
         this.settingsPage.appendChild(createSectionTitle("Homepage"));
         this.settingsPage.appendChild(

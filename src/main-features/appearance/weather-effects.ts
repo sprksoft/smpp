@@ -2,6 +2,7 @@ import { getExtensionImage } from "../../common/utils.js";
 import { getWidgetSetting } from "../../widgets/widgets.js";
 import { widgets } from "../../widgets/widgets.js";
 import { currentThemeName } from "./themes.js";
+import { isSmartschoolLook } from "./style-mode.js";
 import type { Settings } from "../settings/main-settings.js";
 
 export type WeatherOverlay = Settings["appearance"]["weatherOverlay"];
@@ -107,6 +108,7 @@ async function setOverlayBasedOnConditions(
 }
 
 export function applyWeatherEffects(weatherOverlay: WeatherOverlay): void {
+  if (isSmartschoolLook()) return;
   const rainDiv = document.getElementById("raindrops");
   const snowDiv = document.getElementById("snowflakes");
   const type: WeatherOverlayType = weatherOverlay.type;

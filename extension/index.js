@@ -5156,6 +5156,37 @@ Is it scaring you off?`,
     };
   }
 
+  // src/main-features/appearance/style-mode.ts
+  var RELOAD_GUARD_KEY = "smpp-style-mode-reload";
+  var cachedLoadedMode;
+  function getLoadedStyleMode() {
+    if (cachedLoadedMode !== void 0) return cachedLoadedMode;
+    const value = getComputedStyle(document.documentElement).getPropertyValue("--smpp-style-mode").trim();
+    const mode = value === "smpp" || value === "classic" ? value : null;
+    if (mode) cachedLoadedMode = mode;
+    return mode;
+  }
+  function isSmartschoolLook() {
+    return getLoadedStyleMode() === "classic";
+  }
+  function ensureStyleMode(smartschoolLook) {
+    const wanted = smartschoolLook ? "classic" : "smpp";
+    if (getLoadedStyleMode() === wanted) {
+      sessionStorage.removeItem(RELOAD_GUARD_KEY);
+      return false;
+    }
+    if (window !== window.top) return false;
+    if (sessionStorage.getItem(RELOAD_GUARD_KEY) === wanted) {
+      console.warn(
+        `Expected ${wanted}.css but found "${getLoadedStyleMode()}", not reloading again.`
+      );
+      return false;
+    }
+    sessionStorage.setItem(RELOAD_GUARD_KEY, wanted);
+    location.reload();
+    return true;
+  }
+
   // src/main-features/appearance/weather-effects.ts
   function setSnowLevel(amount, opacity) {
     document.getElementById("snowflakes")?.remove();
@@ -5216,6 +5247,7 @@ Is it scaring you off?`,
     }
   }
   function applyWeatherEffects(weatherOverlay) {
+    if (isSmartschoolLook()) return;
     const rainDiv = document.getElementById("raindrops");
     const snowDiv = document.getElementById("snowflakes");
     const type = weatherOverlay.type;
@@ -5532,6 +5564,12 @@ Is it scaring you off?`,
     if (performanceModeToggle) {
       data.other.performanceMode = performanceModeToggle.checked;
     }
+    const smartschoolLookToggle = document.getElementById(
+      "smartschool-look-toggle"
+    );
+    if (smartschoolLookToggle) {
+      data.appearance.smartschoolLook = smartschoolLookToggle.checked;
+    }
     await browser.runtime.sendMessage({ action: "setSettingsData", data });
     await loadQuickSettings();
     if (settingsWindow) {
@@ -5557,6 +5595,12 @@ Is it scaring you off?`,
     );
     if (performanceModeToggle) {
       performanceModeToggle.checked = data.other.performanceMode;
+    }
+    const smartschoolLookToggle = document.getElementById(
+      "smartschool-look-toggle"
+    );
+    if (smartschoolLookToggle) {
+      smartschoolLookToggle.checked = data.appearance.smartschoolLook;
     }
     const performanceModeInfo = document.getElementById("performance-mode-info");
     if (performanceModeInfo) {
@@ -5638,9 +5682,14 @@ Is it scaring you off?`,
     themeContainer.appendChild(themeHeading);
     themeContainer.appendChild(compactThemeSelector.element);
     parent.appendChild(performanceModeTooltipLabel);
-    parent.appendChild(themeContainer);
-    parent.appendChild(wallpaperTopContainer);
+    if (!isSmartschoolLook()) {
+      parent.appendChild(themeContainer);
+      parent.appendChild(wallpaperTopContainer);
+    }
     parent.appendChild(performanceModeInfo);
+    parent.appendChild(
+      createButtonWithLabel("smartschool-look-toggle", "Smartschool look")
+    );
     parent.appendChild(extraSettingsButton);
     return parent;
   }
@@ -5715,6 +5764,10 @@ Is it scaring you off?`,
       let content = document.createElement("div");
       let settingsSideBar = await this.createSettingsSideBar();
       this.settingsPage.id = "settings-page";
+      this.settingsPage.classList.toggle(
+        "settings-page-smartschool-look",
+        isSmartschoolLook()
+      );
       this.settingsPage.addEventListener("change", (e5) => this.storePage());
       content.classList.add("settingsWindow");
       content.appendChild(settingsSideBar);
@@ -5915,6 +5968,12 @@ Is it scaring you off?`,
           break;
         }
         case "appearance": {
+          const smartschoolLookButton = document.getElementById(
+            "settings-page-smartschool-look-button"
+          );
+          if (smartschoolLookButton) {
+            smartschoolLookButton.checked = settings.appearance.smartschoolLook;
+          }
           if (shouldReloadTheme) {
             await this.themeSelector.updateImages(false);
           }
@@ -6246,6 +6305,12 @@ Is it scaring you off?`,
           settings.appearance.glass = getCheckboxValue(
             "settings-page-glass-button"
           );
+          settings.appearance.smartschoolLook = getCheckboxValue(
+            "settings-page-smartschool-look-button"
+          );
+          if (settings.appearance.smartschoolLook !== previousSettings.appearance.smartschoolLook) {
+            break;
+          }
           await applyAppearance(
             settings.appearance,
             justEnabledRandomTheme || randomThemeIntervalChanged
@@ -6384,6 +6449,7 @@ Is it scaring you off?`,
         data: settings
       });
       console.log("Successfully stored main settings: \n", settings);
+      if (ensureStyleMode(settings.appearance.smartschoolLook)) return;
       loadQuickSettings();
       await this.loadPage();
     }
@@ -6543,6 +6609,9 @@ Is it scaring you off?`,
         image.style.objectFit = "cover";
         return image;
       }
+      const markSmppLookOnly = (from) => {
+        Array.from(this.settingsPage.children).slice(from).forEach((element) => element.classList.add("smpp-look-only"));
+      };
       function createDescription(text) {
         let description = document.createElement("p");
         description.innerText = text;
@@ -6588,6 +6657,19 @@ Is it scaring you off?`,
           break;
         case "appearance":
           this.settingsPage.appendChild(createMainTitle("Appearance"));
+          this.settingsPage.appendChild(createSectionTitle("Smartschool look"));
+          this.settingsPage.appendChild(
+            createDescription(
+              "Keep the original Smartschool look and only add the Smartschool++ features. The page will reload."
+            )
+          );
+          this.settingsPage.appendChild(
+            createSettingsButtonWithLabel(
+              "settings-page-smartschool-look-button",
+              "Smartschool look"
+            )
+          );
+          const smppLookOnlyAppearanceStart = this.settingsPage.children.length;
           this.settingsPage.appendChild(this.themeSelector.render());
           this.settingsPage.appendChild(createSectionTitle("Wallpaper"));
           this.settingsPage.appendChild(
@@ -6757,6 +6839,7 @@ Is it scaring you off?`,
               )
             );
           }
+          markSmppLookOnly(smppLookOnlyAppearanceStart);
           this.settingsPage.appendChild(createSectionTitle("Icon"));
           this.settingsPage.appendChild(
             createDescription("Choose the icon displayed in your browser tab.")
@@ -6828,6 +6911,7 @@ Is it scaring you off?`,
             this.settingsPage.appendChild(
               createSettingsButtonWithLabel("settings-page-go-button", "GO")
             );
+          const smppLookOnlyIconsStart = this.settingsPage.children.length;
           this.settingsPage.appendChild(createSectionTitle("Icons"));
           this.settingsPage.appendChild(
             createDescription(
@@ -6858,6 +6942,7 @@ Is it scaring you off?`,
               "Settings"
             )
           );
+          markSmppLookOnly(smppLookOnlyIconsStart);
           break;
         case "widgets":
           this.settingsPage.appendChild(createMainTitle("Widgets"));
@@ -6953,6 +7038,7 @@ Is it scaring you off?`,
               "Performance mode"
             )
           );
+          const smppLookOnlyLoginStart = this.settingsPage.children.length;
           this.settingsPage.appendChild(createSectionTitle("Login"));
           this.settingsPage.appendChild(
             createDescription("Change the login page configuration.")
@@ -6963,6 +7049,7 @@ Is it scaring you off?`,
               "Splash-text"
             )
           );
+          markSmppLookOnly(smppLookOnlyLoginStart);
           this.settingsPage.appendChild(createSectionTitle("Homepage"));
           this.settingsPage.appendChild(
             createDescription("Change the home page configuration.")
@@ -7826,6 +7913,7 @@ Is it scaring you off?`,
 
   // src/main-features/appearance/background-image.ts
   async function setBackground(themeName) {
+    if (isSmartschoolLook()) return;
     function displayBackgroundImage(imageSrc) {
       document.documentElement.style.setProperty(
         "--background-color",
@@ -7882,12 +7970,25 @@ Is it scaring you off?`,
     return theme;
   }
   async function setTheme(themeName) {
+    if (isSmartschoolLook()) return setSmartschoolLookTheme(themeName);
     const style = document.documentElement.style;
     currentThemeName = themeName;
     currentTheme = await getTheme(themeName);
     Object.entries(currentTheme.cssProperties).forEach(([key, value]) => {
       style.setProperty(key, value);
     });
+    await widgetSystemNotifyThemeChange();
+    recreateGlobalChat();
+  }
+  async function setSmartschoolLookTheme(themeName) {
+    currentThemeName = themeName;
+    const tokenNames = Object.keys((await getTheme("default")).cssProperties);
+    const computed = getComputedStyle(document.documentElement);
+    const cssProperties = {};
+    tokenNames.forEach((name) => {
+      cssProperties[name] = computed.getPropertyValue(name).trim();
+    });
+    currentTheme = { displayName: "Smartschool", cssProperties };
     await widgetSystemNotifyThemeChange();
     recreateGlobalChat();
   }
@@ -16702,7 +16803,7 @@ ${code}`;
   function applyTopNav(data) {
     let topNav = document.querySelector(".topnav");
     if (!topNav) return;
-    updateTopNavIcons(data.icons);
+    if (!isSmartschoolLook()) updateTopNavIcons(data.icons);
     updateTopButtons(data.buttons);
     let linksButton = document.querySelector("[data-links]");
     let coursesButton = document.querySelector(
@@ -16864,6 +16965,14 @@ ${code}`;
     );
   }
   async function applyAppearance(appearance, forceRandomTheme = false) {
+    if (ensureStyleMode(appearance.smartschoolLook)) return;
+    if (isSmartschoolLook()) {
+      setGlobalGlass(false);
+      await setSmartschoolLookTheme(appearance.theme);
+      updateNews(appearance.news);
+      updateTabLogo(appearance.tabLogo);
+      return;
+    }
     let style = document.documentElement.style;
     if (appearance.glass) {
       document.body.classList.add("glass");
@@ -16891,7 +17000,7 @@ ${code}`;
     }
   }
   function applyOther(other) {
-    if (window.location.href.split("/")[3] == "login")
+    if (window.location.href.split("/")[3] == "login" && !isSmartschoolLook())
       updateSplashText(other.splashText);
     keybinds = other.keybinds;
     other.performanceMode ? document.body.classList.remove("enableAnimations") : document.body.classList.add("enableAnimations");
@@ -16907,17 +17016,18 @@ ${code}`;
     applyProfilePicture(profile);
   }
   function applyFixes() {
-    changeFont();
     fixCoursesSearch();
     titleFix();
     addToastContainer();
+    if (window.location.pathname.startsWith("/results/main/results")) {
+      buisStats();
+    }
+    if (isSmartschoolLook()) return;
+    changeFont();
     let notifsToggleLabel = document.getElementById(
       "notifsToggleLabel"
     );
     if (notifsToggleLabel) notifsToggleLabel.innerText = "Toon pop-ups";
-    if (window.location.pathname.startsWith("/results/main/results")) {
-      buisStats();
-    }
     if (document.querySelector(".login-app__left")) updateLoginPanel();
   }
   async function apply() {
@@ -16938,7 +17048,7 @@ ${code}`;
     let topNav = document.querySelector("nav.topnav");
     if (!topNav) return;
     let logoutButton = document.querySelector(".js-btn-logout");
-    if (logoutButton) {
+    if (logoutButton && !isSmartschoolLook()) {
       logoutButton.innerHTML = changeLogoutText();
     }
     let searchButton = document.querySelector(".topnav__btn--icon--search");
@@ -16947,7 +17057,7 @@ ${code}`;
         createQuickSettingsButton(),
         searchButton.parentElement
       );
-      searchButton.innerHTML = searchButtonSvg;
+      if (!isSmartschoolLook()) searchButton.innerHTML = searchButtonSvg;
     }
     createQuickSettings();
     let pushRight = topNav.childNodes[2];

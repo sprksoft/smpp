@@ -63,6 +63,7 @@ import { createHoverTooltip, createTextInput } from "./ui.js";
 import { isValidImage, Toast } from "../../fixes-utils/utils.js";
 import { recreateGlobalChat } from "../globalchat.js";
 import { setBackground } from "./background-image.js";
+import { isSmartschoolLook } from "./style-mode.js";
 
 export let currentThemeName: string;
 export let currentTheme: Theme;
@@ -94,12 +95,31 @@ export async function getTheme(name: ThemeId): Promise<Theme> {
 }
 
 export async function setTheme(themeName: ThemeId) {
+  if (isSmartschoolLook()) return setSmartschoolLookTheme(themeName);
   const style = document.documentElement.style;
   currentThemeName = themeName;
   currentTheme = await getTheme(themeName);
   Object.entries(currentTheme.cssProperties).forEach(([key, value]) => {
     style.setProperty(key, value);
   });
+
+  await widgetSystemNotifyThemeChange();
+  recreateGlobalChat();
+}
+
+// Smartschool look: the colors come from classic.css instead of a theme.
+// Nothing is written to <html> (inline values would override classic.css),
+// but currentTheme is filled from the computed CSS tokens so code that
+// reads theme colors (games, global chat, widgets) keeps working.
+export async function setSmartschoolLookTheme(themeName: ThemeId) {
+  currentThemeName = themeName;
+  const tokenNames = Object.keys((await getTheme("default")).cssProperties);
+  const computed = getComputedStyle(document.documentElement);
+  const cssProperties: { [key: string]: string } = {};
+  tokenNames.forEach((name) => {
+    cssProperties[name] = computed.getPropertyValue(name).trim();
+  });
+  currentTheme = { displayName: "Smartschool", cssProperties };
 
   await widgetSystemNotifyThemeChange();
   recreateGlobalChat();

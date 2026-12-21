@@ -1,4 +1,6 @@
 import { apply } from "../main.js";
+import { createButtonWithLabel } from "../appearance/ui.js";
+import { isSmartschoolLook } from "../appearance/style-mode.js";
 import { getImageURL, ImageSelector } from "../modules/images.js";
 import {
   brokenHeartSvg,
@@ -354,6 +356,12 @@ async function storeQuickSettings() {
   if (performanceModeToggle) {
     data.other.performanceMode = performanceModeToggle.checked;
   }
+  const smartschoolLookToggle = document.getElementById(
+    "smartschool-look-toggle"
+  ) as HTMLInputElement | null;
+  if (smartschoolLookToggle) {
+    data.appearance.smartschoolLook = smartschoolLookToggle.checked;
+  }
 
   await browser.runtime.sendMessage({ action: "setSettingsData", data });
   await loadQuickSettings();
@@ -382,6 +390,13 @@ export async function loadQuickSettings() {
   ) as HTMLInputElement;
   if (performanceModeToggle) {
     performanceModeToggle.checked = data.other.performanceMode;
+  }
+
+  const smartschoolLookToggle = document.getElementById(
+    "smartschool-look-toggle"
+  ) as HTMLInputElement | null;
+  if (smartschoolLookToggle) {
+    smartschoolLookToggle.checked = data.appearance.smartschoolLook;
   }
 
   const performanceModeInfo = document.getElementById("performance-mode-info");
@@ -487,9 +502,15 @@ async function createQuickSettingsHTML(parent: HTMLDivElement) {
   themeContainer.appendChild(themeHeading);
   themeContainer.appendChild(compactThemeSelector.element);
   parent.appendChild(performanceModeTooltipLabel);
-  parent.appendChild(themeContainer);
-  parent.appendChild(wallpaperTopContainer);
+  // Theme and wallpaper don't apply to the Smartschool look.
+  if (!isSmartschoolLook()) {
+    parent.appendChild(themeContainer);
+    parent.appendChild(wallpaperTopContainer);
+  }
   parent.appendChild(performanceModeInfo);
+  parent.appendChild(
+    createButtonWithLabel("smartschool-look-toggle", "Smartschool look")
+  );
   parent.appendChild(extraSettingsButton);
   return parent;
 }
