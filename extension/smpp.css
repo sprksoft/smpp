@@ -2213,7 +2213,6 @@ body:not(.smpp-news-editmode).glass .smpp-widget-insertion-point.smpp-widget-ins
 }
 body.smpp-widget-dragging-something:not(.smpp-news-editmode) .smpp-widget-insertion-point.smpp-widget-insertion-point-targeted {
   background-color: var(--color-accent) !important;
-  box-shadow: 0 0 8px var(--color-accent);
 }
 .smpp-widget-edit-mode {
   user-select: none;

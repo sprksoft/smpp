@@ -30,6 +30,7 @@
 .showMoreHaltesButton,
 .showMoreStationsButton,
 .showMoreTrainsButton,
+.showLessTrainsButton,
 .expandStopsButton {
   background: var(--color-base00) !important;
   border: 1px solid var(--color-base03) !important;
@@ -40,7 +41,8 @@
 .game-button:hover,
 .showMoreHaltesButton:hover,
 .showMoreStationsButton:hover,
-.showMoreTrainsButton:hover,
+.showMoreTrainsButton,
+.showLessTrainsButton:hover,
 .expandStopsButton:hover {
   background: var(--color-base01) !important;
   border-color: var(--color-base03) !important;
@@ -48,13 +50,10 @@
   scale: 1;
 }
 
-.game-button {
-  font-size: 1.2rem !important;
-}
-
 .showMoreHaltesButton,
 .showMoreStationsButton,
-.showMoreTrainsButton {
+.showMoreTrainsButton,
+.showLessTrainsButton {
   font-size: 1rem !important;
 }
 
@@ -75,7 +74,7 @@
   border: none;
   border-bottom: 1px solid var(--color-base02);
   border-radius: 0;
-  padding: 0.75rem 0.25rem;
+  padding: 0.85rem 0.25rem;
   --card-radius: 0px;
 }
 
@@ -88,12 +87,12 @@
 /* De Lijn departure row */
 .lijnCard:not(.lijnCardHalte) {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
   grid-template-areas:
     "number destination until"
     "number time        deviation";
   column-gap: 0.75rem;
-  row-gap: 0.15rem;
+  row-gap: 0.3rem;
   align-items: baseline;
 }
 
@@ -102,15 +101,21 @@
   display: contents;
 }
 
-.lijnCard .lijnNumber {
+/* Line badges keep De Lijn's colors (set inline, including the outline
+   color, which matters for white badges); only the shape changes. */
+.lijnNumber {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 3px;
+}
+
+.lijnCard:not(.lijnCardHalte) .lijnNumber {
   grid-area: number;
   align-self: center;
   width: 100%;
   box-sizing: border-box;
-  border: none;
-  border-radius: 3px;
-  padding: 0.3rem 0;
-  font-size: 0.95rem;
+  padding: 0.35rem 0;
+  font-size: 1.05rem;
 }
 
 .lijnCard .lijnDestination,
@@ -118,14 +123,14 @@
   grid-area: destination;
   margin: 0;
   text-align: left;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.25;
 }
 
 .lijnCard .timeUntilDeparture {
   grid-area: until;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
   text-align: right;
   white-space: nowrap;
@@ -133,7 +138,7 @@
 
 .lijnCard .time {
   grid-area: time;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: #777777;
 }
 
@@ -141,7 +146,7 @@
   grid-area: deviation;
   height: auto;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 400;
   text-align: right;
   white-space: nowrap;
@@ -153,32 +158,57 @@
 }
 
 /* De Lijn stop search results */
+/* Clickable rows: a light, soft hover like Smartschool's lists, no zoom */
 .lijnCardHalte:hover,
 .trainCardStation:hover {
   background-color: var(--color-base01) !important;
 }
 
+.trainCardExpandable:hover {
+  background-color: var(--color-base01);
+}
+
+.lijnCardHalte:hover,
+.trainCardStation:hover,
+.trainCardExpandable:hover,
 .enableAnimations .lijnCardHalte:hover,
 .enableAnimations .trainCardStation:hover {
   transform: none;
 }
 
+.enableAnimations .lijnCardHalte,
+.enableAnimations .trainCardStation,
+.trainCardExpandable {
+  transition: background-color 0.15s ease-out;
+}
+
+/* Stop search results: a row of compact line badges */
+.halteLijnen {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
 .lijnNumber.halteLijnNumber {
-  border: none;
+  width: auto;
+  min-width: 2.5rem;
+  box-sizing: border-box;
+  padding: 0.15rem 0.4rem;
+  border-width: 1px;
   border-radius: 3px;
+  font-size: 0.9rem;
 }
 
 /* NMBS departure row */
 .trainCard:not(.trainCardStation) {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
   grid-template-areas:
     "badge destination time"
     "badge info        status"
     "separator separator separator"
     "route route route";
   column-gap: 0.75rem;
-  row-gap: 0.15rem;
+  row-gap: 0.3rem;
   align-items: baseline;
 }
 
@@ -194,22 +224,22 @@
   align-self: center;
   box-sizing: border-box;
   width: 100%;
-  padding: 0.3rem 0;
+  padding: 0.35rem 0;
   border-width: 1px;
   border-radius: 3px;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   text-align: center;
 }
 
 .trainCard .trainDestination {
   grid-area: destination;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 
 .trainCard .time {
   grid-area: time;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
   text-align: right;
 }
@@ -222,7 +252,7 @@
 }
 
 .trainCard .platformLabel {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: #777777;
 }
 
@@ -232,7 +262,7 @@
 
 .trainCard .statusLabel {
   grid-area: status;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 400;
   white-space: nowrap;
 }
@@ -255,7 +285,8 @@
 
 .showMoreHaltesButton,
 .showMoreStationsButton,
-.showMoreTrainsButton {
+.showMoreTrainsButton,
+.showLessTrainsButton {
   margin-top: 0.75rem;
 }
 
@@ -269,7 +300,7 @@
 .delijnAttest {
   display: inline-block;
   margin-top: 0.5rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--color-accent);
 }
 
@@ -298,8 +329,9 @@
    icons, slider thumbs) stay round. */
 
 /* Weather */
+/* Border only shows on hover/focus, like in the SMPP look */
 .weather-location-input {
-  border: 1px solid var(--color-base03) !important;
+  border: 1px solid transparent !important;
   border-radius: 3px;
 }
 
@@ -444,12 +476,203 @@ h2.assignments-title {
   border-radius: 3px !important;
 }
 
-/* Games menu */
+/* Games menu: the game name stays a big heading (it is the whole widget),
+   the rest uses the normal widget sizes. */
 .game-title {
+  font-size: 2.25rem;
   font-weight: 700;
+  margin-bottom: 0.25rem !important;
+}
+
+.smpp-widget-preview .game-title {
+  font-size: 2rem;
+}
+
+.game-slide-container {
+  width: 80%;
+  gap: 0.75rem;
 }
 
 .game-slider {
   height: 6px;
   border-radius: 3px;
+  flex: 1;
+}
+
+.game-slider::-webkit-slider-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.game-slider::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.game-menu {
+  padding: 0.75rem 0;
+  box-sizing: border-box;
+}
+
+/* Snake has two sliders: keep the second label clear of the first slider */
+.game-slide-container + .game-slider-label {
+  margin-top: 0.75rem !important;
+}
+
+.game-option-value {
+  min-width: 2.5rem;
+  text-align: right;
+}
+
+/* One type scale for all widgets, so titles, values and labels match:
+     widget title      1.2rem, semi-bold  (Punten, Notities, Countdown already)
+     sub heading       1rem,   semi-bold
+     body / controls   1rem
+     labels            0.85rem
+     big value         2rem - 2.5rem      (temperature, average, clock time)
+   The widget bag previews keep their own (larger) titles. */
+h2.assignments-title,
+.planner-title-startpage h3,
+.calendar-header h3,
+.weather-location-input,
+.compact .weather-location-input {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.weather-location-input {
+  color: var(--color-text) !important;
+}
+
+.date-header-assignments,
+.weather-description {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.date-header-assignments {
+  padding-top: 0.75rem;
+  text-align: left;
+}
+
+.temperature {
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+
+.punten-overall-value {
+  font-size: 2rem;
+}
+
+.digital-time {
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+#plant_streak {
+  font-size: 2rem !important;
+}
+
+.feels-like,
+.wind,
+.humidity,
+.game-option-value,
+.volgende-vak-message p,
+.not-found-text,
+.compact .not-found-text {
+  font-size: 1rem;
+}
+
+.volgende-vak-subject {
+  font-size: 1.1rem;
+}
+
+.game-score {
+  font-size: 1.1rem !important;
+  font-weight: 400;
+  color: var(--color-text);
+  opacity: 0.75;
+}
+
+.game-slider-label {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem !important;
+}
+
+.game-button {
+  font-size: 1rem !important;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.game-button:hover {
+  font-weight: 600;
+}
+
+/* Weather icons were sized for the SMPP look's larger text */
+.weather-icon-container {
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.wind-icon,
+.humidity-icon,
+.feels-like-icon,
+.temperature-icon {
+  height: 3rem;
+  margin-bottom: 0.25rem;
+}
+
+/* The icon SVGs have no size of their own and would take the full width,
+   overflowing the row; let the height decide instead. */
+.wind-icon svg,
+.humidity-icon svg,
+.feels-like-icon svg,
+.temperature-icon svg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+.weather-icon-container svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Compact weather: location, description and icon on the left, conditions
+   stacked on the right. Same type scale, icons sized to the text. */
+.compact .weather-icon-container {
+  max-width: 75%;
+}
+
+.compact .conditions-container {
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.compact .wind-container,
+.compact .humidity-container,
+.compact .temperature-container {
+  height: auto;
+}
+
+.compact .wind-icon,
+.compact .humidity-icon,
+.compact .temperature-icon {
+  width: 100%;
+  height: 2rem;
+  margin-bottom: 0.15rem;
+}
+
+.compact .temperature,
+.compact .humidity,
+.compact .wind {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.compact .top-weather-content-container {
+  justify-content: center;
 }

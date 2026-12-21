@@ -2213,7 +2213,6 @@ body:not(.smpp-news-editmode).glass .smpp-widget-insertion-point.smpp-widget-ins
 }
 body.smpp-widget-dragging-something:not(.smpp-news-editmode) .smpp-widget-insertion-point.smpp-widget-insertion-point-targeted {
   background-color: var(--color-accent) !important;
-  box-shadow: 0 0 8px var(--color-accent);
 }
 .smpp-widget-edit-mode {
   user-select: none;
@@ -6052,6 +6051,13 @@ html {
   box-shadow: none;
   padding: 1rem;
 }
+div.smpp-widget.smpp-widget-transparent,
+.smpp-widget-edit-mode .smpp-widget-transparent {
+  background: var(--color-base00) !important;
+  border: 1px solid var(--color-base03);
+  box-shadow: none;
+  padding: 1rem;
+}
 .smpp-widget:has(> .smpp-widget-smartschool) {
   padding: 0;
   overflow: hidden;
@@ -6150,6 +6156,7 @@ html {
 .showMoreHaltesButton,
 .showMoreStationsButton,
 .showMoreTrainsButton,
+.showLessTrainsButton,
 .expandStopsButton {
   background: var(--color-base00) !important;
   border: 1px solid var(--color-base03) !important;
@@ -6159,19 +6166,18 @@ html {
 .game-button:hover,
 .showMoreHaltesButton:hover,
 .showMoreStationsButton:hover,
-.showMoreTrainsButton:hover,
+.showMoreTrainsButton,
+.showLessTrainsButton:hover,
 .expandStopsButton:hover {
   background: var(--color-base01) !important;
   border-color: var(--color-base03) !important;
   font-weight: 400;
   scale: 1;
 }
-.game-button {
-  font-size: 1.2rem !important;
-}
 .showMoreHaltesButton,
 .showMoreStationsButton,
-.showMoreTrainsButton {
+.showMoreTrainsButton,
+.showLessTrainsButton {
   font-size: 1rem !important;
 }
 #delijnBottomContainer,
@@ -6184,7 +6190,7 @@ html {
   border: none;
   border-bottom: 1px solid var(--color-base02);
   border-radius: 0;
-  padding: 0.75rem 0.25rem;
+  padding: 0.85rem 0.25rem;
   --card-radius: 0px;
 }
 .enableAnimations .lijnCard,
@@ -6194,52 +6200,55 @@ html {
 }
 .lijnCard:not(.lijnCardHalte) {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
   grid-template-areas: "number destination until" "number time        deviation";
   column-gap: 0.75rem;
-  row-gap: 0.15rem;
+  row-gap: 0.3rem;
   align-items: baseline;
 }
 .lijnCard:not(.lijnCardHalte) .lijnCardTop,
 .lijnCard:not(.lijnCardHalte) .lijnCardBottom {
   display: contents;
 }
-.lijnCard .lijnNumber {
+.lijnNumber {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 3px;
+}
+.lijnCard:not(.lijnCardHalte) .lijnNumber {
   grid-area: number;
   align-self: center;
   width: 100%;
   box-sizing: border-box;
-  border: none;
-  border-radius: 3px;
-  padding: 0.3rem 0;
-  font-size: 0.95rem;
+  padding: 0.35rem 0;
+  font-size: 1.05rem;
 }
 .lijnCard .lijnDestination,
 .lijnCard .lijnDestination.lijnDestinationLong {
   grid-area: destination;
   margin: 0;
   text-align: left;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.25;
 }
 .lijnCard .timeUntilDeparture {
   grid-area: until;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
   text-align: right;
   white-space: nowrap;
 }
 .lijnCard .time {
   grid-area: time;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: #777777;
 }
 .lijnCard .arrivalTimeDeviation {
   grid-area: deviation;
   height: auto;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 400;
   text-align: right;
   white-space: nowrap;
@@ -6252,20 +6261,40 @@ html {
 .trainCardStation:hover {
   background-color: var(--color-base01) !important;
 }
+.trainCardExpandable:hover {
+  background-color: var(--color-base01);
+}
+.lijnCardHalte:hover,
+.trainCardStation:hover,
+.trainCardExpandable:hover,
 .enableAnimations .lijnCardHalte:hover,
 .enableAnimations .trainCardStation:hover {
   transform: none;
 }
+.enableAnimations .lijnCardHalte,
+.enableAnimations .trainCardStation,
+.trainCardExpandable {
+  transition: background-color 0.15s ease-out;
+}
+.halteLijnen {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
 .lijnNumber.halteLijnNumber {
-  border: none;
+  width: auto;
+  min-width: 2.5rem;
+  box-sizing: border-box;
+  padding: 0.15rem 0.4rem;
+  border-width: 1px;
   border-radius: 3px;
+  font-size: 0.9rem;
 }
 .trainCard:not(.trainCardStation) {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
   grid-template-areas: "badge destination time" "badge info        status" "separator separator separator" "route route route";
   column-gap: 0.75rem;
-  row-gap: 0.15rem;
+  row-gap: 0.3rem;
   align-items: baseline;
 }
 .trainCard:not(.trainCardStation) .trainCardTop,
@@ -6279,20 +6308,20 @@ html {
   align-self: center;
   box-sizing: border-box;
   width: 100%;
-  padding: 0.3rem 0;
+  padding: 0.35rem 0;
   border-width: 1px;
   border-radius: 3px;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   text-align: center;
 }
 .trainCard .trainDestination {
   grid-area: destination;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 .trainCard .time {
   grid-area: time;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
   text-align: right;
 }
@@ -6303,7 +6332,7 @@ html {
   width: auto;
 }
 .trainCard .platformLabel {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: #777777;
 }
 .trainCard .occupancy-box {
@@ -6311,7 +6340,7 @@ html {
 }
 .trainCard .statusLabel {
   grid-area: status;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 400;
   white-space: nowrap;
 }
@@ -6330,7 +6359,8 @@ html {
 }
 .showMoreHaltesButton,
 .showMoreStationsButton,
-.showMoreTrainsButton {
+.showMoreTrainsButton,
+.showLessTrainsButton {
   margin-top: 0.75rem;
 }
 .delijnInfoContainerVisible,
@@ -6342,7 +6372,7 @@ html {
 .delijnAttest {
   display: inline-block;
   margin-top: 0.5rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--color-accent);
 }
 #delijnTopContainer,
@@ -6359,7 +6389,7 @@ html {
   border-radius: 3px;
 }
 .weather-location-input {
-  border: 1px solid var(--color-base03) !important;
+  border: 1px solid transparent !important;
   border-radius: 3px;
 }
 .digital-time,
@@ -6467,11 +6497,358 @@ h2.assignments-title {
   border-radius: 3px !important;
 }
 .game-title {
+  font-size: 2.25rem;
   font-weight: 700;
+  margin-bottom: 0.25rem !important;
+}
+.smpp-widget-preview .game-title {
+  font-size: 2rem;
+}
+.game-slide-container {
+  width: 80%;
+  gap: 0.75rem;
 }
 .game-slider {
   height: 6px;
   border-radius: 3px;
+  flex: 1;
+}
+.game-slider::-webkit-slider-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.game-slider::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.game-menu {
+  padding: 0.75rem 0;
+  box-sizing: border-box;
+}
+.game-slide-container + .game-slider-label {
+  margin-top: 0.75rem !important;
+}
+.game-option-value {
+  min-width: 2.5rem;
+  text-align: right;
+}
+h2.assignments-title,
+.planner-title-startpage h3,
+.calendar-header h3,
+.weather-location-input,
+.compact .weather-location-input {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.weather-location-input {
+  color: var(--color-text) !important;
+}
+.date-header-assignments,
+.weather-description {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.date-header-assignments {
+  padding-top: 0.75rem;
+  text-align: left;
+}
+.temperature {
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+.punten-overall-value {
+  font-size: 2rem;
+}
+.digital-time {
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+#plant_streak {
+  font-size: 2rem !important;
+}
+.feels-like,
+.wind,
+.humidity,
+.game-option-value,
+.volgende-vak-message p,
+.not-found-text,
+.compact .not-found-text {
+  font-size: 1rem;
+}
+.volgende-vak-subject {
+  font-size: 1.1rem;
+}
+.game-score {
+  font-size: 1.1rem !important;
+  font-weight: 400;
+  color: var(--color-text);
+  opacity: 0.75;
+}
+.game-slider-label {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem !important;
+}
+.game-button {
+  font-size: 1rem !important;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.game-button:hover {
+  font-weight: 600;
+}
+.weather-icon-container {
+  max-width: 80%;
+  margin: 0 auto;
+}
+.wind-icon,
+.humidity-icon,
+.feels-like-icon,
+.temperature-icon {
+  height: 3rem;
+  margin-bottom: 0.25rem;
+}
+.wind-icon svg,
+.humidity-icon svg,
+.feels-like-icon svg,
+.temperature-icon svg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+.weather-icon-container svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.compact .weather-icon-container {
+  max-width: 75%;
+}
+.compact .conditions-container {
+  gap: 0.75rem;
+  justify-content: center;
+}
+.compact .wind-container,
+.compact .humidity-container,
+.compact .temperature-container {
+  height: auto;
+}
+.compact .wind-icon,
+.compact .humidity-icon,
+.compact .temperature-icon {
+  width: 100%;
+  height: 2rem;
+  margin-bottom: 0.15rem;
+}
+.compact .temperature,
+.compact .humidity,
+.compact .wind {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.compact .top-weather-content-container {
+  justify-content: center;
+}
+
+/* src/styles/classic/settings.css */
+#settings-window {
+  border-radius: 8px;
+  overflow: hidden;
+}
+.window-button {
+  border: 1px solid var(--color-base03);
+  box-shadow: none;
+}
+.settings-sidebar {
+  width: 20rem;
+  flex-shrink: 0;
+  gap: 0.25rem;
+  padding: 1rem 0.75rem;
+  background-color: var(--color-base01);
+  border-right: 1px solid var(--color-base03);
+  box-sizing: border-box;
+}
+.settings-category-button,
+.profile-settings-button {
+  background-color: transparent;
+  border-radius: 3px;
+  padding: 0.7rem 0.9rem;
+  gap: 0.9rem;
+}
+.settings-category-button,
+.profile-settings-button {
+  border: none !important;
+}
+.settings-category-button {
+  font-size: 1.2rem !important;
+}
+.settings-category-button-js {
+  box-shadow: none;
+}
+.settings-category-button-js:hover {
+  background-color: var(--color-base02);
+}
+.enableAnimations .settings-category-button-js:hover,
+.settings-category-button-js:active {
+  scale: 1 !important;
+}
+.settings-radio:checked + label {
+  border-color: transparent !important;
+  background-color: var(--color-base02);
+  color: var(--color-text) !important;
+  font-weight: 600 !important;
+}
+.category-button-icon {
+  width: 2.25rem;
+}
+.enableAnimations .settings-category-button.active .category-button-icon,
+.enableAnimations .settings-category-button:hover .category-button-icon,
+.enableAnimations .profile-settings-button:hover .profile-picture-settings {
+  scale: 1;
+}
+.profile-settings-button {
+  margin-bottom: 0.5rem;
+}
+.profile-picture-settings {
+  width: 3rem;
+}
+#profile-settings-label-title {
+  font-size: 1.3rem;
+}
+#settings-page {
+  width: calc(100% - 20rem);
+  min-width: 0;
+  padding: 1.25rem 1.5rem;
+}
+.settings-page-main-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.settings-page-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.5rem !important;
+}
+.settings-page-small-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+#settings-page p.settings-page-description {
+  font-size: 0.9rem;
+  max-width: 28rem;
+}
+.smpp-input-with-label {
+  background-color: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.4rem;
+}
+.settings-page-button-label-container,
+.settings-page-key-bind-container {
+  font-size: 1rem;
+  background-color: var(--color-base00) !important;
+  box-shadow: none;
+  margin-bottom: 0.4rem !important;
+}
+.smpp-input-with-label:has(#smpp-widget-news-toggle) span {
+  font-size: 1rem;
+}
+.smpp-text-input,
+.full-file-input-container .smpp-text-input,
+.link-output {
+  background-color: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+}
+.smpp-file-input-button,
+.copy-hex-button,
+.keybind-unbind-button,
+.settings-page-reset-button {
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+  box-shadow: none;
+}
+input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only {
+  border-radius: 3px !important;
+}
+.settings-page-slider-container {
+  background-color: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+  height: 3rem !important;
+  box-shadow: none;
+}
+.settings-page-slider {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-base02);
+  box-shadow: none;
+}
+.settings-page-slider-label,
+.settings-page-live-value {
+  font-size: 1rem;
+}
+.settings-page-live-value {
+  font-weight: 400;
+}
+.settings-page-slider.settings-page-labeled-slider::-webkit-slider-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.settings-page-slider.settings-page-labeled-slider::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.settings-page-image,
+.settings-page-image-wrapper img.settings-page-image,
+.blurred-image-container {
+  border-radius: 3px !important;
+}
+.settings-page-image-button-wrapper {
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 3px;
+  box-sizing: border-box;
+}
+.settings-page-image-button-wrapper > img {
+  border-radius: 3px !important;
+  object-fit: contain;
+}
+.settings-page-image-button-wrapper:has(input:checked) {
+  background-color: transparent;
+  box-shadow: none;
+}
+.settings-page-random-background-interval-option {
+  border-radius: 3px;
+  box-shadow: none;
+}
+.reset-popup-content {
+  border: 1px solid var(--color-base03);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+.reset-popup-cancel,
+.reset-popup-confirm {
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+.smpp-popup {
+  backdrop-filter: none;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+.smpp-popup-btn,
+.smpp-popup-check {
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+.smpp-popup-check input {
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+  box-shadow: none;
+}
+.smpp-tooltip {
+  box-shadow: 0 2px 6px var(--color-shadow);
 }
 
 /* src/styles/entry-classic.css */

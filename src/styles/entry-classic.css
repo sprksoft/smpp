@@ -32,6 +32,7 @@
 @import "./classic/tokens.css";
 @import "./classic/overrides.css";
 @import "./classic/widgets.css";
+@import "./classic/settings.css";
 
 /* Lets the content script see which stylesheet was injected. */
 html {

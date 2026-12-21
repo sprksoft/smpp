@@ -1,0 +1,258 @@
+/* Smartschool look: the settings window, toggles, inputs and popups.
+   Modelled on Smartschool's own screens (e.g. Berichten): a light grey
+   sidebar with plain text rows, white content, small titles and thin,
+   barely rounded controls. Loaded after core/. */
+
+/* Window */
+#settings-window {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.window-button {
+  border: 1px solid var(--color-base03);
+  box-shadow: none;
+}
+
+/* Sidebar */
+.settings-sidebar {
+  width: 20rem;
+  flex-shrink: 0;
+  gap: 0.25rem;
+  padding: 1rem 0.75rem;
+  background-color: var(--color-base01);
+  border-right: 1px solid var(--color-base03);
+  box-sizing: border-box;
+}
+
+.settings-category-button,
+.profile-settings-button {
+  background-color: transparent;
+  border-radius: 3px;
+  padding: 0.7rem 0.9rem;
+  gap: 0.9rem;
+}
+
+.settings-category-button,
+.profile-settings-button {
+  border: none !important;
+}
+
+.settings-category-button {
+  font-size: 1.2rem !important;
+}
+
+.settings-category-button-js {
+  box-shadow: none;
+}
+
+.settings-category-button-js:hover {
+  background-color: var(--color-base02);
+}
+
+.enableAnimations .settings-category-button-js:hover,
+.settings-category-button-js:active {
+  scale: 1 !important;
+}
+
+/* Selected category: just a grey row with bold text, like "Postvak in" */
+.settings-radio:checked + label {
+  border-color: transparent !important;
+  background-color: var(--color-base02);
+  color: var(--color-text) !important;
+  font-weight: 600 !important;
+}
+
+.category-button-icon {
+  width: 2.25rem;
+}
+
+.enableAnimations .settings-category-button.active .category-button-icon,
+.enableAnimations .settings-category-button:hover .category-button-icon,
+.enableAnimations .profile-settings-button:hover .profile-picture-settings {
+  scale: 1;
+}
+
+.profile-settings-button {
+  margin-bottom: 0.5rem;
+}
+
+.profile-picture-settings {
+  width: 3rem;
+}
+
+#profile-settings-label-title {
+  font-size: 1.3rem;
+}
+
+/* Content */
+#settings-page {
+  width: calc(100% - 20rem);
+  min-width: 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.settings-page-main-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.settings-page-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.5rem !important;
+}
+
+.settings-page-small-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+#settings-page p.settings-page-description {
+  font-size: 0.9rem;
+  max-width: 28rem;
+}
+
+/* Toggle rows and inputs */
+.smpp-input-with-label {
+  background-color: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Settings toggle and keybind rows use the body text size */
+.settings-page-button-label-container,
+.settings-page-key-bind-container {
+  font-size: 1rem;
+  background-color: var(--color-base00) !important;
+  box-shadow: none;
+  margin-bottom: 0.4rem !important;
+}
+
+.smpp-input-with-label:has(#smpp-widget-news-toggle) span {
+  font-size: 1rem;
+}
+
+.smpp-text-input,
+.full-file-input-container .smpp-text-input,
+.link-output {
+  background-color: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+}
+
+.smpp-file-input-button,
+.copy-hex-button,
+.keybind-unbind-button,
+.settings-page-reset-button {
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+  box-shadow: none;
+}
+
+input.settings-page-keybinding-input[type="text"]:not(.aaaaaa):read-only {
+  border-radius: 3px !important;
+}
+
+.settings-page-slider-container {
+  background-color: var(--color-base00);
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+  height: 3rem !important;
+  box-shadow: none;
+}
+
+.settings-page-slider {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-base02);
+  box-shadow: none;
+}
+
+/* Slider rows use the same body text size as the toggle rows */
+.settings-page-slider-label,
+.settings-page-live-value {
+  font-size: 1rem;
+}
+
+.settings-page-live-value {
+  font-weight: 400;
+}
+
+.settings-page-slider.settings-page-labeled-slider::-webkit-slider-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.settings-page-slider.settings-page-labeled-slider::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.settings-page-image,
+.settings-page-image-wrapper img.settings-page-image,
+.blurred-image-container {
+  border-radius: 3px !important;
+}
+
+/* Image choices (tab icon, weather overlay): a thin accent ring around the
+   selected one, instead of the SMPP look's thick rounded frame. */
+.settings-page-image-button-wrapper {
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.settings-page-image-button-wrapper > img {
+  border-radius: 3px !important;
+  object-fit: contain;
+}
+
+.settings-page-image-button-wrapper:has(input:checked) {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.settings-page-random-background-interval-option {
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+/* The "clear all data" confirmation */
+.reset-popup-content {
+  border: 1px solid var(--color-base03);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.reset-popup-cancel,
+.reset-popup-confirm {
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+
+/* SMPP popups (confirm dialogs) */
+.smpp-popup {
+  backdrop-filter: none;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.smpp-popup-btn,
+.smpp-popup-check {
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+
+.smpp-popup-check input {
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+  box-shadow: none;
+}
+
+/* Tooltips */
+.smpp-tooltip {
+  box-shadow: 0 2px 6px var(--color-shadow);
+}

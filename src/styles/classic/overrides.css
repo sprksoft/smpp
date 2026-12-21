@@ -14,6 +14,16 @@
   padding: 1rem;
 }
 
+/* Widgets that are frameless in the SMPP look (clock, planner, De Lijn,
+   NMBS) get the same block here, so the homepage reads as one grid. */
+div.smpp-widget.smpp-widget-transparent,
+.smpp-widget-edit-mode .smpp-widget-transparent {
+  background: var(--color-base00) !important;
+  border: 1px solid var(--color-base03);
+  box-shadow: none;
+  padding: 1rem;
+}
+
 /* Smartschool's own blocks keep their native look inside our frame. */
 .smpp-widget:has(> .smpp-widget-smartschool) {
   padding: 0;
