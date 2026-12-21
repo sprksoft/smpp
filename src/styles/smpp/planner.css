@@ -793,7 +793,8 @@ button.detail-todo-icon-and-color__icon {
 
 .enableAnimations .evaluation-list-item {
   transition-property: background-color, border-color, box-shadow, color;
-  transition: 0.1s ease-in-out !important;
+  transition-duration: 0.1s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .glass button.evaluation-list-item {
   background: var(--darken-background) !important;

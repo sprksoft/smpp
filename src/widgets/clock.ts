@@ -3,7 +3,8 @@ import { WidgetBase, registerWidget } from "./widgets.js";
 
 // gemaakt door Lou (Flying_dinonugget) analog clock gestolen van Lukaz.vb
 class ClockWidget extends WidgetBase {
-  #interval;
+  #timer;
+  #onVisibilityChange;
 
   get category() {
     return "other";
@@ -51,12 +52,26 @@ class ClockWidget extends WidgetBase {
     timeEl.innerText = "00:00";
     bottomContainer.appendChild(timeEl);
 
-    const update = () => {
+    // The hands turn with a CSS animation (see clock.css), which runs on the
+    // compositor instead of redrawing from JavaScript every frame.
+    const setHand = (hand, seconds) => {
+      const animation = hand.getAnimations()[0];
+      if (animation) {
+        // Already running: move it to the current time.
+        hand.style.animationDelay = "0s";
+        animation.currentTime = seconds * 1000;
+      } else {
+        // Not rendered yet: a negative delay makes it start at the current
+        // time once it is.
+        hand.style.animationDelay = `${-seconds}s`;
+      }
+    };
+
+    const sync = () => {
       const now = new Date();
       const hours = now.getHours();
       const minutes = now.getMinutes();
-      const seconds = now.getSeconds();
-      const milliseconds = now.getMilliseconds();
+      const secondsInMinute = now.getSeconds() + now.getMilliseconds() / 1000;
 
       const timeText =
         (hours < 10 ? "0" : "") +
@@ -69,34 +84,30 @@ class ClockWidget extends WidgetBase {
         timeEl.innerText = timeText;
       }
 
-      const totalSeconds =
-        hours * 3600 + minutes * 60 + seconds + milliseconds / 1000;
-      const totalMinutes =
-        hours * 60 + minutes + seconds / 60 + milliseconds / (1000 * 60);
-      const totalHours =
-        hours +
-        minutes / 60 +
-        seconds / (60 * 60) +
-        milliseconds / (1000 * 60 * 60);
+      setHand(secondHand, secondsInMinute);
+      setHand(minuteHand, minutes * 60 + secondsInMinute);
+      setHand(hourHand, (hours % 12) * 3600 + minutes * 60 + secondsInMinute);
 
-      let secondsAngle = totalSeconds * 6;
-      let minutesAngle = totalMinutes * 6;
-      let hoursAngle = totalHours * 30;
-
-      if (secondsAngle > 270) secondsAngle -= 360;
-      if (minutesAngle > 270) minutesAngle -= 360;
-      if (hoursAngle > 270) hoursAngle -= 360;
-
-      secondHand.style.transform = `translate(-50%, -100%) rotate(${secondsAngle}deg)`;
-      minuteHand.style.transform = `translate(-50%, -100%) rotate(${minutesAngle}deg)`;
-      hourHand.style.transform = `translate(-50%, -100%) rotate(${hoursAngle}deg)`;
-
-      requestAnimationFrame(update);
+      // Resync every minute: updates the digital time and corrects the hands
+      // after the computer slept (the animations pause, the time doesn't).
+      clearTimeout(this.#timer);
+      this.#timer = setTimeout(sync, (60 - secondsInMinute) * 1000);
     };
 
-    requestAnimationFrame(update);
+    // Clean up a previous render of this widget.
+    await this.onRemove();
+    this.#onVisibilityChange = () => {
+      if (document.visibilityState === "visible") sync();
+    };
+    document.addEventListener("visibilitychange", this.#onVisibilityChange);
+    sync();
 
     return clockContainer;
+  }
+
+  async onRemove() {
+    clearTimeout(this.#timer);
+    document.removeEventListener("visibilitychange", this.#onVisibilityChange);
   }
 
   async createPreview() {

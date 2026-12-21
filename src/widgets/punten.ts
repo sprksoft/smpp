@@ -3,11 +3,11 @@ import { getSchoolName } from "../fixes-utils/utils.js";
 import { DEBUG, sendDebug, getExtensionImage } from "../common/utils.js";
 
 interface EvaluationCourse {
-  name?: string;
+  name?: string | undefined;
 }
 
 interface Evaluation {
-  graphic?: { value?: number | string } | null;
+  graphic?: { value?: number | string | undefined } | null;
   courses?: EvaluationCourse[];
 }
 
@@ -21,6 +21,49 @@ const ONVOLDOENDE_GRENS = 0;
 const VOLDOENDE_GRENS = 50;
 const GOED_BEZIG_GRENS = 70;
 const UITSTEKEND_GRENS = 80;
+
+// The evaluations call returns every result of the year, so keep a trimmed
+// copy for a few minutes instead of fetching it on every page load.
+const EVALUATIES_CACHE_KEY = "smpp-punten-evaluaties";
+const EVALUATIES_CACHE_TTL_MS = 5 * 60_000;
+
+function readCachedEvaluaties(schoolName: string): Evaluation[] | null {
+  try {
+    const raw = sessionStorage.getItem(EVALUATIES_CACHE_KEY);
+    if (!raw) return null;
+    const cached = JSON.parse(raw);
+    if (
+      cached?.school !== schoolName ||
+      Date.now() - cached.time > EVALUATIES_CACHE_TTL_MS ||
+      !Array.isArray(cached.evaluaties)
+    ) {
+      return null;
+    }
+    return cached.evaluaties;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedEvaluaties(schoolName: string, evaluaties: Evaluation[]) {
+  // Only what berekenGemiddeldes needs.
+  const trimmed: Evaluation[] = evaluaties.map((evaluatie) => ({
+    graphic: { value: evaluatie?.graphic?.value },
+    courses: [{ name: evaluatie?.courses?.[0]?.name }],
+  }));
+  try {
+    sessionStorage.setItem(
+      EVALUATIES_CACHE_KEY,
+      JSON.stringify({
+        school: schoolName,
+        time: Date.now(),
+        evaluaties: trimmed,
+      })
+    );
+  } catch {
+    // Storage full or blocked: just fetch again next time.
+  }
+}
 
 class PuntenWidget extends WidgetBase {
   body: HTMLElement | null = null;
@@ -50,6 +93,9 @@ class PuntenWidget extends WidgetBase {
     if (!schoolName) {
       throw new Error("Schoolnaam kon niet bepaald worden.");
     }
+    const cached = readCachedEvaluaties(schoolName);
+    if (cached) return cached;
+
     const url = `https://${schoolName}.smartschool.be/results/api/v1/evaluations/?itemsOnPage=1000`;
     const response = await fetch(url);
     if (!response.ok) {
@@ -57,7 +103,9 @@ class PuntenWidget extends WidgetBase {
     }
     const data = await response.json();
     if (DEBUG) sendDebug("[PT]", "Evaluations fetched:", data);
-    return Array.isArray(data) ? data : [];
+    const evaluaties = Array.isArray(data) ? data : [];
+    writeCachedEvaluaties(schoolName, evaluaties);
+    return evaluaties;
   }
 
   berekenGemiddeldes(evaluaties: Evaluation[]) {

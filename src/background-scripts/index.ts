@@ -13,6 +13,7 @@ import {
   setSettingsData,
   getSettingsData,
   getSettingsTemplate,
+  invalidateSettingsCache,
 } from "./settings.js";
 import {
   fetchWeatherData,
@@ -50,7 +51,8 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
   try {
     // General
     if (message.action === "clearLocalStorage") {
-      browser.storage.local.clear();
+      await browser.storage.local.clear();
+      invalidateSettingsCache();
       sendResponse({ success: true });
       console.log("Cleared browser storage");
     }
@@ -68,14 +70,6 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
         message.mustMatchAllCategories
       );
       sendResponse(themes);
-      console.log(
-        `Themes for categories: ${
-          message.categories
-        } sent, including hidden themes: ${
-          message.includeHidden ? true : false
-        }`
-      );
-      console.log(themes);
     }
     if (message.action === "getTheme") {
       let theme = await getTheme(message.name);
@@ -102,8 +96,7 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
       let id = await saveCustomTheme(message.data, message.id);
       sendResponse(id);
 
-      console.log(`Custom theme ${message.id} saved as:`);
-      console.log(message.data);
+      console.log(`Custom theme ${message.id} saved.`);
     }
     if (message.action === "removeCustomTheme") {
       await removeCustomTheme(message.id);
@@ -198,7 +191,6 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
       setByPath(settingsData, message.name, message.data);
       await setSettingsData(settingsData);
       await syncStyleRegistration();
-      console.log(settingsData);
       sendResponse({ success: true });
     }
     if (message.action === "getSetting") {
@@ -215,9 +207,7 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
     }
     if (message.action === "getSettingsData") {
       let settingsData = await getSettingsData();
-      console.log(settingsData);
       sendResponse(settingsData);
-      console.log("Settings data sent.");
     }
     if (message.action === "getSettingsTemplate") {
       const settingsTemplate = await getSettingsTemplate();
@@ -299,6 +289,7 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
       console.log("Saving raw settings data...");
       console.log(message.data);
       await browser.storage.local.set({ settingsData: message.data });
+      invalidateSettingsCache();
       sendResponse({ success: true });
     }
     if (message.action === "migrateImagesV6") {

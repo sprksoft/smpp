@@ -41,7 +41,8 @@ input.weather-location-input:focus {
 
 .enableAnimations .weather-location-input {
   transition-property: border-color, background-color, color;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .weather-icon-container {
   width: 100%;

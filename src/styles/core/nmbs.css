@@ -15,9 +15,7 @@
   display: flex;
   gap: 0.5rem;
   flex-direction: column;
-  interpolate-size: allow-keywords;
   height: fit-content;
-  transition: height 0.2s ease-in-out;
 }
 
 .enableAnimations .trainCard {
@@ -64,7 +62,8 @@
 
 .enableAnimations .trainCardStation {
   transition-property: background-color, transform, scale;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 
 .enableAnimations .trainCardStation:hover {
@@ -257,6 +256,21 @@
   transform: scale(1.0);
 }
 
+/* The route stops are loading, the card opens once they're in. */
+.trainCardLoading {
+  cursor: progress;
+}
+
+.enableAnimations .trainCardLoading > :not(.routePreview) {
+  animation: nmbsCardLoading 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes nmbsCardLoading {
+  to {
+    opacity: 0.5;
+  }
+}
+
 .routeStops {
   position: relative;
   padding-left: 14px;
@@ -402,7 +416,8 @@
 .enableAnimations .nmbsSearchButton {
   transition-property:
     background-color, border-color, transform, animation, origin;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .enableAnimations .nmbsSearchButton:hover > .searchIcon {
@@ -488,7 +503,8 @@
 .enableAnimations .showMoreStationsButton {
   animation: nmbsCardAppear 0.3s ease-in-out 0ms 1;
   transition-property: background-color, border-color, font-weight, scale;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .showMoreTrainsButton {
@@ -514,7 +530,8 @@
 .enableAnimations .showMoreTrainsButton {
   animation: nmbsCardAppear 0.3s ease-in-out 0ms 1;
   transition-property: background-color, border-color, font-weight, scale;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .showLessTrainsButton {
@@ -540,7 +557,8 @@
 .enableAnimations .showLessTrainsButton {
   animation: nmbsCardAppear 0.3s ease-in-out 0ms 1;
   transition-property: background-color, border-color, font-weight, scale;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .nmbsInfoContainerHidden {

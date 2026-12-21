@@ -3,8 +3,9 @@ declare const chrome: any;
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { showPopup } from "../common/popup.js";
 
-let blockInterval: number | null = null;
+let blockEndTimer: number | undefined;
 let keyboardBlockInstalled = false;
+let blockListenersInstalled = false;
 
 function syncCheckBlock(): boolean {
   try {
@@ -23,19 +24,29 @@ function syncCheckBlock(): boolean {
   return false;
 }
 
+// Checks whether a focus session is running. Runs on page load, when a session
+// starts or stops (in any tab, through storage.onChanged) and once more at the
+// moment the session ends, instead of polling storage every second.
 export function initPomodoroBlock(): void {
   syncCheckBlock();
 
   const check = async () => {
+    window.clearTimeout(blockEndTimer);
     try {
       const { pomoEndTime } = await chrome.storage.local.get("pomoEndTime");
       if (pomoEndTime && pomoEndTime > Date.now()) {
         localStorage.setItem("pomoEndTime", String(pomoEndTime));
         document.body.classList.add("smpp-pomodoro-active");
+        blockEndTimer = window.setTimeout(
+          check,
+          pomoEndTime - Date.now() + 100
+        );
       } else if (pomoEndTime && pomoEndTime <= Date.now()) {
         localStorage.removeItem("pomoEndTime");
         await chrome.storage.local.remove(["pomoEndTime", "pomoTotal"]);
         document.body.classList.remove("smpp-pomodoro-active");
+        // Every frame runs this at the same moment, only the page shows it.
+        if (window !== window.top) return;
         void showPopup({
           title: "Focus session complete",
           message:
@@ -85,8 +96,17 @@ export function initPomodoroBlock(): void {
 
   check();
 
-  if (blockInterval) clearInterval(blockInterval);
-  blockInterval = window.setInterval(check, 1000);
+  if (!blockListenersInstalled) {
+    blockListenersInstalled = true;
+    chrome.storage.onChanged.addListener((changes: any, area: string) => {
+      if (area === "local" && "pomoEndTime" in changes) check();
+    });
+    // Timers in background tabs can be delayed a lot, check again when the
+    // tab comes back.
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") check();
+    });
+  }
 }
 
 export class PomodoroWidget extends WidgetBase {

@@ -17,6 +17,7 @@
 
 .enableAnimations .lijnCard {
   animation: delijnCardAppear 0.3s ease-in-out 0ms 1;
+  animation-fill-mode: backwards;
 }
 
 @keyframes delijnCardAppear {
@@ -81,7 +82,8 @@
 
 .enableAnimations .lijnCardHalte {
   transition-property: background-color, transform, scale;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 
 .enableAnimations .lijnCardHalte:hover {
@@ -175,7 +177,8 @@
 .enableAnimations .delijnSearchButton {
   transition-property:
     background-color, border-color, transform, animation, origin;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .enableAnimations .delijnSearchButton:hover > .delijnSearchIcon {
@@ -260,7 +263,8 @@
 .enableAnimations .showMoreHaltesButton {
   animation: delijnCardAppear 0.3s ease-in-out 0ms 1;
   transition-property: background-color, border-color, font-weight, scale;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .delijnInfoContainerHidden {

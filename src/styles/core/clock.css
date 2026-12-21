@@ -42,7 +42,7 @@
 .clock-widget-preview .clock-hand,
 .clock-hand {
   background-color: var(--color-text);
-  /* No transition because hands are updated every frame and transitions cause hands to spin when tab is unloaded*/
+  /* No transition: the hands are animated, see clock-hand-turn. */
   transition: none;
 }
 
@@ -88,8 +88,36 @@
   border-radius: 0.5rem;
   box-shadow: 0 0 30px 4px var(--color-shadow);
 
-  /* No transition because hands are updated every frame and transitions cause hands to spin when tab is unloaded*/
+  /* No transition: the hands are animated, see clock-hand-turn. */
   transition: none;
+}
+
+/* The live clock's hands turn by themselves, clock.ts sets them to the
+   current time (and resyncs them every minute). Not tied to
+   .enableAnimations: this is the clock working, not decoration. */
+@keyframes clock-hand-turn {
+  from {
+    transform: translate(-50%, -100%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -100%) rotate(360deg);
+  }
+}
+
+.clock-widget .clock-hand {
+  animation: clock-hand-turn linear infinite;
+}
+
+.clock-widget .second-hand {
+  animation-duration: 60s;
+}
+
+.clock-widget .minute-hand {
+  animation-duration: 3600s;
+}
+
+.clock-widget .hour-hand {
+  animation-duration: 43200s;
 }
 
 /* lengths expressed as percentage of the face's size */

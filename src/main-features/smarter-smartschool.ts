@@ -93,7 +93,10 @@ function watchForTheme(): void {
 
   const start = Date.now();
   const poll = () => {
-    if (themeSeen || dismissed || warned) return;
+    if (themeSeen || dismissed || warned) {
+      observer.disconnect();
+      return;
+    }
     if (ssThemeActive()) {
       observer.disconnect();
       markThemeSeen();
@@ -101,6 +104,10 @@ function watchForTheme(): void {
     }
     if (Date.now() - start < POLL_MAX_MS) {
       window.setTimeout(poll, POLL_INTERVAL_MS);
+    } else {
+      // Give up on both: without this the observer ran on every DOM change
+      // for as long as the page stayed open.
+      observer.disconnect();
     }
   };
   window.setTimeout(poll, POLL_INTERVAL_MS);

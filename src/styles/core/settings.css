@@ -51,7 +51,8 @@
 
 .enableAnimations .settings-category-button-js {
   transition-property: background-color, border-color, transform, font-weight;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 .enableAnimations .settings-category-button-js:hover {
   scale: 1.01;
@@ -232,7 +233,8 @@
 
 .enableAnimations .smpp-text-input {
   transition-property: border-color;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 
 .smpp-text-input {
@@ -259,7 +261,8 @@
 
 .enableAnimations .settings-page-image-button-wrapper {
   transition-property: transform, box-shadow, border-color, outline;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 
 .settings-page-image-button-wrapper:focus-visible {
@@ -318,7 +321,8 @@ label.settings-page-image-button-wrapper:has(input:checked) {
 .enableAnimations .settings-page-theme-card {
   transition-property:
     background-color, border-color, color, transform, outline;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 
 .settings-page-icons-container {
@@ -545,12 +549,10 @@ input.settings-page-keybinding-input[type="text"]:not(
   0% {
     height: 0px;
     opacity: 0;
-    filter: blur(2px);
   }
 
   100% {
     height: 1.5rem;
-    filter: blur(0px);
     opacity: 1;
   }
 }
@@ -570,7 +572,8 @@ input.settings-page-keybinding-input[type="text"]:not(
 
 .enableAnimations .settings-page-reset-button {
   transition-property: border-color, background-color, transform;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 
 .settings-page-reset-button:hover {
@@ -582,12 +585,14 @@ input.settings-page-keybinding-input[type="text"]:not(
   scale: 0.95;
 }
 
+/* Darkens the page behind the popup. A background color instead of an
+   animated backdrop-filter, which re-read the whole page every frame. */
 @keyframes reset-confirmation-background {
   0% {
-    backdrop-filter: brightness(100%) blur(0px);
+    background-color: rgb(0 0 0 / 0%);
   }
   100% {
-    backdrop-filter: brightness(70%) blur(1px);
+    background-color: rgb(0 0 0 / 30%);
   }
 }
 
@@ -657,7 +662,8 @@ input.settings-page-keybinding-input[type="text"]:not(
 .enableAnimations .reset-popup-cancel,
 .enableAnimations .reset-popup-confirm {
   transition-property: color, background-color, transform;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 
 .reset-popup-cancel {
@@ -796,12 +802,10 @@ input.settings-page-keybinding-input[type="text"]:not(
 @keyframes openPicker {
   0% {
     left: 50%;
-    filter: var(--small-blur);
     transform: translateX(-50%) translateY(-50%) scale(0.5);
   }
 
   100% {
-    filter: blur(0);
     top: -0.5rem;
     left: 50%;
     transform: translateX(-50%) translateY(-100%) scale(1);
@@ -948,7 +952,8 @@ input.settings-page-keybinding-input[type="text"]:not(
 
 .enableAnimations .copy-hex-button {
   transition-property: border-color, background-color, transform, stroke;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 
 .copy-hex-button:hover {
@@ -970,7 +975,8 @@ input.settings-page-keybinding-input[type="text"]:not(
 .enableAnimations .bottom-container-button {
   transition-property:
     opacity, border-color, stroke, background, scale, fill !important;
-  transition: 0.3s ease-out !important;
+  transition-duration: 0.3s !important;
+  transition-timing-function: ease-out !important;
 }
 
 .bottom-container-button {
@@ -999,9 +1005,11 @@ input.settings-page-keybinding-input[type="text"]:not(
 }
 
 .enableAnimations .bottom-container-button {
-  transition-property: border-color, background-color, transform, stroke;
   transition:
-    0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    transform 0.15s ease-in-out,
+    stroke 0.15s ease-in-out,
     opacity 0.15s ease-in-out 0.15s;
 }
 
@@ -1086,7 +1094,8 @@ button .bottom-container-button:active {
 .enableAnimations .theme-tile {
   transition-property:
     background-color, border-color, color, transform, outline;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
   animation: theme-tile 0.4s cubic-bezier(0.33, 1.31, 0.65, 0.98);
 }
 
@@ -1267,7 +1276,8 @@ button .bottom-container-button:active {
 
 .enableAnimations .theme-top-container button {
   transition-property: border-color, background-color, transform, stroke;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 
 .theme-top-container button:hover {
@@ -1331,7 +1341,8 @@ button.remove-custom-theme > svg {
 
 .enableAnimations button.remove-custom-theme {
   transition-property: border-color, background-color, transform, stroke;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 
 button.remove-custom-theme:hover {
@@ -1376,7 +1387,8 @@ button.open-theme-editor-button {
 
 .enableAnimations button.open-theme-editor-button {
   transition-property: border-color, background-color, transform, stroke;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 
 button.open-theme-editor-button:hover {
@@ -1457,7 +1469,8 @@ button.open-theme-editor-button:hover {
 
 .enableAnimations .generate-theme-control {
   transition-property: border-color, background-color, transform !important;
-  transition: 0.15s ease-in-out !important;
+  transition-duration: 0.15s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .generate-theme-control:active {
@@ -1709,13 +1722,15 @@ button.open-theme-editor-button:hover {
 }
 
 .enableAnimations .compact-theme-option-text {
-  transition-property: border-color background;
-  transition: 0.2s ease-out;
+  transition-property: border-color, background;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
 }
 
 .enableAnimations .compact-theme-option {
-  transition-property: border-color scale;
-  transition: 0.2s ease-out;
+  transition-property: border-color, scale;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
 }
 
 .compact-theme-option:hover .compact-theme-option-text {

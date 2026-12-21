@@ -136,7 +136,7 @@ body form.form .float-label .float-label__input {
   transition-property:
     background-color, border-color, box-shadow, width, font-weigt, margin-left,
     scale;
-  transition: 0.3s !important;
+  transition-duration: 0.3s !important;
 }
 
 .login-app .smscButton.blue:hover:not(#pushWizardPopupConfirmButton:hover) {

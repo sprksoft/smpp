@@ -3144,6 +3144,16 @@ Is it scaring you off?`,
     const fixObserver = async (url) => {
       if (profilePictureObserver != null) {
         profilePictureObserver.disconnect();
+        profilePictureObserver = null;
+      }
+      if (url == originalPfpUrl) {
+        for (const img of document.querySelectorAll(
+          "img.personal-profile-picture"
+        )) {
+          img.src = url;
+          img.classList.remove("personal-profile-picture");
+        }
+        return;
       }
       profilePictureObserver = await attachProfilePictureObserver(url);
     };
@@ -5188,41 +5198,105 @@ Is it scaring you off?`,
   }
 
   // src/main-features/appearance/weather-effects.ts
-  function setSnowLevel(amount, opacity) {
-    document.getElementById("snowflakes")?.remove();
-    amount = amount > 3e3 ? 3e3 : amount;
-    const snowDiv = document.createElement("div");
-    snowDiv.id = "snowflakes";
+  function createParticles(kind, amount) {
+    const particles = [];
     for (let i5 = 0; i5 < amount; i5++) {
-      const flake = document.createElement("img");
-      flake.classList.add("snowflake");
-      flake.src = currentThemeName == "pink" ? getExtensionImage("icons/weather-overlay/blossom.svg") : getExtensionImage("icons/weather-overlay/snowflake.svg");
-      flake.style.left = `${Math.floor(Math.random() * 100)}%`;
-      flake.style.animation = `snowflake_fall_${Math.floor(Math.random() * 3)} ${Math.floor(Math.random() * 7) + 10}s ease-in-out infinite`;
-      flake.style.animationDelay = `${Math.floor(Math.random() * 40) - 40}s`;
-      flake.style.width = `${Math.floor(Math.random() * 20) + 10}px`;
-      flake.style.opacity = String(opacity);
-      snowDiv.appendChild(flake);
+      if (kind === "snow") {
+        particles.push({
+          x: Math.random(),
+          size: Math.random() * 20 + 10,
+          duration: Math.random() * 7 + 10,
+          offset: Math.random() * 40,
+          sway: Math.random() * 60 + 20,
+          swayPhase: Math.random() * Math.PI * 2,
+          rotateFrom: Math.random() * 60,
+          rotateTo: Math.random() * 60 + 150
+        });
+      } else {
+        particles.push({
+          x: Math.random(),
+          size: Math.random() * 7.5 + 7.5,
+          duration: Math.random() * 2 + 2,
+          offset: Math.random() * 5,
+          sway: 0,
+          swayPhase: 0,
+          rotateFrom: 0,
+          rotateTo: 0
+        });
+      }
     }
-    document.documentElement.appendChild(snowDiv);
+    return particles;
+  }
+  function startWeatherCanvas(id, kind, amount, opacity, imageName) {
+    document.getElementById(id)?.remove();
+    amount = Math.min(amount, 3e3);
+    if (amount <= 0) return;
+    const canvas = document.createElement("canvas");
+    canvas.id = id;
+    canvas.classList.add("smpp-weather-canvas");
+    canvas.style.opacity = String(opacity);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const image = new Image();
+    image.src = getExtensionImage(`icons/weather-overlay/${imageName}`);
+    const particles = createParticles(kind, amount);
+    let width = 0;
+    let height = 0;
+    const resize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    const draw = (now) => {
+      if (!canvas.isConnected) {
+        window.removeEventListener("resize", resize);
+        return;
+      }
+      requestAnimationFrame(draw);
+      if (!image.complete || !image.naturalWidth) return;
+      const aspect = image.naturalHeight / image.naturalWidth;
+      const seconds = now / 1e3;
+      ctx.clearRect(0, 0, width, height);
+      for (const p4 of particles) {
+        const progress = (seconds + p4.offset) % p4.duration / p4.duration;
+        const w2 = p4.size;
+        const h4 = p4.size * aspect;
+        const y3 = -0.1 * height + progress * (1.2 * height);
+        let x3 = p4.x * width;
+        if (p4.sway) {
+          x3 += Math.sin(progress * Math.PI * 2 + p4.swayPhase) * p4.sway;
+        }
+        if (p4.rotateFrom === p4.rotateTo) {
+          ctx.drawImage(image, x3, y3, w2, h4);
+        } else {
+          const angle = (p4.rotateFrom + (p4.rotateTo - p4.rotateFrom) * progress) * Math.PI / 180;
+          ctx.save();
+          ctx.translate(x3 + w2 / 2, y3 + h4 / 2);
+          ctx.rotate(angle);
+          ctx.drawImage(image, -w2 / 2, -h4 / 2, w2, h4);
+          ctx.restore();
+        }
+      }
+    };
+    requestAnimationFrame(draw);
+    document.documentElement.appendChild(canvas);
+  }
+  function setSnowLevel(amount, opacity) {
+    startWeatherCanvas(
+      "snowflakes",
+      "snow",
+      amount,
+      opacity,
+      currentThemeName == "pink" ? "blossom.svg" : "snowflake.svg"
+    );
   }
   function setRainLevel(amount, opacity) {
-    document.getElementById("raindrops")?.remove();
-    amount = amount > 3e3 ? 3e3 : amount;
-    const rainDiv = document.createElement("div");
-    rainDiv.id = "raindrops";
-    for (let i5 = 0; i5 < amount; i5++) {
-      const raindrop = document.createElement("img");
-      raindrop.classList.add("raindrop");
-      raindrop.src = getExtensionImage("icons/weather-overlay/raindrop.svg");
-      raindrop.style.left = `${Math.random() * 100}%`;
-      raindrop.style.animation = `raindrop_fall ${Math.random() * 2 + 2}s linear infinite`;
-      raindrop.style.animationDelay = `${Math.random() * 5 - 5}s`;
-      raindrop.style.width = `${Math.random() * 7.5 + 7.5}px`;
-      raindrop.style.opacity = String(opacity);
-      rainDiv.appendChild(raindrop);
-    }
-    document.documentElement.appendChild(rainDiv);
+    startWeatherCanvas("raindrops", "rain", amount, opacity, "raindrop.svg");
   }
   async function setOverlayBasedOnConditions(amount, opacity) {
     async function getWeatherDescription(widget) {
@@ -5248,6 +5322,7 @@ Is it scaring you off?`,
   }
   function applyWeatherEffects(weatherOverlay) {
     if (isSmartschoolLook()) return;
+    if (window !== window.top) return;
     const rainDiv = document.getElementById("raindrops");
     const snowDiv = document.getElementById("snowflakes");
     const type = weatherOverlay.type;
@@ -7087,26 +7162,33 @@ Is it scaring you off?`,
     }
   };
   var settingsWindow;
-  async function createSettingsWindow() {
-    settingsWindow = new SettingsWindow();
-    await settingsWindow.create();
-    await settingsWindow.loadPage();
-    settingsWindow.hide();
+  var settingsWindowCreation;
+  function createSettingsWindow() {
+    settingsWindowCreation ??= (async () => {
+      const window2 = new SettingsWindow();
+      await window2.create();
+      await window2.loadPage();
+      window2.hide();
+      settingsWindow = window2;
+      return window2;
+    })();
+    return settingsWindowCreation;
   }
   async function openSettingsWindow(event) {
-    settingsWindow.show(event);
-    settingsWindow.themeSelector.updateThemeTiles();
+    const settingsWindow2 = await createSettingsWindow();
+    settingsWindow2.show(event);
+    settingsWindow2.themeSelector.updateThemeTiles();
     let updateHeight = () => {
-      settingsWindow.themeSelector.updateSizes();
-      settingsWindow.themeSelector.updateContentHeight();
-      settingsWindow.element.removeEventListener("animationend", updateHeight);
-      settingsWindow.element.removeEventListener("transitionend", updateHeight);
+      settingsWindow2.themeSelector.updateSizes();
+      settingsWindow2.themeSelector.updateContentHeight();
+      settingsWindow2.element.removeEventListener("animationend", updateHeight);
+      settingsWindow2.element.removeEventListener("transitionend", updateHeight);
     };
-    settingsWindow.element.addEventListener("animationend", updateHeight);
-    settingsWindow.onScreenSizeUpdate = () => {
-      settingsWindow.element.addEventListener("transitionend", updateHeight);
+    settingsWindow2.element.addEventListener("animationend", updateHeight);
+    settingsWindow2.onScreenSizeUpdate = () => {
+      settingsWindow2.element.addEventListener("transitionend", updateHeight);
     };
-    settingsWindow.themeSelector.updateContentHeight();
+    settingsWindow2.themeSelector.updateContentHeight();
   }
 
   // src/widgets/widgets.ts
@@ -7574,7 +7656,7 @@ Is it scaring you off?`,
         name: "appearance.news",
         data: e5.target.checked
       });
-      await settingsWindow.loadPage();
+      await settingsWindow?.loadPage();
       await loadQuickSettings();
     });
     div.appendChild(button);
@@ -8338,7 +8420,7 @@ Is it scaring you off?`,
         const target = e5.target;
         if (target.classList.contains("theme-tile-title") || target.classList.contains("image-container") || target.classList.contains("theme-tile")) {
           await updateTheme(this.name);
-          await settingsWindow.loadPage(false);
+          await settingsWindow?.loadPage(false);
           await loadQuickSettings();
         }
       }
@@ -8375,7 +8457,7 @@ Is it scaring you off?`,
     }
     async edit() {
       await updateTheme(this.name);
-      Promise.all([settingsWindow.loadPage(false), loadQuickSettings()]);
+      Promise.all([settingsWindow?.loadPage(false), loadQuickSettings()]);
       startCustomThemeCreator(await getTheme(this.name), this.name);
     }
     async duplicate() {
@@ -8771,8 +8853,8 @@ Is it scaring you off?`,
         action: "saveCustomTheme",
         data: defaultTheme
       });
-      await settingsWindow.themeSelector.updateSelectorContent();
-      await settingsWindow.loadPage(false);
+      await settingsWindow?.themeSelector.updateSelectorContent();
+      await settingsWindow?.loadPage(false);
       await updateTheme(newTheme);
       startCustomThemeCreator(defaultTheme, newTheme);
       await new Toast(`Created new custom theme`, "success").render();
@@ -8815,6 +8897,7 @@ Is it scaring you off?`,
     currentCategory = "all";
     currentTiles = [];
     contentWidth = 0;
+    resizeListenerAdded = false;
     createTopContainer() {
       this.topContainer = document.createElement("div");
       this.topContainer.classList.add("theme-top-container");
@@ -8823,10 +8906,14 @@ Is it scaring you off?`,
       this.element.innerHTML = "";
       this.createTopContainer();
       this.createContentContainer();
-      window.addEventListener("resize", () => {
-        this.updateSizes();
-        this.updateContentHeight();
-      });
+      if (!this.resizeListenerAdded) {
+        this.resizeListenerAdded = true;
+        window.addEventListener("resize", () => {
+          if (!this.element.isConnected) return;
+          this.updateSizes();
+          this.updateContentHeight();
+        });
+      }
       this.element.appendChild(this.topContainer);
       this.renderSelectorContent();
       return this.element;
@@ -9083,11 +9170,11 @@ Is it scaring you off?`,
         }
         await updateTheme(newThemeName);
         await this.changeCategory("custom");
-        Promise.all([settingsWindow.loadPage(false)]);
+        Promise.all([settingsWindow?.loadPage(false)]);
         startCustomThemeCreator(await getTheme(newThemeName), newThemeName);
       };
       tile.onFavoriteToggle = async () => {
-        await settingsWindow.loadPage(false);
+        await settingsWindow?.loadPage(false);
         await loadQuickSettings();
         if (this.currentCategory == "quickSettings") {
           await this.updateSelectorContent();
@@ -9133,7 +9220,7 @@ Is it scaring you off?`,
   };
   async function startCustomThemeCreator(theme, name) {
     let themeEditor = new CustomThemeCreator(theme, name);
-    settingsWindow.hide();
+    settingsWindow?.hide();
     await themeEditor.create();
     themeEditor.show();
   }
@@ -9632,8 +9719,8 @@ Is it scaring you off?`,
     }
     onClosed(realUserIntent) {
       document.body.removeChild(this.wrapper);
-      settingsWindow.themeSelector.updateSelectorContent();
-      settingsWindow.loadPage();
+      settingsWindow?.themeSelector.updateSelectorContent();
+      settingsWindow?.loadPage();
       loadQuickSettings();
       if (!realUserIntent) return;
       openSettingsWindow(null);
@@ -9644,7 +9731,7 @@ Is it scaring you off?`,
         id: this.name
       });
       await updateTheme("default");
-      await settingsWindow.loadPage(true);
+      await settingsWindow?.loadPage(true);
       await loadQuickSettings();
       this.hide(true);
       await new Toast(`Removed "${this.theme.displayName}"`, "success").render();
@@ -10675,6 +10762,14 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   }
 
   // src/main-features/quick-menu/quick.ts
+  function loadGoogleFont(family) {
+    const href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
+    if (document.querySelector(`link[href="${href}"]`)) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  }
   var quicks = [];
   var links = [];
   var vakken = [];
@@ -10996,12 +11091,14 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
             });
             break;
           case "posh text":
+            loadGoogleFont("Monsieur+La+Doulaise");
             document.body.style.setProperty(
               "--font-family",
               `"Monsieur La Doulaise", "Montserrat", "Trebuchet MS", sans-serif`
             );
             break;
           case "funny text":
+            loadGoogleFont("Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700");
             document.body.style.setProperty(
               "--font-family",
               `"Comic Neue", "Montserrat", "Trebuchet MS", sans-serif`
@@ -13160,20 +13257,16 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
               element.icon
             );
             if (element.plannedElementType === "planned-to-dos") {
-              fetch(
+              fetchIconSvg(
                 `https://${getSchoolName()}.smartschool.be/smsc/svg/${element.icon}/${element.icon}_16x16.svg`
-              ).then((response) => response.blob()).then((blob) => {
+              ).then((svgText) => {
                 const iconSvg = document.createElementNS(
                   "http://www.w3.org/2000/svg",
                   "svg"
                 );
                 iconSvg.setAttribute("width", "16px");
                 iconSvg.setAttribute("height", "16px");
-                const reader = new FileReader();
-                reader.onload = (e5) => {
-                  iconSvg.innerHTML = e5.target.result;
-                };
-                reader.readAsText(blob);
+                iconSvg.innerHTML = svgText;
                 wrapperDiv.appendChild(iconSvg);
               });
             } else {
@@ -13296,6 +13389,16 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       date.getDate()
     )}`;
   }
+  var iconSvgCache = /* @__PURE__ */ new Map();
+  function fetchIconSvg(url) {
+    let svg = iconSvgCache.get(url);
+    if (!svg) {
+      svg = fetch(url).then((response) => response.text());
+      svg.catch(() => iconSvgCache.delete(url));
+      iconSvgCache.set(url, svg);
+    }
+    return svg;
+  }
   function getPlannerUrl(element) {
     const schoolName = getSchoolName();
     const userId = getUserId();
@@ -13326,15 +13429,60 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   }
   registerWidget(new TakenWidget());
 
+  // src/main-features/appearance/height-animation.ts
+  var HEIGHT_ANIMATION = {
+    duration: 400,
+    easing: "cubic-bezier(0,.87,0,1.11)"
+  };
+  var runningAnimations = /* @__PURE__ */ new WeakMap();
+  function animationsEnabled() {
+    return document.body.classList.contains("enableAnimations");
+  }
+  function stopHeightAnimation(element) {
+    const running = runningAnimations.get(element);
+    if (!running) return;
+    runningAnimations.delete(element);
+    running.animation.cancel();
+    element.style.overflow = running.overflow;
+  }
+  function getHeight(element) {
+    return parseFloat(getComputedStyle(element).height) || 0;
+  }
+  function animateHeight(element, update) {
+    if (!animationsEnabled() || !element.isConnected || element.getClientRects().length === 0) {
+      stopHeightAnimation(element);
+      update();
+      return;
+    }
+    const from = getHeight(element);
+    stopHeightAnimation(element);
+    update();
+    const to = getHeight(element);
+    if (Math.abs(to - from) < 1) return;
+    const overflow = element.style.overflow;
+    element.style.overflow = "hidden";
+    const animation = element.animate(
+      [{ height: `${from}px` }, { height: `${to}px` }],
+      HEIGHT_ANIMATION
+    );
+    runningAnimations.set(element, { animation, overflow });
+    animation.addEventListener("finish", () => {
+      if (runningAnimations.get(element)?.animation !== animation) return;
+      runningAnimations.delete(element);
+      element.style.overflow = overflow;
+    });
+  }
+
   // src/widgets/delijn.ts
   var lijnDataKleuren;
-  var lijnUpdateControllers = {};
+  var CARD_APPEAR_STAGGER_MS = 75;
+  var MAX_PARALLEL_REQUESTS = 4;
   function calculateTimeUntilDepartureInMins(ETA) {
     const currentDate = /* @__PURE__ */ new Date();
     return Math.round((ETA - currentDate) / 1e3 / 60);
   }
   function getHexByCode(code) {
-    const color = lijnDataKleuren.kleuren.find((color2) => color2.code === code);
+    const color = lijnDataKleuren?.kleuren?.find((color2) => color2.code === code);
     return color ? "#" + color.hex : null;
   }
   function getHalteDirections(delijnDirectionsData) {
@@ -13349,24 +13497,82 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     });
     return delijnDirectionsArray.join(", ");
   }
-  async function fetchDelijnData(url) {
-    return await browser.runtime.sendMessage({
-      action: "fetchDelijnData",
-      url
-    });
+  function setCardAppear(card, appearIndex) {
+    if (appearIndex === null) {
+      card.style.animation = "none";
+    } else {
+      card.style.animationDelay = `${appearIndex * CARD_APPEAR_STAGGER_MS}ms`;
+    }
   }
-  async function createHalteDoorkomst(doorkomst, container, monochrome, signal) {
-    if (signal?.aborted) return;
+  var activeRequests = 0;
+  var waitingRequests = [];
+  async function fetchDelijnData(url) {
+    if (activeRequests < MAX_PARALLEL_REQUESTS) {
+      activeRequests++;
+    } else {
+      await new Promise((resolve) => waitingRequests.push(resolve));
+    }
+    try {
+      return await browser.runtime.sendMessage({
+        action: "fetchDelijnData",
+        url
+      });
+    } finally {
+      const next = waitingRequests.shift();
+      if (next) next();
+      else activeRequests--;
+    }
+  }
+  var lijnInfoCache = /* @__PURE__ */ new Map();
+  function getLijnInfo(entiteitnummer, lijnnummer) {
+    const key = `${entiteitnummer}_${lijnnummer}`;
+    let lijnInfo = lijnInfoCache.get(key);
+    if (!lijnInfo) {
+      lijnInfo = fetchLijnInfo(entiteitnummer, lijnnummer);
+      lijnInfoCache.set(key, lijnInfo);
+      lijnInfo.catch(() => lijnInfoCache.delete(key));
+    }
+    return lijnInfo;
+  }
+  async function fetchLijnInfo(entiteitnummer, lijnnummer) {
+    const lijnUrl = `https://api.delijn.be/DLKernOpenData/api/v1/lijnen/${entiteitnummer}/${lijnnummer}`;
+    const [lijnData, lijnColors] = await Promise.all([
+      fetchDelijnData(lijnUrl),
+      fetchDelijnData(`${lijnUrl}/lijnkleuren`)
+    ]);
+    if (!lijnData?.lijnnummerPubliek) {
+      throw new Error(`No data for lijn ${entiteitnummer}/${lijnnummer}`);
+    }
+    return {
+      publicNumber: lijnData.lijnnummerPubliek,
+      colors: lijnColors?.achtergrond ? {
+        background: lijnColors.achtergrond.code,
+        border: lijnColors.achtergrondRand?.code,
+        foreground: lijnColors.voorgrond?.code
+      } : null
+    };
+  }
+  async function getLijnInfoOrNull(entiteitnummer, lijnnummer) {
+    try {
+      return await getLijnInfo(entiteitnummer, lijnnummer);
+    } catch (error) {
+      console.error("Failed to fetch lijn data:", error);
+      return null;
+    }
+  }
+  function applyLijnInfo(lijnNumberElement, lijnInfo, monochrome) {
+    lijnNumberElement.textContent = lijnInfo.publicNumber;
+    if (monochrome || !lijnInfo.colors) return;
+    lijnNumberElement.style.backgroundColor = getHexByCode(
+      lijnInfo.colors.background
+    );
+    lijnNumberElement.style.borderColor = getHexByCode(lijnInfo.colors.border);
+    lijnNumberElement.style.color = getHexByCode(lijnInfo.colors.foreground);
+  }
+  async function createHalteDoorkomst(doorkomst, monochrome, appearIndex) {
     const entiteitnummer = doorkomst.entiteitnummer;
     const lijnnummer = doorkomst.lijnnummer;
     const destination = doorkomst.bestemming;
-    const lijnKey = `${entiteitnummer}_${lijnnummer}`;
-    if (lijnUpdateControllers[lijnKey]) {
-      lijnUpdateControllers[lijnKey].abort();
-    }
-    const controller = new AbortController();
-    lijnUpdateControllers[lijnKey] = controller;
-    const cardSignal = controller.signal;
     const originalETA = new Date(doorkomst.dienstregelingTijdstip);
     let ETA = originalETA;
     let predictionStatuses = doorkomst.predictionStatussen;
@@ -13374,6 +13580,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     let arrivalTimeDeviation;
     const lijnCard = document.createElement("div");
     lijnCard.classList.add("lijnCard");
+    setCardAppear(lijnCard, appearIndex);
     if (predictionStatuses.includes("GESCHRAPT")) {
       lijnCard.classList.add("lijnCardCancelled");
       timeUntilDeparture = "Cancelled";
@@ -13421,57 +13628,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     lijnCard.appendChild(lijnCardTop);
     lijnCard.appendChild(arrivalTimeDeviationElement);
     lijnCard.appendChild(lijnCardBottom);
-    if (signal?.aborted) return;
-    container.appendChild(lijnCard);
-    try {
-      await updateLijnCardWithApiData(
-        lijnNumberElement,
-        entiteitnummer,
-        lijnnummer,
-        monochrome,
-        cardSignal
-      );
-    } catch (err) {
-      if (err.name === "AbortError") {
-        return;
-      }
-      console.error(err);
-    }
+    const lijnInfo = await getLijnInfoOrNull(entiteitnummer, lijnnummer);
+    if (lijnInfo) applyLijnInfo(lijnNumberElement, lijnInfo, monochrome);
+    return lijnCard;
   }
-  async function updateLijnCardWithApiData(lijnNumberElement, entiteitnummer, lijnnummer, monochrome, signal) {
-    if (signal?.aborted) return;
-    try {
-      const individualLijnData = await fetchDelijnData(
-        `https://api.delijn.be/DLKernOpenData/api/v1/lijnen/${entiteitnummer}/${lijnnummer}`,
-        { signal }
-      );
-      if (signal?.aborted) return;
-      const publicLineNumber = individualLijnData.lijnnummerPubliek;
-      lijnNumberElement.textContent = publicLineNumber;
-      const individualLijnDataColors = await fetchDelijnData(
-        `https://api.delijn.be/DLKernOpenData/api/v1/lijnen/${entiteitnummer}/${lijnnummer}/lijnkleuren`,
-        { signal }
-      );
-      if (signal?.aborted) return;
-      if (!monochrome) {
-        lijnNumberElement.style.backgroundColor = getHexByCode(
-          individualLijnDataColors.achtergrond.code
-        );
-        lijnNumberElement.style.borderColor = getHexByCode(
-          individualLijnDataColors.achtergrondRand.code
-        );
-        lijnNumberElement.style.color = getHexByCode(
-          individualLijnDataColors.voorgrond.code
-        );
-      }
-    } catch (error) {
-      if (error.name === "AbortError") {
-        return;
-      }
-      console.error("Failed to fetch additional data for lijn card:", error);
-    }
-  }
-  function addDelijnAttest(container) {
+  function createDelijnAttest() {
     const delijnAttestElement = document.createElement("a");
     delijnAttestElement.classList.add("delijnAttest");
     delijnAttestElement.target = "_blank";
@@ -13479,7 +13640,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     let specialChance = randomChance(1 / 12);
     delijnAttestElement.href = specialChance ? "https://www.coolblue.be/nl/koffiezetapparaten/koffiezetapparaten-voor-latte-macchiato" : "https://www.delijn.be/nl/contact/attest-aanvraag/";
     delijnAttestElement.innerText = specialChance ? "Latte?" : "Late?";
-    container.appendChild(delijnAttestElement);
+    return delijnAttestElement;
   }
   var DelijnWidget = class extends WidgetBase {
     constructor() {
@@ -13547,33 +13708,27 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
       this.currentDoorkomstenAbortController = new AbortController();
       const signal = this.currentDoorkomstenAbortController.signal;
-      this.displayInfo("Loading...");
-      this.clearBottomContainer();
+      this.showMessage("Loading...");
       let delijnData;
       try {
         delijnData = await fetchDelijnData(
-          `https://api.delijn.be/DLKernOpenData/api/v1/haltes/${this.settings.halte.entiteit}/${this.settings.halte.nummer}/real-time?maxAantalDoorkomsten=${this.settings.maxBusses}`,
-          { signal }
+          `https://api.delijn.be/DLKernOpenData/api/v1/haltes/${this.settings.halte.entiteit}/${this.settings.halte.nummer}/real-time?maxAantalDoorkomsten=${this.settings.maxBusses}`
         );
       } catch (error) {
-        if (error.name === "AbortError") {
-          return;
-        }
-        this.displayInfo("Er liep iets mis: " + error);
+        this.showMessage("Er liep iets mis: " + error);
         console.error(error);
         return;
       }
       if (signal.aborted) return;
-      if (!delijnData.halteDoorkomsten[0]) {
-        this.displayInfo(
+      if (!delijnData?.halteDoorkomsten?.[0]) {
+        this.showMessage(
           "Er zijn momenteel geen bussen beschikbaar voor deze halte."
         );
         return;
       } else if (delijnData.halteDoorkomsten[0].doorkomsten.length < 1) {
-        this.displayInfo("Er zijn momenteel geen vertrekkende bussen");
+        this.showMessage("Er zijn momenteel geen vertrekkende bussen");
         return;
       }
-      this.hideInfo();
       let sortedDoorkomsten = delijnData.halteDoorkomsten[0].doorkomsten.sort(
         (a5, b3) => {
           const timeA = new Date(
@@ -13585,27 +13740,20 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
           return timeA - timeB;
         }
       );
-      for (const doorkomst of sortedDoorkomsten) {
-        if (signal.aborted) return;
-        await createHalteDoorkomst(
-          doorkomst,
-          this.elements.bottomContainer,
-          this.settings.monochrome,
-          signal
-          // Pass signal to createHalteDoorkomst
-        );
-        if (signal.aborted) return;
-      }
-      if (!signal.aborted) {
-        addDelijnAttest(this.elements.bottomContainer);
-      }
+      const cards = await Promise.all(
+        sortedDoorkomsten.map(
+          (doorkomst, i5) => createHalteDoorkomst(doorkomst, this.settings.monochrome, i5)
+        )
+      );
+      if (signal.aborted) return;
+      this.setBottomContent([...cards, createDelijnAttest()]);
     }
     async initializeData() {
       lijnDataKleuren = await browser.runtime.sendMessage({
         action: "getDelijnColorData"
       });
       if (this.settings.halte.nummer == null) {
-        this.displayInfo("Zoek een halte");
+        this.showMessage("Zoek een halte");
       } else {
         await this.displayLijnenBasedOnHalte();
       }
@@ -13624,9 +13772,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     async handleHalteSearch() {
       const searchQuery = this.elements.searchInput.value;
       this.searchResultLimit = 5;
-      this.clearBottomContainer();
       if (!searchQuery) {
-        this.displayInfo("Gelieve een halte te kiezen.");
+        this.showMessage("Gelieve een halte te kiezen.");
         return;
       }
       this.setLoadingState(true);
@@ -13642,123 +13789,97 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       let delijnHaltesData;
       try {
         delijnHaltesData = await fetchDelijnData(
-          `https://api.delijn.be/DLZoekOpenData/v1/zoek/haltes/${searchQuery}?maxAantalHits=${this.searchResultLimit}`,
-          { signal }
+          `https://api.delijn.be/DLZoekOpenData/v1/zoek/haltes/${searchQuery}?maxAantalHits=${this.searchResultLimit}`
         );
       } catch (error) {
-        if (error.name === "AbortError") return;
-        this.displayInfo("Er liep iets mis: " + error);
+        if (signal.aborted) return;
+        this.showMessage("Er liep iets mis: " + error);
         return;
       }
-      if (delijnHaltesData?.aantalHits === 0) {
-        this.setLoadingState(false);
-        this.displayInfo("Geen zoekresultaten");
+      if (signal.aborted) return;
+      if (!delijnHaltesData?.haltes?.length) {
+        this.showMessage("Geen zoekresultaten");
         return;
       }
       const halteSleutels = delijnHaltesData.haltes.map((halte) => `${halte.entiteitnummer}_${halte.haltenummer}`).join("_");
       let delijnHaltesLijnrichtingenData;
       try {
         delijnHaltesLijnrichtingenData = await fetchDelijnData(
-          `https://api.delijn.be/DLKernOpenData/api/v1/haltes/lijst/${halteSleutels}/lijnrichtingen`,
-          { signal }
+          `https://api.delijn.be/DLKernOpenData/api/v1/haltes/lijst/${halteSleutels}/lijnrichtingen`
         );
       } catch (error) {
-        if (error.name === "AbortError") return;
-        this.displayInfo("Er liep iets mis: " + error);
+        if (signal.aborted) return;
+        this.showMessage("Er liep iets mis: " + error);
         return;
       }
+      if (signal.aborted) return;
       delijnHaltesLijnrichtingenData.halteLijnrichtingen.forEach((halte, i5) => {
         halte.halte.omschrijving = delijnHaltesData.haltes[i5].omschrijving;
       });
+      const startIndex = this.searchResultLimit - 5;
+      const results = delijnHaltesLijnrichtingenData.halteLijnrichtingen.slice(startIndex);
+      let cards;
       try {
-        this.hideInfo();
-        const startIndex = this.searchResultLimit - 5;
-        const results = delijnHaltesLijnrichtingenData.halteLijnrichtingen.slice(startIndex);
-        for (let i5 = 0; i5 < results.length; i5++) {
-          if (signal.aborted) return;
-          const halte = results[i5];
-          await this.createHalteOption(halte, signal);
-          if (signal.aborted) return;
-        }
-        if (delijnHaltesData.aantalHits > this.searchResultLimit) {
-          this.addShowMoreHaltesButton();
-        }
+        cards = await Promise.all(
+          results.map((halte, i5) => this.createHalteOption(halte, i5))
+        );
       } catch (error) {
-        if (error.name !== "AbortError") {
-          this.displayInfo("Er liep iets mis: " + error);
-          console.error(error);
-        }
-        this.setLoadingState(false);
+        if (signal.aborted) return;
+        this.showMessage("Er liep iets mis: " + error);
+        console.error(error);
+        return;
+      }
+      if (signal.aborted) return;
+      if (delijnHaltesData.aantalHits > this.searchResultLimit) {
+        cards.push(this.createShowMoreHaltesButton());
+      }
+      if (startIndex > 0) {
+        const bottomContainer = this.elements.bottomContainer;
+        animateHeight(bottomContainer, () => {
+          bottomContainer.querySelector(".showMoreHaltesButton")?.remove();
+          bottomContainer.append(...cards);
+        });
+      } else {
+        this.setBottomContent(cards);
       }
     }
-    async createHalteOption(halte, signal) {
-      if (signal.aborted) return;
+    async createHalteOption(halte, appearIndex) {
       const halteLijnCard = document.createElement("div");
       halteLijnCard.dataset.entiteitnummer = halte.halte.entiteitnummer;
       halteLijnCard.dataset.haltenummer = halte.halte.haltenummer;
       halteLijnCard.classList.add("lijnCard", "lijnCardHalte");
-      const richtingen = "Naar: " + getHalteDirections(halte.lijnrichtingen);
-      halteLijnCard.innerHTML = `
-    <h3 class="halteTitle">${halte.halte.omschrijving}</h3>
-    <div class="halteDirections">${richtingen}</div>
-    <div class="halteLijnen"></div>`;
-      const lijnenContainer = halteLijnCard.querySelector(".halteLijnen");
-      const lijnenArray = [];
-      for (const lijnrichting of halte.lijnrichtingen.slice(0, 5)) {
-        if (signal.aborted) return;
+      setCardAppear(halteLijnCard, appearIndex);
+      const title = document.createElement("h3");
+      title.classList.add("halteTitle");
+      title.textContent = halte.halte.omschrijving;
+      const directions = document.createElement("div");
+      directions.classList.add("halteDirections");
+      directions.textContent = "Naar: " + getHalteDirections(halte.lijnrichtingen);
+      const lijnenContainer = document.createElement("div");
+      lijnenContainer.classList.add("halteLijnen");
+      halteLijnCard.append(title, directions, lijnenContainer);
+      const lijnrichtingen = halte.lijnrichtingen.slice(0, 5);
+      const lijnInfos = await Promise.all(
+        lijnrichtingen.map(
+          (lijnrichting) => getLijnInfoOrNull(lijnrichting.entiteitnummer, lijnrichting.lijnnummer)
+        )
+      );
+      const shownLijnen = [];
+      lijnrichtingen.forEach((lijnrichting, i5) => {
+        const lijnInfo = lijnInfos[i5];
+        if (!lijnInfo || shownLijnen.includes(lijnInfo.publicNumber)) return;
+        shownLijnen.push(lijnInfo.publicNumber);
         const lijn = document.createElement("span");
         lijn.classList.add("lijnNumber", "halteLijnNumber");
         lijn.dataset.entiteitnummer = lijnrichting.entiteitnummer;
         lijn.dataset.lijnnummer = lijnrichting.lijnnummer;
+        applyLijnInfo(lijn, lijnInfo, this.settings.monochrome);
         lijnenContainer.append(lijn);
-        let individualLijnData;
-        try {
-          individualLijnData = await fetchDelijnData(
-            `https://api.delijn.be/DLKernOpenData/api/v1/lijnen/${lijnrichting.entiteitnummer}/${lijnrichting.lijnnummer}`,
-            { signal }
-          );
-        } catch (error) {
-          if (error.name === "AbortError") return;
-          console.error("Lijn data fetch error:", error);
-          continue;
-        }
-        if (signal.aborted) return;
-        if (lijnenArray.includes(individualLijnData.lijnnummerPubliek)) {
-          lijn.remove();
-          continue;
-        }
-        lijnenArray.push(individualLijnData.lijnnummerPubliek);
-        lijn.innerText = individualLijnData.lijnnummerPubliek;
-        let individualLijnDataColors;
-        try {
-          individualLijnDataColors = await fetchDelijnData(
-            `https://api.delijn.be/DLKernOpenData/api/v1/lijnen/${lijnrichting.entiteitnummer}/${lijnrichting.lijnnummer}/lijnkleuren`,
-            { signal }
-          );
-        } catch (error) {
-          if (error.name === "AbortError") return;
-          console.error("Lijn color fetch error:", error);
-          continue;
-        }
-        if (signal.aborted) return;
-        if (!this.settings.monochrome) {
-          lijn.style.backgroundColor = getHexByCode(
-            individualLijnDataColors.achtergrond.code
-          );
-          lijn.style.borderColor = getHexByCode(
-            individualLijnDataColors.achtergrondRand.code
-          );
-          lijn.style.color = getHexByCode(
-            individualLijnDataColors.voorgrond.code
-          );
-        }
-      }
+      });
       halteLijnCard.addEventListener("click", (event) => {
         this.choseThisHalte(event.currentTarget);
       });
-      if (!signal.aborted) {
-        this.elements.bottomContainer.appendChild(halteLijnCard);
-      }
+      return halteLijnCard;
     }
     async choseThisHalte(halteElement) {
       this.currentHalteOptionsAbortController?.abort();
@@ -13767,19 +13888,19 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         nummer: halteElement.dataset.haltenummer
       });
     }
-    addShowMoreHaltesButton() {
+    createShowMoreHaltesButton() {
       const showMoreButton = document.createElement("button");
       showMoreButton.classList.add("showMoreHaltesButton");
       showMoreButton.innerText = "Meer";
       showMoreButton.addEventListener("click", () => {
         this.searchResultLimit += 5;
-        showMoreButton.remove();
+        showMoreButton.disabled = true;
         this.setLoadingState(true);
         this.showHalteOptions(this.elements.searchInput.value).finally(() => {
           this.setLoadingState(false);
         });
       });
-      this.elements.bottomContainer.appendChild(showMoreButton);
+      return showMoreButton;
     }
     createInfoElement() {
       if (!this.elements.infoContainer) {
@@ -13803,10 +13924,23 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       infoContainer.classList.add("delijnInfoContainerHidden");
       infoContainer.classList.remove("delijnInfoContainerVisible");
     }
-    clearBottomContainer() {
-      this.elements.bottomContainer.innerHTML = "";
-      this.elements.bottomContainer.appendChild(this.elements.infoContainer);
-      this.displayInfo("");
+    // Replaces everything below the search bar with `content` and animates the
+    // container to its new height.
+    setBottomContent(content) {
+      const bottomContainer = this.elements.bottomContainer;
+      animateHeight(bottomContainer, () => {
+        const infoContainer = this.createInfoElement();
+        this.hideInfo();
+        bottomContainer.replaceChildren(infoContainer, ...content);
+      });
+    }
+    // Replaces everything below the search bar with a message.
+    showMessage(message) {
+      const bottomContainer = this.elements.bottomContainer;
+      animateHeight(bottomContainer, () => {
+        bottomContainer.replaceChildren(this.createInfoElement());
+        this.displayInfo(message);
+      });
     }
     async createPreview() {
       const previewElement = document.createElement("div");
@@ -14008,9 +14142,15 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     stationSearchCache = Array.isArray(stationField) ? stationField : [stationField];
     return stationSearchCache;
   }
-  var CARD_APPEAR_STAGGER_MS = 75;
-  async function createDepartureCard(departure, container, expandedTracker, originStationName, cardIndex, signal) {
-    if (signal?.aborted) return;
+  var CARD_APPEAR_STAGGER_MS2 = 75;
+  function setCardAppear2(card, appearIndex) {
+    if (appearIndex === null) {
+      card.style.animation = "none";
+    } else {
+      card.style.animationDelay = `${appearIndex * CARD_APPEAR_STAGGER_MS2}ms`;
+    }
+  }
+  function createDepartureCard(departure, expandedTracker, originStationName, appearIndex, signal) {
     const trainNumber = departure.vehicleinfo?.shortname || departure.vehicle || "Onbekend";
     const destination = departure.direction?.name || departure.station || "-";
     const platform = departure.platform || departure.platforminfo?.name || departure.platforminfo || "-";
@@ -14018,7 +14158,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     const delayText = formatDelay(departure.delay, departure.canceled);
     const card = document.createElement("div");
     card.classList.add("trainCard");
-    card.style.animationDelay = `${cardIndex * CARD_APPEAR_STAGGER_MS}ms`;
+    setCardAppear2(card, appearIndex);
     const canceledFlag = departure.canceled === "1" || departure.canceled === 1 || departure.canceled === true;
     if (canceledFlag) {
       card.classList.add("trainCancelled");
@@ -14128,15 +14268,16 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       routePreview.replaceChildren(routeStops);
     };
     const setExpanded = (expanded) => {
+      const previous = expandedTracker.card;
+      if (expanded && previous && previous !== card) {
+        animateHeight(previous, () => previous.classList.remove("expanded"));
+      }
       if (expanded) {
-        if (expandedTracker.card && expandedTracker.card !== card) {
-          expandedTracker.card.classList.remove("expanded");
-        }
         expandedTracker.card = card;
-      } else if (expandedTracker.card === card) {
+      } else if (previous === card) {
         expandedTracker.card = null;
       }
-      card.classList.toggle("expanded", expanded);
+      animateHeight(card, () => card.classList.toggle("expanded", expanded));
     };
     const loadVehicleStops = async () => {
       if (!canFetchVehicleStops || routeLoaded || signal?.aborted || isLoadingRoute) {
@@ -14148,13 +14289,14 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         return;
       }
       isLoadingRoute = true;
-      routePreview.textContent = "Laden...";
+      card.classList.add("trainCardLoading");
       const fetchedStops = await getVehicleStops(
         vehicleId,
         Number(departure.time),
         signal
       );
       isLoadingRoute = false;
+      card.classList.remove("trainCardLoading");
       if (signal?.aborted) {
         return;
       }
@@ -14193,8 +14335,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     if (routeLoaded || canFetchVehicleStops) {
       card.appendChild(routePreview);
     }
-    if (signal?.aborted) return;
-    container.appendChild(card);
+    return card;
   }
   var NmbsWidget = class extends WidgetBase {
     searchResultLimit;
@@ -14290,11 +14431,10 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
       this.currentLiveboardAbortController = new AbortController();
       const signal = this.currentLiveboardAbortController.signal;
-      this.displayInfo("Bezig met laden...");
-      this.clearBottomContainer();
+      this.showMessage("Bezig met laden...");
       const stationId = this.settings.station?.id;
       if (!stationId) {
-        this.displayInfo("Kies een station om vertrektijden te zien.");
+        this.showMessage("Kies een station om vertrektijden te zien.");
         return;
       }
       let liveboardData;
@@ -14308,13 +14448,13 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         if (error?.name === "AbortError") {
           return;
         }
-        this.displayInfo("Er liep iets mis: " + error);
+        this.showMessage("Er liep iets mis: " + error);
         console.error(error);
         return;
       }
       if (signal.aborted) return;
       if (liveboardData?.exception) {
-        this.displayInfo(
+        this.showMessage(
           "Er liep iets mis: " + (liveboardData.message || "Fout bij liveboard")
         );
         return;
@@ -14324,42 +14464,42 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         departures = [departures];
       }
       if (!departures.length) {
-        this.displayInfo("Er zijn momenteel geen vertrekkende treinen.");
+        this.showMessage("Er zijn momenteel geen vertrekkende treinen.");
         return;
       }
-      this.hideInfo();
       departures.sort((a5, b3) => (a5.time || 0) - (b3.time || 0));
       this.cachedDepartures = departures;
       this.displayedTrainCount = Number(this.settings.maxTrains) || 5;
-      await this.renderTrains(signal);
+      this.renderTrains(signal);
     }
-    async renderTrains(signal) {
+    // Cards before `alreadyShownCount` were visible before this render and don't
+    // play their appear animation again.
+    renderTrains(signal, alreadyShownCount = 0) {
       const expandedTracker = { card: null };
       const originStationName = this.settings.station?.standardname || this.settings.station?.name || this.settings.station?.id;
       const visibleDepartures = this.cachedDepartures.slice(
         0,
         this.displayedTrainCount
       );
-      for (let i5 = 0; i5 < visibleDepartures.length; i5++) {
-        if (signal?.aborted) return;
-        await createDepartureCard(
-          visibleDepartures[i5],
-          this.elements.bottomContainer,
+      if (signal?.aborted) return;
+      const content = visibleDepartures.map(
+        (departure, i5) => createDepartureCard(
+          departure,
           expandedTracker,
           originStationName,
-          i5,
+          i5 < alreadyShownCount ? null : i5 - alreadyShownCount,
           signal
-        );
-        if (signal?.aborted) return;
-      }
+        )
+      );
       if (this.displayedTrainCount > 5) {
-        this.addShowLessTrainsButton();
+        content.push(this.createShowLessTrainsButton());
       }
       if (this.cachedDepartures.length > this.displayedTrainCount) {
-        this.addShowMoreTrainsButton();
+        content.push(this.createShowMoreTrainsButton());
       }
+      this.setBottomContent(content);
     }
-    addShowMoreTrainsButton() {
+    createShowMoreTrainsButton() {
       const showMoreButton = document.createElement("button");
       showMoreButton.classList.add("showMoreTrainsButton");
       showMoreButton.innerText = "Meer";
@@ -14377,10 +14517,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
             return;
           }
         }
-        this.elements.bottomContainer.innerHTML = "";
-        this.renderTrains();
+        this.renderTrains(void 0, previousTrainCount);
       });
-      this.elements.bottomContainer.appendChild(showMoreButton);
+      return showMoreButton;
     }
     async fetchMoreDepartures() {
       const stationId = this.settings.station?.id;
@@ -14420,20 +14559,19 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       );
       return true;
     }
-    addShowLessTrainsButton() {
+    createShowLessTrainsButton() {
       const showLessButton = document.createElement("button");
       showLessButton.classList.add("showLessTrainsButton");
       showLessButton.innerText = "Minder";
       showLessButton.addEventListener("click", () => {
         this.displayedTrainCount = 5;
-        this.elements.bottomContainer.innerHTML = "";
-        this.renderTrains();
+        this.renderTrains(void 0, this.displayedTrainCount);
       });
-      this.elements.bottomContainer.appendChild(showLessButton);
+      return showLessButton;
     }
     async initializeData() {
       if (!this.settings.station?.id) {
-        this.displayInfo("Zoek een station");
+        this.showMessage("Zoek een station");
       } else {
         await this.displayDepartures();
       }
@@ -14460,16 +14598,17 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     async handleStationSearch() {
       const searchQuery = this.elements.searchInput.value.trim();
       this.searchResultLimit = 5;
-      this.clearBottomContainer();
       if (!searchQuery) {
-        this.displayInfo("Gelieve een station te kiezen.");
+        this.showMessage("Gelieve een station te kiezen.");
         return;
       }
       this.setLoadingState(true);
       await this.showStationOptions(searchQuery);
       this.setLoadingState(false);
     }
-    async showStationOptions(searchQuery) {
+    // Stations before `alreadyShownCount` were visible before (after "Meer")
+    // and don't play their appear animation again.
+    async showStationOptions(searchQuery, alreadyShownCount = 0) {
       if (this.currentStationSearchAbortController) {
         this.currentStationSearchAbortController.abort();
       }
@@ -14485,28 +14624,28 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         );
       } catch (error) {
         if (error?.name === "AbortError") return;
-        this.displayInfo("Er liep iets mis: " + error);
+        this.showMessage("Er liep iets mis: " + error);
         return;
       }
       if (!stations.length) {
-        this.displayInfo("Geen zoekresultaten");
+        this.showMessage("Geen zoekresultaten");
         return;
       }
-      this.hideInfo();
       const results = stations.slice(0, this.searchResultLimit);
-      for (let i5 = 0; i5 < results.length; i5++) {
-        if (signal.aborted) return;
-        this.createStationOption(results[i5], i5, signal);
-        if (signal.aborted) return;
-      }
+      const content = results.map(
+        (station, i5) => this.createStationOption(
+          station,
+          i5 < alreadyShownCount ? null : i5 - alreadyShownCount
+        )
+      );
       if (stations.length > this.searchResultLimit) {
-        this.addShowMoreStationsButton();
+        content.push(this.createShowMoreStationsButton());
       }
+      this.setBottomContent(content);
     }
-    createStationOption(station, cardIndex, signal) {
-      if (signal.aborted) return;
+    createStationOption(station, appearIndex) {
       const stationCard = document.createElement("div");
-      stationCard.style.animationDelay = `${cardIndex * CARD_APPEAR_STAGGER_MS}ms`;
+      setCardAppear2(stationCard, appearIndex);
       stationCard.dataset["stationId"] = station.id;
       stationCard.dataset["stationStandardname"] = station.standardname;
       stationCard.dataset["stationName"] = station.name;
@@ -14524,8 +14663,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       stationCard.addEventListener("click", (event) => {
         this.choseThisStation(event.currentTarget);
       });
-      if (signal.aborted) return;
-      this.elements.bottomContainer.appendChild(stationCard);
+      return stationCard;
     }
     async choseThisStation(stationElement) {
       await this.setSetting("station", {
@@ -14535,19 +14673,23 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       });
       this.lastLiveboardFetchTime = Date.now() - 1e4;
     }
-    addShowMoreStationsButton() {
+    createShowMoreStationsButton() {
       const showMoreButton = document.createElement("button");
       showMoreButton.classList.add("showMoreStationsButton");
       showMoreButton.innerText = "Meer";
       showMoreButton.addEventListener("click", () => {
+        const previousLimit = this.searchResultLimit;
         this.searchResultLimit += 5;
-        showMoreButton.remove();
+        showMoreButton.disabled = true;
         this.setLoadingState(true);
-        this.showStationOptions(this.elements.searchInput.value).finally(() => {
+        this.showStationOptions(
+          this.elements.searchInput.value.trim(),
+          previousLimit
+        ).finally(() => {
           this.setLoadingState(false);
         });
       });
-      this.elements.bottomContainer.appendChild(showMoreButton);
+      return showMoreButton;
     }
     createInfoElement() {
       if (!this.elements.infoContainer) {
@@ -14571,10 +14713,23 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       infoContainer.classList.add("nmbsInfoContainerHidden");
       infoContainer.classList.remove("nmbsInfoContainerVisible");
     }
-    clearBottomContainer() {
-      this.elements.bottomContainer.innerHTML = "";
-      this.elements.bottomContainer.appendChild(this.elements.infoContainer);
-      this.displayInfo("");
+    // Replaces everything below the search bar with `content` and animates the
+    // container to its new height.
+    setBottomContent(content) {
+      const bottomContainer = this.elements.bottomContainer;
+      animateHeight(bottomContainer, () => {
+        const infoContainer = this.createInfoElement();
+        this.hideInfo();
+        bottomContainer.replaceChildren(infoContainer, ...content);
+      });
+    }
+    // Replaces everything below the search bar with a message.
+    showMessage(message) {
+      const bottomContainer = this.elements.bottomContainer;
+      animateHeight(bottomContainer, () => {
+        bottomContainer.replaceChildren(this.createInfoElement());
+        this.displayInfo(message);
+      });
     }
     async createPreview() {
       const previewElement = document.createElement("div");
@@ -14592,18 +14747,39 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   };
   registerWidget(new NmbsWidget());
 
+  // src/common/planner-api.ts
+  var CACHE_TTL_MS = 6e4;
+  var cache = /* @__PURE__ */ new Map();
+  function fetchPlannedElements(schoolHost, user, from, to = from) {
+    const url = `https://${schoolHost}/planner/api/v1/planned-elements/user/${user}?from=${from}&to=${to}`;
+    const cached = cache.get(url);
+    if (cached && Date.now() - cached.time < CACHE_TTL_MS) {
+      return cached.data;
+    }
+    const data = fetch(url).then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to fetch planner data");
+      }
+      return response.json();
+    });
+    cache.set(url, { time: Date.now(), data });
+    data.catch(() => {
+      if (cache.get(url)?.data === data) cache.delete(url);
+    });
+    return data;
+  }
+
   // src/widgets/planner.ts
   var pixelsPerMinute = 1.46;
   async function fetchPlannerData(date, user) {
     try {
       const currentUrl = window.location.href;
-      const school_name = currentUrl.split("/")[2];
-      const url = `https://${school_name}/planner/api/v1/planned-elements/user/${user}?from=${date}&to=${date}`;
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error(`Failed to fetch planner data`);
-      }
-      return await response.json();
+      const school_name = currentUrl.split("/")[2] ?? "";
+      return await fetchPlannedElements(
+        school_name,
+        user,
+        date
+      );
     } catch (error) {
       console.error(`Failed to fetch:`, error);
       return null;
@@ -15164,7 +15340,8 @@ ${code}`;
 
   // src/widgets/clock.ts
   var ClockWidget = class extends WidgetBase {
-    #interval;
+    #timer;
+    #onVisibilityChange;
     get category() {
       return "other";
     }
@@ -15200,32 +15377,41 @@ ${code}`;
       timeEl.classList.add("digital-time");
       timeEl.innerText = "00:00";
       bottomContainer.appendChild(timeEl);
-      const update = () => {
+      const setHand = (hand, seconds) => {
+        const animation = hand.getAnimations()[0];
+        if (animation) {
+          hand.style.animationDelay = "0s";
+          animation.currentTime = seconds * 1e3;
+        } else {
+          hand.style.animationDelay = `${-seconds}s`;
+        }
+      };
+      const sync = () => {
         const now = /* @__PURE__ */ new Date();
         const hours = now.getHours();
         const minutes = now.getMinutes();
-        const seconds = now.getSeconds();
-        const milliseconds = now.getMilliseconds();
+        const secondsInMinute = now.getSeconds() + now.getMilliseconds() / 1e3;
         const timeText = (hours < 10 ? "0" : "") + hours + ":" + (minutes < 10 ? "0" : "") + minutes;
         if (timeEl.innerText != timeText) {
           timeEl.innerText = timeText;
         }
-        const totalSeconds = hours * 3600 + minutes * 60 + seconds + milliseconds / 1e3;
-        const totalMinutes = hours * 60 + minutes + seconds / 60 + milliseconds / (1e3 * 60);
-        const totalHours = hours + minutes / 60 + seconds / (60 * 60) + milliseconds / (1e3 * 60 * 60);
-        let secondsAngle = totalSeconds * 6;
-        let minutesAngle = totalMinutes * 6;
-        let hoursAngle = totalHours * 30;
-        if (secondsAngle > 270) secondsAngle -= 360;
-        if (minutesAngle > 270) minutesAngle -= 360;
-        if (hoursAngle > 270) hoursAngle -= 360;
-        secondHand.style.transform = `translate(-50%, -100%) rotate(${secondsAngle}deg)`;
-        minuteHand.style.transform = `translate(-50%, -100%) rotate(${minutesAngle}deg)`;
-        hourHand.style.transform = `translate(-50%, -100%) rotate(${hoursAngle}deg)`;
-        requestAnimationFrame(update);
+        setHand(secondHand, secondsInMinute);
+        setHand(minuteHand, minutes * 60 + secondsInMinute);
+        setHand(hourHand, hours % 12 * 3600 + minutes * 60 + secondsInMinute);
+        clearTimeout(this.#timer);
+        this.#timer = setTimeout(sync, (60 - secondsInMinute) * 1e3);
       };
-      requestAnimationFrame(update);
+      await this.onRemove();
+      this.#onVisibilityChange = () => {
+        if (document.visibilityState === "visible") sync();
+      };
+      document.addEventListener("visibilitychange", this.#onVisibilityChange);
+      sync();
       return clockContainer;
+    }
+    async onRemove() {
+      clearTimeout(this.#timer);
+      document.removeEventListener("visibilitychange", this.#onVisibilityChange);
     }
     async createPreview() {
       let div = document.createElement("div");
@@ -15377,6 +15563,38 @@ ${code}`;
   var VOLDOENDE_GRENS = 50;
   var GOED_BEZIG_GRENS = 70;
   var UITSTEKEND_GRENS = 80;
+  var EVALUATIES_CACHE_KEY = "smpp-punten-evaluaties";
+  var EVALUATIES_CACHE_TTL_MS = 5 * 6e4;
+  function readCachedEvaluaties(schoolName) {
+    try {
+      const raw = sessionStorage.getItem(EVALUATIES_CACHE_KEY);
+      if (!raw) return null;
+      const cached = JSON.parse(raw);
+      if (cached?.school !== schoolName || Date.now() - cached.time > EVALUATIES_CACHE_TTL_MS || !Array.isArray(cached.evaluaties)) {
+        return null;
+      }
+      return cached.evaluaties;
+    } catch {
+      return null;
+    }
+  }
+  function writeCachedEvaluaties(schoolName, evaluaties) {
+    const trimmed = evaluaties.map((evaluatie) => ({
+      graphic: { value: evaluatie?.graphic?.value },
+      courses: [{ name: evaluatie?.courses?.[0]?.name }]
+    }));
+    try {
+      sessionStorage.setItem(
+        EVALUATIES_CACHE_KEY,
+        JSON.stringify({
+          school: schoolName,
+          time: Date.now(),
+          evaluaties: trimmed
+        })
+      );
+    } catch {
+    }
+  }
   var PuntenWidget = class extends WidgetBase {
     body = null;
     get category() {
@@ -15400,6 +15618,8 @@ ${code}`;
       if (!schoolName) {
         throw new Error("Schoolnaam kon niet bepaald worden.");
       }
+      const cached = readCachedEvaluaties(schoolName);
+      if (cached) return cached;
       const url = `https://${schoolName}.smartschool.be/results/api/v1/evaluations/?itemsOnPage=1000`;
       const response = await fetch(url);
       if (!response.ok) {
@@ -15407,7 +15627,9 @@ ${code}`;
       }
       const data = await response.json();
       if (DEBUG) sendDebug("[PT]", "Evaluations fetched:", data);
-      return Array.isArray(data) ? data : [];
+      const evaluaties = Array.isArray(data) ? data : [];
+      writeCachedEvaluaties(schoolName, evaluaties);
+      return evaluaties;
     }
     berekenGemiddeldes(evaluaties) {
       const perVak = /* @__PURE__ */ new Map();
@@ -15679,14 +15901,12 @@ ${code}`;
         return null;
       }
       const user = plannerUrl.split("/")[4];
-      const schoolName = window.location.href.split("/")[2];
-      const date = todayDateString();
-      const url = `https://${schoolName}/planner/api/v1/planned-elements/user/${user}?from=${date}&to=${date}`;
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error("Failed to fetch planner data");
+      if (!user) {
+        return null;
       }
-      const data = await response.json();
+      const schoolName = window.location.host;
+      const date = todayDateString();
+      const data = await fetchPlannedElements(schoolName, user, date);
       return data.filter((element) => !element.period.wholeDay).sort(
         (a5, b3) => new Date(a5.period.dateTimeFrom).getTime() - new Date(b3.period.dateTimeFrom).getTime()
       );
@@ -15785,6 +16005,7 @@ ${code}`;
       this.#container = document.createElement("div");
       this.#container.classList.add("volgende-vak-widget");
       await this.#update();
+      clearInterval(this.#interval);
       this.#interval = setInterval(() => this.#update(), UPDATE_INTERVAL_MS);
       return this.#container;
     }
@@ -16088,8 +16309,9 @@ ${code}`;
   }
 
   // src/widgets/pomodoro.ts
-  var blockInterval = null;
+  var blockEndTimer;
   var keyboardBlockInstalled = false;
+  var blockListenersInstalled = false;
   function syncCheckBlock() {
     try {
       const raw = localStorage.getItem("pomoEndTime");
@@ -16110,15 +16332,21 @@ ${code}`;
   function initPomodoroBlock() {
     syncCheckBlock();
     const check = async () => {
+      window.clearTimeout(blockEndTimer);
       try {
         const { pomoEndTime } = await chrome.storage.local.get("pomoEndTime");
         if (pomoEndTime && pomoEndTime > Date.now()) {
           localStorage.setItem("pomoEndTime", String(pomoEndTime));
           document.body.classList.add("smpp-pomodoro-active");
+          blockEndTimer = window.setTimeout(
+            check,
+            pomoEndTime - Date.now() + 100
+          );
         } else if (pomoEndTime && pomoEndTime <= Date.now()) {
           localStorage.removeItem("pomoEndTime");
           await chrome.storage.local.remove(["pomoEndTime", "pomoTotal"]);
           document.body.classList.remove("smpp-pomodoro-active");
+          if (window !== window.top) return;
           void showPopup({
             title: "Focus session complete",
             message: "Great work! Your focus session has ended. All blocked features are available again.",
@@ -16159,8 +16387,15 @@ ${code}`;
       document.addEventListener("keypress", blockHandler, true);
     }
     check();
-    if (blockInterval) clearInterval(blockInterval);
-    blockInterval = window.setInterval(check, 1e3);
+    if (!blockListenersInstalled) {
+      blockListenersInstalled = true;
+      chrome.storage.onChanged.addListener((changes, area) => {
+        if (area === "local" && "pomoEndTime" in changes) check();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") check();
+      });
+    }
   }
   var PomodoroWidget = class extends WidgetBase {
     timer = null;
@@ -16455,7 +16690,10 @@ ${code}`;
     });
     const start = Date.now();
     const poll = () => {
-      if (themeSeen || dismissed || warned) return;
+      if (themeSeen || dismissed || warned) {
+        observer.disconnect();
+        return;
+      }
       if (ssThemeActive()) {
         observer.disconnect();
         markThemeSeen();
@@ -16463,6 +16701,8 @@ ${code}`;
       }
       if (Date.now() - start < POLL_MAX_MS) {
         window.setTimeout(poll, POLL_INTERVAL_MS);
+      } else {
+        observer.disconnect();
       }
     };
     window.setTimeout(poll, POLL_INTERVAL_MS);
@@ -16695,8 +16935,6 @@ ${code}`;
   function changeFont() {
     let fontLinks = document.createElement("div");
     fontLinks.innerHTML = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">`;
-    fontLinks.innerHTML += `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">`;
-    fontLinks.innerHTML += `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">`;
     document.getElementsByTagName("head")[0]?.appendChild(fontLinks);
   }
   function fixCoursesSearch() {
@@ -16974,14 +17212,8 @@ ${code}`;
     await applyRandomTheme(appearance, forceRandomTheme);
     updateNews(appearance.news);
     updateTabLogo(appearance.tabLogo);
-    if (onLoginPage) {
-      style.setProperty("--background-blur", `blur(${0}px)`);
-    } else {
-      style.setProperty(
-        "--background-blur",
-        `blur(${appearance.background.blur}px)`
-      );
-    }
+    const blur = onLoginPage ? 0 : appearance.background.blur;
+    style.setProperty("--background-blur", blur > 0 ? `blur(${blur}px)` : "none");
   }
   function applyOther(other) {
     if (window.location.href.split("/")[3] == "login" && !isSmartschoolLook())
@@ -17104,11 +17336,10 @@ ${code}`;
     }
     document.body.classList.add("smpp");
     applyFixes();
-    await migrate();
+    if (window === window.top) await migrate();
     await createGlobals();
     await createWidgetSystem();
     if (document.querySelector("nav.topnav")) {
-      await createSettingsWindow();
       createTopButtons();
     }
     await apply();

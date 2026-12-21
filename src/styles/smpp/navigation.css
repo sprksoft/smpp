@@ -320,7 +320,8 @@ li {
 
 .enableAnimations .treecollapse {
   transition-property: border-color, background-color, color;
-  transition: 0.1s ease-in-out !important;
+  transition-duration: 0.1s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .treecollapse a,

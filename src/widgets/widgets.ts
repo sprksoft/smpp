@@ -562,7 +562,7 @@ function initNewsEditMode() {
       name: "appearance.news",
       data: e.target.checked,
     });
-    await settingsWindow.loadPage();
+    await settingsWindow?.loadPage();
     await loadQuickSettings();
   });
   div.appendChild(button);

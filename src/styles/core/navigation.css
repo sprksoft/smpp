@@ -26,7 +26,8 @@
 
 .enableAnimations .performanceModeTooltipLabel {
   transition-property: border-color, opacity, height, width, scale;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 
 .performanceModeTooltipLabel input {

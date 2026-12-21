@@ -1,4 +1,5 @@
 import { WidgetBase, registerWidget } from "./widgets.js";
+import { fetchPlannedElements } from "../common/planner-api.js";
 
 const pixelsPerMinute = 1.46;
 
@@ -42,13 +43,12 @@ async function fetchPlannerData(
 ): Promise<PlannedElement[] | null> {
   try {
     const currentUrl = window.location.href;
-    const school_name = currentUrl.split("/")[2];
-    const url = `https://${school_name}/planner/api/v1/planned-elements/user/${user}?from=${date}&to=${date}`;
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch planner data`);
-    }
-    return (await response.json()) as PlannedElement[];
+    const school_name = currentUrl.split("/")[2] ?? "";
+    return (await fetchPlannedElements(
+      school_name,
+      user,
+      date
+    )) as PlannedElement[];
   } catch (error) {
     console.error(`Failed to fetch:`, error);
     return null;

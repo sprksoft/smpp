@@ -6,6 +6,7 @@ import {
   occupancyPersonSvg,
 } from "../fixes-utils/svgs.js";
 import { getExtensionImage } from "../common/utils.js";
+import { animateHeight } from "../main-features/appearance/height-animation.js";
 
 let stationSearchCache: any[] | null = null;
 
@@ -269,20 +270,27 @@ async function getStationList(): Promise<any[]> {
 
 type ExpandedCardTracker = { card: HTMLElement | null };
 
-// Delay tussen de kaart-animaties zodat ze na elkaar verschijnen, zoals bij
-// de De Lijn widget (daar ontstaat dit vanzelf door de API-calls per kaart).
+// Delay tussen de kaart-animaties zodat ze na elkaar verschijnen.
 const CARD_APPEAR_STAGGER_MS = 75;
 
-async function createDepartureCard(
+// appearIndex is the card's position in the appear animation, null for cards
+// that were already visible before (e.g. after "Meer"), which shouldn't
+// animate in again.
+function setCardAppear(card: HTMLElement, appearIndex: number | null) {
+  if (appearIndex === null) {
+    card.style.animation = "none";
+  } else {
+    card.style.animationDelay = `${appearIndex * CARD_APPEAR_STAGGER_MS}ms`;
+  }
+}
+
+function createDepartureCard(
   departure: any,
-  container: HTMLElement,
   expandedTracker: ExpandedCardTracker,
   originStationName: string | undefined,
-  cardIndex: number,
+  appearIndex: number | null,
   signal?: AbortSignal
-): Promise<void> {
-  if (signal?.aborted) return;
-
+): HTMLElement {
   const trainNumber =
     departure.vehicleinfo?.shortname || departure.vehicle || "Onbekend";
   const destination = departure.direction?.name || departure.station || "-";
@@ -297,7 +305,7 @@ async function createDepartureCard(
 
   const card = document.createElement("div");
   card.classList.add("trainCard");
-  card.style.animationDelay = `${cardIndex * CARD_APPEAR_STAGGER_MS}ms`;
+  setCardAppear(card, appearIndex);
 
   // Add delay status class for styling
   const canceledFlag =
@@ -441,15 +449,16 @@ async function createDepartureCard(
   };
 
   const setExpanded = (expanded: boolean) => {
+    const previous = expandedTracker.card;
+    if (expanded && previous && previous !== card) {
+      animateHeight(previous, () => previous.classList.remove("expanded"));
+    }
     if (expanded) {
-      if (expandedTracker.card && expandedTracker.card !== card) {
-        expandedTracker.card.classList.remove("expanded");
-      }
       expandedTracker.card = card;
-    } else if (expandedTracker.card === card) {
+    } else if (previous === card) {
       expandedTracker.card = null;
     }
-    card.classList.toggle("expanded", expanded);
+    animateHeight(card, () => card.classList.toggle("expanded", expanded));
   };
 
   const loadVehicleStops = async () => {
@@ -471,8 +480,10 @@ async function createDepartureCard(
       return;
     }
 
+    // The stops are fetched before the card opens, so it can animate straight
+    // to its final height. Until then the card pulses to show it's loading.
     isLoadingRoute = true;
-    routePreview.textContent = "Laden...";
+    card.classList.add("trainCardLoading");
 
     const fetchedStops = await getVehicleStops(
       vehicleId,
@@ -480,6 +491,7 @@ async function createDepartureCard(
       signal
     );
     isLoadingRoute = false;
+    card.classList.remove("trainCardLoading");
 
     if (signal?.aborted) {
       return;
@@ -529,8 +541,7 @@ async function createDepartureCard(
     card.appendChild(routePreview);
   }
 
-  if (signal?.aborted) return;
-  container.appendChild(card);
+  return card;
 }
 
 class NmbsWidget extends WidgetBase {
@@ -649,12 +660,11 @@ class NmbsWidget extends WidgetBase {
     this.currentLiveboardAbortController = new AbortController();
     const signal = this.currentLiveboardAbortController.signal;
 
-    this.displayInfo("Bezig met laden...");
-    this.clearBottomContainer();
+    this.showMessage("Bezig met laden...");
 
     const stationId = this.settings.station?.id;
     if (!stationId) {
-      this.displayInfo("Kies een station om vertrektijden te zien.");
+      this.showMessage("Kies een station om vertrektijden te zien.");
       return;
     }
 
@@ -669,7 +679,7 @@ class NmbsWidget extends WidgetBase {
       if (error?.name === "AbortError") {
         return;
       }
-      this.displayInfo("Er liep iets mis: " + error);
+      this.showMessage("Er liep iets mis: " + error);
       console.error(error);
       return;
     }
@@ -677,7 +687,7 @@ class NmbsWidget extends WidgetBase {
     if (signal.aborted) return;
 
     if (liveboardData?.exception) {
-      this.displayInfo(
+      this.showMessage(
         "Er liep iets mis: " + (liveboardData.message || "Fout bij liveboard")
       );
       return;
@@ -689,18 +699,19 @@ class NmbsWidget extends WidgetBase {
     }
 
     if (!departures.length) {
-      this.displayInfo("Er zijn momenteel geen vertrekkende treinen.");
+      this.showMessage("Er zijn momenteel geen vertrekkende treinen.");
       return;
     }
 
-    this.hideInfo();
     departures.sort((a: any, b: any) => (a.time || 0) - (b.time || 0));
     this.cachedDepartures = departures;
     this.displayedTrainCount = Number(this.settings.maxTrains) || 5;
-    await this.renderTrains(signal);
+    this.renderTrains(signal);
   }
 
-  async renderTrains(signal?: AbortSignal) {
+  // Cards before `alreadyShownCount` were visible before this render and don't
+  // play their appear animation again.
+  renderTrains(signal?: AbortSignal, alreadyShownCount = 0) {
     const expandedTracker: ExpandedCardTracker = { card: null };
     const originStationName =
       this.settings.station?.standardname ||
@@ -711,29 +722,29 @@ class NmbsWidget extends WidgetBase {
       0,
       this.displayedTrainCount
     );
-    for (let i = 0; i < visibleDepartures.length; i++) {
-      if (signal?.aborted) return;
-      await createDepartureCard(
-        visibleDepartures[i],
-        this.elements.bottomContainer!,
+    if (signal?.aborted) return;
+    const content: HTMLElement[] = visibleDepartures.map((departure, i) =>
+      createDepartureCard(
+        departure,
         expandedTracker,
         originStationName,
-        i,
+        i < alreadyShownCount ? null : i - alreadyShownCount,
         signal
-      );
-      if (signal?.aborted) return;
-    }
+      )
+    );
 
     if (this.displayedTrainCount > 5) {
-      this.addShowLessTrainsButton();
+      content.push(this.createShowLessTrainsButton());
     }
 
     if (this.cachedDepartures.length > this.displayedTrainCount) {
-      this.addShowMoreTrainsButton();
+      content.push(this.createShowMoreTrainsButton());
     }
+
+    this.setBottomContent(content);
   }
 
-  addShowMoreTrainsButton() {
+  createShowMoreTrainsButton() {
     const showMoreButton = document.createElement("button");
     showMoreButton.classList.add("showMoreTrainsButton");
     showMoreButton.innerText = "Meer";
@@ -753,10 +764,9 @@ class NmbsWidget extends WidgetBase {
           return;
         }
       }
-      this.elements.bottomContainer!.innerHTML = "";
-      this.renderTrains();
+      this.renderTrains(undefined, previousTrainCount);
     });
-    this.elements.bottomContainer!.appendChild(showMoreButton);
+    return showMoreButton;
   }
 
   async fetchMoreDepartures(): Promise<boolean> {
@@ -815,21 +825,20 @@ class NmbsWidget extends WidgetBase {
     return true;
   }
 
-  addShowLessTrainsButton() {
+  createShowLessTrainsButton() {
     const showLessButton = document.createElement("button");
     showLessButton.classList.add("showLessTrainsButton");
     showLessButton.innerText = "Minder";
     showLessButton.addEventListener("click", () => {
       this.displayedTrainCount = 5;
-      this.elements.bottomContainer!.innerHTML = "";
-      this.renderTrains();
+      this.renderTrains(undefined, this.displayedTrainCount);
     });
-    this.elements.bottomContainer!.appendChild(showLessButton);
+    return showLessButton;
   }
 
   async initializeData() {
     if (!this.settings.station?.id) {
-      this.displayInfo("Zoek een station");
+      this.showMessage("Zoek een station");
     } else {
       await this.displayDepartures();
     }
@@ -859,10 +868,11 @@ class NmbsWidget extends WidgetBase {
   async handleStationSearch() {
     const searchQuery = this.elements.searchInput!.value.trim();
     this.searchResultLimit = 5;
-    this.clearBottomContainer();
 
+    // The current content stays until the results are ready, then the
+    // container animates straight to its new size.
     if (!searchQuery) {
-      this.displayInfo("Gelieve een station te kiezen.");
+      this.showMessage("Gelieve een station te kiezen.");
       return;
     }
 
@@ -871,7 +881,9 @@ class NmbsWidget extends WidgetBase {
     this.setLoadingState(false);
   }
 
-  async showStationOptions(searchQuery: string) {
+  // Stations before `alreadyShownCount` were visible before (after "Meer")
+  // and don't play their appear animation again.
+  async showStationOptions(searchQuery: string, alreadyShownCount = 0) {
     if (this.currentStationSearchAbortController) {
       this.currentStationSearchAbortController.abort();
     }
@@ -889,33 +901,33 @@ class NmbsWidget extends WidgetBase {
       );
     } catch (error) {
       if ((error as any)?.name === "AbortError") return;
-      this.displayInfo("Er liep iets mis: " + error);
+      this.showMessage("Er liep iets mis: " + error);
       return;
     }
 
     if (!stations.length) {
-      this.displayInfo("Geen zoekresultaten");
+      this.showMessage("Geen zoekresultaten");
       return;
     }
 
-    this.hideInfo();
     const results = stations.slice(0, this.searchResultLimit);
-    for (let i = 0; i < results.length; i++) {
-      if (signal.aborted) return;
-      this.createStationOption(results[i], i, signal);
-      if (signal.aborted) return;
-    }
+    const content: HTMLElement[] = results.map((station, i) =>
+      this.createStationOption(
+        station,
+        i < alreadyShownCount ? null : i - alreadyShownCount
+      )
+    );
 
     if (stations.length > this.searchResultLimit) {
-      this.addShowMoreStationsButton();
+      content.push(this.createShowMoreStationsButton());
     }
+
+    this.setBottomContent(content);
   }
 
-  createStationOption(station: any, cardIndex: number, signal: AbortSignal) {
-    if (signal.aborted) return;
-
+  createStationOption(station: any, appearIndex: number | null) {
     const stationCard = document.createElement("div");
-    stationCard.style.animationDelay = `${cardIndex * CARD_APPEAR_STAGGER_MS}ms`;
+    setCardAppear(stationCard, appearIndex);
     stationCard.dataset["stationId"] = station.id;
     stationCard.dataset["stationStandardname"] = station.standardname;
     stationCard.dataset["stationName"] = station.name;
@@ -939,8 +951,7 @@ class NmbsWidget extends WidgetBase {
       this.choseThisStation(event.currentTarget as HTMLElement);
     });
 
-    if (signal.aborted) return;
-    this.elements.bottomContainer!.appendChild(stationCard);
+    return stationCard;
   }
 
   async choseThisStation(stationElement: HTMLElement) {
@@ -952,19 +963,23 @@ class NmbsWidget extends WidgetBase {
     this.lastLiveboardFetchTime = Date.now() - 10000;
   }
 
-  addShowMoreStationsButton() {
+  createShowMoreStationsButton() {
     const showMoreButton = document.createElement("button");
     showMoreButton.classList.add("showMoreStationsButton");
     showMoreButton.innerText = "Meer";
     showMoreButton.addEventListener("click", () => {
+      const previousLimit = this.searchResultLimit;
       this.searchResultLimit += 5;
-      showMoreButton.remove();
+      showMoreButton.disabled = true;
       this.setLoadingState(true);
-      this.showStationOptions(this.elements.searchInput!.value).finally(() => {
+      this.showStationOptions(
+        this.elements.searchInput!.value.trim(),
+        previousLimit
+      ).finally(() => {
         this.setLoadingState(false);
       });
     });
-    this.elements.bottomContainer!.appendChild(showMoreButton);
+    return showMoreButton;
   }
 
   createInfoElement() {
@@ -992,10 +1007,24 @@ class NmbsWidget extends WidgetBase {
     infoContainer.classList.remove("nmbsInfoContainerVisible");
   }
 
-  clearBottomContainer() {
-    this.elements.bottomContainer!.innerHTML = "";
-    this.elements.bottomContainer!.appendChild(this.elements.infoContainer!);
-    this.displayInfo("");
+  // Replaces everything below the search bar with `content` and animates the
+  // container to its new height.
+  setBottomContent(content: HTMLElement[]) {
+    const bottomContainer = this.elements.bottomContainer!;
+    animateHeight(bottomContainer, () => {
+      const infoContainer = this.createInfoElement();
+      this.hideInfo();
+      bottomContainer.replaceChildren(infoContainer, ...content);
+    });
+  }
+
+  // Replaces everything below the search bar with a message.
+  showMessage(message: string) {
+    const bottomContainer = this.elements.bottomContainer!;
+    animateHeight(bottomContainer, () => {
+      bottomContainer.replaceChildren(this.createInfoElement());
+      this.displayInfo(message);
+    });
   }
 
   override async createPreview(): Promise<HTMLElement> {

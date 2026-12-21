@@ -176,26 +176,20 @@ class TakenWidget extends WidgetBase {
           );
           if (element.plannedElementType === "planned-to-dos") {
             // dont try to understand, i dont either
-            fetch(
+            fetchIconSvg(
               `https://${getSchoolName()}.smartschool.be/smsc/svg/${
                 element.icon
               }/${element.icon}_16x16.svg`,
-            )
-              .then((response) => response.blob())
-              .then((blob) => {
-                const iconSvg = document.createElementNS(
-                  "http://www.w3.org/2000/svg",
-                  "svg",
-                );
-                iconSvg.setAttribute("width", "16px");
-                iconSvg.setAttribute("height", "16px");
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                  iconSvg.innerHTML = e.target.result;
-                };
-                reader.readAsText(blob);
-                wrapperDiv.appendChild(iconSvg);
-              });
+            ).then((svgText) => {
+              const iconSvg = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "svg",
+              );
+              iconSvg.setAttribute("width", "16px");
+              iconSvg.setAttribute("height", "16px");
+              iconSvg.innerHTML = svgText;
+              wrapperDiv.appendChild(iconSvg);
+            });
           } else {
             const abbreviationSpan = document.createElement("span");
             abbreviationSpan.classList.add(
@@ -347,6 +341,18 @@ function toDateKey(date: Date) {
 }
 
 // Opens the element in Smartschool's own planner, e.g.
+// Many to-dos share an icon: fetch each one once per page.
+const iconSvgCache = new Map();
+function fetchIconSvg(url) {
+  let svg = iconSvgCache.get(url);
+  if (!svg) {
+    svg = fetch(url).then((response) => response.text());
+    svg.catch(() => iconSvgCache.delete(url));
+    iconSvgCache.set(url, svg);
+  }
+  return svg;
+}
+
 // /planner/main/user/<userId>/<date>/planned-assignments/<platformId>/<id>
 function getPlannerUrl(element) {
   const schoolName = getSchoolName();

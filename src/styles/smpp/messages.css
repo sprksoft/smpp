@@ -72,7 +72,8 @@
 
 .enableAnimations .modern-message {
   transition-property: background-color, border-color, text-decoration;
-  transition: 0.05s ease-in-out !important;
+  transition-duration: 0.05s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .quickReplyMenu quickreply-menu {
@@ -99,7 +100,6 @@
 .modern-ui .modern-message__actions {
   background-color: var(--color-base01) !important;
   box-shadow: 0px 2px 5px 0px var(--color-shadow) !important;
-  backdrop-filter: var(--small-blur) !important;
   border-radius: 1rem !important;
   top: 0.25rem !important;
   right: 0.25rem !important;
@@ -378,6 +378,8 @@ p:not(:first-of-type) {
 
 .messageframe:has(#msgdetail) {
   background-color: var(--color-base01) !important;
+  /* Opaque background, a blur behind it can't be seen. */
+  backdrop-filter: none !important;
   padding: 0.75rem !important;
 }
 
@@ -936,7 +938,8 @@ a.menu-type.menu-linkbutton.smsc-linkbutton {
 
 .ui-widget-overlay {
   animation: reset-confirmation-background 0s ease-out 0ms 1 forwards;
-  background: none !important;
+  /* The animation sets background-color, so only drop Smartschool's image. */
+  background-image: none !important;
 }
 
 .enableAnimations button {

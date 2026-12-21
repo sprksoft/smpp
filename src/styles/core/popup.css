@@ -6,13 +6,17 @@
   justify-content: center;
   align-items: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--color-shadow, #000) 45%, transparent);
-  backdrop-filter: brightness(70%) blur(1px);
+  /* The dark layer stands in for brightness(70%), without a backdrop-filter
+     that has to re-read the whole page behind it. */
+  background:
+    linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)),
+    color-mix(in srgb, var(--color-shadow, #000) 45%, transparent);
   animation: popup-fade 0.2s ease-out;
 }
 
+/* Glass never had the brightness filter, only the tint. */
 .glass .smpp-popup {
-  backdrop-filter: none;
+  background: color-mix(in srgb, var(--color-shadow, #000) 45%, transparent);
 }
 
 .smpp-popup-card {
@@ -119,7 +123,6 @@
     var(--color-base01) 55%,
     transparent
   ) !important;
-  backdrop-filter: var(--medium-blur);
 }
 
 .smpp-popup-buttons {
@@ -143,7 +146,8 @@
 
 .enableAnimations .smpp-popup-btn {
   transition-property: color, background-color, border-color, transform;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 
 .smpp-popup-btn:active {

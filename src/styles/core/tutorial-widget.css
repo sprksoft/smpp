@@ -39,7 +39,8 @@
 .enableAnimations #english-tutorial-lang,
 .enableAnimations #dutch-tutorial-lang {
   transition-property: border-color, background-color;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 #english-tutorial-lang:hover,

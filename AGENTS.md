@@ -53,6 +53,7 @@ There are two bundles, which talk to each other through `browser.runtime.sendMes
 - Per-widget data is stored under `"Game." + constructor.name`. **Renaming a widget class orphans users' saved data.** The saved layout (`widgets` key) refers to widgets by name in the same way.
 - Games extend `GameBase` (`src/games/games.ts`), which extends `WidgetBase`. Implement `title`, `options` (`GameOption.slider(...)`), `onGameStart`, `onGameTick`, `onGameDraw(ctx, dt)` and the key/mouse handlers. Score and options are handled by the base class.
 - Shared UI helpers: `BaseWindow` / `Dialog` (`main-features/modules/windows.ts`), `showPopup` (`common/popup.ts`), `Toast` (`fixes-utils/utils.ts`), `createButton` and similar (`main-features/appearance/ui.ts`), SVG icons (`fixes-utils/svgs.ts`).
+- When content of a container changes size (API results loading in, expanding a row), load everything first, then swap it in inside `animateHeight(container, () => ...)` (`main-features/appearance/height-animation.ts`) so the container animates once to its final height. It is skipped in performance mode (`enableAnimations` class on `<body>`).
 
 ### Themes
 

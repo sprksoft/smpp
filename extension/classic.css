@@ -261,7 +261,7 @@ html {
 }
 .enableAnimations #quickSettings .full-file-input-container {
   transition-property: opacity, filter;
-  transition: 0.3s !important;
+  transition-duration: 0.3s !important;
 }
 .smpp-file-input-button {
   margin-right: 0px !important;
@@ -580,7 +580,8 @@ body:has(.smsc-topnav) .smpp-background-image-container {
 }
 .enableAnimations .game-button {
   transition-property: border, font-weight !important;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 .game-slide-container {
   display: flex;
@@ -676,7 +677,8 @@ input.weather-location-input:focus {
     border-color,
     background-color,
     color;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .weather-icon-container {
   width: 100%;
@@ -849,6 +851,7 @@ input.weather-location-input:focus {
 }
 .enableAnimations .lijnCard {
   animation: delijnCardAppear 0.3s ease-in-out 0ms 1;
+  animation-fill-mode: backwards;
 }
 @keyframes delijnCardAppear {
   0% {
@@ -905,7 +908,8 @@ input.weather-location-input:focus {
     background-color,
     transform,
     scale;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 .enableAnimations .lijnCardHalte:hover {
   transform: scale(1.05);
@@ -989,7 +993,8 @@ input.weather-location-input:focus {
     transform,
     animation,
     origin;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .enableAnimations .delijnSearchButton:hover > .delijnSearchIcon {
   transform-origin: bottom bottom;
@@ -1066,7 +1071,8 @@ input.weather-location-input:focus {
     border-color,
     font-weight,
     scale;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .delijnInfoContainerHidden {
   display: none;
@@ -1109,9 +1115,7 @@ input.weather-location-input:focus {
   display: flex;
   gap: 0.5rem;
   flex-direction: column;
-  interpolate-size: allow-keywords;
   height: fit-content;
-  transition: height 0.2s ease-in-out;
 }
 .enableAnimations .trainCard {
   animation: nmbsCardAppear 0.3s ease-in-out 0ms 1;
@@ -1153,7 +1157,8 @@ input.weather-location-input:focus {
     background-color,
     transform,
     scale;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 .enableAnimations .trainCardStation:hover {
   transform: scale(1.02);
@@ -1310,6 +1315,17 @@ input.weather-location-input:focus {
 .trainCardExpandable.expanded {
   transform: scale(1.0);
 }
+.trainCardLoading {
+  cursor: progress;
+}
+.enableAnimations .trainCardLoading > :not(.routePreview) {
+  animation: nmbsCardLoading 0.6s ease-in-out infinite alternate;
+}
+@keyframes nmbsCardLoading {
+  to {
+    opacity: 0.5;
+  }
+}
 .routeStops {
   position: relative;
   padding-left: 14px;
@@ -1441,7 +1457,8 @@ input.weather-location-input:focus {
     transform,
     animation,
     origin;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .enableAnimations .nmbsSearchButton:hover > .searchIcon {
   transform-origin: bottom bottom;
@@ -1518,7 +1535,8 @@ input.weather-location-input:focus {
     border-color,
     font-weight,
     scale;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .showMoreTrainsButton {
   align-self: center;
@@ -1545,7 +1563,8 @@ input.weather-location-input:focus {
     border-color,
     font-weight,
     scale;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .showLessTrainsButton {
   align-self: center;
@@ -1572,7 +1591,8 @@ input.weather-location-input:focus {
     border-color,
     font-weight,
     scale;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .nmbsInfoContainerHidden {
   display: none;
@@ -1752,7 +1772,8 @@ input.weather-location-input:focus {
 }
 .enableAnimations #removeplantButton {
   transition-property: background-color, border-color;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 #removeplantButton:hover {
   background-color: var(--color-base03);
@@ -1950,6 +1971,26 @@ input.weather-location-input:focus {
   border-radius: 0.5rem;
   box-shadow: 0 0 30px 4px var(--color-shadow);
   transition: none;
+}
+@keyframes clock-hand-turn {
+  from {
+    transform: translate(-50%, -100%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -100%) rotate(360deg);
+  }
+}
+.clock-widget .clock-hand {
+  animation: clock-hand-turn linear infinite;
+}
+.clock-widget .second-hand {
+  animation-duration: 60s;
+}
+.clock-widget .minute-hand {
+  animation-duration: 3600s;
+}
+.clock-widget .hour-hand {
+  animation-duration: 43200s;
 }
 .hour-hand {
   height: 30%;
@@ -2437,11 +2478,9 @@ div.smpp-widget.smpp-widget-transparent {
   50% {
     opacity: 0;
     transform: translateY(-30px) translateX(0px);
-    filter: var(--medium-blur);
   }
   70% {
     opacity: 1;
-    filter: blur(0px);
     transform: translateY(10px);
   }
   100% {
@@ -2455,11 +2494,9 @@ div.smpp-widget.smpp-widget-transparent {
   50% {
     opacity: 0;
     transform: translateY(-30px) translateX(0px);
-    filter: var(--medium-blur);
   }
   90% {
     opacity: 1;
-    filter: blur(0px);
     transform: translateY(2px);
   }
   100% {
@@ -2513,14 +2550,16 @@ div.smpp-widget.smpp-widget-transparent {
 }
 .enableAnimations .widgets-done-button {
   transition-property: border-color, background-color;
-  transition: 0.1s ease-out;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-out;
 }
 .enableAnimations .widgets-done-button > svg {
   transition-property:
     border-color,
     background-color,
     fill;
-  transition: 0.1s ease-out;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-out;
 }
 .widgets-done-button:hover {
   border-color: var(--color-base03);
@@ -2584,7 +2623,8 @@ svg .pencil {
 .enableAnimations #english-tutorial-lang,
 .enableAnimations #dutch-tutorial-lang {
   transition-property: border-color, background-color;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 #english-tutorial-lang:hover,
 #dutch-tutorial-lang:hover {
@@ -2666,7 +2706,8 @@ svg .pencil {
     border-color,
     transform,
     font-weight;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 .enableAnimations .settings-category-button-js:hover {
   scale: 1.01;
@@ -2821,7 +2862,8 @@ svg .pencil {
 }
 .enableAnimations .smpp-text-input {
   transition-property: border-color;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 .smpp-text-input {
   background-color: var(--color-base01) !important;
@@ -2847,7 +2889,8 @@ svg .pencil {
     box-shadow,
     border-color,
     outline;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 .settings-page-image-button-wrapper:focus-visible {
   outline: 2px solid var(--color-base03) !important;
@@ -2901,7 +2944,8 @@ label.settings-page-image-button-wrapper:has(input:checked) {
     color,
     transform,
     outline;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 .settings-page-icons-container {
   margin: 2px;
@@ -3088,11 +3132,9 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only.listening
   0% {
     height: 0px;
     opacity: 0;
-    filter: blur(2px);
   }
   100% {
     height: 1.5rem;
-    filter: blur(0px);
     opacity: 1;
   }
 }
@@ -3113,7 +3155,8 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only.listening
     border-color,
     background-color,
     transform;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 .settings-page-reset-button:hover {
   background-color: var(--color-base02) !important;
@@ -3124,10 +3167,10 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only.listening
 }
 @keyframes reset-confirmation-background {
   0% {
-    backdrop-filter: brightness(100%) blur(0px);
+    background-color: rgb(0 0 0 / 0%);
   }
   100% {
-    backdrop-filter: brightness(70%) blur(1px);
+    background-color: rgb(0 0 0 / 30%);
   }
 }
 .enableAnimations .reset-confirmation-popup {
@@ -3191,7 +3234,8 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only.listening
     color,
     background-color,
     transform;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 .reset-popup-cancel {
   background-color: var(--color-base01);
@@ -3309,11 +3353,9 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only.listening
 @keyframes openPicker {
   0% {
     left: 50%;
-    filter: var(--small-blur);
     transform: translateX(-50%) translateY(-50%) scale(0.5);
   }
   100% {
-    filter: blur(0);
     top: -0.5rem;
     left: 50%;
     transform: translateX(-50%) translateY(-100%) scale(1);
@@ -3443,7 +3485,8 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only.listening
     background-color,
     transform,
     stroke;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 .copy-hex-button:hover {
   background-color: var(--color-base02) !important;
@@ -3467,7 +3510,8 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only.listening
     background,
     scale,
     fill !important;
-  transition: 0.3s ease-out !important;
+  transition-duration: 0.3s !important;
+  transition-timing-function: ease-out !important;
 }
 .bottom-container-button {
   background-color: var(--color-base01-local) !important;
@@ -3493,12 +3537,12 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only.listening
   stroke: var(--color-text-local) !important;
 }
 .enableAnimations .bottom-container-button {
-  transition-property:
-    border-color,
-    background-color,
-    transform,
-    stroke;
-  transition: 0.15s ease-in-out, opacity 0.15s ease-in-out 0.15s;
+  transition:
+    border-color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    transform 0.15s ease-in-out,
+    stroke 0.15s ease-in-out,
+    opacity 0.15s ease-in-out 0.15s;
 }
 .bottom-container-button:hover {
   background-color: var(--color-base02-local) !important;
@@ -3574,7 +3618,8 @@ button .bottom-container-button:active {
     color,
     transform,
     outline;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
   animation: theme-tile 0.4s cubic-bezier(0.33, 1.31, 0.65, 0.98);
 }
 #settings-page .theme-tile:not(.aaaaa) {
@@ -3713,7 +3758,8 @@ button .bottom-container-button:active {
     background-color,
     transform,
     stroke;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 .theme-top-container button:hover {
   background-color: var(--color-base02) !important;
@@ -3771,7 +3817,8 @@ button.remove-custom-theme > svg {
     background-color,
     transform,
     stroke;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 button.remove-custom-theme:hover {
   background-color: var(--color-base02) !important;
@@ -3814,7 +3861,8 @@ button.open-theme-editor-button {
     background-color,
     transform,
     stroke;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 button.open-theme-editor-button:hover {
   background-color: var(--color-base02) !important;
@@ -3888,7 +3936,8 @@ button.open-theme-editor-button:hover {
     border-color,
     background-color,
     transform !important;
-  transition: 0.15s ease-in-out !important;
+  transition-duration: 0.15s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .generate-theme-control:active {
   scale: 0.9;
@@ -4103,12 +4152,14 @@ button.open-theme-editor-button:hover {
   box-sizing: border-box;
 }
 .enableAnimations .compact-theme-option-text {
-  transition-property: border-color background;
-  transition: 0.2s ease-out;
+  transition-property: border-color, background;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
 }
 .enableAnimations .compact-theme-option {
-  transition-property: border-color scale;
-  transition: 0.2s ease-out;
+  transition-property: border-color, scale;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
 }
 .compact-theme-option:hover .compact-theme-option-text {
   color: var(--color-accent-local) !important;
@@ -4472,8 +4523,6 @@ button.open-theme-editor-button:hover {
 }
 .glass .assignment__item .assignment-countdown {
   background: color-mix(in srgb, var(--countdown-color) 24%, transparent);
-  backdrop-filter: blur(8px) saturate(150%);
-  -webkit-backdrop-filter: blur(8px) saturate(150%);
   border-color: var(--countdown-color);
   box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
 }
@@ -5047,82 +5096,13 @@ input:checked + .slider:before {
   padding: 1.2rem !important;
   box-shadow: 0 0.333rem 1.333rem var(--color-shadow) !important;
 }
-.snowflake {
+.smpp-weather-canvas {
   position: fixed;
-  top: -10vh;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 999999;
   pointer-events: none;
-  will-change: transform;
-}
-@keyframes snowflake_fall_0 {
-  0% {
-    transform: translateY(-10vh) translateX(100px) rotate(50deg);
-  }
-  50% {
-    transform: translateX(5px);
-  }
-  100% {
-    transform: translateY(110vh) translateX(80px) rotate(170deg);
-  }
-}
-@keyframes snowflake_fall_1 {
-  0% {
-    transform: translateY(-10vh) translateX(50px) rotate(30deg);
-  }
-  50% {
-    transform: translateX(100px);
-  }
-  100% {
-    transform: translateY(110vh) translateX(20px) rotate(180deg);
-  }
-}
-@keyframes snowflake_fall_2 {
-  0% {
-    transform: translateY(-10vh) translateX(80px) rotate(40deg);
-  }
-  50% {
-    transform: translateX(40px);
-  }
-  100% {
-    transform: translateY(110vh) translateX(70px) rotate(200deg);
-  }
-}
-@keyframes snowflake_fall_3 {
-  0% {
-    transform: translateY(-10vh) translateX(80px) rotate(40deg);
-  }
-  50% {
-    transform: translateX(-40px);
-  }
-  100% {
-    transform: translateY(110vh) translateX(70px) rotate(200deg);
-  }
-}
-#raindrops {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: hidden;
-}
-.raindrop {
-  position: absolute;
-  z-index: 999999;
-  pointer-events: none;
-  will-change: transform;
-  transform: rotate(200deg) translateY(100vh);
-}
-@keyframes raindrop_fall {
-  0% {
-    transform: translateY(-10vh);
-  }
-  10% {
-  }
-  100% {
-    transform: translateY(111vh);
-  }
 }
 .main-slider {
   -webkit-appearance: none;
@@ -5230,12 +5210,10 @@ input:checked + .slider:before {
 @keyframes flyInFromTop {
   0% {
     transform: translateX(-50%) translateY(-150%);
-    filter: blur(7px);
     opacity: 0;
   }
   60% {
     transform: translateX(-50%) translateY(5px);
-    filter: blur(0px);
     opacity: 0.9;
   }
   100% {
@@ -5246,12 +5224,10 @@ input:checked + .slider:before {
 @keyframes flyInFromTopNoTranslateX {
   0% {
     transform: translateY(-150%);
-    filter: blur(7px);
     opacity: 0;
   }
   60% {
     transform: translateY(5px);
-    filter: blur(0px);
     opacity: 0.9;
   }
   100% {
@@ -5328,7 +5304,8 @@ input#background-blur-amount-slider {
     background,
     transform,
     border-color;
-  transition: 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.18, 0.89, 0.32, 1.28);
 }
 .enableAnimations .window-button:hover svg {
   transform: scale(1.15);
@@ -5385,7 +5362,8 @@ input#background-blur-amount-slider {
     left,
     top,
     border-radius;
-  transition: 0.2s cubic-bezier(0.16, 1.13, 0.89, 0.96);
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.16, 1.13, 0.89, 0.96);
   animation: popIn 0.3s cubic-bezier(0.01, 1.13, 0.32, 0.96) forwards !important;
 }
 .glass .base-window {
@@ -5440,7 +5418,8 @@ input#background-blur-amount-slider {
   opacity: 0;
   transform: translateY(-20px);
   transition-property: opacity, transform;
-  transition: 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 .enableAnimations .base-window:hover .window-controls,
 .enableAnimations .base-window:focus-within .window-controls {
@@ -5575,7 +5554,8 @@ body:has(.view_lpath_left_parts) .smpp-background-image-container {
     height,
     width,
     scale;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 .performanceModeTooltipLabel input {
   opacity: 0;
@@ -5920,12 +5900,11 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
   justify-content: center;
   align-items: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--color-shadow, #000) 45%, transparent);
-  backdrop-filter: brightness(70%) blur(1px);
+  background: linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)), color-mix(in srgb, var(--color-shadow, #000) 45%, transparent);
   animation: popup-fade 0.2s ease-out;
 }
 .glass .smpp-popup {
-  backdrop-filter: none;
+  background: color-mix(in srgb, var(--color-shadow, #000) 45%, transparent);
 }
 .smpp-popup-card {
   background: var(--color-base01);
@@ -6014,7 +5993,6 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
 }
 .glass .smpp-popup-check input:not(:checked) {
   background-color: color-mix(in srgb, var(--color-base01) 55%, transparent) !important;
-  backdrop-filter: var(--medium-blur);
 }
 .smpp-popup-buttons {
   display: flex;
@@ -6039,7 +6017,8 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
     background-color,
     border-color,
     transform;
-  transition: 0.15s ease-in-out;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
 }
 .smpp-popup-btn:active {
   scale: 0.95;
@@ -6709,7 +6688,7 @@ h2.assignments-title,
 
 /* src/styles/classic/settings.css */
 #settings-window {
-  border-radius: 8px;
+  border-radius: 1.5rem;
   overflow: hidden;
 }
 .window-button {
@@ -6728,7 +6707,7 @@ h2.assignments-title,
 .settings-category-button,
 .profile-settings-button {
   background-color: transparent;
-  border-radius: 3px;
+  border-radius: 0.5rem;
   padding: 0.7rem 0.9rem;
   gap: 0.9rem;
 }
@@ -6797,7 +6776,7 @@ h2.assignments-title,
 .smpp-input-with-label {
   background-color: var(--color-base00);
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
   padding: 0.5rem 0.75rem;
   margin-bottom: 0.4rem;
 }
@@ -6816,29 +6795,29 @@ h2.assignments-title,
 .link-output {
   background-color: var(--color-base00) !important;
   border: 1px solid var(--color-base03) !important;
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
 }
 .smpp-file-input-button,
 .copy-hex-button,
 .keybind-unbind-button,
 .settings-page-reset-button {
   border: 1px solid var(--color-base03) !important;
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
   box-shadow: none;
 }
 input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only {
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
 }
 .settings-page-slider-container {
   background-color: var(--color-base00);
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
   height: 3rem !important;
   box-shadow: none;
 }
 .settings-page-slider {
   height: 6px;
-  border-radius: 3px;
+  border-radius: 0.5rem;
   background: var(--color-base02);
   box-shadow: none;
 }
@@ -6860,16 +6839,15 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only {
 .settings-page-image,
 .settings-page-image-wrapper img.settings-page-image,
 .blurred-image-container {
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
 }
 .settings-page-image-button-wrapper {
-  border: 2px solid transparent;
-  border-radius: 6px;
-  padding: 3px;
+  border: 0.5rem solid transparent;
+  border-radius: 1.5rem;
   box-sizing: border-box;
 }
 .settings-page-image-button-wrapper > img {
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
   object-fit: contain;
 }
 .settings-page-image-button-wrapper:has(input:checked) {
@@ -6877,7 +6855,7 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only {
   box-shadow: none;
 }
 .settings-page-random-background-interval-option {
-  border-radius: 3px;
+  border-radius: 0.5rem;
   box-shadow: none;
 }
 .reset-popup-content {
@@ -6888,20 +6866,19 @@ input.settings-page-keybinding-input[type=text]:not(.aaaaaa):read-only {
 .reset-popup-cancel,
 .reset-popup-confirm {
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .smpp-popup {
-  backdrop-filter: none;
-  background-color: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.3);
 }
 .smpp-popup-btn,
 .smpp-popup-check {
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .smpp-popup-check input {
   border: 1px solid var(--color-base03) !important;
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
   box-shadow: none;
 }
 .smpp-tooltip {

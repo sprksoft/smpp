@@ -138,103 +138,14 @@ input:checked + .slider:before {
   box-shadow: 0 0.333rem 1.333rem var(--color-shadow) !important;
 }
 
-.snowflake {
+/* Rain and snow, drawn by weather-effects.ts. */
+.smpp-weather-canvas {
   position: fixed;
-  top: -10vh;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 999999;
   pointer-events: none;
-  will-change: transform;
-}
-
-@keyframes snowflake_fall_0 {
-  0% {
-    transform: translateY(-10vh) translateX(100px) rotate(50deg);
-  }
-
-  50% {
-    transform: translateX(5px);
-  }
-
-  100% {
-    transform: translateY(110vh) translateX(80px) rotate(170deg);
-  }
-}
-
-@keyframes snowflake_fall_1 {
-  0% {
-    transform: translateY(-10vh) translateX(50px) rotate(30deg);
-  }
-
-  50% {
-    transform: translateX(100px);
-  }
-
-  100% {
-    transform: translateY(110vh) translateX(20px) rotate(180deg);
-  }
-}
-
-@keyframes snowflake_fall_2 {
-  0% {
-    transform: translateY(-10vh) translateX(80px) rotate(40deg);
-  }
-
-  50% {
-    transform: translateX(40px);
-  }
-
-  100% {
-    transform: translateY(110vh) translateX(70px) rotate(200deg);
-  }
-}
-
-@keyframes snowflake_fall_3 {
-  0% {
-    transform: translateY(-10vh) translateX(80px) rotate(40deg);
-  }
-
-  50% {
-    transform: translateX(-40px);
-  }
-
-  100% {
-    transform: translateY(110vh) translateX(70px) rotate(200deg);
-  }
-}
-
-#raindrops {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.raindrop {
-  position: absolute;
-  z-index: 999999;
-  pointer-events: none;
-  will-change: transform;
-
-  transform: rotate(200deg) translateY(100vh);
-}
-
-@keyframes raindrop_fall {
-  0% {
-    transform: translateY(-10vh);
-    /* Start from slightly above the viewport */
-    /* Invisible at the start */
-  }
-
-  10% {
-  }
-
-  100% {
-    transform: translateY(111vh);
-    /* Fall past the bottom of the viewport */
-  }
 }
 
 .main-slider {
@@ -363,19 +274,16 @@ input:checked + .slider:before {
 @keyframes flyInFromTop {
   0% {
     transform: translateX(-50%) translateY(-150%);
-    filter: blur(7px);
     opacity: 0;
   }
 
   60% {
     transform: translateX(-50%) translateY(5px);
-    filter: blur(0px);
     opacity: 0.9;
   }
 
   100% {
     transform: translateX(-50%) translateY(0px);
-
     opacity: 1;
   }
 }
@@ -383,19 +291,16 @@ input:checked + .slider:before {
 @keyframes flyInFromTopNoTranslateX {
   0% {
     transform: translateY(-150%);
-    filter: blur(7px);
     opacity: 0;
   }
 
   60% {
     transform: translateY(5px);
-    filter: blur(0px);
     opacity: 0.9;
   }
 
   100% {
     transform: translateY(0px);
-
     opacity: 1;
   }
 }
@@ -476,7 +381,8 @@ input#background-blur-amount-slider {
 
 .enableAnimations .window-button svg {
   transition-property: background, transform, border-color;
-  transition: 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.18, 0.89, 0.32, 1.28);
 }
 
 .enableAnimations .window-button:hover svg {
@@ -540,7 +446,8 @@ input#background-blur-amount-slider {
 
 .enableAnimations .base-window {
   transition-property: width, height, left, top, border-radius;
-  transition: 0.2s cubic-bezier(0.16, 1.13, 0.89, 0.96);
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.16, 1.13, 0.89, 0.96);
   animation: popIn 0.3s cubic-bezier(0.01, 1.13, 0.32, 0.96) forwards !important;
 }
 
@@ -602,7 +509,8 @@ input#background-blur-amount-slider {
   opacity: 0;
   transform: translateY(-20px);
   transition-property: opacity, transform;
-  transition: 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
 .enableAnimations .base-window:hover .window-controls,

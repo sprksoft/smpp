@@ -19,6 +19,7 @@ import type {
 } from "../main-features/appearance/themes.js";
 import type { SMPPImage } from "../main-features/modules/images.js";
 import type { ApiThemeInfo } from "./theme_share_api.js";
+import { StorageCache } from "./storage-cache.js";
 
 let nativeThemes: Themes | undefined;
 let categories: ThemeCategories | undefined;
@@ -158,9 +159,16 @@ export async function getCustomTheme(id: ThemeId): Promise<Theme | undefined> {
   return themes[id];
 }
 
-async function getAllCustomThemes(): Promise<Themes> {
+// Read for almost every theme message (getTheme, getThemes, categories), so
+// they're kept in memory. Writers below invalidate right after writing.
+const customThemesCache = new StorageCache(["customThemes"], async () => {
   const result = await browser.storage.local.get("customThemes");
-  return result.customThemes || {};
+  return (result.customThemes || {}) as Themes;
+});
+
+async function getAllCustomThemes(): Promise<Themes> {
+  // A copy, the writers below modify it before saving.
+  return structuredClone(await customThemesCache.get());
 }
 
 async function getCustomCategory(): Promise<ThemeCategory> {
@@ -178,6 +186,7 @@ export async function saveCustomTheme(
   const customThemes = await getAllCustomThemes();
   customThemes[id] = data;
   await browser.storage.local.set({ customThemes });
+  customThemesCache.invalidate();
   return id;
 }
 
@@ -199,6 +208,7 @@ export async function importThemeFile(input: unknown) {
   }
 
   await browser.storage.local.set(update);
+  customThemesCache.invalidate();
   return id;
 }
 
@@ -217,6 +227,7 @@ export async function removeCustomTheme(id: ThemeId) {
   setByPath(data, "appearance.quickSettingsThemes", quickSettingsThemes);
   await setSettingsData(data);
   await browser.storage.local.set({ customThemes });
+  customThemesCache.invalidate();
 }
 
 export async function installTheme(shareId: ShareId) {

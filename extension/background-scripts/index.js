@@ -2171,6 +2171,33 @@
     };
   }
 
+  // src/background-scripts/storage-cache.ts
+  var StorageCache = class {
+    constructor(keys, load) {
+      this.load = load;
+      browser.storage.onChanged.addListener((changes, area) => {
+        if (area === "local" && keys.some((key) => key in changes)) {
+          this.invalidate();
+        }
+      });
+    }
+    load;
+    #value;
+    invalidate() {
+      this.#value = void 0;
+    }
+    get() {
+      if (!this.#value) {
+        const value = this.load();
+        this.#value = value;
+        value.catch(() => {
+          if (this.#value === value) this.#value = void 0;
+        });
+      }
+      return this.#value;
+    }
+  };
+
   // src/background-scripts/themes.ts
   var nativeThemes;
   var categories;
@@ -2278,9 +2305,12 @@
     }
     return await getTheme(id);
   }
-  async function getAllCustomThemes() {
+  var customThemesCache = new StorageCache(["customThemes"], async () => {
     const result = await browser.storage.local.get("customThemes");
     return result.customThemes || {};
+  });
+  async function getAllCustomThemes() {
+    return structuredClone(await customThemesCache.get());
   }
   async function getCustomCategory() {
     const customThemes = await getAllCustomThemes();
@@ -2292,6 +2322,7 @@
     const customThemes = await getAllCustomThemes();
     customThemes[id] = data;
     await browser.storage.local.set({ customThemes });
+    customThemesCache.invalidate();
     return id;
   }
   async function importThemeFile(input) {
@@ -2307,6 +2338,7 @@
       update["SMPPImage-" + id] = file.background.imageData;
     }
     await browser.storage.local.set(update);
+    customThemesCache.invalidate();
     return id;
   }
   async function removeCustomTheme(id) {
@@ -2324,6 +2356,7 @@
     setByPath(data, "appearance.quickSettingsThemes", quickSettingsThemes);
     await setSettingsData(data);
     await browser.storage.local.set({ customThemes });
+    customThemesCache.invalidate();
   }
   async function installTheme(shareId) {
     const resp = await fetch("https://theme.smpp.be/" + shareId, {
@@ -2455,14 +2488,18 @@
   // src/background-scripts/settings.ts
   var settingsTemplate;
   var defaultSettings;
-  async function getSettingsTemplate() {
+  async function getRawSettingsTemplate() {
     if (!settingsTemplate) {
       settingsTemplate = await loadJSON(
         "background-scripts/data/settings-template.json"
       );
     }
-    settingsTemplate.appearance.theme = Object.keys(await getThemes());
     return settingsTemplate;
+  }
+  async function getSettingsTemplate() {
+    const template = await getRawSettingsTemplate();
+    template.appearance.theme = Object.keys(await getThemes());
+    return template;
   }
   async function getDefaultSettings() {
     if (!defaultSettings) {
@@ -2472,11 +2509,14 @@
     }
     return defaultSettings;
   }
-  async function getSettingsData() {
+  async function loadSettingsData() {
     let data = (await browser.storage.local.get("settingsData")).settingsData;
-    data = fillObjectWithDefaults(data, await getDefaultSettings());
+    data = fillObjectWithDefaults(
+      data,
+      structuredClone(await getDefaultSettings())
+    );
     let categorized = {};
-    const template = await getSettingsTemplate();
+    const template = await getRawSettingsTemplate();
     for (const cat of Object.keys(template)) {
       for (const fieldName of Object.keys(template[cat])) {
         if (!categorized[cat]) {
@@ -2487,12 +2527,20 @@
     }
     return categorized;
   }
+  var settingsCache = new StorageCache(["settingsData"], loadSettingsData);
+  function invalidateSettingsCache() {
+    settingsCache.invalidate();
+  }
+  async function getSettingsData() {
+    return structuredClone(await settingsCache.get());
+  }
   async function setSettingsData(data) {
     const settings = {};
     for (const category of Object.keys(data)) {
       Object.assign(settings, data[category]);
     }
     await browser.storage.local.set({ settingsData: settings });
+    invalidateSettingsCache();
   }
 
   // src/background-scripts/data-background-script.ts
@@ -2731,7 +2779,8 @@
   async function handleMessage(message, sendResponse) {
     try {
       if (message.action === "clearLocalStorage") {
-        browser.storage.local.clear();
+        await browser.storage.local.clear();
+        invalidateSettingsCache();
         sendResponse({ success: true });
         console.log("Cleared browser storage");
       }
@@ -2747,10 +2796,6 @@
           message.mustMatchAllCategories
         );
         sendResponse(themes);
-        console.log(
-          `Themes for categories: ${message.categories} sent, including hidden themes: ${message.includeHidden ? true : false}`
-        );
-        console.log(themes);
       }
       if (message.action === "getTheme") {
         let theme = await getTheme(message.name);
@@ -2775,8 +2820,7 @@
       if (message.action === "saveCustomTheme") {
         let id = await saveCustomTheme(message.data, message.id);
         sendResponse(id);
-        console.log(`Custom theme ${message.id} saved as:`);
-        console.log(message.data);
+        console.log(`Custom theme ${message.id} saved.`);
       }
       if (message.action === "removeCustomTheme") {
         await removeCustomTheme(message.id);
@@ -2859,7 +2903,6 @@
         setByPath(settingsData, message.name, message.data);
         await setSettingsData(settingsData);
         await syncStyleRegistration();
-        console.log(settingsData);
         sendResponse({ success: true });
       }
       if (message.action === "getSetting") {
@@ -2875,9 +2918,7 @@
       }
       if (message.action === "getSettingsData") {
         let settingsData = await getSettingsData();
-        console.log(settingsData);
         sendResponse(settingsData);
-        console.log("Settings data sent.");
       }
       if (message.action === "getSettingsTemplate") {
         const settingsTemplate2 = await getSettingsTemplate();
@@ -2949,6 +2990,7 @@
         console.log("Saving raw settings data...");
         console.log(message.data);
         await browser.storage.local.set({ settingsData: message.data });
+        invalidateSettingsCache();
         sendResponse({ success: true });
       }
       if (message.action === "migrateImagesV6") {

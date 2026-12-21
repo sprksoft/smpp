@@ -449,12 +449,10 @@ div.smpp-widget.smpp-widget-transparent {
   50% {
     opacity: 0;
     transform: translateY(-30px) translateX(0px);
-    filter: var(--medium-blur);
   }
 
   70% {
     opacity: 1;
-    filter: blur(0px);
     transform: translateY(10px);
   }
 
@@ -471,12 +469,10 @@ div.smpp-widget.smpp-widget-transparent {
   50% {
     opacity: 0;
     transform: translateY(-30px) translateX(0px);
-    filter: var(--medium-blur);
   }
 
   90% {
     opacity: 1;
-    filter: blur(0px);
     transform: translateY(2px);
   }
 
@@ -536,11 +532,13 @@ div.smpp-widget.smpp-widget-transparent {
 
 .enableAnimations .widgets-done-button {
   transition-property: border-color, background-color;
-  transition: 0.1s ease-out;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-out;
 }
 .enableAnimations .widgets-done-button > svg {
   transition-property: border-color, background-color, fill;
-  transition: 0.1s ease-out;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-out;
 }
 .widgets-done-button:hover {
   border-color: var(--color-base03);

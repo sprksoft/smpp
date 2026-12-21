@@ -1817,18 +1817,28 @@ export class SettingsWindow extends BaseWindow {
   }
 }
 
-export let settingsWindow: SettingsWindow;
+// Created on first open instead of on every page load: building it sends a
+// few dozen messages to the background script, and most page views never open
+// it. Code outside the window must check `settingsWindow` before using it.
+export let settingsWindow: SettingsWindow | undefined;
+let settingsWindowCreation: Promise<SettingsWindow> | undefined;
 
-export async function createSettingsWindow() {
-  settingsWindow = new SettingsWindow();
-  await settingsWindow.create();
-  await settingsWindow.loadPage();
-  settingsWindow.hide();
+export function createSettingsWindow(): Promise<SettingsWindow> {
+  settingsWindowCreation ??= (async () => {
+    const window = new SettingsWindow();
+    await window.create();
+    await window.loadPage();
+    window.hide();
+    settingsWindow = window;
+    return window;
+  })();
+  return settingsWindowCreation;
 }
 
 export async function openSettingsWindow(
   event: MouseEvent | KeyboardEvent | null
 ) {
+  const settingsWindow = await createSettingsWindow();
   settingsWindow.show(event);
   settingsWindow.themeSelector.updateThemeTiles();
 

@@ -597,7 +597,7 @@ export class ThemeTile extends Tile {
         target.classList.contains("theme-tile")
       ) {
         await updateTheme(this.name);
-        await settingsWindow.loadPage(false);
+        await settingsWindow?.loadPage(false);
         await loadQuickSettings();
       }
     }
@@ -637,7 +637,7 @@ export class ThemeTile extends Tile {
 
   async edit() {
     await updateTheme(this.name);
-    Promise.all([settingsWindow.loadPage(false), loadQuickSettings()]);
+    Promise.all([settingsWindow?.loadPage(false), loadQuickSettings()]);
     startCustomThemeCreator(await getTheme(this.name), this.name);
   }
 
@@ -1109,8 +1109,8 @@ class AddCustomTheme extends Tile {
       data: defaultTheme,
     });
 
-    await settingsWindow.themeSelector.updateSelectorContent();
-    await settingsWindow.loadPage(false);
+    await settingsWindow?.themeSelector.updateSelectorContent();
+    await settingsWindow?.loadPage(false);
 
     await updateTheme(newTheme);
     startCustomThemeCreator(defaultTheme, newTheme);
@@ -1161,6 +1161,7 @@ export class ThemeSelector {
   currentCategory: string = "all";
   currentTiles: Tiles = [];
   contentWidth = 0;
+  resizeListenerAdded = false;
 
   createTopContainer() {
     this.topContainer = document.createElement("div");
@@ -1171,10 +1172,15 @@ export class ThemeSelector {
     this.element.innerHTML = "";
     this.createTopContainer();
     this.createContentContainer();
-    window.addEventListener("resize", () => {
-      this.updateSizes();
-      this.updateContentHeight();
-    });
+    // render() runs again on every settings reload: add the listener once.
+    if (!this.resizeListenerAdded) {
+      this.resizeListenerAdded = true;
+      window.addEventListener("resize", () => {
+        if (!this.element.isConnected) return;
+        this.updateSizes();
+        this.updateContentHeight();
+      });
+    }
 
     this.element.appendChild(this.topContainer);
 
@@ -1500,12 +1506,12 @@ export class ThemeSelector {
       }
       await updateTheme(newThemeName);
       await this.changeCategory("custom");
-      Promise.all([settingsWindow.loadPage(false)]);
+      Promise.all([settingsWindow?.loadPage(false)]);
 
       startCustomThemeCreator(await getTheme(newThemeName), newThemeName);
     };
     tile.onFavoriteToggle = async () => {
-      await settingsWindow.loadPage(false);
+      await settingsWindow?.loadPage(false);
       await loadQuickSettings();
       if (this.currentCategory == "quickSettings") {
         await this.updateSelectorContent();
@@ -1561,7 +1567,7 @@ export class ThemeSelector {
 
 async function startCustomThemeCreator(theme: Theme, name: string) {
   let themeEditor = new CustomThemeCreator(theme, name);
-  settingsWindow.hide();
+  settingsWindow?.hide();
   await themeEditor.create();
   themeEditor.show();
 }
@@ -2171,8 +2177,8 @@ export class CustomThemeCreator extends Dialog {
 
   override onClosed(realUserIntent: boolean): void {
     document.body.removeChild(this.wrapper);
-    settingsWindow.themeSelector.updateSelectorContent();
-    settingsWindow.loadPage();
+    settingsWindow?.themeSelector.updateSelectorContent();
+    settingsWindow?.loadPage();
     loadQuickSettings();
     if (!realUserIntent) return;
     openSettingsWindow(null);
@@ -2184,7 +2190,7 @@ export class CustomThemeCreator extends Dialog {
       id: this.name,
     });
     await updateTheme("default");
-    await settingsWindow.loadPage(true);
+    await settingsWindow?.loadPage(true);
     await loadQuickSettings();
     this.hide(true);
 

@@ -126,10 +126,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* No blur of its own: the widget around it already blurs the wallpaper, a
+   second blur on top would only blur the widget's own flat background. */
 .glass .assignment__item .assignment-countdown {
   background: color-mix(in srgb, var(--countdown-color) 24%, transparent);
-  backdrop-filter: blur(8px) saturate(150%);
-  -webkit-backdrop-filter: blur(8px) saturate(150%);
   border-color: var(--countdown-color);
   box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
 }

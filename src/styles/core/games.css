@@ -70,7 +70,8 @@
 
 .enableAnimations .game-button {
   transition-property: border, font-weight !important;
-  transition: 0.2s ease-in-out;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
 
 .game-slide-container {

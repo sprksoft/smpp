@@ -232,7 +232,8 @@ button.goals-filter__item.selected {
 
 .enableAnimations .goals-filter__item {
   transition-property: border-color, outline;
-  transition: 0.2s ease-in-out !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .glass .side-panel__content .side-panel__content__title__name {
   background: var(--darken-background) !important;
@@ -418,7 +419,7 @@ span.evaluation-graphic__progress-ring__value {
   .title-and-schoolyear-selector
   .title-and-schoolyear-selector__period-container:not(:disabled) {
   transition-property: border-color, background-color;
-  transition: 0.1s !important;
+  transition-duration: 0.1s !important;
 }
 
 .listview__row.js-listview-row.leerplannen-overview__list__listview__row {
@@ -456,7 +457,8 @@ span.evaluation-graphic__progress-ring__value {
 .enableAnimations
   .listview__row.js-listview-row.leerplannen-overview__list__listview__row {
   transition-property: border-color, background-color;
-  transition: 0.1s ease-in-out !important;
+  transition-duration: 0.1s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .listview__row.js-listview-row.leerplannen-overview__list__listview__row:hover {

@@ -1448,7 +1448,8 @@ button.wopi_files__button {
 
 .enableAnimations button.wopi_files__button {
   transition-property: background-color, border-color, border-radius;
-  transition: 0.05s ease-in-out !important;
+  transition-duration: 0.05s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .card__container {
@@ -1458,7 +1459,8 @@ button.wopi_files__button {
 }
 .enableAnimations .card__container {
   transition-property: background-color, transform, box-shadow, scale, cursor;
-  transition: ease-in-out 0.25s;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-in-out;
 }
 
 .card__container:hover {
@@ -1487,7 +1489,8 @@ button.wopi_files__button {
 
 .enableAnimations .card {
   transition-property: background-color, border-color;
-  transition: 0.1s ease-in-out !important;
+  transition-duration: 0.1s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 body.modern-ui

@@ -6,6 +6,16 @@ import { openGlobalChat } from "../globalchat.js";
 import { resetPlant } from "../../widgets/plant.js";
 import { openURL, browser } from "../../common/utils.ts";
 
+// Fonts only the easter eggs use, so they aren't loaded on every page.
+function loadGoogleFont(family: string) {
+  const href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
+  if (document.querySelector(`link[href="${href}"]`)) return;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = href;
+  document.head.appendChild(link);
+}
+
 let quicks = [];
 let links = [];
 let vakken = [];
@@ -370,12 +380,14 @@ export async function do_qm(opener = "") {
           });
           break;
         case "posh text":
+          loadGoogleFont("Monsieur+La+Doulaise");
           document.body.style.setProperty(
             "--font-family",
             `"Monsieur La Doulaise", "Montserrat", "Trebuchet MS", sans-serif`
           );
           break;
         case "funny text":
+          loadGoogleFont("Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700");
           document.body.style.setProperty(
             "--font-family",
             `"Comic Neue", "Montserrat", "Trebuchet MS", sans-serif`

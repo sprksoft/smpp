@@ -1,6 +1,5 @@
 import "../fixes-utils/svgs.ts";
 import "../fixes-utils/login.ts";
-import "../fixes-utils/scraper.ts";
 import "../fixes-utils/results.ts";
 import "./modules/windows.ts";
 import "./modules/images.ts";
@@ -48,10 +47,7 @@ import {
   createQuickSettingsButton,
   createQuickSettings,
 } from "./settings/quick-settings.js";
-import {
-  createSettingsWindow,
-  type Settings,
-} from "./settings/main-settings.js";
+import { type Settings } from "./settings/main-settings.js";
 import { quickLoad } from "./quick-menu/quick.js";
 
 export var originalUsername: string;
@@ -119,11 +115,11 @@ function changeLogoutText() {
   return "Log out →";
 }
 
+// Comic Neue and Monsieur La Doulaise are loaded by the quick menu easter
+// eggs when used (loadGoogleFont in quick.ts).
 function changeFont() {
   let fontLinks = document.createElement("div");
   fontLinks.innerHTML = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">`;
-  fontLinks.innerHTML += `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">`;
-  fontLinks.innerHTML += `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">`;
   document.getElementsByTagName("head")[0]?.appendChild(fontLinks);
 }
 
@@ -486,14 +482,9 @@ export async function applyAppearance(
   updateNews(appearance.news);
   updateTabLogo(appearance.tabLogo);
 
-  if (onLoginPage) {
-    style.setProperty("--background-blur", `blur(${0}px)`);
-  } else {
-    style.setProperty(
-      "--background-blur",
-      `blur(${appearance.background.blur}px)`
-    );
-  }
+  // "none" instead of blur(0px): a zero blur still runs the filter pass.
+  const blur = onLoginPage ? 0 : appearance.background.blur;
+  style.setProperty("--background-blur", blur > 0 ? `blur(${blur}px)` : "none");
 }
 
 export function applyOther(other: Settings["other"]) {
@@ -664,14 +655,14 @@ async function main() {
   document.body.classList.add("smpp"); // For modding
 
   applyFixes();
-  await migrate();
+  // Stored data is shared, so migrating once from the top frame is enough.
+  if (window === window.top) await migrate();
 
   await createGlobals();
 
   await createWidgetSystem();
 
   if (document.querySelector("nav.topnav")) {
-    await createSettingsWindow();
     createTopButtons();
   }
 

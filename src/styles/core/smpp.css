@@ -29,7 +29,7 @@
 
 .enableAnimations #quickSettings .full-file-input-container {
   transition-property: opacity, filter;
-  transition: 0.3s !important;
+  transition-duration: 0.3s !important;
 }
 
 .smpp-file-input-button {

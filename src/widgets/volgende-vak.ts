@@ -1,4 +1,5 @@
 import { WidgetBase, registerWidget } from "./widgets.js";
+import { fetchPlannedElements } from "../common/planner-api.js";
 
 const UPDATE_INTERVAL_MS = 30_000;
 const REFETCH_INTERVAL_MS = 5 * 60_000;
@@ -31,14 +32,12 @@ async function fetchTodaysLessons(): Promise<any[] | null> {
       return null;
     }
     const user = plannerUrl.split("/")[4];
-    const schoolName = window.location.href.split("/")[2];
-    const date = todayDateString();
-    const url = `https://${schoolName}/planner/api/v1/planned-elements/user/${user}?from=${date}&to=${date}`;
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error("Failed to fetch planner data");
+    if (!user) {
+      return null;
     }
-    const data = await response.json();
+    const schoolName = window.location.host;
+    const date = todayDateString();
+    const data = (await fetchPlannedElements(schoolName, user, date)) as any[];
     return data
       .filter((element: any) => !element.period.wholeDay)
       .sort(
@@ -170,6 +169,7 @@ class VolgendeVakWidget extends WidgetBase {
     this.#container.classList.add("volgende-vak-widget");
 
     await this.#update();
+    clearInterval(this.#interval);
     this.#interval = setInterval(() => this.#update(), UPDATE_INTERVAL_MS);
 
     return this.#container;

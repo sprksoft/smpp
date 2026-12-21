@@ -93,6 +93,19 @@ export async function applyProfilePicture(profile: Settings["profile"]) {
   const fixObserver = async (url) => {
     if (profilePictureObserver != null) {
       profilePictureObserver.disconnect();
+      profilePictureObserver = null;
+    }
+
+    // Smartschool's own picture needs no swapping, so don't watch every
+    // mutation on the page for it. Only put back pictures we changed before.
+    if (url == originalPfpUrl) {
+      for (const img of document.querySelectorAll(
+        "img.personal-profile-picture"
+      )) {
+        img.src = url;
+        img.classList.remove("personal-profile-picture");
+      }
+      return;
     }
 
     profilePictureObserver = await attachProfilePictureObserver(url);
