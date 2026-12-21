@@ -8,10 +8,19 @@
    thin grey border. */
 .smpp-widget {
   background-color: var(--color-base00);
-  border: 1px solid var(--color-base03);
-  border-radius: 4px;
+  border: 0px solid var(--color-base03);
+  border-radius: 0px;
   box-shadow: none;
+  padding: 2px;
+  padding-top: 1rem;
+  margin: 0px 4px !important;
+}
+
+.smpp-widget-preview {
+  border: 1px solid var(--color-base03);
   padding: 1rem;
+  margin: 0px 1rem !important;
+  border-radius: 1rem;
 }
 
 /* Widgets that are frameless in the SMPP look (clock, planner, De Lijn,
@@ -19,9 +28,26 @@
 div.smpp-widget.smpp-widget-transparent,
 .smpp-widget-edit-mode .smpp-widget-transparent {
   background: var(--color-base00) !important;
-  border: 1px solid var(--color-base03);
+  border: 0px solid var(--color-base03);
   box-shadow: none;
-  padding: 1rem;
+  padding: 2px !important;
+  padding-top: 1rem !important;
+}
+
+div:not(.smpp-news-container)
+  + .smpp-widget-insertion-point-pannel
+  + .smpp-widget-pannel {
+  border-left: 1px solid var(--color-base03) !important;
+}
+
+.smpp-widget-pannel .smpp-widget ~ .smpp-widget {
+  border-top: 1px solid var(--color-base03) !important;
+}
+#smpp-news-content {
+  background: none !important;
+
+  border-left: 1px solid var(--color-base03) !important;
+  border-right: 1px solid var(--color-base03) !important;
 }
 
 /* Smartschool's own blocks keep their native look inside our frame. */
@@ -37,7 +63,7 @@ div.smpp-widget.smpp-widget-transparent,
 /* Windows (settings, global chat, games) and dialogs */
 .base-window {
   border: 1px solid var(--color-base03);
-  border-radius: 8px;
+  border-radius: 1rem;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
@@ -52,7 +78,7 @@ div.smpp-widget.smpp-widget-transparent,
 /* Quick menu */
 .dmenu {
   border: 1px solid var(--color-base03);
-  border-radius: 8px !important;
+  border-radius: 1rem !important;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
@@ -60,19 +86,19 @@ div.smpp-widget.smpp-widget-transparent,
 .smpp-popup-card {
   background: var(--color-base00);
   border: 1px solid var(--color-base03);
-  border-radius: 8px;
+  border-radius: 1rem;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
 .smpp-toast {
   background: var(--color-base00);
   border: 1px solid var(--color-base03);
-  border-radius: 6px;
+  border-radius: 1rem;
 }
 
 .smpp-tooltip {
   border: 1px solid var(--color-base03);
-  border-radius: 4px;
+  border-radius: 1rem;
 }
 
 /* Glass never applies in the Smartschool look */
@@ -118,6 +144,10 @@ div.smpp-widget.smpp-widget-transparent,
 #smpp-widget-edit-mode-btn .edit_button {
   fill: none;
   stroke: currentColor;
+}
+
+.smpp-widget-edit-mode .smpp-widget {
+  border-radius: 1rem !important;
 }
 
 #smpp-widget-edit-mode-btn svg .pencil {

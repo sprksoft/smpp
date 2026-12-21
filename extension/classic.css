@@ -6082,17 +6082,37 @@ html {
 /* src/styles/classic/overrides.css */
 .smpp-widget {
   background-color: var(--color-base00);
-  border: 1px solid var(--color-base03);
-  border-radius: 4px;
+  border: 0px solid var(--color-base03);
+  border-radius: 0px;
   box-shadow: none;
+  padding: 2px;
+  padding-top: 1rem;
+  margin: 0px 4px !important;
+}
+.smpp-widget-preview {
+  border: 1px solid var(--color-base03);
   padding: 1rem;
+  margin: 0px 1rem !important;
+  border-radius: 1rem;
 }
 div.smpp-widget.smpp-widget-transparent,
 .smpp-widget-edit-mode .smpp-widget-transparent {
   background: var(--color-base00) !important;
-  border: 1px solid var(--color-base03);
+  border: 0px solid var(--color-base03);
   box-shadow: none;
-  padding: 1rem;
+  padding: 2px !important;
+  padding-top: 1rem !important;
+}
+div:not(.smpp-news-container) + .smpp-widget-insertion-point-pannel + .smpp-widget-pannel {
+  border-left: 1px solid var(--color-base03) !important;
+}
+.smpp-widget-pannel .smpp-widget ~ .smpp-widget {
+  border-top: 1px solid var(--color-base03) !important;
+}
+#smpp-news-content {
+  background: none !important;
+  border-left: 1px solid var(--color-base03) !important;
+  border-right: 1px solid var(--color-base03) !important;
 }
 .smpp-widget:has(> .smpp-widget-smartschool) {
   padding: 0;
@@ -6103,7 +6123,7 @@ div.smpp-widget.smpp-widget-transparent,
 }
 .base-window {
   border: 1px solid var(--color-base03);
-  border-radius: 8px;
+  border-radius: 1rem;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 #quickSettings {
@@ -6114,23 +6134,23 @@ div.smpp-widget.smpp-widget-transparent,
 }
 .dmenu {
   border: 1px solid var(--color-base03);
-  border-radius: 8px !important;
+  border-radius: 1rem !important;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 .smpp-popup-card {
   background: var(--color-base00);
   border: 1px solid var(--color-base03);
-  border-radius: 8px;
+  border-radius: 1rem;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 .smpp-toast {
   background: var(--color-base00);
   border: 1px solid var(--color-base03);
-  border-radius: 6px;
+  border-radius: 1rem;
 }
 .smpp-tooltip {
   border: 1px solid var(--color-base03);
-  border-radius: 4px;
+  border-radius: 1rem;
 }
 .glass .smpp-widget {
   background: var(--color-base00) !important;
@@ -6164,6 +6184,9 @@ div.smpp-widget.smpp-widget-transparent,
   fill: none;
   stroke: currentColor;
 }
+.smpp-widget-edit-mode .smpp-widget {
+  border-radius: 1rem !important;
+}
 #smpp-widget-edit-mode-btn svg .pencil {
   fill: currentColor;
 }
@@ -6172,7 +6195,7 @@ div.smpp-widget.smpp-widget-transparent,
 .smpp-widget .popupinput {
   background-color: var(--color-base00) !important;
   border: 1px solid var(--color-base03) !important;
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
 }
 .smpp-widget .popupinput:focus-visible {
   border-color: var(--color-accent) !important;
@@ -6181,7 +6204,7 @@ div.smpp-widget.smpp-widget-transparent,
 .nmbsSearchButton {
   background: var(--color-base00) !important;
   border: 1px solid var(--color-base03) !important;
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
 }
 .delijnSearchButton:hover,
 .nmbsSearchButton:hover {
@@ -6196,7 +6219,7 @@ div.smpp-widget.smpp-widget-transparent,
 .expandStopsButton {
   background: var(--color-base00) !important;
   border: 1px solid var(--color-base03) !important;
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
   font-weight: 400;
 }
 .game-button:hover,
@@ -6225,7 +6248,7 @@ div.smpp-widget.smpp-widget-transparent,
   background-color: transparent;
   border: none;
   border-bottom: 1px solid var(--color-base02);
-  border-radius: 0;
+  border-radius: 1rem;
   padding: 0.85rem 0.25rem;
   --card-radius: 0px;
 }
@@ -6249,7 +6272,7 @@ div.smpp-widget.smpp-widget-transparent,
 .lijnNumber {
   border-width: 1px;
   border-style: solid;
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .lijnCard:not(.lijnCardHalte) .lijnNumber {
   grid-area: number;
@@ -6322,7 +6345,7 @@ div.smpp-widget.smpp-widget-transparent,
   box-sizing: border-box;
   padding: 0.15rem 0.4rem;
   border-width: 1px;
-  border-radius: 3px;
+  border-radius: 0.5rem;
   font-size: 0.9rem;
 }
 .trainCard:not(.trainCardStation) {
@@ -6346,7 +6369,7 @@ div.smpp-widget.smpp-widget-transparent,
   width: 100%;
   padding: 0.35rem 0;
   border-width: 1px;
-  border-radius: 3px;
+  border-radius: 0.5rem;
   font-size: 0.95rem;
   text-align: center;
 }
@@ -6391,7 +6414,7 @@ div.smpp-widget.smpp-widget-transparent,
 }
 .stationDetail {
   border-width: 1px;
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .showMoreHaltesButton,
 .showMoreStationsButton,
@@ -6403,7 +6426,7 @@ div.smpp-widget.smpp-widget-transparent,
 .nmbsInfoContainerVisible {
   background-color: var(--color-base01);
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .delijnAttest {
   display: inline-block;
@@ -6422,11 +6445,11 @@ div.smpp-widget.smpp-widget-transparent,
 }
 .game-canvas {
   display: block;
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .weather-location-input {
   border: 1px solid transparent !important;
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .digital-time,
 .clock-widget-preview .digital-time {
@@ -6437,20 +6460,20 @@ div.smpp-widget.smpp-widget-transparent,
 }
 .calendar-widget,
 .calendar-widget-preview {
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .calendar-prev,
 .calendar-next,
 .calendar-day {
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .planner-element {
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
 }
 #forward_button_planner,
 #back_button_planner {
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .punten-overall-value {
   font-weight: 600;
@@ -6461,17 +6484,17 @@ div.smpp-widget.smpp-widget-transparent,
 }
 .notes-button,
 .notes-preview-line {
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .notes-textarea {
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .countdown-edit-button,
 .countdown-input,
 .countdown-button,
 .countdown-unit {
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .countdown-input,
 .countdown-button {
@@ -6487,23 +6510,23 @@ div.smpp-widget.smpp-widget-transparent,
 }
 .smpp-pomo-btn {
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .pomo-seg {
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 #watering_button,
 #removeplantButton,
 #glass-container {
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 #remove_button_info {
   border: 1px solid var(--color-base03);
 }
 #plant_remove_info_text {
   border: 1px solid var(--color-base03);
-  border-radius: 3px;
+  border-radius: 0.5rem;
   box-shadow: 0 4px 12px var(--color-shadow);
 }
 #plant_streak {
@@ -6512,7 +6535,7 @@ div.smpp-widget.smpp-widget-transparent,
 .assignment__item,
 .assignment__item .assignment-countdown,
 .wrapperdiv {
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .date-header-assignments {
   border-bottom: 1px solid var(--color-base03);
@@ -6522,7 +6545,7 @@ h2.assignments-title {
 }
 .volgende-vak-card {
   border-left: 3px solid var(--color-accent);
-  border-radius: 3px;
+  border-radius: 0.5rem;
 }
 .smpp-widget:has(#tutorial-widget) {
   background: var(--color-base00) !important;
@@ -6530,7 +6553,7 @@ h2.assignments-title {
 #english-tutorial-lang,
 #dutch-tutorial-lang {
   border: 1px solid var(--color-base03) !important;
-  border-radius: 3px !important;
+  border-radius: 0.5rem !important;
 }
 .game-title {
   font-size: 2.25rem;
@@ -6546,7 +6569,7 @@ h2.assignments-title {
 }
 .game-slider {
   height: 6px;
-  border-radius: 3px;
+  border-radius: 0.5rem;
   flex: 1;
 }
 .game-slider::-webkit-slider-thumb {
@@ -6573,7 +6596,7 @@ h2.assignments-title,
 .calendar-header h3,
 .weather-location-input,
 .compact .weather-location-input {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   font-weight: 600;
 }
 .weather-location-input {
@@ -6581,7 +6604,7 @@ h2.assignments-title,
 }
 .date-header-assignments,
 .weather-description {
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 .date-header-assignments {
@@ -6610,7 +6633,7 @@ h2.assignments-title,
 .volgende-vak-message p,
 .not-found-text,
 .compact .not-found-text {
-  font-size: 1rem;
+  font-size: 1.2rem;
 }
 .volgende-vak-subject {
   font-size: 1.1rem;
