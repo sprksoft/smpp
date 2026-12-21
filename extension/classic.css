@@ -6047,8 +6047,22 @@ html {
 .smpp-widget {
   background-color: var(--color-base00);
   border: 1px solid var(--color-base03);
-  border-radius: 6px;
-  box-shadow: 0 1px 3px var(--color-shadow);
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 1rem;
+}
+.smpp-widget-header {
+  margin: -1rem -1rem 1rem;
+  padding: 0.6rem 1rem;
+  background-color: var(--color-base01);
+  border-bottom: 1px solid var(--color-base03);
+  border-radius: 4px 4px 0 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.smpp-widget:has(> .smpp-widget-smartschool) {
+  padding: 0;
+  overflow: hidden;
 }
 .smpp-widget-bag-handle {
   border: 1px solid var(--color-base03);
@@ -6118,6 +6132,107 @@ html {
 }
 #smpp-widget-edit-mode-btn svg .pencil {
   fill: currentColor;
+}
+.smpp-widget .popupinput {
+  background-color: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+}
+.smpp-widget .popupinput:focus-visible {
+  border-color: var(--color-accent) !important;
+}
+.delijnSearchButton,
+.nmbsSearchButton {
+  background: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+}
+.delijnSearchButton:hover,
+.nmbsSearchButton:hover {
+  background-color: var(--color-base01) !important;
+  border-color: var(--color-base03) !important;
+}
+.game-button,
+.showMoreHaltesButton,
+.showMoreStationsButton,
+.showMoreTrainsButton,
+.expandStopsButton {
+  background: var(--color-base00) !important;
+  border: 1px solid var(--color-base03) !important;
+  border-radius: 3px !important;
+  font-weight: 400;
+}
+.game-button:hover,
+.showMoreHaltesButton:hover,
+.showMoreStationsButton:hover,
+.showMoreTrainsButton:hover,
+.expandStopsButton:hover {
+  background: var(--color-base01) !important;
+  border-color: var(--color-base03) !important;
+  font-weight: 400;
+  scale: 1;
+}
+.game-button {
+  font-size: 1.2rem !important;
+}
+.showMoreHaltesButton,
+.showMoreStationsButton,
+.showMoreTrainsButton {
+  font-size: 1rem !important;
+}
+#delijnBottomContainer,
+#nmbsBottomContainer {
+  gap: 0;
+}
+.lijnCard,
+.trainCard {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-base02);
+  border-radius: 0;
+  padding: 0.6rem 0.25rem;
+}
+.enableAnimations .lijnCard,
+.enableAnimations .trainCard,
+.enableAnimations .showMoreHaltesButton {
+  animation: none;
+}
+.lijnCardHalte:hover,
+.trainCardStation:hover {
+  background-color: var(--color-base01) !important;
+}
+.enableAnimations .lijnCardHalte:hover,
+.enableAnimations .trainCardStation:hover {
+  transform: none;
+}
+.lijnNumber {
+  border: none;
+  border-radius: 3px;
+}
+.lijnNumber.halteLijnNumber {
+  border-radius: 3px;
+}
+.stationDetail {
+  border-width: 1px;
+  border-radius: 3px;
+}
+.lijnCard.lijnCardCancelled .lijnCardBottom .time,
+.lijnCard.lijnCardCancelled .lijnCardTop .lijnDestination {
+  text-decoration-thickness: 1px;
+}
+.showMoreHaltesButton,
+.showMoreStationsButton,
+.showMoreTrainsButton {
+  margin-top: 0.75rem;
+}
+.delijnInfoContainerVisible,
+.nmbsInfoContainerVisible {
+  background-color: var(--color-base01);
+  border: 1px solid var(--color-base03);
+  border-radius: 3px;
+}
+.delijnAttest {
+  color: var(--color-accent);
 }
 
 /* src/styles/entry-classic.css */

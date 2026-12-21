@@ -7,6 +7,7 @@ import {
 } from "../common/utils.js";
 import { createButtonWithLabel } from "../main-features/appearance/ui.js";
 import { liteMode } from "../main-features/main.ts";
+import { isSmartschoolLook } from "../main-features/appearance/style-mode.js";
 import { doneSvg, editIconSvg } from "../fixes-utils/svgs.js";
 import { settingsWindow } from "../main-features/settings/main-settings.js";
 import { loadQuickSettings } from "../main-features/settings/quick-settings.js";
@@ -63,6 +64,20 @@ export class WidgetBase {
     this.#content = null;
     this.#preview = false;
     this.#aboutToDel = false;
+  }
+
+  // Title shown in a header above the widget in the Smartschool look, like
+  // Smartschool's own homepage blocks. Only for widgets that don't already
+  // show their own title.
+  get headerTitle(): string | null {
+    return null;
+  }
+
+  #createTitleHeader() {
+    let header = document.createElement("div");
+    header.classList.add("smpp-widget-header");
+    header.innerText = this.headerTitle;
+    return header;
   }
 
   createWidgetErrorContent(name) {
@@ -148,6 +163,9 @@ export class WidgetBase {
     this.#content = newContent;
     this.element.dataset.widgetName = this.name;
     this.element.innerHTML = "";
+    if (!preview && this.headerTitle && isSmartschoolLook()) {
+      this.element.appendChild(this.#createTitleHeader());
+    }
     this.element.appendChild(this.#content);
     this.#preview = preview;
   }
