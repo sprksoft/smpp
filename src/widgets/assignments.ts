@@ -8,6 +8,7 @@ import {
   getFutureDate,
 } from "../common/utils.js";
 import { assignmentsSvg } from "../fixes-utils/svgs.js";
+import { setPlannerColorVars } from "../common/planner-colors.js";
 
 const checkmarkSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
 
@@ -123,7 +124,11 @@ class TakenWidget extends WidgetBase {
             day: "numeric",
           });
 
-          if (taskDate.toDateString() === today.toDateString()) {
+          // With the countdown on, the header shows the date and the
+          // countdown next to it; otherwise "Vandaag", "Morgen", ...
+          if (this.settings.showCountdown) {
+            // keep the date
+          } else if (taskDate.toDateString() === today.toDateString()) {
             dateText = "Vandaag";
           } else if (taskDate.toDateString() === tomorrow.toDateString()) {
             dateText = "Morgen";
@@ -135,8 +140,20 @@ class TakenWidget extends WidgetBase {
 
           if (dateText !== lastDate) {
             const dateHeader = document.createElement("h3");
-            dateHeader.textContent = dateText;
             dateHeader.classList.add("date-header-assignments");
+            const dateLabel = document.createElement("span");
+            dateLabel.textContent = dateText;
+            dateHeader.appendChild(dateLabel);
+            if (this.settings.showCountdown) {
+              const countdown = getCountdown(taskDate);
+              const countdownSpan = document.createElement("span");
+              countdownSpan.textContent = countdown.text;
+              countdownSpan.classList.add("assignment-countdown");
+              if (!this.settings.monochrome) {
+                countdownSpan.dataset.urgency = countdown.urgency;
+              }
+              dateHeader.appendChild(countdownSpan);
+            }
             TasksContainer.appendChild(dateHeader);
             lastDate = dateText;
           }
@@ -165,6 +182,8 @@ class TakenWidget extends WidgetBase {
                 element.color.split("-")[1]
               }`, // LET HIM COOK
             );
+            // Lets the themed planner colors setting restyle it.
+            setPlannerColorVars(wrapperDiv, element.color);
           }
 
           // make the litle icon cubes
@@ -197,7 +216,6 @@ class TakenWidget extends WidgetBase {
             );
             abbreviationSpan.textContent =
               element.assignmentType.abbreviation || "?";
-            abbreviationSpan.style.cssText = "font-size:14px;font-weight:700;";
             wrapperDiv.appendChild(abbreviationSpan);
           }
 
@@ -207,31 +225,38 @@ class TakenWidget extends WidgetBase {
 
           const titleSpan = document.createElement("span");
           titleSpan.textContent = element.name;
-          titleSpan.classList.add("task-description");
+          titleSpan.classList.add("task-description", "task-title");
 
+          // Like Smartschool's to-do list: "10:20 • WISKUNDE • N3 • TEACHER",
+          // and a to-do of your own just its time range.
+          const formatTime = (date) =>
+            new Date(date).toLocaleTimeString("nl-NL", {
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+          const isTodo = element.plannedElementType === "planned-to-dos";
+          const time = isTodo
+            ? `${formatTime(element.period.dateTimeFrom)}-${formatTime(
+                element.period.dateTimeTo,
+              )}`
+            : formatTime(element.period.dateTimeFrom);
+          const metadataParts = [time];
+          if (!isTodo) {
+            metadataParts.push(
+              element.courses?.[0]?.name,
+              ...(element.locations || []).map(
+                (location) => location?.title || location?.name,
+              ),
+              ...(element.organisers?.users || []).map(
+                (user) => user?.name?.startingWithFirstName,
+              ),
+            );
+          }
           const metadataSpan = document.createElement("span");
-          metadataSpan.textContent = `${new Date(
-            element.period.dateTimeFrom,
-          ).toLocaleTimeString("nl-NL", {
-            hour: "2-digit",
-            minute: "2-digit",
-          })} • ${element.courses?.[0]?.name || "TODO "}`; // durf dit nog eens aan te passen en ik ga je pesten op het internet
-          metadataSpan.classList.add("task-description");
+          metadataSpan.textContent = metadataParts.filter(Boolean).join(" • "); // durf dit nog eens aan te passen en ik ga je pesten op het internet
+          metadataSpan.classList.add("task-description", "task-metadata");
 
           detailsDiv.append(titleSpan, metadataSpan);
-
-          if (this.settings.showCountdown) {
-            const countdown = getCountdown(taskDate);
-
-            const countdownSpan = document.createElement("span");
-            countdownSpan.textContent = countdown.text;
-            countdownSpan.classList.add("assignment-countdown");
-            if (!this.settings.monochrome) {
-              countdownSpan.dataset.urgency = countdown.urgency;
-            }
-
-            detailsDiv.appendChild(countdownSpan);
-          }
 
           const checkButton = document.createElement("button");
           checkButton.type = "button";

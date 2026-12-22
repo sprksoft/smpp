@@ -43,6 +43,7 @@ import {
   createWidgetEditModeButton,
 } from "../widgets/widgets.js";
 import { createGC, setGlobalGlass, globalChatEnabled } from "./globalchat.js";
+import { applyThemedPlannerColors } from "../common/planner-colors.js";
 import {
   createQuickSettingsButton,
   createQuickSettings,
@@ -457,6 +458,7 @@ export async function applyAppearance(
   if (isSmartschoolLook()) {
     // No glass, transparent topbar, theme colors or backgrounds.
     setGlobalGlass(false);
+    applyThemedPlannerColors(false);
     await setSmartschoolLookTheme(appearance.theme);
     updateNews(appearance.news);
     updateTabLogo(appearance.tabLogo);
@@ -470,6 +472,7 @@ export async function applyAppearance(
     document.body.classList.remove("glass");
   }
   setGlobalGlass(appearance.glass);
+  applyThemedPlannerColors(appearance.themedPlannerColors);
   document.body.classList.toggle(
     "smpp-topbar-transparent",
     appearance.topNavBackgroundHidden

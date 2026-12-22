@@ -1,74 +1,610 @@
-.planner-element {
-  border: 1px solid var(--color-base00) !important;
-  border-radius: 10px !important;
-  padding: 4px !important;
-  margin-bottom: 15px;
-  position: absolute;
-  overflow: hidden;
-  font-size: 10px;
-  min-height: 23px;
-  margin: 1px !important;
-}
+/* Planner widget. Element colors (--planner-bg, --planner-ink, ...) are set in
+   core/planner-colors.css: Smartschool's own, or mixed with the theme. */
 
-.enableAnimations .planner-element {
-  transition: ease-in;
-  transition-duration: 100ms;
-}
-
-.planner-container {
-  display: flex !important;
-  width: 100%;
-  position: relative !important;
-  flex-direction: column;
-}
-
-.no-bottom-margin {
-  margin-bottom: 0px !important;
-}
-
-.planner-title-startpage {
+.planner-widget {
+  --planner-color: var(--color-accent);
   display: flex;
-  flex-direction: row;
-  text-align: center !important;
+  flex-direction: column;
+  gap: 0.6rem;
   width: 100%;
+  color: var(--color-text);
 }
 
-.planning-container {
+/* Header: < title > */
+
+.glass .planner-header {
+  backdrop-filter: var(--small-blur);
+  background-color: var(--darken-background) !important;
+}
+
+.planner-header {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: var(--color-base01) !important;
+  border-radius: 1.5rem;
+  padding: 0.25rem;
+}
+
+.planner-header-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.15rem 0.25rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.planner-header-title:hover {
+  background-color: var(--color-base02);
+}
+
+.glass .planner-header-title:hover {
+  background-color: var(--darken-background);
+}
+
+.planner-header h3 {
+  margin: 0 !important;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.planner-header-date {
+  font-size: 12px;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.enableAnimations .planner-header-title,
+.enableAnimations .planner-nav {
+  transition: background-color 0.2s ease-in-out !important;
+}
+
+.planner-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 1rem;
+  background: none;
+  cursor: pointer;
+}
+
+.glass .planner-nav:hover {
+  background-color: var(--darken-background);
+}
+
+.planner-nav svg {
+  width: 1.5rem;
+  stroke: var(--color-text);
+}
+
+.planner-nav--next svg {
+  rotate: 180deg;
+}
+
+.planner-nav:hover {
+  background-color: var(--color-base02);
+}
+
+.enableAnimations .planner-nav,
+.enableAnimations .planner-header-title {
+  transition: background-color 0.2s;
+}
+
+/* Body */
+.planner-body {
   position: relative;
 }
 
-#back_button_planner {
-  background-image: url(https://static6.smart-school.net/smsc/svg/chevron_left/chevron_left_12x12.svg);
+.enableAnimations .planner-day {
+  animation: planner-day-in 0.2s ease-out;
 }
 
-#forward_button_planner {
-  background-image: url(https://static6.smart-school.net/smsc/svg/chevron_right/chevron_right_12x12.svg);
+@keyframes planner-day-in {
+  from {
+    opacity: 0;
+  }
 }
 
-#forward_button_planner,
-#back_button_planner {
-  background-position: 50%;
-  background-repeat: no-repeat;
-  height: 2.5rem;
-  appearance: none;
-  padding: 4px 12px;
-  border: 2px solid var(--color-base02);
-  border-radius: 8px;
-  background-color: var(--color-base01);
+.planner-day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.enableAnimations #forward_button_planner,
-.enableAnimations #back_button_planner {
-  transition: ease-in-out;
-  transition-duration: 0.2s;
+/* Banners: whole day elements and long blocks, grey pills like Smartschool's
+   whole day row. The dot links a timed banner to its rail. */
+.planner-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-#forward_button_planner:hover,
-#back_button_planner:hover {
+.planner-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-text) 9%, var(--color-base01));
+  color: var(--color-text) !important;
+  font-size: 13px;
+  line-height: 17px;
+  text-decoration: none !important;
+}
+
+.planner-banner::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--planner-color);
+}
+
+.planner-banner:hover {
+  background: color-mix(in srgb, var(--color-text) 15%, var(--color-base01));
+}
+
+.planner-banner--hidden {
+  display: none;
+}
+
+.planner-banners--open .planner-banner--hidden {
+  display: flex;
+}
+
+.planner-banner-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.planner-banner-meta {
+  flex: none;
+  font-size: 11px;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.planner-banners-more {
+  align-self: flex-start;
+  padding: 1px 6px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 11px;
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.planner-banners-more:hover {
   background-color: var(--color-base02);
-  border-color: var(--color-accent);
+  opacity: 1;
 }
 
+/* Timeline */
+.planner-timeline {
+  --rail-space: 0px;
+  position: relative;
+}
+
+.planner-rail {
+  position: absolute;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--planner-color);
+}
+
+.planner-gap {
+  position: absolute;
+  left: var(--rail-space);
+  right: 0;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planner-gap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dotted var(--color-base03);
+}
+
+.planner-gap-label {
+  position: relative;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--color-base00);
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* Cards: Smartschool's pastel blocks. */
+.planner-card {
+  --planner-gap: 4px;
+  position: absolute;
+  /* Columns share the width plus one gap, so the last one ends flush. */
+  left: calc(
+    var(--rail-space) + (100% - var(--rail-space) + var(--planner-gap)) *
+      var(--column) / var(--columns)
+  );
+  width: calc(
+    (100% - var(--rail-space) + var(--planner-gap)) * var(--span) /
+      var(--columns) - var(--planner-gap)
+  );
+  height: var(--card-height);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: var(--planner-bg);
+  color: var(--planner-ink) !important;
+  font-size: 13px;
+  line-height: 16px;
+  text-decoration: none !important;
+  container-type: inline-size;
+}
+
+.planner-card:hover {
+  background: var(--planner-bg-hover);
+  text-decoration: none !important;
+}
+
+.enableAnimations .planner-card {
+  transition:
+    background-color 0.15s,
+    opacity 0.2s,
+    box-shadow 0.15s;
+}
+
+.planner-card--deadline {
+  border: 1.5px dashed var(--planner-color);
+}
+
+.planner-card--past:not(.planner-card--expanded) {
+  opacity: 0.75;
+}
+
+.planner-card--current {
+  box-shadow: inset 0 0 0 2px var(--planner-color);
+}
+
+.planner-card-head,
+.planner-card-meta {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.planner-card-head {
+  gap: 4px;
+  font-weight: 700;
+}
+
+.planner-card-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.planner-card-room {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.planner-card-room::before,
+.planner-card-teacher::before {
+  content: "• ";
+}
+
+.planner-card-meta {
+  gap: 4px;
+  font-size: 10.5px;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+  color: var(--planner-ink-soft);
+}
+
+.planner-card-time {
+  flex: none;
+}
+
+.planner-card-teacher {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+
+.planner-card-topic {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--planner-ink-soft);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines, 2);
+  word-break: break-word;
+}
+
+.planner-card-topic--hidden,
+.planner-card-deadlines {
+  display: none;
+}
+
+/* One line: 08:30 Course • room */
+.planner-card--tiny {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.planner-card--tiny .planner-card-head {
+  flex: 1 1 auto;
+}
+
+.planner-card--tiny .planner-card-meta {
+  order: -1;
+  flex: none;
+}
+
+.planner-card--tiny .planner-card-to,
+.planner-card--tiny .planner-card-teacher,
+.planner-card--tiny .planner-card-topic {
+  display: none;
+}
+
+/* Narrow cards (side by side): drop the less important parts. */
+@container (max-width: 150px) {
+  .planner-card-teacher {
+    display: none;
+  }
+}
+
+@container (max-width: 130px) {
+  .planner-card-room {
+    display: none;
+  }
+}
+
+@container (max-width: 100px) {
+  .planner-card .planner-badges,
+  .planner-card--tiny .planner-card-meta {
+    display: none;
+  }
+}
+
+/* Hovered card that doesn't show everything: full width, full height. */
+.planner-card--expanded {
+  left: var(--rail-space);
+  width: calc(100% - var(--rail-space));
+  height: auto;
+  min-height: var(--card-height);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 5px 9px;
+  background: var(--planner-bg-hover);
+  box-shadow: 0 6px 18px var(--color-shadow, rgba(0, 0, 0, 0.25));
+  z-index: 4;
+}
+
+.planner-card--collapsing {
+  z-index: 4;
+}
+
+.planner-card--expanded.planner-card--current {
+  box-shadow:
+    inset 0 0 0 2px var(--planner-color),
+    0 6px 18px var(--color-shadow, rgba(0, 0, 0, 0.25));
+}
+
+.planner-card--expanded .planner-card-head,
+.planner-card--expanded .planner-card-meta {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+.planner-card--expanded .planner-card-title,
+.planner-card--expanded .planner-card-room,
+.planner-card--expanded .planner-card-teacher {
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.planner-card--expanded .planner-card-meta {
+  order: 0;
+}
+
+.planner-card--expanded .planner-card-to,
+.planner-card--expanded .planner-card-teacher,
+.planner-card--expanded .planner-card-room,
+.planner-card--expanded .planner-badges {
+  display: inline;
+}
+
+.planner-card--expanded .planner-badges {
+  display: flex;
+}
+
+.planner-card--expanded .planner-card-topic {
+  display: block;
+  margin-top: 2px;
+  -webkit-line-clamp: unset;
+}
+
+.planner-card--expanded .planner-card-deadlines {
+  display: block;
+  margin: 3px 0 0;
+  padding: 0 0 0 14px;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.planner-card-deadlines li {
+  color: var(--planner-ink) !important;
+}
+
+.planner-card-deadline--done {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* Deadline badges (ME, TA, TO, ...) */
+.planner-badges {
+  display: flex;
+  flex: none;
+  align-self: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.planner-badge {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--planner-ink);
+  color: var(--planner-bg);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+}
+
+.planner-badge[data-type="TO"] {
+  background: var(--color-red);
+  color: #fff;
+}
+
+.planner-badge[data-type="TA"] {
+  background: var(--color-orange);
+  color: #fff;
+}
+
+.planner-badge--done {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: inherit !important;
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* Now line */
+.planner-now {
+  position: absolute;
+  left: var(--rail-space);
+  right: 0;
+  height: 0;
+  border-top: 2px solid var(--color-red);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.planner-now::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-red);
+}
+
+.planner-now[hidden] {
+  display: none;
+}
+
+/* Empty, loading and error states */
+.planner-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0;
+}
+
+.planner-empty-ghost {
+  width: 64px;
+  height: 64px;
+  background: url(https://static2.smart-school.net/smsc/svg/ghost_lightblue/ghost_lightblue_24x24.svg)
+    center / contain no-repeat;
+}
+
+.planner-empty-text {
+  margin: 0 !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.planner-retry {
+  padding: 4px 12px;
+  border: 1px solid var(--color-base03);
+  border-radius: 8px;
+  background: var(--color-base01);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.planner-retry:hover {
+  background: var(--color-base02);
+}
+
+.planner-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.planner-skeleton div {
+  height: 55px;
+  border-radius: 6px;
+  background: var(--color-base01);
+}
+
+.enableAnimations .planner-skeleton div {
+  animation: planner-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes planner-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* Widget bag preview */
 .planner-preview-title {
   text-align: center;
   font-size: 2.5rem;

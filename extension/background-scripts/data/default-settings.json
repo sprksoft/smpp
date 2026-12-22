@@ -7,6 +7,7 @@
   "randomThemeInterval": "day",
   "topNavBackgroundHidden": false,
   "glass": false,
+  "themedPlannerColors": false,
   "quickSettingsThemes": [
     "default",
     "white",

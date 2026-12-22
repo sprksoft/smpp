@@ -1,0 +1,104 @@
+/* Planner element colors: the planner, assignments and "volgend vak" widgets,
+   and (only in the SMPP look) Smartschool's planner page.
+
+   Inputs per element:
+   - --planner-color: its Smartschool color (500 shade)
+   - --planner-shade-mix: how strong its shade is (100 light ... 700 dark);
+     --planner-mix overrides it for a kind of element
+   - --planner-original-bg / -text: how Smartschool paints it
+   The widgets get them from setPlannerColorVars() (common/planner-colors.ts),
+   the planner page from its own Blueprint variables (smpp/planner-colors.css).
+
+   Default: Smartschool's own colors. With the "Planner colors follow theme"
+   setting, <html> has .smpp-themed-planner-colors and the color is mixed with
+   the theme instead. */
+
+.planner-card,
+.wrapperdiv,
+.volgende-vak-card,
+.volgende-vak-now {
+  --planner-bg: var(--planner-original-bg, var(--color-base02));
+  --planner-ink: var(--planner-original-text, var(--color-text));
+  --planner-ink-soft: color-mix(
+    in srgb,
+    var(--planner-ink) 85%,
+    var(--planner-bg)
+  );
+  --planner-bg-hover: color-mix(
+    in srgb,
+    var(--planner-bg) 82%,
+    var(--planner-color)
+  );
+}
+
+/* Unnamed lessons and loose deadlines: lighter versions. */
+.planner-card--placeholder,
+.volgende-vak-card--placeholder {
+  --planner-bg: color-mix(
+    in srgb,
+    var(--planner-original-bg, var(--color-base02)) 55%,
+    #fff
+  );
+}
+
+.planner-card--deadline {
+  --planner-bg: color-mix(
+    in srgb,
+    var(--planner-original-bg, var(--color-base02)) 35%,
+    #fff
+  );
+}
+
+/* Themed. The color is mixed into the theme's surface, as strong as its shade.
+   The result is kept out of the middle lightness band (OKLCH L 0.44-0.78),
+   where neither dark nor light text is readable, and the text is near-black
+   or near-white, tinted with the color, whichever contrasts. Checked against
+   every theme, color and shade: small text stays above 4.5:1 (WCAG AA).
+   "--planner-side" is 0 for dark cards and 1 for light cards. */
+.smpp-themed-planner-colors
+  :is(
+    .planner-card,
+    .wrapperdiv:not(.wrapperdiv--monochrome),
+    .volgende-vak-card,
+    .volgende-vak-now,
+    /* Smartschool's planner page, see smpp/planner-colors.css */
+      .ple-content,
+    .month-view .element,
+    [class*="iconAbbreviationWrapper-"],
+    [class*="abbreviation-"]
+  ) {
+  --planner-mixed: color-mix(
+    in srgb,
+    var(--planner-color) var(--planner-mix, var(--planner-shade-mix, 30%)),
+    var(--color-base01)
+  );
+  --planner-bg: oklch(
+    from var(--planner-mixed)
+      calc(
+        min(l, 0.44) + clamp(0, (l - 0.62) * 1000, 1) *
+          (max(l, 0.78) - min(l, 0.44))
+      )
+      c h
+  );
+  --planner-ink: oklch(
+    from var(--planner-bg) calc(0.98 - clamp(0, (l - 0.62) * 1000, 1) * 0.76)
+      min(c, 0.07) h
+  );
+  --planner-ink-soft: color-mix(
+    in srgb,
+    var(--planner-ink) 88%,
+    var(--planner-bg)
+  );
+  --planner-bg-hover: color-mix(
+    in srgb,
+    var(--planner-bg) 88%,
+    var(--planner-ink)
+  );
+}
+
+/* Unnamed lessons and loose deadlines: half as strong. */
+.smpp-themed-planner-colors .planner-card--placeholder,
+.smpp-themed-planner-colors .volgende-vak-card--placeholder,
+.smpp-themed-planner-colors .planner-card--deadline {
+  --planner-mix: calc(var(--planner-shade-mix, 30%) / 2);
+}

@@ -1,3 +1,6 @@
+/* "Volgend vak": the next lesson as a large planner card, with the lesson
+   going on now above it and the one after it below. Colors come from
+   planner-colors.css, like the planner widget. */
 .volgende-vak-widget {
   display: flex;
   flex-direction: column;
@@ -11,37 +14,157 @@
   margin: 0;
 }
 
+.volgende-vak-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.volgende-vak-card,
+.volgende-vak-now {
+  color: var(--planner-ink) !important;
+  text-decoration: none !important;
+}
+
+/* Next lesson */
 .volgende-vak-card {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background-color: var(--darken-background);
-  border-left: 5px solid var(--color-accent);
-  border-radius: 8px;
-  padding: 10px 14px;
+  min-width: 0;
+  padding: 10px 14px 12px;
+  border-radius: 12px;
+  background: var(--planner-bg);
 }
 
-.volgende-vak-subject {
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin: 0;
+.enableAnimations .volgende-vak-card,
+.enableAnimations .volgende-vak-now {
+  transition: background-color 0.15s;
 }
 
-.volgende-vak-time {
-  font-size: 1rem;
-  margin: 0;
-  opacity: 0.9;
+a.volgende-vak-card:hover,
+a.volgende-vak-now:hover {
+  background: var(--planner-bg-hover, var(--planner-bg));
+}
+
+.volgende-vak-when {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .volgende-vak-countdown {
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin: 4px 0 0 0;
-  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--planner-ink-soft);
 }
 
-.volgende-vak-card[class*="-combo--"] .volgende-vak-countdown {
+.volgende-vak-subject {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
   color: inherit;
+}
+
+.volgende-vak-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--planner-ink-soft);
+}
+
+.volgende-vak-teacher {
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.volgende-vak-teacher::before {
+  content: "\00a0• ";
+}
+
+.volgende-vak-topic {
+  display: -webkit-box;
+  margin: 4px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--planner-ink-soft);
+}
+
+/* Lesson going on now: one line, with a progress bar. */
+.volgende-vak-now {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  overflow: hidden;
+  padding: 6px 12px 8px;
+  border-radius: 10px;
+  background: var(--planner-bg);
+  font-size: 0.85rem;
+}
+
+.volgende-vak-now::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--progress, 0) * 100%);
+  height: 3px;
+  background: var(--planner-ink);
+  opacity: 0.45;
+}
+
+.volgende-vak-now-label {
+  flex: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--planner-ink-soft);
+}
+
+.volgende-vak-now-title,
+.volgende-vak-after-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.volgende-vak-now-left,
+.volgende-vak-after-time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lesson after the next one. */
+.volgende-vak-after {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 4px;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.volgende-vak-after-label {
+  flex: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .volgende-vak-message {

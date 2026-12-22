@@ -395,7 +395,9 @@ button[class*="button-module_button__"].bp-color-plain-outline.bp-tint-300
   [class*="label"],
 button[class*="button-module_button__"].bp-color-plain-outline.bp-tint-300
   [class*="text-"],
-button[class*="button-module_button__"].bp-color-plain-outline.bp-tint-300 svg path {
+button[class*="button-module_button__"].bp-color-plain-outline.bp-tint-300
+  svg
+  path {
   color: var(--color-text) !important;
   fill: currentColor !important;
 }
@@ -1828,4 +1830,23 @@ kbd.hint-BhrXn.bp-c-combo-white--100,
 
 kbd.hint-BhrXn.bp-c-combo-white--100 {
   border: none !important;
+}
+
+/* Past elements: faded like in the planner widget, instead of Smartschool's
+   white blanket, which barely shows on most themes. Back to full on hover. */
+.ple.ple--past {
+  opacity: 0.75;
+  backdrop-filter: var(--medium-blur) !important;
+}
+
+.ple.ple--past:is(:hover, :focus-within) {
+  opacity: 1;
+}
+
+.enableAnimations .ple.ple--past {
+  transition: opacity 0.15s;
+}
+
+.ple.ple--past .ple__past-blanket {
+  background-color: transparent !important;
 }

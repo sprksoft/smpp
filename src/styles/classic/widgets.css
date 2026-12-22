@@ -358,13 +358,8 @@
 }
 
 /* Planner */
-.planner-element {
-  border-radius: 0.5rem !important;
-}
-
-#forward_button_planner,
-#back_button_planner {
-  border: 1px solid var(--color-base03);
+.planner-nav,
+.planner-header-title {
   border-radius: 0.5rem;
 }
 
@@ -445,24 +440,12 @@
 }
 
 /* Assignments (ours and the one inside Smartschool's block) */
-.assignment__item,
-.assignment__item .assignment-countdown,
-.wrapperdiv {
+.assignment__item {
   border-radius: 0.5rem;
-}
-
-.date-header-assignments {
-  border-bottom: 1px solid var(--color-base03);
 }
 
 h2.assignments-title {
   font-weight: 600;
-}
-
-/* Volgende vak */
-.volgende-vak-card {
-  border-left: 3px solid var(--color-accent);
-  border-radius: 0.5rem;
 }
 
 /* Tutorial */
@@ -532,7 +515,7 @@ h2.assignments-title {
      big value         2rem - 2.5rem      (temperature, average, clock time)
    The widget bag previews keep their own (larger) titles. */
 h2.assignments-title,
-.planner-title-startpage h3,
+.planner-header h3,
 .calendar-header h3,
 .weather-location-input,
 .compact .weather-location-input {
@@ -544,15 +527,9 @@ h2.assignments-title,
   color: var(--color-text) !important;
 }
 
-.date-header-assignments,
 .weather-description {
   font-size: 1.2rem;
   font-weight: 600;
-}
-
-.date-header-assignments {
-  padding-top: 0.75rem;
-  text-align: left;
 }
 
 .temperature {
@@ -570,6 +547,10 @@ h2.assignments-title,
   letter-spacing: 0.05em;
 }
 
+.planner-header {
+  background: none !important;
+}
+
 #plant_streak {
   font-size: 2rem !important;
 }
@@ -582,10 +563,6 @@ h2.assignments-title,
 .not-found-text,
 .compact .not-found-text {
   font-size: 1.2rem;
-}
-
-.volgende-vak-subject {
-  font-size: 1.1rem;
 }
 
 .game-score {

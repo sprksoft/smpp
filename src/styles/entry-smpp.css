@@ -30,7 +30,9 @@
 @import "./core/navigation.css";
 @import "./smpp/notification.css";
 @import "./smpp/planner.css";
+@import "./smpp/planner-colors.css";
 @import "./core/planner.css";
+@import "./core/planner-colors.css";
 @import "./smpp/results.css";
 @import "./core/results.css";
 @import "./smpp/startpage.css";

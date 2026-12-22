@@ -2296,23 +2296,23 @@ Is it scaring you off?`,
   function isAbsoluteUrl(url) {
     return /^(https?:\/\/|data:image\/)/i.test(url);
   }
-  async function convertLinkToBase64(link) {
+  async function convertLinkToBase64(link2) {
     let base64 = await browser.runtime.sendMessage({
       action: "getBase64",
-      link
+      link: link2
     });
     if (base64) return base64;
-    console.error(`Failed to convert link:${link} to base64`);
+    console.error(`Failed to convert link:${link2} to base64`);
     return null;
   }
-  async function convertLinkToFile(link) {
+  async function convertLinkToFile(link2) {
     try {
       const fileData = await browser.runtime.sendMessage({
         action: "getFileData",
-        link
+        link: link2
       });
       if (!fileData) {
-        console.error(`Failed to get file data for link: ${link}`);
+        console.error(`Failed to get file data for link: ${link2}`);
         return null;
       }
       const { arrayBuffer, mimeType, filename } = fileData;
@@ -2539,10 +2539,10 @@ Is it scaring you off?`,
       }).catch((error) => console.error("Error fetching:", error));
     }, 1e3);
   }
-  document.querySelectorAll('.details-cell[class*="-combo--100"]').forEach((el) => {
-    el.classList.forEach((cls) => {
+  document.querySelectorAll('.details-cell[class*="-combo--100"]').forEach((el3) => {
+    el3.classList.forEach((cls) => {
       if (cls.endsWith("-combo--100")) {
-        el.classList.replace(cls, cls.replace("-combo--100", "-combo--300"));
+        el3.classList.replace(cls, cls.replace("-combo--100", "-combo--300"));
       }
     });
   });
@@ -6070,6 +6070,12 @@ Is it scaring you off?`,
           if (enableGlassButton) {
             enableGlassButton.checked = settings.appearance.glass;
           }
+          const themedPlannerColorsButton = document.getElementById(
+            "settings-page-themed-planner-colors-button"
+          );
+          if (themedPlannerColorsButton) {
+            themedPlannerColorsButton.checked = settings.appearance.themedPlannerColors;
+          }
           this.backgroundImageSelector.id = settings.appearance.theme;
           this.backgroundImageSelector.loadImageData();
           const blurSlider = document.getElementById("settings-page-blur-slider");
@@ -6365,6 +6371,9 @@ Is it scaring you off?`,
           ).checked;
           settings.appearance.glass = getCheckboxValue(
             "settings-page-glass-button"
+          );
+          settings.appearance.themedPlannerColors = getCheckboxValue(
+            "settings-page-themed-planner-colors-button"
           );
           settings.appearance.smartschoolLook = getCheckboxValue(
             "settings-page-smartschool-look-button"
@@ -6791,12 +6800,21 @@ Is it scaring you off?`,
             createSettingsButtonWithLabel("settings-page-glass-button", "Glass")
           );
           this.settingsPage.appendChild(
-            createDescription("Make the topbar transparant.")
-          );
-          this.settingsPage.appendChild(
             createSettingsButtonWithLabel(
               "settings-page-topnav-background-button",
               "Transparent top bar"
+            )
+          );
+          this.settingsPage.appendChild(createSectionTitle("Planner colors"));
+          this.settingsPage.appendChild(
+            createDescription(
+              "Blends your planner colors with the currently selected theme."
+            )
+          );
+          this.settingsPage.appendChild(
+            createSettingsButtonWithLabel(
+              "settings-page-themed-planner-colors-button",
+              "Tinted Planner Colors"
             )
           );
           this.settingsPage.appendChild(createSectionTitle("Background blur"));
@@ -7337,18 +7355,18 @@ Is it scaring you off?`,
       if (!curDragInfo || curDragInfo.widget != this) {
         return;
       }
-      let el = this.element;
+      let el3 = this.element;
       let offset = curDragInfo.offset;
-      el.style.left = x3 - offset.x + "px";
-      el.style.top = y3 - offset.y + "px";
+      el3.style.left = x3 - offset.x + "px";
+      el3.style.top = y3 - offset.y + "px";
     }
     async drop(cancel = false) {
       if (!curDragInfo || curDragInfo.widget != this) {
         return;
       }
-      let el = this.element;
-      el.classList.remove("smpp-widget-dragging");
-      el.style = "";
+      let el3 = this.element;
+      el3.classList.remove("smpp-widget-dragging");
+      el3.style = "";
       let sourceIp = curDragInfo.sourceInsertionPoint;
       let targetIp = curDragInfo.targetInsertionPoint;
       targetIp?.classList.remove("smpp-widget-insertion-point-targeted");
@@ -7381,7 +7399,7 @@ Is it scaring you off?`,
           createInsertionPointHTML(),
           targetIp.nextElementSibling
         );
-        targetPannel.insertBefore(el, targetIp.nextElementSibling);
+        targetPannel.insertBefore(el3, targetIp.nextElementSibling);
         await this.#setPreview(false);
       }
       let sourcePannel = sourceIp?.parentElement;
@@ -7396,27 +7414,27 @@ Is it scaring you off?`,
       if (!widgetEditMode) {
         return;
       }
-      const el = this.element;
+      const el3 = this.element;
       let sourceIp = this.element.previousElementSibling;
       let rect = this.element.getBoundingClientRect();
-      if (el.parentElement == this.#bagGroup) {
+      if (el3.parentElement == this.#bagGroup) {
         sourceIp = null;
-        this.#bagGroup.insertBefore(this.#bagPlaceHolder, el);
-        el.remove();
+        this.#bagGroup.insertBefore(this.#bagPlaceHolder, el3);
+        el3.remove();
       } else {
-        el.nextElementSibling.remove();
+        el3.nextElementSibling.remove();
       }
       curDragInfo = new WidgetDragInfo(this, sourceIp, {
         x: grabX - rect.left,
         y: grabY - rect.top
       });
       document.body.classList.add("smpp-widget-dragging-something");
-      el.style.width = rect.width + "px";
-      el.style.left = rect.left + "px";
-      el.style.top = rect.top + "px";
-      el.style["transform-origin"] = `${curDragInfo.offset.x}px ${curDragInfo.offset.y}px`;
-      el.classList.add("smpp-widget-dragging");
-      document.body.appendChild(el);
+      el3.style.width = rect.width + "px";
+      el3.style.left = rect.left + "px";
+      el3.style.top = rect.top + "px";
+      el3.style["transform-origin"] = `${curDragInfo.offset.x}px ${curDragInfo.offset.y}px`;
+      el3.classList.add("smpp-widget-dragging");
+      document.body.appendChild(el3);
       closeBag();
     }
     /// Loads widget settings if needed.
@@ -8544,12 +8562,12 @@ Is it scaring you off?`,
           if (blob.size > MAX_THEME_FILE_SIZE)
             throw new Error("Thema bestand moet kleiner zijn dan 20 MB.");
           const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = (file.theme.displayName.replace(/[^a-zA-Z0-9_-]/g, "_") || "theme") + ".smpptheme";
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
+          const link2 = document.createElement("a");
+          link2.href = url;
+          link2.download = (file.theme.displayName.replace(/[^a-zA-Z0-9_-]/g, "_") || "theme") + ".smpptheme";
+          document.body.appendChild(link2);
+          link2.click();
+          link2.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1e4);
         } catch (error) {
           new Toast(
@@ -10765,10 +10783,10 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   function loadGoogleFont(family) {
     const href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
     if (document.querySelector(`link[href="${href}"]`)) return;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = href;
-    document.head.appendChild(link);
+    const link2 = document.createElement("link");
+    link2.rel = "stylesheet";
+    link2.href = href;
+    document.head.appendChild(link2);
   }
   var quicks = [];
   var links = [];
@@ -13115,6 +13133,364 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   };
   registerWidget(new TutorialWidget());
 
+  // src/common/planner-colors.ts
+  var PALETTE = {
+    aqua: {
+      base: "#00b4e2",
+      100: ["#e6f9fe", "#003a4b"],
+      200: ["#aceafb", "#003a4b"],
+      300: ["#73d9f5", "#003a4b"],
+      500: ["#00b4e2", "#ffffff"],
+      600: ["#0097bf", "#ffffff"],
+      700: ["#00799a", "#ffffff"]
+    },
+    beach: {
+      base: "#f7e594",
+      100: ["#fffdf3", "#332514"],
+      200: ["#fff8da", "#332514"],
+      300: ["#fdf2c1", "#332514"],
+      500: ["#f7e594", "#332514"],
+      600: ["#ccb46d", "#332514"],
+      700: ["#99824a", "#ffffff"]
+    },
+    black: {
+      base: "#262626",
+      100: ["#e9e9e9", "#141414"],
+      200: ["#b9b9b9", "#141414"],
+      300: ["#585858", "#ffffff"],
+      500: ["#272727", "#ffffff"],
+      600: ["#222222", "#ffffff"],
+      700: ["#1d1d1d", "#ffffff"]
+    },
+    blue: {
+      base: "#1b96f1",
+      100: ["#e6f5ff", "#022e4d"],
+      200: ["#b0deff", "#022e4d"],
+      300: ["#7cc6fd", "#022e4d"],
+      500: ["#1b96f1", "#ffffff"],
+      600: ["#127ccb", "#ffffff"],
+      700: ["#0b63a4", "#ffffff"]
+    },
+    brown: {
+      base: "#b26714",
+      100: ["#f9f0e6", "#3a1f01"],
+      200: ["#eaceaf", "#3a1f01"],
+      300: ["#d9ac79", "#3a1f01"],
+      500: ["#b26714", "#ffffff"],
+      600: ["#96550d", "#ffffff"],
+      700: ["#794308", "#ffffff"]
+    },
+    candy: {
+      base: "#ec42bc",
+      100: ["#ffeaf9", "#4c0f3b"],
+      200: ["#fdbdeb", "#4c0f3b"],
+      300: ["#f992dc", "#000000"],
+      500: ["#ec42bc", "#ffffff"],
+      600: ["#c6339d", "#ffffff"],
+      700: ["#9f257d", "#ffffff"]
+    },
+    dolphin: {
+      base: "#8c92ac",
+      100: ["#f3f4f7", "#292b35"],
+      200: ["#d9dbe5", "#292b35"],
+      300: ["#bfc3d2", "#292b35"],
+      500: ["#8c92ac", "#ffffff"],
+      600: ["#73788f", "#ffffff"],
+      700: ["#5a5e71", "#ffffff"]
+    },
+    dynamite: {
+      base: "#d9340a",
+      100: ["#fdeae6", "#470c00"],
+      200: ["#f8baac", "#470c00"],
+      300: ["#f08c73", "#000000"],
+      500: ["#d9340a", "#ffffff"],
+      600: ["#b72804", "#ffffff"],
+      700: ["#941e00", "#ffffff"]
+    },
+    emerald: {
+      base: "#009b77",
+      100: ["#e6f7f2", "#003326"],
+      200: ["#ace2d5", "#003326"],
+      300: ["#73ccb7", "#003326"],
+      500: ["#009b77", "#ffffff"],
+      600: ["#008364", "#ffffff"],
+      700: ["#006a50", "#ffffff"]
+    },
+    grass: {
+      base: "#b2eb31",
+      100: ["#f8ffe9", "#384c09"],
+      200: ["#e8fdb8", "#384c09"],
+      300: ["#d7f989", "#384c09"],
+      500: ["#b2eb31", "#384c09"],
+      600: ["#94c625", "#384c09"],
+      700: ["#94c625", "#ffffff"]
+    },
+    green: {
+      base: "#3bd63d",
+      100: ["#eafcea", "#0d450e"],
+      200: ["#bcf6bc", "#0d450e"],
+      300: ["#8fed90", "#0d450e"],
+      500: ["#3bd63d", "#000000"],
+      600: ["#2eb42f", "#000000"],
+      700: ["#219023", "#ffffff"]
+    },
+    hazelnut: {
+      base: "#d5a372",
+      100: ["#fcf6f0", "#43311f"],
+      200: ["#f4e1cf", "#43311f"],
+      300: ["#ebccaf", "#43311f"],
+      500: ["#d5a372", "#ffffff"],
+      600: ["#b2875c", "#ffffff"],
+      700: ["#8e6a47", "#ffffff"]
+    },
+    heaven: {
+      base: "#b1c9e8",
+      100: ["#f7fafd", "#333c47"],
+      200: ["#e4edf9", "#333c47"],
+      300: ["#d3e1f4", "#333c47"],
+      500: ["#b1c9e8", "#333c47 !important"],
+      600: ["#91a6c1", "#333c47"],
+      700: ["#718299", "#ffffff"]
+    },
+    jazz: {
+      base: "#7b50e6",
+      100: ["#f1ecfe", "#23144a"],
+      200: ["#d3c3fb", "#23144a"],
+      300: ["#b59bf5", "#000000"],
+      500: ["#7b50e6", "#ffffff"],
+      600: ["#643fc1", "#ffffff"],
+      700: ["#4e2f9a", "#ffffff"]
+    },
+    jeans: {
+      base: "#327bf6",
+      100: ["#e9f1ff", "#09234d"],
+      200: ["#b8d3ff", "#09234d"],
+      300: ["#89b5ff", "#09234d"],
+      500: ["#327bf6", "#ffffff"],
+      600: ["#2564cf", "#ffffff"],
+      700: ["#1a4ea6", "#ffffff"]
+    },
+    kiwi: {
+      base: "#d9e031",
+      100: ["#fdfee9", "#464909"],
+      200: ["#f7f9b8", "#464909"],
+      300: ["#eff389", "#464909"],
+      500: ["#d9e031", "#464909"],
+      600: ["#b6bc25", "#464909"],
+      700: ["#b6bc25", "#ffffff"]
+    },
+    lavender: {
+      base: "#d956e0",
+      100: ["#fcedfd", "#451647"],
+      200: ["#f6c5f8", "#451647"],
+      300: ["#ee9ef2", "#451647"],
+      500: ["#d956e0", "#ffffff"],
+      600: ["#b644bc", "#ffffff"],
+      700: ["#913396", "#ffffff"]
+    },
+    lemon: {
+      base: "#fff36d",
+      100: ["#ffffdf", "#4d4d0b"],
+      200: ["#fffec0", "#4d4d0b"],
+      300: ["#fffca3", "#4d4d0b"],
+      500: ["#fff36d", "#4d4d0b"],
+      600: ["#d2d24b", "#000000"],
+      700: ["#a6a62f", "#ffffff"]
+    },
+    mint: {
+      base: "#58e09e",
+      100: ["#edfdf5", "#164730"],
+      200: ["#c5f8e0", "#164730"],
+      300: ["#9ff2ca", "#164730"],
+      500: ["#58e09e", "#164730"],
+      600: ["#46bc82", "#000000"],
+      700: ["#359667", "#ffffff"]
+    },
+    moss: {
+      base: "#9c9c53",
+      100: ["#f6f6ed", "#313117"],
+      200: ["#e1e1c5", "#313117"],
+      300: ["#cbcb9e", "#313117"],
+      500: ["#9c9c53", "#ffffff"],
+      600: ["#828243", "#ffffff"],
+      700: ["#4d4d25", "#ffffff"]
+    },
+    night: {
+      base: "#8186bd",
+      100: ["#f2f2f9", "#25273b"],
+      200: ["#d5d7eb", "#25273b"],
+      300: ["#b8bbdc", "#25273b"],
+      500: ["#8186bd", "#ffffff"],
+      600: ["#696e9d", "#ffffff"],
+      700: ["#52567d", "#ffffff"]
+    },
+    ocean: {
+      base: "#68cbcf",
+      100: ["#effbfb", "#1c4041"],
+      200: ["#cbf0f2", "#1c4041"],
+      300: ["#a9e5e7", "#1c4041"],
+      500: ["#68cbcf", "#1c4041"],
+      600: ["#54a9ad", "#1c4041"],
+      700: ["#40878a", "#ffffff"]
+    },
+    olive: {
+      base: "#2b8114",
+      100: ["#e9f4e6", "#0b2a03"],
+      200: ["#b9d9b0", "#0b2a03"],
+      300: ["#89bd7b", "#0b2a03"],
+      500: ["#2b8114", "#ffffff"],
+      600: ["#226d0e", "#ffffff"],
+      700: ["#1a570a", "#ffffff"]
+    },
+    orange: {
+      base: "#ff7112",
+      100: ["#fff0e6", "#4d2100"],
+      200: ["#ffcca3", "#4d2100"],
+      300: ["#ffaf70", "#4d2100"],
+      500: ["#ff7112", "#ffffff"],
+      600: ["#d25c0a", "#ffffff"],
+      700: ["#a64804", "#ffffff"]
+    },
+    pink: {
+      base: "#ff2e97",
+      100: ["#ffe8f5", "#4d082d"],
+      200: ["#ffb6dd", "#4d082d"],
+      300: ["#ff86c6", "#000000"],
+      500: ["#ff2e97", "#ffffff"],
+      600: ["#d2227d", "#ffffff"],
+      700: ["#a61762", "#ffffff"]
+    },
+    purple: {
+      base: "#9559cd",
+      100: ["#f4edfb", "#2d1741"],
+      200: ["#ddc6f2", "#2d1741"],
+      300: ["#c5a1e7", "#2d1741"],
+      500: ["#9559cd", "#ffffff"],
+      600: ["#7b47ac", "#ffffff"],
+      700: ["#613689", "#ffffff"]
+    },
+    sage: {
+      base: "#9caf88",
+      100: ["#f5f7f3", "#2f3628"],
+      200: ["#dfe6d7", "#2f3628"],
+      300: ["#c9d4bd", "#2f3628"],
+      500: ["#9caf88", "#ffffff"],
+      600: ["#81916f", "#ffffff"],
+      700: ["#657357", "#ffffff"]
+    },
+    red: {
+      base: "#ff0000",
+      100: ["#ffe6e6", "#4d0000"],
+      200: ["#ffacac", "#4d0000"],
+      300: ["#ff7373", "#000000"],
+      500: ["#ff0000", "#ffffff"],
+      600: ["#d20000", "#ffffff"],
+      700: ["#a60000", "#ffffff"]
+    },
+    salmon: {
+      base: "#ff8674",
+      100: ["#fff2f0", "#4d251f"],
+      200: ["#ffd5ce", "#4d251f"],
+      300: ["#ffbaaf", "#000000"],
+      500: ["#ff8674", "#ffffff"],
+      600: ["#d26c5d", "#ffffff"],
+      700: ["#a65447", "#ffffff"]
+    },
+    silver: {
+      base: "#ccc",
+      100: ["#f8f8f8", "#444444"],
+      200: ["#f4f4f4", "#444444"],
+      300: ["#ececec", "#444444"],
+      500: ["#dddddd", "#000000"],
+      600: ["#c9c9c9", "#000000"],
+      700: ["#b7b7b7", "#000000"]
+    },
+    steel: {
+      base: "#91a0af",
+      100: ["#f4f6f7", "#343f49"],
+      200: ["#dbe0e6", "#343f49"],
+      300: ["#c2cbd4", "#000000"],
+      500: ["#91a0af", "#ffffff"],
+      600: ["#798c9e", "#ffffff"],
+      700: ["#677a8d", "#ffffff"]
+    },
+    tangerine: {
+      base: "#ff9301",
+      100: ["#fff5e6", "#4d2d00"],
+      200: ["#ffddac", "#4d2d00"],
+      300: ["#ffc573", "#4d2d00"],
+      500: ["#ff9301", "#ffffff"],
+      600: ["#d27a00", "#ffffff"],
+      700: ["#a66100", "#ffffff"]
+    },
+    violet: {
+      base: "#6046ff",
+      100: ["#eeebff", "#190f4d"],
+      200: ["#c8beff", "#190f4d"],
+      300: ["#a494ff", "#000000"],
+      500: ["#6046ff", "#ffffff"],
+      600: ["#4d36d2", "#ffffff"],
+      700: ["#3a28a6", "#ffffff"]
+    },
+    watermelon: {
+      base: "#ff174c",
+      100: ["#ffe6ec", "#4d0013"],
+      200: ["#ffaec2", "#4d0013"],
+      300: ["#ff7999", "#000000"],
+      500: ["#ff174c", "#ffffff"],
+      600: ["#d20e3c", "#ffffff"],
+      700: ["#a6072d", "#ffffff"]
+    },
+    yellow: {
+      base: "#ffd531",
+      100: ["#fffce8", "#4d4409"],
+      200: ["#fff4b7", "#4d4409"],
+      300: ["#ffeb88", "#4d4409"],
+      500: ["#ffd531", "#4d4409"],
+      600: ["#d2b224", "#4d4409"],
+      700: ["#a68e19", "#ffffff"]
+    }
+  };
+  var THEMED_SHADE_MIX = {
+    100: 16,
+    200: 30,
+    300: 44,
+    400: 53,
+    500: 62,
+    600: 74,
+    700: 86
+  };
+  function plannerColor(color) {
+    if (!color) return null;
+    const [name = "", shadeText = "200"] = color.split("-");
+    const swatch = PALETTE[name];
+    if (!swatch) return null;
+    const shade = Number(shadeText);
+    const combo = swatch[shade] ?? swatch[200] ?? swatch[100];
+    if (!combo) return null;
+    return {
+      base: swatch.base,
+      shadeMix: THEMED_SHADE_MIX[shade] ?? 30,
+      background: combo[0],
+      text: combo[1]
+    };
+  }
+  function setPlannerColorVars(element, color) {
+    const value = plannerColor(color);
+    if (!value) return;
+    element.style.setProperty("--planner-color", value.base);
+    element.style.setProperty("--planner-original-bg", value.background);
+    element.style.setProperty("--planner-original-text", value.text);
+    element.style.setProperty("--planner-shade-mix", `${value.shadeMix}%`);
+  }
+  var THEMED_PLANNER_COLORS_CLASS = "smpp-themed-planner-colors";
+  function applyThemedPlannerColors(enabled) {
+    document.documentElement.classList.toggle(
+      THEMED_PLANNER_COLORS_CLASS,
+      enabled
+    );
+  }
+
   // src/widgets/assignments.ts
   var checkmarkSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
   var TakenWidget = class extends WidgetBase {
@@ -13139,7 +13515,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         sendDebug("[AS]", "Next Date:", getFutureDate(foresight));
       }
       this.clearContent();
-      async function fetchPlannerData2() {
+      async function fetchPlannerData() {
         try {
           const schoolName = getSchoolName();
           if (!schoolName) {
@@ -13174,7 +13550,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         if (!userId) {
           return sendDebug("[AS]", "User ID not found.");
         }
-        fetchPlannerData2().then(async (data) => {
+        fetchPlannerData().then(async (data) => {
           if (!data) {
             TasksContainer.innerHTML = "Er is iets ernstig misgegaan :(";
             return console.error("No planner data, Did something go wrong?");
@@ -13214,7 +13590,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
               month: "long",
               day: "numeric"
             });
-            if (taskDate.toDateString() === today.toDateString()) {
+            if (this.settings.showCountdown) {
+            } else if (taskDate.toDateString() === today.toDateString()) {
               dateText = "Vandaag";
             } else if (taskDate.toDateString() === tomorrow.toDateString()) {
               dateText = "Morgen";
@@ -13223,8 +13600,20 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
             }
             if (dateText !== lastDate) {
               const dateHeader = document.createElement("h3");
-              dateHeader.textContent = dateText;
               dateHeader.classList.add("date-header-assignments");
+              const dateLabel = document.createElement("span");
+              dateLabel.textContent = dateText;
+              dateHeader.appendChild(dateLabel);
+              if (this.settings.showCountdown) {
+                const countdown = getCountdown(taskDate);
+                const countdownSpan = document.createElement("span");
+                countdownSpan.textContent = countdown.text;
+                countdownSpan.classList.add("assignment-countdown");
+                if (!this.settings.monochrome) {
+                  countdownSpan.dataset.urgency = countdown.urgency;
+                }
+                dateHeader.appendChild(countdownSpan);
+              }
               TasksContainer.appendChild(dateHeader);
               lastDate = dateText;
             }
@@ -13249,6 +13638,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
                 `c-${element.color.split("-")[0]}-combo--${element.color.split("-")[1]}`
                 // LET HIM COOK
               );
+              setPlannerColorVars(wrapperDiv, element.color);
             }
             sendDebug(
               "[AS]",
@@ -13275,7 +13665,6 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
                 "todo-column__abbreviation-cell__wrapper__abbreviation"
               );
               abbreviationSpan.textContent = element.assignmentType.abbreviation || "?";
-              abbreviationSpan.style.cssText = "font-size:14px;font-weight:700;";
               wrapperDiv.appendChild(abbreviationSpan);
             }
             abbreviationDiv.appendChild(wrapperDiv);
@@ -13283,26 +13672,31 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
             detailsDiv.classList.add("listview__cell");
             const titleSpan = document.createElement("span");
             titleSpan.textContent = element.name;
-            titleSpan.classList.add("task-description");
-            const metadataSpan = document.createElement("span");
-            metadataSpan.textContent = `${new Date(
-              element.period.dateTimeFrom
-            ).toLocaleTimeString("nl-NL", {
+            titleSpan.classList.add("task-description", "task-title");
+            const formatTime3 = (date) => new Date(date).toLocaleTimeString("nl-NL", {
               hour: "2-digit",
               minute: "2-digit"
-            })} \u2022 ${element.courses?.[0]?.name || "TODO "}`;
-            metadataSpan.classList.add("task-description");
-            detailsDiv.append(titleSpan, metadataSpan);
-            if (this.settings.showCountdown) {
-              const countdown = getCountdown(taskDate);
-              const countdownSpan = document.createElement("span");
-              countdownSpan.textContent = countdown.text;
-              countdownSpan.classList.add("assignment-countdown");
-              if (!this.settings.monochrome) {
-                countdownSpan.dataset.urgency = countdown.urgency;
-              }
-              detailsDiv.appendChild(countdownSpan);
+            });
+            const isTodo = element.plannedElementType === "planned-to-dos";
+            const time = isTodo ? `${formatTime3(element.period.dateTimeFrom)}-${formatTime3(
+              element.period.dateTimeTo
+            )}` : formatTime3(element.period.dateTimeFrom);
+            const metadataParts = [time];
+            if (!isTodo) {
+              metadataParts.push(
+                element.courses?.[0]?.name,
+                ...(element.locations || []).map(
+                  (location2) => location2?.title || location2?.name
+                ),
+                ...(element.organisers?.users || []).map(
+                  (user) => user?.name?.startingWithFirstName
+                )
+              );
             }
+            const metadataSpan = document.createElement("span");
+            metadataSpan.textContent = metadataParts.filter(Boolean).join(" \u2022 ");
+            metadataSpan.classList.add("task-description", "task-metadata");
+            detailsDiv.append(titleSpan, metadataSpan);
             const checkButton = document.createElement("button");
             checkButton.type = "button";
             checkButton.classList.add("assignment__check");
@@ -14748,276 +15142,1104 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   registerWidget(new NmbsWidget());
 
   // src/common/planner-api.ts
-  var CACHE_TTL_MS = 6e4;
-  var cache = /* @__PURE__ */ new Map();
-  function fetchPlannedElements(schoolHost, user, from, to = from) {
-    const url = `https://${schoolHost}/planner/api/v1/planned-elements/user/${user}?from=${from}&to=${to}`;
-    const cached = cache.get(url);
-    if (cached && Date.now() - cached.time < CACHE_TTL_MS) {
-      return cached.data;
-    }
-    const data = fetch(url).then((response) => {
-      if (!response.ok) {
-        throw new Error("Failed to fetch planner data");
+  var FRESH_MS = 5 * 6e4;
+  var STORAGE_KEY = "smpp-planner-cache-v1";
+  var STORED_WEEKS = 3;
+  var weeks = /* @__PURE__ */ new Map();
+  function dateKey(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  }
+  function startOfDay(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+  function addDays(date, days) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+  }
+  function startOfWeek(date) {
+    const day = (date.getDay() + 6) % 7;
+    return addDays(date, -day);
+  }
+  function weekCacheKey(host, user, monday) {
+    return `${host}|${user}|${dateKey(monday)}`;
+  }
+  function slim(element) {
+    const slimmed = {
+      id: element.id,
+      plannedElementType: element.plannedElementType,
+      period: {
+        dateTimeFrom: element.period.dateTimeFrom,
+        dateTimeTo: element.period.dateTimeTo,
+        wholeDay: Boolean(element.period.wholeDay),
+        deadline: Boolean(element.period.deadline)
       }
-      return response.json();
+    };
+    if (element.platformId !== void 0) slimmed.platformId = element.platformId;
+    if (element.name) slimmed.name = element.name;
+    if (element.color) slimmed.color = element.color;
+    if (element.courses)
+      slimmed.courses = element.courses.map((course) => ({
+        name: course?.name ?? ""
+      }));
+    if (element.organisers?.users)
+      slimmed.organisers = {
+        users: element.organisers.users.map((user) => ({
+          name: {
+            startingWithFirstName: user?.name?.startingWithFirstName ?? ""
+          }
+        }))
+      };
+    if (element.locations)
+      slimmed.locations = element.locations.map((location2) => ({
+        title: location2?.title || location2?.name || ""
+      }));
+    if (element.assignmentType)
+      slimmed.assignmentType = {
+        abbreviation: element.assignmentType.abbreviation ?? "",
+        name: element.assignmentType.name ?? ""
+      };
+    if (element.resolvedStatus) slimmed.resolvedStatus = element.resolvedStatus;
+    return slimmed;
+  }
+  function isPlannedElement(value) {
+    if (!value || typeof value !== "object") return false;
+    const element = value;
+    return typeof element.id === "string" && typeof element.plannedElementType === "string" && typeof element.period?.dateTimeFrom === "string" && typeof element.period?.dateTimeTo === "string" && !Number.isNaN(Date.parse(element.period.dateTimeFrom)) && !Number.isNaN(Date.parse(element.period.dateTimeTo));
+  }
+  function readStorage() {
+    try {
+      const parsed = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) ?? "{}"
+      );
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+  function writeStorage(key, data) {
+    try {
+      const stored = readStorage();
+      stored[key] = { time: Date.now(), data };
+      const keys = Object.keys(stored).sort((a5, b3) => (stored[b3]?.time ?? 0) - (stored[a5]?.time ?? 0)).slice(0, STORED_WEEKS);
+      const trimmed = {};
+      for (const k2 of keys) {
+        const week = stored[k2];
+        if (week) trimmed[k2] = week;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+    } catch {
+    }
+  }
+  async function requestRange(host, user, from, to) {
+    const url = `https://${host}/planner/api/v1/planned-elements/user/${encodeURIComponent(user)}?from=${from}&to=${to}`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Planner request failed (${response.status})`);
+    }
+    const json = await response.json();
+    if (!Array.isArray(json)) throw new Error("Unexpected planner response");
+    return json.filter(isPlannedElement).map(slim);
+  }
+  function loadWeek(host, user, monday, force = false) {
+    const key = weekCacheKey(host, user, monday);
+    const cached = weeks.get(key);
+    if (cached && !force) {
+      if (Date.now() - cached.time < FRESH_MS || !cached.value) return cached;
+    }
+    const entry = {
+      time: Date.now(),
+      data: requestRange(
+        host,
+        user,
+        dateKey(monday),
+        dateKey(addDays(monday, 6))
+      )
+    };
+    if (cached?.value) entry.value = cached.value;
+    weeks.set(key, entry);
+    entry.data.then(
+      (data) => {
+        entry.value = data;
+        if (dateKey(startOfWeek(/* @__PURE__ */ new Date())) === dateKey(monday)) {
+          writeStorage(key, data);
+        }
+      },
+      () => {
+        if (weeks.get(key) !== entry) return;
+        if (cached?.value) weeks.set(key, cached);
+        else weeks.delete(key);
+      }
+    );
+    return entry;
+  }
+  function restoreFromStorage(host, user, monday) {
+    const key = weekCacheKey(host, user, monday);
+    if (weeks.has(key)) return;
+    const stored = readStorage()[key];
+    if (!stored || !Array.isArray(stored.data)) return;
+    const data = stored.data.filter(isPlannedElement);
+    weeks.set(key, { time: 0, data: Promise.resolve(data), value: data });
+  }
+  function peekPlannerWeek(host, user, date) {
+    const monday = startOfWeek(date);
+    restoreFromStorage(host, user, monday);
+    return weeks.get(weekCacheKey(host, user, monday))?.value ?? null;
+  }
+  function isPlannerWeekStale(host, user, date) {
+    const entry = weeks.get(weekCacheKey(host, user, startOfWeek(date)));
+    return !entry || Date.now() - entry.time >= FRESH_MS;
+  }
+  function getPlannerWeek(host, user, date, force = false) {
+    const monday = startOfWeek(date);
+    restoreFromStorage(host, user, monday);
+    return loadWeek(host, user, monday, force).data;
+  }
+  function prefetchPlannerWeeks(host, user, date) {
+    const run = () => {
+      for (const offset of [7, -7]) {
+        getPlannerWeek(host, user, addDays(date, offset)).catch(() => {
+        });
+      }
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(run, { timeout: 3e3 });
+    } else {
+      setTimeout(run, 1e3);
+    }
+  }
+  function elementsOnDay(elements, day) {
+    const dayStart = startOfDay(day).getTime();
+    const dayEnd = addDays(day, 1).getTime();
+    const key = dateKey(day);
+    const seen = /* @__PURE__ */ new Set();
+    return elements.filter((element) => {
+      if (seen.has(element.id)) return false;
+      const from = new Date(element.period.dateTimeFrom);
+      const to = new Date(element.period.dateTimeTo);
+      let onDay;
+      if (element.period.wholeDay) {
+        onDay = dateKey(from) <= key && key <= dateKey(to);
+      } else if (from.getTime() === to.getTime()) {
+        onDay = from.getTime() >= dayStart && from.getTime() < dayEnd;
+      } else {
+        onDay = from.getTime() < dayEnd && to.getTime() > dayStart;
+      }
+      if (onDay) seen.add(element.id);
+      return onDay;
     });
-    cache.set(url, { time: Date.now(), data });
-    data.catch(() => {
-      if (cache.get(url)?.data === data) cache.delete(url);
+  }
+  async function getPlannerDay(host, user, date) {
+    return elementsOnDay(await getPlannerWeek(host, user, date), date);
+  }
+  function plannerElementUrl(host, user, element) {
+    const date = dateKey(new Date(element.period.dateTimeFrom));
+    const base = `https://${host}/planner/main/user/${user}/${date}`;
+    if (element.platformId === void 0) return base;
+    return `${base}/${element.plannedElementType}/${element.platformId}/${element.id}`;
+  }
+
+  // src/widgets/planner/layout.ts
+  var PX_PER_MINUTE = 1.35;
+  var MIN_CARD_PX = 24;
+  var GAP_PX = 26;
+  var COLLAPSE_GAP_MINUTES = 75;
+  var SPAN_MINUTES = 150;
+  var ALWAYS_BANNER_MINUTES = 360;
+  var TRIM_OVERLAP_MINUTES = 10;
+  var MIN_CARD_MINUTES = MIN_CARD_PX / PX_PER_MINUTE;
+  var KIND_BY_TYPE = {
+    "planned-lessons": "lesson",
+    "planned-placeholders": "placeholder",
+    "planned-school-activities": "activity",
+    "planned-meetings": "meeting",
+    "planned-to-dos": "todo",
+    "planned-assignments": "deadline",
+    "planned-lesson-free-days": "free"
+  };
+  function clean(text) {
+    return (text ?? "").replace(/\s+/g, " ").trim();
+  }
+  function unique(values) {
+    return [...new Set(values.filter(Boolean))];
+  }
+  function courseName(element) {
+    return clean(element.courses?.[0]?.name);
+  }
+  function teachersOf(element) {
+    return unique(
+      (element.organisers?.users ?? []).map(
+        (user) => clean(user?.name?.startingWithFirstName)
+      )
+    );
+  }
+  function roomsOf(element) {
+    return unique(
+      (element.locations ?? []).map(
+        (location2) => clean(location2?.title || location2?.name)
+      )
+    );
+  }
+  function minuteOfDay(date, dayStart) {
+    return Math.min(Math.max((date.getTime() - dayStart) / 6e4, 0), 24 * 60);
+  }
+  function createEntry(elements, dayStart) {
+    const primary = elements[0];
+    const from = new Date(primary.period.dateTimeFrom);
+    const to = new Date(primary.period.dateTimeTo);
+    const kind = KIND_BY_TYPE[primary.plannedElementType] ?? "other";
+    const course = courseName(primary);
+    const names = unique(elements.map((element) => clean(element.name)));
+    let title;
+    let topics;
+    if (kind === "deadline") {
+      title = names[0] || course || "Opdracht";
+      topics = names.slice(1);
+    } else if (course && kind !== "activity" && kind !== "meeting") {
+      title = course;
+      topics = names;
+    } else {
+      title = names[0] || course || "Zonder titel";
+      topics = names.slice(1);
+    }
+    const startMinute = minuteOfDay(from, dayStart);
+    return {
+      key: elements.map((element) => element.id).join("+"),
+      kind,
+      elements,
+      primary,
+      title,
+      topics,
+      teachers: unique(elements.flatMap(teachersOf)),
+      rooms: unique(elements.flatMap(roomsOf)),
+      color: primary.color ?? null,
+      from,
+      to,
+      startMinute,
+      endMinute: Math.max(minuteOfDay(to, dayStart), startMinute),
+      deadlines: []
+    };
+  }
+  function duration(entry) {
+    return entry.endMinute - entry.startMinute;
+  }
+  function overlaps(a5, b3) {
+    return a5.startMinute < b3.endMinute && b3.startMinute < a5.endMinute;
+  }
+  function mergeKey(element) {
+    const kind = KIND_BY_TYPE[element.plannedElementType] ?? "other";
+    const group = kind === "placeholder" ? "lesson" : kind;
+    const what = courseName(element) || clean(element.name);
+    return [
+      group,
+      what,
+      element.period.dateTimeFrom,
+      element.period.dateTimeTo
+    ].join("|");
+  }
+  function sortEntries(entries) {
+    return entries.sort(
+      (a5, b3) => a5.startMinute - b3.startMinute || b3.endMinute - a5.endMinute || a5.title.localeCompare(b3.title)
+    );
+  }
+  function attachDeadlines(deadlines, timeline) {
+    const unattached = [];
+    for (const deadline of deadlines) {
+      const course = courseName(deadline.primary);
+      const teachers = deadline.teachers;
+      const point = deadline.startMinute;
+      const candidates = timeline.filter(
+        (entry) => entry.kind !== "deadline" && (overlaps(entry, deadline) || entry.startMinute <= point && point < entry.endMinute)
+      );
+      const score = (entry) => {
+        const entryCourse = courseName(entry.primary);
+        let s4 = 0;
+        if (course && entryCourse === course) s4 += 4;
+        if (teachers.some((teacher) => entry.teachers.includes(teacher))) s4 += 2;
+        if (entry.startMinute === deadline.startMinute) s4 += 1;
+        return s4;
+      };
+      let best = null;
+      let bestScore = 0;
+      for (const candidate of candidates) {
+        const s4 = score(candidate);
+        if (s4 > bestScore) {
+          best = candidate;
+          bestScore = s4;
+        }
+      }
+      if (best && (bestScore >= 2 || candidates.length === 1)) {
+        best.deadlines.push(...deadline.elements);
+      } else {
+        unattached.push(deadline);
+      }
+    }
+    return unattached;
+  }
+  function visualEnd(entry, trimmedEnd) {
+    const end = trimmedEnd.get(entry) ?? entry.endMinute;
+    return Math.max(end, entry.startMinute + MIN_CARD_MINUTES);
+  }
+  function layoutDay(elements, day) {
+    const dayStart = startOfDay(day).getTime();
+    const groups = /* @__PURE__ */ new Map();
+    const wholeDay = [];
+    const deadlineElements = [];
+    for (const element of elements) {
+      if (element.period.wholeDay) {
+        wholeDay.push(element);
+        continue;
+      }
+      if (element.plannedElementType === "planned-assignments") {
+        deadlineElements.push(element);
+        continue;
+      }
+      const key = mergeKey(element);
+      const group = groups.get(key);
+      if (group) group.push(element);
+      else groups.set(key, [element]);
+    }
+    const banners = wholeDay.map((element) => {
+      const entry = createEntry([element], dayStart);
+      const multiDay = new Date(element.period.dateTimeFrom).toDateString() !== new Date(element.period.dateTimeTo).toDateString();
+      return { entry, span: multiDay ? "days" : "day" };
+    }).sort(
+      (a5, b3) => Number(b3.entry.kind === "free") - Number(a5.entry.kind === "free") || a5.entry.from.getTime() - b3.entry.from.getTime() || a5.entry.title.localeCompare(b3.entry.title)
+    );
+    let timeline = sortEntries(
+      [...groups.values()].map((group) => createEntry(group, dayStart))
+    );
+    const spans = [];
+    timeline = timeline.filter((entry) => {
+      const length = duration(entry);
+      const covered = timeline.filter(
+        (other) => other !== entry && overlaps(entry, other)
+      ).length;
+      if (length >= ALWAYS_BANNER_MINUTES || length >= SPAN_MINUTES && covered >= 2) {
+        spans.push(entry);
+        return false;
+      }
+      return true;
     });
-    return data;
+    const deadlines = deadlineElements.map(
+      (element) => createEntry([element], dayStart)
+    );
+    const looseDeadlines = attachDeadlines(deadlines, timeline);
+    for (const deadline of looseDeadlines) {
+      deadline.deadlines = deadline.elements;
+      if (duration(deadline) >= ALWAYS_BANNER_MINUTES) spans.push(deadline);
+      else timeline.push(deadline);
+    }
+    sortEntries(timeline);
+    for (const entry of sortEntries(spans)) {
+      banners.push({ entry, span: "time" });
+    }
+    const trimmedEnd = /* @__PURE__ */ new Map();
+    for (let i5 = 0; i5 < timeline.length; i5++) {
+      const a5 = timeline[i5];
+      for (let j2 = i5 + 1; j2 < timeline.length; j2++) {
+        const b3 = timeline[j2];
+        if (b3.startMinute >= a5.endMinute) break;
+        const overlap = a5.endMinute - b3.startMinute;
+        if (overlap > 0 && overlap <= TRIM_OVERLAP_MINUTES && b3.startMinute - a5.startMinute >= 2 * TRIM_OVERLAP_MINUTES && b3.endMinute > a5.endMinute) {
+          trimmedEnd.set(
+            a5,
+            Math.min(trimmedEnd.get(a5) ?? a5.endMinute, b3.startMinute)
+          );
+        }
+      }
+    }
+    const intervals = [];
+    for (const entry of timeline) {
+      const from = entry.startMinute;
+      const to = visualEnd(entry, trimmedEnd);
+      const last = intervals[intervals.length - 1];
+      if (last && from <= last.to) last.to = Math.max(last.to, to);
+      else intervals.push({ from, to });
+    }
+    const segments = [];
+    const gaps = [];
+    let y3 = 0;
+    intervals.forEach((interval, index) => {
+      const previous = intervals[index - 1];
+      if (previous) {
+        const empty = interval.from - previous.to;
+        if (empty > COLLAPSE_GAP_MINUTES) {
+          gaps.push({ top: y3, fromMinute: previous.to, toMinute: interval.from });
+          y3 += GAP_PX;
+        } else {
+          segments.push({ from: previous.to, to: interval.from, y: y3 });
+          y3 += empty * PX_PER_MINUTE;
+        }
+      }
+      segments.push({ from: interval.from, to: interval.to, y: y3 });
+      y3 += (interval.to - interval.from) * PX_PER_MINUTE;
+    });
+    const height = Math.ceil(y3);
+    const startMinute = intervals[0]?.from ?? 0;
+    const endMinute = intervals[intervals.length - 1]?.to ?? 0;
+    const minuteToY = (minute) => {
+      if (!intervals.length || minute < startMinute || minute > endMinute) {
+        return null;
+      }
+      for (const segment of segments) {
+        if (minute >= segment.from && minute <= segment.to) {
+          return segment.y + (minute - segment.from) * PX_PER_MINUTE;
+        }
+      }
+      for (const gap of gaps) {
+        if (minute > gap.fromMinute && minute < gap.toMinute) {
+          const progress = (minute - gap.fromMinute) / (gap.toMinute - gap.fromMinute);
+          return gap.top + progress * GAP_PX;
+        }
+      }
+      return null;
+    };
+    const clampedY = (minute) => minuteToY(Math.min(Math.max(minute, startMinute), endMinute)) ?? 0;
+    const cards = [];
+    let cluster = [];
+    let clusterEnd = -Infinity;
+    const flush = () => {
+      const columnEnds = [];
+      for (const item of cluster) {
+        let column = columnEnds.findIndex(
+          (end) => end <= item.card.entry.startMinute
+        );
+        if (column === -1) column = columnEnds.length;
+        columnEnds[column] = item.end;
+        item.card.column = column;
+      }
+      const columns = Math.max(columnEnds.length, 1);
+      for (const item of cluster) {
+        item.card.columns = columns;
+        let span = 1;
+        for (let c5 = item.card.column + 1; c5 < columns; c5++) {
+          const blocked = cluster.some(
+            (other) => other.card.column === c5 && other.card.entry.startMinute < item.end && item.card.entry.startMinute < other.end
+          );
+          if (blocked) break;
+          span++;
+        }
+        item.card.columnSpan = span;
+        cards.push(item.card);
+      }
+      cluster = [];
+      clusterEnd = -Infinity;
+    };
+    for (const entry of timeline) {
+      const end = visualEnd(entry, trimmedEnd);
+      if (entry.startMinute >= clusterEnd) flush();
+      const top = clampedY(entry.startMinute);
+      cluster.push({
+        card: {
+          entry,
+          top,
+          height: Math.max(clampedY(end) - top, MIN_CARD_PX),
+          column: 0,
+          columnSpan: 1,
+          columns: 1
+        },
+        end
+      });
+      clusterEnd = Math.max(clusterEnd, end);
+    }
+    flush();
+    const rails = [];
+    if (timeline.length) {
+      banners.filter((banner) => banner.span === "time").forEach((banner, index) => {
+        const top = clampedY(banner.entry.startMinute);
+        const bottom = clampedY(banner.entry.endMinute);
+        if (bottom - top < 1) return;
+        rails.push({ entry: banner.entry, top, height: bottom - top, index });
+      });
+    }
+    return {
+      banners,
+      cards,
+      rails,
+      gaps,
+      height,
+      startMinute,
+      endMinute,
+      minuteToY
+    };
+  }
+
+  // src/widgets/planner/render.ts
+  var MAX_VISIBLE_BANNERS = 3;
+  var RAIL_SPACE_PX = 6;
+  var CARD_GAP_PX = 4;
+  function formatTime2(date) {
+    return String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
+  }
+  function formatShortDate(date) {
+    return date.toLocaleDateString("nl-BE", { day: "numeric", month: "short" });
+  }
+  function formatDuration(minutes) {
+    const rounded = Math.round(minutes);
+    const hours = Math.floor(rounded / 60);
+    const rest = rounded % 60;
+    if (!hours) return `${rest} min`;
+    return rest ? `${hours}u${String(rest).padStart(2, "0")}` : `${hours}u`;
+  }
+  function el(tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    if (text !== void 0) element.textContent = text;
+    return element;
+  }
+  var setColor = setPlannerColorVars;
+  function link(className, element, options) {
+    const href = options.linkFor(element);
+    if (!href) return el("div", className);
+    const anchor = el("a", className);
+    anchor.href = href;
+    return anchor;
+  }
+  function timeRange(entry) {
+    return `${formatTime2(entry.from)} \u2013 ${formatTime2(entry.to)}`;
+  }
+  function deadlineLabel(deadline) {
+    return (deadline.assignmentType?.abbreviation || deadline.assignmentType?.name?.slice(0, 2) || "!").toUpperCase();
+  }
+  function deadlineDescription(deadline) {
+    const type = (deadline.assignmentType?.name ?? "Opdracht").replace(
+      /^[-\s]+/,
+      ""
+    );
+    const done = deadline.resolvedStatus === "resolved" ? " (afgewerkt)" : "";
+    return `${type}: ${deadline.name?.trim() || "zonder titel"}${done}`;
+  }
+  function describe(entry) {
+    const lines = [entry.title];
+    lines.push(
+      [timeRange(entry), entry.rooms.join(", ")].filter(Boolean).join(", ")
+    );
+    if (entry.teachers.length) lines.push(entry.teachers.join(", "));
+    lines.push(...entry.topics);
+    lines.push(...entry.deadlines.map(deadlineDescription));
+    return lines.join(". ");
+  }
+  function createBadges(entry) {
+    if (!entry.deadlines.length) return null;
+    const badges = el("span", "planner-badges");
+    for (const deadline of entry.deadlines) {
+      const abbreviation = deadlineLabel(deadline);
+      const badge = el("span", "planner-badge", abbreviation);
+      badge.dataset["type"] = abbreviation;
+      if (deadline.resolvedStatus === "resolved") {
+        badge.classList.add("planner-badge--done");
+      }
+      badges.appendChild(badge);
+    }
+    return badges;
+  }
+  var CARD_PADDING_PX = 10;
+  var TITLE_LINE_PX = 16;
+  var META_LINE_PX = 14;
+  var TOPIC_LINE_PX = 14;
+  var TINY_CARD_PX = 38;
+  function createCard(card, options) {
+    const { entry } = card;
+    const element = link("planner-card", entry.primary, options);
+    element.classList.add(`planner-card--${entry.kind}`);
+    setColor(element, entry.color);
+    element.setAttribute("aria-label", describe(entry));
+    element.dataset["key"] = entry.key;
+    const height = card.height - CARD_GAP_PX;
+    element.style.top = `${card.top}px`;
+    element.style.setProperty("--card-height", `${height}px`);
+    element.style.setProperty("--column", String(card.column));
+    element.style.setProperty("--span", String(card.columnSpan));
+    element.style.setProperty("--columns", String(card.columns));
+    if (card.columns > 1) element.classList.add("planner-card--split");
+    if (card.height < TINY_CARD_PX) element.classList.add("planner-card--tiny");
+    const head = el("div", "planner-card-head");
+    head.appendChild(el("span", "planner-card-title", entry.title));
+    if (entry.rooms.length) {
+      head.appendChild(el("span", "planner-card-room", entry.rooms.join(", ")));
+    }
+    const badges = createBadges(entry);
+    if (badges) head.appendChild(badges);
+    element.appendChild(head);
+    const meta = el("div", "planner-card-meta");
+    const time = el("span", "planner-card-time");
+    time.append(
+      el("span", "planner-card-from", formatTime2(entry.from)),
+      el("span", "planner-card-to", `-${formatTime2(entry.to)}`)
+    );
+    meta.appendChild(time);
+    if (entry.teachers.length) {
+      meta.appendChild(
+        el("span", "planner-card-teacher", entry.teachers.join(", "))
+      );
+    }
+    element.appendChild(meta);
+    if (entry.topics.length) {
+      const lines = Math.floor(
+        (height - CARD_PADDING_PX - TITLE_LINE_PX - META_LINE_PX) / TOPIC_LINE_PX
+      );
+      const topic = el("div", "planner-card-topic", entry.topics.join(" \xB7 "));
+      topic.style.setProperty("--lines", String(Math.max(lines, 1)));
+      if (lines < 1) topic.classList.add("planner-card-topic--hidden");
+      element.appendChild(topic);
+    }
+    if (entry.deadlines.length && entry.kind !== "deadline") {
+      const list = el("ul", "planner-card-deadlines");
+      for (const deadline of entry.deadlines) {
+        const item = el("li", "", deadlineDescription(deadline));
+        if (deadline.resolvedStatus === "resolved") {
+          item.classList.add("planner-card-deadline--done");
+        }
+        list.appendChild(item);
+      }
+      element.appendChild(list);
+    }
+    return element;
+  }
+  function isTruncated(card) {
+    if (card.classList.contains("planner-card--split") || card.classList.contains("planner-card--tiny") || card.querySelector(".planner-card-topic--hidden, .planner-card-deadlines")) {
+      return true;
+    }
+    if (card.scrollHeight > card.clientHeight + 1) return true;
+    for (const part of card.querySelectorAll(
+      ".planner-card-title, .planner-card-room, .planner-card-teacher, .planner-card-topic"
+    )) {
+      if (part.scrollWidth > part.clientWidth + 1 || part.scrollHeight > part.clientHeight + 1) {
+        return true;
+      }
+    }
+    return false;
+  }
+  function boxOf(card) {
+    return {
+      left: card.offsetLeft,
+      width: card.offsetWidth,
+      height: card.offsetHeight,
+      translate: getComputedStyle(card).translate
+    };
+  }
+  function keyframe(box) {
+    return {
+      left: `${box.left}px`,
+      width: `${box.width}px`,
+      height: `${box.height}px`,
+      translate: box.translate === "none" ? "0px 0px" : box.translate
+    };
+  }
+  function shouldAnimate() {
+    return document.body.classList.contains("enableAnimations") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  var EXPAND_EASING = "cubic-bezier(0.34, 1.45, 0.64, 1)";
+  var COLLAPSE_EASING = "cubic-bezier(0.3, 1.2, 0.6, 1)";
+  function expandOnHover(timeline, card) {
+    let animation = null;
+    const animate = (from, duration2, easing) => {
+      if (!shouldAnimate()) return;
+      const to = boxOf(card);
+      animation = card.animate([keyframe(from), keyframe(to)], {
+        duration: duration2,
+        easing
+      });
+      const current = animation;
+      current.onfinish = current.oncancel = () => {
+        if (animation === current) animation = null;
+        if (!card.classList.contains("planner-card--expanded")) {
+          card.classList.remove("planner-card--collapsing");
+        }
+      };
+    };
+    const expand = () => {
+      if (card.classList.contains("planner-card--expanded")) return;
+      if (!isTruncated(card)) return;
+      const from = boxOf(card);
+      animation?.cancel();
+      card.classList.remove("planner-card--collapsing");
+      card.classList.add("planner-card--expanded");
+      const overflow = card.offsetTop + card.offsetHeight - timeline.offsetHeight;
+      if (overflow > 0) {
+        card.style.translate = `0 -${Math.min(overflow, card.offsetTop)}px`;
+      }
+      animate(from, 420, EXPAND_EASING);
+    };
+    const collapse = () => {
+      if (!card.classList.contains("planner-card--expanded")) return;
+      if (card.matches(":hover") || card.matches(":focus-visible")) return;
+      const from = boxOf(card);
+      animation?.cancel();
+      card.classList.remove("planner-card--expanded");
+      card.classList.add("planner-card--collapsing");
+      card.style.translate = "";
+      animate(from, 300, COLLAPSE_EASING);
+      if (!animation) card.classList.remove("planner-card--collapsing");
+    };
+    card.addEventListener("mouseenter", expand);
+    card.addEventListener("focus", expand);
+    card.addEventListener("mouseleave", collapse);
+    card.addEventListener("blur", collapse);
+  }
+  function bannerMeta(banner, day) {
+    const { entry } = banner;
+    if (banner.span === "time") {
+      if (entry.startMinute === 0 && entry.endMinute >= 24 * 60 - 1) {
+        return "hele dag";
+      }
+      return `${formatTime2(entry.from)} \u2013 ${formatTime2(entry.to)}`;
+    }
+    if (banner.span === "days") {
+      const from = startOfDay(entry.from);
+      const to = startOfDay(entry.to);
+      const today = startOfDay(day).getTime();
+      if (from.getTime() === today) return `t/m ${formatShortDate(to)}`;
+      if (to.getTime() === today) return "laatste dag";
+      return `t/m ${formatShortDate(to)}`;
+    }
+    return "hele dag";
+  }
+  function createBanner(banner, options) {
+    const { entry } = banner;
+    const element = link("planner-banner", entry.primary, options);
+    element.classList.add(`planner-banner--${entry.kind}`);
+    setColor(element, entry.color);
+    const meta = bannerMeta(banner, options.day);
+    const lines = [entry.title, meta];
+    if (entry.teachers.length) lines.push(entry.teachers.join(", "));
+    element.title = lines.join("\n");
+    element.appendChild(el("span", "planner-banner-title", entry.title));
+    element.appendChild(el("span", "planner-banner-meta", meta));
+    return element;
+  }
+  function createBanners(layout, options) {
+    const container = el("div", "planner-banners");
+    const banners = layout.banners.map((banner) => createBanner(banner, options));
+    const hidden = banners.length > MAX_VISIBLE_BANNERS ? banners.slice(MAX_VISIBLE_BANNERS - 1) : [];
+    for (const banner of banners) {
+      if (hidden.includes(banner)) banner.classList.add("planner-banner--hidden");
+      container.appendChild(banner);
+    }
+    if (hidden.length) {
+      const more = el("button", "planner-banners-more", `+${hidden.length} meer`);
+      more.type = "button";
+      more.addEventListener("click", () => {
+        container.classList.toggle("planner-banners--open");
+        more.textContent = container.classList.contains("planner-banners--open") ? "Minder tonen" : `+${hidden.length} meer`;
+      });
+      container.appendChild(more);
+    }
+    return container;
+  }
+  function createTimeline(layout, options) {
+    const timeline = el("div", "planner-timeline");
+    timeline.style.height = `${layout.height}px`;
+    timeline.style.setProperty(
+      "--rail-space",
+      `${layout.rails.length ? (Math.max(...layout.rails.map((r5) => r5.index)) + 1) * RAIL_SPACE_PX : 0}px`
+    );
+    for (const rail of layout.rails) {
+      const element = el("div", "planner-rail");
+      setColor(element, rail.entry.color);
+      element.style.top = `${rail.top}px`;
+      element.style.height = `${rail.height}px`;
+      element.style.left = `${rail.index * RAIL_SPACE_PX}px`;
+      element.title = `${rail.entry.title}
+${timeRange(rail.entry)}`;
+      timeline.appendChild(element);
+    }
+    for (const gap of layout.gaps) {
+      const element = el("div", "planner-gap");
+      element.style.top = `${gap.top}px`;
+      element.appendChild(
+        el(
+          "span",
+          "planner-gap-label",
+          `${formatDuration(gap.toMinute - gap.fromMinute)} vrij`
+        )
+      );
+      timeline.appendChild(element);
+    }
+    for (const card of layout.cards) {
+      const element = createCard(card, options);
+      expandOnHover(timeline, element);
+      timeline.appendChild(element);
+    }
+    const now = el("div", "planner-now");
+    now.hidden = true;
+    timeline.appendChild(now);
+    return timeline;
+  }
+  function updateClock(root, layout, day, now) {
+    const dayStart = startOfDay(day).getTime();
+    const isToday = startOfDay(now).getTime() === dayStart;
+    const nowMinute = (now.getTime() - dayStart) / 6e4;
+    for (const card of layout.cards) {
+      const element = root.querySelector(
+        `.planner-card[data-key="${CSS.escape(card.entry.key)}"]`
+      );
+      if (!element) continue;
+      const past = card.entry.to.getTime() <= now.getTime();
+      const current = !past && card.entry.from.getTime() <= now.getTime();
+      element.classList.toggle("planner-card--past", past);
+      element.classList.toggle("planner-card--current", current);
+    }
+    const line = root.querySelector(".planner-now");
+    if (!line) return;
+    const y3 = isToday ? layout.minuteToY(nowMinute) : null;
+    line.hidden = y3 === null;
+    if (y3 !== null) line.style.top = `${y3}px`;
+  }
+  function renderDay(layout, options) {
+    const body = el("div", "planner-day");
+    if (layout.banners.length) body.appendChild(createBanners(layout, options));
+    if (layout.cards.length) {
+      body.appendChild(createTimeline(layout, options));
+    } else {
+      const empty = el("div", "planner-empty");
+      const ghost = el("div", "planner-empty-ghost");
+      empty.appendChild(ghost);
+      const weekend = [0, 6].includes(options.day.getDay());
+      const free = layout.banners.some((banner) => banner.entry.kind === "free");
+      empty.appendChild(
+        el(
+          "p",
+          "planner-empty-text",
+          free || weekend ? "Geen lessen" : layout.banners.length ? "Geen lessen of activiteiten" : "Niets gepland"
+        )
+      );
+      body.appendChild(empty);
+    }
+    updateClock(body, layout, options.day, options.now);
+    return body;
   }
 
   // src/widgets/planner.ts
-  var pixelsPerMinute = 1.46;
-  async function fetchPlannerData(date, user) {
-    try {
-      const currentUrl = window.location.href;
-      const school_name = currentUrl.split("/")[2] ?? "";
-      return await fetchPlannedElements(
-        school_name,
-        user,
-        date
-      );
-    } catch (error) {
-      console.error(`Failed to fetch:`, error);
-      return null;
-    }
+  var CLOCK_INTERVAL_MS = 3e4;
+  function isWeekend(day) {
+    return day.getDay() === 0 || day.getDay() === 6;
   }
-  function calculateElementHeight(startTime, endTime) {
-    const durationInSeconds = (endTime.getTime() - startTime.getTime()) / 1e3;
-    const durationInMinutes = durationInSeconds / 60;
-    return durationInMinutes * pixelsPerMinute;
+  function hasTimedElements(elements) {
+    return elements.some((element) => !element.period.wholeDay);
   }
-  function convertTo24HourFormat(time) {
-    const [hoursPart = "", minutesPart = "", periodPart = ""] = time.split(":");
-    let hours = parseInt(hoursPart, 10);
-    const minutes = parseInt(minutesPart, 10);
-    if (periodPart.toLowerCase().includes("pm") && hours !== 12) {
-      hours += 12;
-    } else if (periodPart.toLowerCase().includes("am") && hours === 12) {
-      hours = 0;
-    }
-    return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
+  function capitalize(text) {
+    return text.charAt(0).toUpperCase() + text.slice(1);
   }
-  function fancyfyTime(inputTime) {
-    const [startTime = "", endTime = ""] = inputTime.split(" - ");
-    return `${convertTo24HourFormat(startTime)} - ${convertTo24HourFormat(endTime)}`;
+  function dayTitle(day, today) {
+    const difference = Math.round(
+      (startOfDay(day).getTime() - startOfDay(today).getTime()) / 864e5
+    );
+    if (difference === 0) return "Vandaag";
+    if (difference === 1) return "Morgen";
+    if (difference === -1) return "Gisteren";
+    return capitalize(day.toLocaleDateString("nl-BE", { weekday: "long" }));
   }
-  function dateWithOffset(addend) {
-    const date = /* @__PURE__ */ new Date();
-    date.setDate(date.getDate() + addend);
-    return date;
-  }
-  function formatDateForApi(addend) {
-    const date = dateWithOffset(addend);
-    const day = date.getDate().toString().padStart(2, "0");
-    const month = (date.getMonth() + 1).toString().padStart(2, "0");
-    const year = date.getFullYear();
-    return `${year}-${month}-${day}`;
+  function daySubtitle(day, today) {
+    return day.toLocaleDateString("nl-BE", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      ...day.getFullYear() !== today.getFullYear() ? { year: "numeric" } : {}
+    });
   }
   var PlannerWidget = class extends WidgetBase {
-    #daysAddedOnTop = 0;
-    #plannerContainer = null;
-    #planningContainer = null;
-    #nextDayPlanner() {
-      this.#daysAddedOnTop += 1;
-      this.#updatePlanner(this.#daysAddedOnTop);
+    #host = "";
+    #user = "";
+    #day = startOfDay(/* @__PURE__ */ new Date());
+    #followToday = true;
+    #request = 0;
+    #rendered = null;
+    #title = null;
+    #subtitle = null;
+    #body = null;
+    #clock;
+    #onVisibility = () => {
+      if (document.visibilityState === "visible") this.#tick();
+    };
+    #createHeader() {
+      const header = document.createElement("div");
+      header.className = "planner-header";
+      const previous = document.createElement("button");
+      previous.className = "planner-nav planner-nav--previous";
+      previous.title = "Vorige dag";
+      previous.innerHTML = chevronLeftSvg;
+      previous.addEventListener("click", () => this.#step(-1));
+      const title = document.createElement("button");
+      title.className = "planner-header-title";
+      title.title = "Naar vandaag";
+      title.addEventListener("click", () => this.#showToday());
+      this.#title = document.createElement("h3");
+      this.#subtitle = document.createElement("span");
+      this.#subtitle.className = "planner-header-date";
+      title.append(this.#title, this.#subtitle);
+      const next = document.createElement("button");
+      next.className = "planner-nav planner-nav--next";
+      next.title = "Volgende dag";
+      next.innerHTML = chevronLeftSvg;
+      next.addEventListener("click", () => this.#step(1));
+      header.append(previous, title, next);
+      return header;
     }
-    #previousDayPlanner() {
-      this.#daysAddedOnTop -= 1;
-      this.#updatePlanner(this.#daysAddedOnTop);
+    #updateHeader() {
+      const today = /* @__PURE__ */ new Date();
+      if (this.#title) this.#title.textContent = dayTitle(this.#day, today);
+      if (this.#subtitle) {
+        this.#subtitle.textContent = daySubtitle(this.#day, today);
+      }
     }
-    #createTitleElement(dateText) {
-      const titleContainer = document.createElement("div");
-      titleContainer.classList.add("planner-title-startpage");
-      const backButton = document.createElement("button");
-      backButton.style.width = "15%";
-      backButton.title = "back";
-      backButton.id = "back_button_planner";
-      backButton.addEventListener("click", () => this.#previousDayPlanner());
-      const title = document.createElement("h3");
-      title.style.width = "70%";
-      title.style.fontWeight = "500";
-      title.style.fontSize = "20px";
-      title.textContent = dateText;
-      const forwardButton = document.createElement("button");
-      forwardButton.style.width = "15%";
-      forwardButton.title = "forward";
-      forwardButton.id = "forward_button_planner";
-      forwardButton.addEventListener("click", () => this.#nextDayPlanner());
-      titleContainer.appendChild(backButton);
-      titleContainer.appendChild(title);
-      titleContainer.appendChild(forwardButton);
-      return titleContainer;
+    #swap(content) {
+      const body = this.#body;
+      if (!body) return;
+      animateHeight(body, () => body.replaceChildren(content));
     }
-    #createEmptyPlannerMessage() {
-      const messageContainer = document.createElement("div");
-      const message = document.createElement("p");
-      message.style.textAlign = "center";
-      message.style.fontSize = "1.5rem";
-      message.style.fontWeight = "600";
-      message.textContent = "No planner data for this day";
-      const ghostIcon = document.createElement("div");
-      ghostIcon.classList.add("blue-ghost-96");
-      messageContainer.appendChild(message);
-      messageContainer.appendChild(ghostIcon);
-      return messageContainer;
-    }
-    #createPlannerSubElement(element, index, numElements, elementWidthPercentage, beginTime, slot) {
-      const plannerElement = document.createElement("div");
-      plannerElement.classList.add("planner-element");
-      if (element.color) {
-        const [colorName, colorShade] = element.color.split("-");
-        plannerElement.classList.add(`c-${colorName}-combo--${colorShade}`);
-      }
-      const itemName = element.courses?.[0]?.name || element.name || "Les";
-      const teachers = element.organisers?.users.map(
-        (user) => user.name.startingWithFirstName
-      ) ?? [];
-      const rooms = (element.locations ?? []).map((location2) => location2.title || location2.name).filter((room) => Boolean(room));
-      const itemNameElement = document.createElement("h3");
-      let itemNameText = `${itemName} - ${teachers.join(", ")}`;
-      if (rooms.length > 0) {
-        itemNameText += ` \xB7 ${rooms.join(", ")}`;
-      }
-      itemNameElement.textContent = itemNameText;
-      itemNameElement.classList.add("no-bottom-margin");
-      plannerElement.appendChild(itemNameElement);
-      const dateTimeFrom = new Date(element.period.dateTimeFrom);
-      const dateTimeTo = new Date(element.period.dateTimeTo);
-      const timeElement = document.createElement("p");
-      timeElement.textContent = fancyfyTime(
-        `${dateTimeFrom.toLocaleTimeString()} - ${dateTimeTo.toLocaleTimeString()}`
-      );
-      timeElement.classList.add("no-bottom-margin");
-      plannerElement.appendChild(timeElement);
-      if (element.name) {
-        const itemDescriptionElement = document.createElement("p");
-        itemDescriptionElement.textContent = element.name;
-        itemDescriptionElement.classList.add("no-bottom-margin");
-        plannerElement.appendChild(itemDescriptionElement);
-      }
-      const height = calculateElementHeight(dateTimeFrom, dateTimeTo);
-      const top = calculateElementHeight(beginTime, dateTimeFrom);
-      const left = index * elementWidthPercentage;
-      plannerElement.style.height = `${height}px`;
-      plannerElement.style.top = `${top}px`;
-      plannerElement.style.left = `${left}%`;
-      plannerElement.style.width = `${elementWidthPercentage}%`;
-      const nextElement = slot.elements[index + 1];
-      if (index < numElements - 1 && nextElement) {
-        const nextStartTime = new Date(nextElement.period.dateTimeFrom);
-        const marginBottom = (nextStartTime.getTime() - dateTimeTo.getTime()) / 6e4;
-        plannerElement.style.marginBottom = `${marginBottom * pixelsPerMinute}px`;
-      }
-      const hoverPlannerElement = () => {
-        plannerElement.style.width = "100%";
-        if (height < 73) plannerElement.style.height = "73px";
-        plannerElement.style.left = "0";
-        plannerElement.style.zIndex = "100";
-      };
-      const noHoverPlannerElement = () => {
-        plannerElement.style.left = `${left}%`;
-        plannerElement.style.top = `${top}px`;
-        plannerElement.style.height = `${height}px`;
-        plannerElement.style.width = `${elementWidthPercentage}%`;
-        plannerElement.style.zIndex = "99";
-      };
-      plannerElement.addEventListener("mouseover", hoverPlannerElement);
-      plannerElement.addEventListener("mouseout", noHoverPlannerElement);
-      if (element.period.wholeDay) {
-        plannerElement.style.width = "100%";
-        plannerElement.style.height = "24px";
-        plannerElement.style.top = "0";
-        plannerElement.style.zIndex = "100";
-        plannerElement.removeEventListener("mouseover", hoverPlannerElement);
-        plannerElement.removeEventListener("mouseout", noHoverPlannerElement);
-      }
-      return plannerElement;
-    }
-    async #updatePlanner(addend) {
-      const plannerContainer = this.#plannerContainer;
-      const planningContainer = this.#planningContainer;
-      if (!plannerContainer || !planningContainer) {
+    #renderElements(day, elements) {
+      const signature = JSON.stringify(elements);
+      if (this.#rendered && this.#rendered.signature === signature && this.#rendered.day.getTime() === day.getTime()) {
         return;
       }
-      const plannerUrl = document.getElementById("datePickerMenu")?.getAttribute("plannerurl");
-      const user = plannerUrl?.split("/")[4];
-      if (!user) {
-        throw new Error("Could not read the planner user from datePickerMenu");
+      const layout = layoutDay(elements, day);
+      this.#rendered = { signature, layout, day };
+      this.#swap(
+        renderDay(layout, {
+          now: /* @__PURE__ */ new Date(),
+          day,
+          linkFor: (element) => plannerElementUrl(this.#host, this.#user, element)
+        })
+      );
+    }
+    #renderSkeleton() {
+      this.#rendered = null;
+      const skeleton = document.createElement("div");
+      skeleton.className = "planner-skeleton";
+      for (let i5 = 0; i5 < 4; i5++) {
+        skeleton.appendChild(document.createElement("div"));
       }
-      const data = await fetchPlannerData(formatDateForApi(addend), user);
-      plannerContainer.innerHTML = "";
-      planningContainer.innerHTML = "";
-      const dateText = dateWithOffset(addend).toString().split(" ").slice(0, 4).join(" ");
-      plannerContainer.appendChild(this.#createTitleElement(dateText));
-      if (!data || data.length === 0) {
-        plannerContainer.appendChild(this.#createEmptyPlannerMessage());
-        planningContainer.style.height = "initial";
+      this.#swap(skeleton);
+    }
+    #renderError() {
+      this.#rendered = null;
+      const error = document.createElement("div");
+      error.className = "planner-empty";
+      const text = document.createElement("p");
+      text.className = "planner-empty-text";
+      text.textContent = "Kon de planner niet laden";
+      const retry = document.createElement("button");
+      retry.className = "planner-retry";
+      retry.textContent = "Opnieuw proberen";
+      retry.addEventListener("click", () => this.#show(this.#day, true));
+      error.append(text, retry);
+      this.#swap(error);
+    }
+    /** Shows `day`: right away from the cache, then refreshed if needed. */
+    async #show(day, force = false) {
+      this.#day = startOfDay(day);
+      this.#updateHeader();
+      const request = ++this.#request;
+      const cached = peekPlannerWeek(this.#host, this.#user, this.#day);
+      if (cached) {
+        this.#renderElements(this.#day, elementsOnDay(cached, this.#day));
       } else {
-        const earliestStartTime = Math.min(
-          ...data.map(
-            (element) => new Date(element.period.dateTimeFrom).getTime()
-          )
-        );
-        const beginTime = new Date(earliestStartTime);
-        const timeSlots = [];
-        data.forEach((element) => {
-          const dateTimeFrom = new Date(element.period.dateTimeFrom);
-          const dateTimeTo = new Date(element.period.dateTimeTo);
-          if (element.period.wholeDay) {
-            dateTimeFrom.setHours(7, 30);
-            dateTimeTo.setHours(7, 35);
-            beginTime.setHours(7, 30);
-          }
-          const overlappingSlot = timeSlots.find(
-            (slot) => slot.from < dateTimeTo && slot.to > dateTimeFrom
-          );
-          if (overlappingSlot) {
-            overlappingSlot.elements.push(element);
-          } else {
-            timeSlots.push({
-              from: dateTimeFrom,
-              to: dateTimeTo,
-              elements: [element]
-            });
-          }
-        });
-        const allHeights = [];
-        timeSlots.forEach((slot) => {
-          const numElements = slot.elements.length;
-          const elementWidthPercentage = 100 / numElements;
-          slot.elements.forEach((element, index) => {
-            const plannerElement = this.#createPlannerSubElement(
-              element,
-              index,
-              numElements,
-              elementWidthPercentage,
-              beginTime,
-              slot
-            );
-            planningContainer.appendChild(plannerElement);
-            allHeights.push(
-              parseInt(plannerElement.style.height) + parseInt(plannerElement.style.top)
-            );
-          });
-        });
-        planningContainer.style.height = Math.max(...allHeights) + "px";
+        this.#renderSkeleton();
       }
-      plannerContainer.appendChild(planningContainer);
+      if (cached && !force && !isPlannerWeekStale(this.#host, this.#user, day)) {
+        prefetchPlannerWeeks(this.#host, this.#user, this.#day);
+        return;
+      }
+      try {
+        const week = await getPlannerWeek(
+          this.#host,
+          this.#user,
+          this.#day,
+          force
+        );
+        if (request !== this.#request) return;
+        this.#renderElements(this.#day, elementsOnDay(week, this.#day));
+        prefetchPlannerWeeks(this.#host, this.#user, this.#day);
+      } catch (error) {
+        if (request !== this.#request) return;
+        console.error("Planner:", error);
+        if (!cached) this.#renderError();
+      }
+    }
+    // Weekend days without lessons are skipped.
+    async #skipEmptyWeekend(day, direction) {
+      let target = day;
+      for (let i5 = 0; i5 < 2 && isWeekend(target); i5++) {
+        let week = peekPlannerWeek(this.#host, this.#user, target);
+        if (!week) {
+          try {
+            week = await getPlannerWeek(this.#host, this.#user, target);
+          } catch {
+            return target;
+          }
+        }
+        if (hasTimedElements(elementsOnDay(week, target))) return target;
+        target = addDays(target, direction);
+      }
+      return target;
+    }
+    async #step(direction) {
+      const request = ++this.#request;
+      this.#day = addDays(this.#day, direction);
+      this.#updateHeader();
+      const target = await this.#skipEmptyWeekend(this.#day, direction);
+      if (request !== this.#request) return;
+      this.#followToday = target.getTime() === startOfDay(/* @__PURE__ */ new Date()).getTime();
+      await this.#show(target);
+    }
+    async #showToday() {
+      this.#followToday = true;
+      await this.#show(/* @__PURE__ */ new Date());
+    }
+    #tick() {
+      const today = startOfDay(/* @__PURE__ */ new Date());
+      if (this.#followToday && today.getTime() !== this.#day.getTime()) {
+        this.#show(today);
+        return;
+      }
+      if (isPlannerWeekStale(this.#host, this.#user, this.#day)) {
+        this.#show(this.#day);
+        return;
+      }
+      if (this.#rendered && this.#body) {
+        updateClock(
+          this.#body,
+          this.#rendered.layout,
+          this.#rendered.day,
+          /* @__PURE__ */ new Date()
+        );
+      }
     }
     async createContent() {
       this.element.classList.add("smpp-widget-transparent");
-      const plannerContainer = document.createElement("div");
-      plannerContainer.classList.add("planner-container");
-      this.#plannerContainer = plannerContainer;
-      const planningContainer = document.createElement("div");
-      planningContainer.classList.add("planning-container");
-      this.#planningContainer = planningContainer;
-      await this.#updatePlanner(0);
-      return plannerContainer;
+      this.#host = window.location.host;
+      this.#user = getUserId() ?? "";
+      const root = document.createElement("div");
+      root.className = "planner-widget";
+      root.appendChild(this.#createHeader());
+      this.#body = document.createElement("div");
+      this.#body.className = "planner-body";
+      root.appendChild(this.#body);
+      if (!this.#user) {
+        this.#updateHeader();
+        this.#renderError();
+        return root;
+      }
+      this.#followToday = true;
+      const today = startOfDay(/* @__PURE__ */ new Date());
+      const cached = peekPlannerWeek(this.#host, this.#user, today);
+      if (cached || !isWeekend(today)) {
+        const target = cached ? await this.#skipEmptyWeekend(today, 1) : today;
+        this.#followToday = target.getTime() === today.getTime();
+        this.#show(target);
+      } else {
+        this.#day = today;
+        this.#updateHeader();
+        this.#renderSkeleton();
+        this.#skipEmptyWeekend(today, 1).then((target) => {
+          this.#followToday = target.getTime() === today.getTime();
+          this.#show(target);
+        });
+      }
+      clearInterval(this.#clock);
+      this.#clock = setInterval(() => this.#tick(), CLOCK_INTERVAL_MS);
+      document.addEventListener("visibilitychange", this.#onVisibility);
+      return root;
     }
     async createPreview() {
       const previewElement = document.createElement("div");
@@ -15030,6 +16252,14 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       previewElement.appendChild(previewElementTitle);
       previewElement.appendChild(previewElementIcon);
       return previewElement;
+    }
+    async onRemove() {
+      clearInterval(this.#clock);
+      this.#clock = void 0;
+      document.removeEventListener("visibilitychange", this.#onVisibility);
+      this.#request++;
+      this.#rendered = null;
+      this.#body = null;
     }
   };
   registerWidget(new PlannerWidget());
@@ -15886,149 +17116,200 @@ ${code}`;
 
   // src/widgets/volgende-vak.ts
   var UPDATE_INTERVAL_MS = 3e4;
-  var REFETCH_INTERVAL_MS = 5 * 6e4;
-  function formatTime2(date) {
-    return String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
+  var LOOKAHEAD_DAYS = 7;
+  function el2(tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    if (text !== void 0) element.textContent = text;
+    return element;
   }
-  function todayDateString() {
-    const now = /* @__PURE__ */ new Date();
-    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  function durationText(minutes) {
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    if (!hours) return `${rest} min`;
+    return rest ? `${hours}u ${rest} min` : `${hours}u`;
   }
-  async function fetchTodaysLessons() {
-    try {
-      const plannerUrl = document.getElementById("datePickerMenu")?.getAttribute("plannerurl");
-      if (!plannerUrl) {
-        return null;
-      }
-      const user = plannerUrl.split("/")[4];
-      if (!user) {
-        return null;
-      }
-      const schoolName = window.location.host;
-      const date = todayDateString();
-      const data = await fetchPlannedElements(schoolName, user, date);
-      return data.filter((element) => !element.period.wholeDay).sort(
-        (a5, b3) => new Date(a5.period.dateTimeFrom).getTime() - new Date(b3.period.dateTimeFrom).getTime()
+  function whenText(from, now) {
+    const days = Math.round(
+      (startOfDay(from).getTime() - startOfDay(now).getTime()) / 864e5
+    );
+    if (days === 0) {
+      const minutes = Math.max(
+        1,
+        Math.ceil((from.getTime() - now.getTime()) / 6e4)
       );
-    } catch (error) {
-      console.error("Failed to fetch:", error);
-      return null;
+      return minutes <= 180 ? `over ${durationText(minutes)}` : `om ${formatTime2(from)}`;
     }
+    const day = days === 1 ? "morgen" : from.toLocaleDateString("nl-BE", { weekday: "long" });
+    return `${day} om ${formatTime2(from)}`;
+  }
+  function titleText(entry) {
+    return [entry.title, entry.rooms.join(", ")].filter(Boolean).join(" \u2022 ");
+  }
+  async function lessonsOn(day, host, user) {
+    const elements = await getPlannerDay(host, user, day);
+    return layoutDay(elements, day).cards.map((card) => card.entry).filter((entry) => entry.kind === "lesson" || entry.kind === "placeholder").sort((a5, b3) => a5.from.getTime() - b3.from.getTime());
+  }
+  async function findSchedule(host, user) {
+    const now = /* @__PURE__ */ new Date();
+    const today = startOfDay(now);
+    const schedule = { current: null, next: null, after: null };
+    for (let offset = 0; offset < LOOKAHEAD_DAYS; offset++) {
+      const lessons = await lessonsOn(addDays(today, offset), host, user);
+      if (offset === 0) {
+        schedule.current = lessons.find((entry) => entry.from <= now && now < entry.to) ?? null;
+      }
+      const upcoming = lessons.filter((entry) => entry.from > now);
+      if (upcoming.length) {
+        schedule.next = upcoming[0] ?? null;
+        schedule.after = upcoming[1] ?? null;
+        break;
+      }
+    }
+    return schedule;
   }
   var VolgendeVakWidget = class extends WidgetBase {
     #interval;
-    #lessons = null;
-    #lastFetch = 0;
     #container = null;
+    #body = null;
+    #signature = "";
     get name() {
       return "VolgendeVakWidget";
     }
-    #createMessage(text) {
-      const message = document.createElement("div");
-      message.classList.add("volgende-vak-message");
-      const messageText = document.createElement("p");
-      messageText.innerText = text;
-      message.appendChild(messageText);
-      const ghostIcon = document.createElement("div");
-      ghostIcon.classList.add("blue-ghost-96");
-      message.appendChild(ghostIcon);
+    #message(text) {
+      const message = el2("div", "volgende-vak-message");
+      message.appendChild(el2("p", "", text));
+      message.appendChild(el2("div", "blue-ghost-96"));
       return message;
     }
-    #createLessonCard(lesson) {
-      const card = document.createElement("div");
-      card.classList.add("volgende-vak-card");
-      if (lesson.color) {
-        const colorParts = lesson.color.split("-");
-        card.classList.add(`c-${colorParts[0]}-combo--${colorParts[1]}`);
+    #link(className, entry) {
+      const anchor = el2("a", className);
+      anchor.href = plannerElementUrl(
+        window.location.host,
+        getUserId() ?? "",
+        entry.primary
+      );
+      if (entry.color) setPlannerColorVars(anchor, entry.color);
+      return anchor;
+    }
+    // The lesson that is going on now: small, with how much is left.
+    #current(entry, now) {
+      const row = this.#link("volgende-vak-now", entry);
+      const total = entry.to.getTime() - entry.from.getTime();
+      const done = total > 0 ? (now.getTime() - entry.from.getTime()) / total : 0;
+      row.style.setProperty("--progress", String(Math.min(Math.max(done, 0), 1)));
+      row.appendChild(el2("span", "volgende-vak-now-label", "Nu"));
+      row.appendChild(el2("span", "volgende-vak-now-title", titleText(entry)));
+      const left = Math.max(
+        1,
+        Math.ceil((entry.to.getTime() - now.getTime()) / 6e4)
+      );
+      row.appendChild(
+        el2("span", "volgende-vak-now-left", `nog ${durationText(left)}`)
+      );
+      return row;
+    }
+    // The next lesson: large, like a planner card.
+    #card(entry, now) {
+      const card = this.#link("volgende-vak-card", entry);
+      card.classList.add(`volgende-vak-card--${entry.kind}`);
+      const when = el2("div", "volgende-vak-when");
+      when.appendChild(
+        el2("span", "volgende-vak-countdown", whenText(entry.from, now))
+      );
+      const badges = createBadges(entry);
+      if (badges) when.appendChild(badges);
+      card.appendChild(when);
+      card.appendChild(el2("h3", "volgende-vak-subject", titleText(entry)));
+      const meta = el2("div", "volgende-vak-meta");
+      meta.appendChild(
+        el2(
+          "span",
+          "volgende-vak-time",
+          `${formatTime2(entry.from)} \u2013 ${formatTime2(entry.to)}`
+        )
+      );
+      if (entry.teachers.length) {
+        meta.appendChild(
+          el2("span", "volgende-vak-teacher", entry.teachers.join(", "))
+        );
       }
-      const from = new Date(lesson.period.dateTimeFrom);
-      const to = new Date(lesson.period.dateTimeTo);
-      const teachers = lesson.organisers?.users.map(
-        (user) => user.name.startingWithFirstName
-      ) || [];
-      const rooms = (lesson.locations || []).map((location2) => location2?.title || location2?.name).filter((title) => Boolean(title));
-      const subject = document.createElement("h3");
-      subject.classList.add("volgende-vak-subject");
-      subject.innerText = [
-        lesson.courses?.[0]?.name || lesson.name || "Les",
-        teachers.join(", "),
-        rooms.join(", ")
-      ].filter(Boolean).join(" - ");
-      card.appendChild(subject);
-      const time = document.createElement("p");
-      time.classList.add("volgende-vak-time");
-      time.innerText = `${formatTime2(from)} - ${formatTime2(to)}`;
-      card.appendChild(time);
-      const minutesLeft = Math.ceil((from.getTime() - Date.now()) / 6e4);
-      const countdown = document.createElement("p");
-      countdown.classList.add("volgende-vak-countdown");
-      if (minutesLeft >= 60) {
-        countdown.innerText = `Begint over ${Math.floor(minutesLeft / 60)}u ${minutesLeft % 60}min`;
-      } else {
-        countdown.innerText = `Begint over ${minutesLeft}min`;
+      card.appendChild(meta);
+      const topics = entry.topics.filter((topic) => topic !== entry.title);
+      if (topics.length) {
+        card.appendChild(el2("p", "volgende-vak-topic", topics.join(" \xB7 ")));
       }
-      card.appendChild(countdown);
       return card;
     }
-    async #update() {
-      if (!this.#container) {
-        return;
-      }
-      if (!this.#lessons || Date.now() - this.#lastFetch > REFETCH_INTERVAL_MS) {
-        this.#lessons = await fetchTodaysLessons();
-        this.#lastFetch = Date.now();
-      }
-      const title = document.createElement("h3");
-      title.classList.add("volgende-vak-title");
-      title.innerText = "Volgende vak";
-      this.#container.innerHTML = "";
-      this.#container.appendChild(title);
-      if (!this.#lessons) {
-        this.#container.appendChild(
-          this.#createMessage("Kon de planner niet laden")
-        );
-        return;
-      }
-      const now = Date.now();
-      const nextLesson = this.#lessons.find(
-        (lesson) => new Date(lesson.period.dateTimeFrom).getTime() > now
+    #after(entry) {
+      const row = el2("div", "volgende-vak-after");
+      row.appendChild(el2("span", "volgende-vak-after-label", "Daarna"));
+      row.appendChild(el2("span", "volgende-vak-after-title", titleText(entry)));
+      row.appendChild(
+        el2("span", "volgende-vak-after-time", formatTime2(entry.from))
       );
-      if (!nextLesson) {
-        this.#container.appendChild(
-          this.#createMessage("Geen lessen meer vandaag")
-        );
-        return;
+      return row;
+    }
+    async #update() {
+      const container = this.#container;
+      if (!container) return;
+      const user = getUserId();
+      let nodes;
+      let signature;
+      if (!user) {
+        nodes = [this.#message("Kon de planner niet laden")];
+        signature = "error";
+      } else {
+        try {
+          const now = /* @__PURE__ */ new Date();
+          const { current, next, after } = await findSchedule(
+            window.location.host,
+            user
+          );
+          nodes = [];
+          const sameDay = (entry) => entry && next && startOfDay(entry.from).getTime() === startOfDay(next.from).getTime();
+          if (current) nodes.push(this.#current(current, now));
+          if (next) nodes.push(this.#card(next, now));
+          else nodes.push(this.#message("Geen lessen gepland"));
+          if (after && sameDay(after)) nodes.push(this.#after(after));
+          signature = [current?.key, next?.key, after?.key].join("|");
+        } catch (error) {
+          console.error("Volgend vak: failed to load the planner", error);
+          nodes = [this.#message("Kon de planner niet laden")];
+          signature = "error";
+        }
       }
-      this.#container.appendChild(this.#createLessonCard(nextLesson));
+      if (container !== this.#container || !this.#body) return;
+      const body = this.#body;
+      const swap = () => body.replaceChildren(...nodes);
+      if (signature === this.#signature) swap();
+      else animateHeight(container, swap);
+      this.#signature = signature;
     }
     async createContent() {
-      this.#container = document.createElement("div");
-      this.#container.classList.add("volgende-vak-widget");
+      this.#container = el2("div", "volgende-vak-widget");
+      this.#container.appendChild(el2("h3", "volgende-vak-title", "Volgend vak"));
+      this.#body = el2("div", "volgende-vak-body");
+      this.#container.appendChild(this.#body);
+      this.#signature = "";
       await this.#update();
       clearInterval(this.#interval);
       this.#interval = setInterval(() => this.#update(), UPDATE_INTERVAL_MS);
       return this.#container;
     }
     async createPreview() {
-      const container = document.createElement("div");
-      container.classList.add("volgende-vak-widget", "volgende-vak-preview");
-      const title = document.createElement("h3");
-      title.classList.add("volgende-vak-title");
-      title.innerText = "Volgende vak";
-      container.appendChild(title);
-      const card = document.createElement("div");
-      card.classList.add("volgende-vak-card");
-      const subject = document.createElement("h3");
-      subject.classList.add("volgende-vak-subject");
-      subject.innerText = "volgende les";
-      card.appendChild(subject);
+      const container = el2("div", "volgende-vak-widget volgende-vak-preview");
+      container.appendChild(el2("h3", "volgende-vak-title", "Volgend vak"));
+      const card = el2("div", "volgende-vak-card");
+      card.appendChild(el2("span", "volgende-vak-countdown", "over 5 min"));
+      card.appendChild(el2("h3", "volgende-vak-subject", "Wiskunde \u2022 B12"));
       container.appendChild(card);
       return container;
     }
     async onRemove() {
       clearInterval(this.#interval);
-      this.#lessons = null;
       this.#container = null;
+      this.#body = null;
     }
   };
   registerWidget(new VolgendeVakWidget());
@@ -16363,7 +17644,7 @@ ${code}`;
         const elements = document.querySelectorAll(
           ".smpp-settings-window, .smpp-settings-modal, [class*='settings-window'], [class*='settings-modal'], #global_chat_window"
         );
-        elements.forEach((el) => el.remove());
+        elements.forEach((el3) => el3.remove());
       }
     };
     if (!keyboardBlockInstalled) {
@@ -16421,9 +17702,9 @@ ${code}`;
       return { focusMinutes: 50, showStartWarning: true };
     }
     async createContent() {
-      const el = document.createElement("div");
-      el.className = "smpp-pomodoro";
-      el.innerHTML = `
+      const el3 = document.createElement("div");
+      el3.className = "smpp-pomodoro";
+      el3.innerHTML = `
       <div class="smpp-pomo-ring-wrap">
         <svg class="smpp-pomo-ring" viewBox="0 0 120 120">
           <circle class="smpp-pomo-ring-bg" cx="60" cy="60" r="54"/>
@@ -16439,12 +17720,12 @@ ${code}`;
       <div class="smpp-pomo-controls">
         <button id="pomo-start-btn" class="smpp-pomo-btn">Start</button>
       </div>`;
-      this.display = el.querySelector("#pomo-timer");
-      this.hoursSeg = el.querySelector('[data-part="h"]');
-      this.minutesSeg = el.querySelector('[data-part="m"]');
-      this.label = el.querySelector("#pomo-label");
-      this.startBtn = el.querySelector("#pomo-start-btn");
-      this.ring = el.querySelector("#pomo-ring");
+      this.display = el3.querySelector("#pomo-timer");
+      this.hoursSeg = el3.querySelector('[data-part="h"]');
+      this.minutesSeg = el3.querySelector('[data-part="m"]');
+      this.label = el3.querySelector("#pomo-label");
+      this.startBtn = el3.querySelector("#pomo-start-btn");
+      this.ring = el3.querySelector("#pomo-ring");
       this.ring.style.strokeDasharray = String(this.circumference);
       this.ring.style.strokeDashoffset = "0";
       this.minutes = await this.getSetting("focusMinutes");
@@ -16471,7 +17752,7 @@ ${code}`;
       this.hoursSeg.addEventListener("click", () => this.startEdit("h"));
       this.minutesSeg.addEventListener("click", () => this.startEdit("m"));
       this.startBtn.addEventListener("click", () => this.start());
-      return el;
+      return el3;
     }
     startEdit(part) {
       if (this.isRunning) return;
@@ -16555,15 +17836,15 @@ ${code}`;
         }
         if (!result.confirmed) return;
       }
-      const duration = this.minutes * 60;
-      const endTime = Date.now() + duration * 1e3;
+      const duration2 = this.minutes * 60;
+      const endTime = Date.now() + duration2 * 1e3;
       localStorage.setItem("pomoEndTime", String(endTime));
       await chrome.storage.local.set({
         pomoEndTime: endTime,
-        pomoTotal: duration
+        pomoTotal: duration2
       });
-      this.totalTime = duration;
-      this.timeLeft = duration;
+      this.totalTime = duration2;
+      this.timeLeft = duration2;
       this.lockUI(true);
       this.render();
       this.tick();
@@ -17190,6 +18471,7 @@ ${code}`;
     if (ensureStyleMode(appearance.smartschoolLook)) return;
     if (isSmartschoolLook()) {
       setGlobalGlass(false);
+      applyThemedPlannerColors(false);
       await setSmartschoolLookTheme(appearance.theme);
       updateNews(appearance.news);
       updateTabLogo(appearance.tabLogo);
@@ -17202,6 +18484,7 @@ ${code}`;
       document.body.classList.remove("glass");
     }
     setGlobalGlass(appearance.glass);
+    applyThemedPlannerColors(appearance.themedPlannerColors);
     document.body.classList.toggle(
       "smpp-topbar-transparent",
       appearance.topNavBackgroundHidden

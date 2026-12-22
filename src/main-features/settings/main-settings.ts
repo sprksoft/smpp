@@ -40,6 +40,7 @@ export type Settings = {
     randomThemeInterval: "week" | "day" | "afternoon" | "hour";
     topNavBackgroundHidden: boolean;
     glass: boolean;
+    themedPlannerColors: boolean;
     quickSettingsThemes: string[];
     background: { blur: number };
     weatherOverlay: {
@@ -424,6 +425,13 @@ export class SettingsWindow extends BaseWindow {
         if (enableGlassButton) {
           (enableGlassButton as HTMLInputElement).checked =
             settings.appearance.glass;
+        }
+        const themedPlannerColorsButton = document.getElementById(
+          "settings-page-themed-planner-colors-button"
+        ) as HTMLInputElement | null;
+        if (themedPlannerColorsButton) {
+          themedPlannerColorsButton.checked =
+            settings.appearance.themedPlannerColors;
         }
 
         // Background
@@ -834,6 +842,10 @@ export class SettingsWindow extends BaseWindow {
 
         settings.appearance.glass = getCheckboxValue(
           "settings-page-glass-button"
+        );
+
+        settings.appearance.themedPlannerColors = getCheckboxValue(
+          "settings-page-themed-planner-colors-button"
         );
 
         settings.appearance.smartschoolLook = getCheckboxValue(
@@ -1404,12 +1416,22 @@ export class SettingsWindow extends BaseWindow {
           createSettingsButtonWithLabel("settings-page-glass-button", "Glass")
         );
         this.settingsPage.appendChild(
-          createDescription("Make the topbar transparant.")
-        );
-        this.settingsPage.appendChild(
           createSettingsButtonWithLabel(
             "settings-page-topnav-background-button",
             "Transparent top bar"
+          )
+        );
+
+        this.settingsPage.appendChild(createSectionTitle("Planner colors"));
+        this.settingsPage.appendChild(
+          createDescription(
+            "Blends your planner colors with the currently selected theme."
+          )
+        );
+        this.settingsPage.appendChild(
+          createSettingsButtonWithLabel(
+            "settings-page-themed-planner-colors-button",
+            "Tinted Planner Colors"
           )
         );
 

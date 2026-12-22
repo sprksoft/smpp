@@ -24,6 +24,7 @@
 @import "./core/general.css";
 @import "./core/navigation.css";
 @import "./core/planner.css";
+@import "./core/planner-colors.css";
 @import "./core/results.css";
 @import "./core/startpage.css";
 @import "./core/smartschool-widgets.css";

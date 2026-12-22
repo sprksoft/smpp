@@ -1,172 +1,241 @@
 import { WidgetBase, registerWidget } from "./widgets.js";
-import { fetchPlannedElements } from "../common/planner-api.js";
+import {
+  addDays,
+  getPlannerDay,
+  plannerElementUrl,
+  startOfDay,
+} from "../common/planner-api.js";
+import { setPlannerColorVars } from "../common/planner-colors.js";
+import { getUserId } from "../fixes-utils/utils.js";
+import { animateHeight } from "../main-features/appearance/height-animation.js";
+import { type Entry, layoutDay } from "./planner/layout.js";
+import { createBadges, formatTime } from "./planner/render.js";
 
 const UPDATE_INTERVAL_MS = 30_000;
-const REFETCH_INTERVAL_MS = 5 * 60_000;
+// How far ahead to look for the next lesson (holidays end within this).
+const LOOKAHEAD_DAYS = 7;
 
-function formatTime(date: Date) {
-  return (
-    String(date.getHours()).padStart(2, "0") +
-    ":" +
-    String(date.getMinutes()).padStart(2, "0")
-  );
+function el<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className: string,
+  text?: string
+): HTMLElementTagNameMap[K] {
+  const element = document.createElement(tag);
+  element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
 }
 
-function todayDateString() {
-  const now = new Date();
-  return (
-    now.getFullYear() +
-    "-" +
-    String(now.getMonth() + 1).padStart(2, "0") +
-    "-" +
-    String(now.getDate()).padStart(2, "0")
-  );
+function durationText(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (!hours) return `${rest} min`;
+  return rest ? `${hours}u ${rest} min` : `${hours}u`;
 }
 
-async function fetchTodaysLessons(): Promise<any[] | null> {
-  try {
-    const plannerUrl = document
-      .getElementById("datePickerMenu")
-      ?.getAttribute("plannerurl");
-    if (!plannerUrl) {
-      return null;
-    }
-    const user = plannerUrl.split("/")[4];
-    if (!user) {
-      return null;
-    }
-    const schoolName = window.location.host;
-    const date = todayDateString();
-    const data = (await fetchPlannedElements(schoolName, user, date)) as any[];
-    return data
-      .filter((element: any) => !element.period.wholeDay)
-      .sort(
-        (a: any, b: any) =>
-          new Date(a.period.dateTimeFrom).getTime() -
-          new Date(b.period.dateTimeFrom).getTime()
-      );
-  } catch (error) {
-    console.error("Failed to fetch:", error);
-    return null;
+/** "over 12 min", "morgen om 08:30", "maandag om 08:30". */
+function whenText(from: Date, now: Date): string {
+  const days = Math.round(
+    (startOfDay(from).getTime() - startOfDay(now).getTime()) / 86_400_000
+  );
+  if (days === 0) {
+    const minutes = Math.max(
+      1,
+      Math.ceil((from.getTime() - now.getTime()) / 60_000)
+    );
+    return minutes <= 180
+      ? `over ${durationText(minutes)}`
+      : `om ${formatTime(from)}`;
   }
+  const day =
+    days === 1
+      ? "morgen"
+      : from.toLocaleDateString("nl-BE", { weekday: "long" });
+  return `${day} om ${formatTime(from)}`;
+}
+
+function titleText(entry: Entry): string {
+  return [entry.title, entry.rooms.join(", ")].filter(Boolean).join(" • ");
+}
+
+// Lessons of a day, merged as the planner shows them, in order.
+async function lessonsOn(day: Date, host: string, user: string) {
+  const elements = await getPlannerDay(host, user, day);
+  return layoutDay(elements, day)
+    .cards.map((card) => card.entry)
+    .filter((entry) => entry.kind === "lesson" || entry.kind === "placeholder")
+    .sort((a, b) => a.from.getTime() - b.from.getTime());
+}
+
+type Schedule = {
+  current: Entry | null;
+  next: Entry | null;
+  after: Entry | null;
+};
+
+async function findSchedule(host: string, user: string): Promise<Schedule> {
+  const now = new Date();
+  const today = startOfDay(now);
+  const schedule: Schedule = { current: null, next: null, after: null };
+  for (let offset = 0; offset < LOOKAHEAD_DAYS; offset++) {
+    const lessons = await lessonsOn(addDays(today, offset), host, user);
+    if (offset === 0) {
+      schedule.current =
+        lessons.find((entry) => entry.from <= now && now < entry.to) ?? null;
+    }
+    const upcoming = lessons.filter((entry) => entry.from > now);
+    if (upcoming.length) {
+      schedule.next = upcoming[0] ?? null;
+      schedule.after = upcoming[1] ?? null;
+      break;
+    }
+  }
+  return schedule;
 }
 
 class VolgendeVakWidget extends WidgetBase {
   #interval: ReturnType<typeof setInterval> | undefined;
-  #lessons: any[] | null = null;
-  #lastFetch = 0;
   #container: HTMLDivElement | null = null;
+  #body: HTMLDivElement | null = null;
+  #signature = "";
 
   override get name() {
     return "VolgendeVakWidget";
   }
 
-  #createMessage(text: string) {
-    const message = document.createElement("div");
-    message.classList.add("volgende-vak-message");
-
-    const messageText = document.createElement("p");
-    messageText.innerText = text;
-    message.appendChild(messageText);
-
-    const ghostIcon = document.createElement("div");
-    ghostIcon.classList.add("blue-ghost-96");
-    message.appendChild(ghostIcon);
-
+  #message(text: string) {
+    const message = el("div", "volgende-vak-message");
+    message.appendChild(el("p", "", text));
+    message.appendChild(el("div", "blue-ghost-96"));
     return message;
   }
 
-  #createLessonCard(lesson: any) {
-    const card = document.createElement("div");
-    card.classList.add("volgende-vak-card");
+  #link(className: string, entry: Entry) {
+    const anchor = el("a", className);
+    anchor.href = plannerElementUrl(
+      window.location.host,
+      getUserId() ?? "",
+      entry.primary
+    );
+    if (entry.color) setPlannerColorVars(anchor, entry.color);
+    return anchor;
+  }
 
-    if (lesson.color) {
-      const colorParts = lesson.color.split("-");
-      card.classList.add(`c-${colorParts[0]}-combo--${colorParts[1]}`);
+  // The lesson that is going on now: small, with how much is left.
+  #current(entry: Entry, now: Date) {
+    const row = this.#link("volgende-vak-now", entry);
+    const total = entry.to.getTime() - entry.from.getTime();
+    const done = total > 0 ? (now.getTime() - entry.from.getTime()) / total : 0;
+    row.style.setProperty("--progress", String(Math.min(Math.max(done, 0), 1)));
+    row.appendChild(el("span", "volgende-vak-now-label", "Nu"));
+    row.appendChild(el("span", "volgende-vak-now-title", titleText(entry)));
+    const left = Math.max(
+      1,
+      Math.ceil((entry.to.getTime() - now.getTime()) / 60_000)
+    );
+    row.appendChild(
+      el("span", "volgende-vak-now-left", `nog ${durationText(left)}`)
+    );
+    return row;
+  }
+
+  // The next lesson: large, like a planner card.
+  #card(entry: Entry, now: Date) {
+    const card = this.#link("volgende-vak-card", entry);
+    card.classList.add(`volgende-vak-card--${entry.kind}`);
+
+    const when = el("div", "volgende-vak-when");
+    when.appendChild(
+      el("span", "volgende-vak-countdown", whenText(entry.from, now))
+    );
+    const badges = createBadges(entry);
+    if (badges) when.appendChild(badges);
+    card.appendChild(when);
+
+    card.appendChild(el("h3", "volgende-vak-subject", titleText(entry)));
+
+    const meta = el("div", "volgende-vak-meta");
+    meta.appendChild(
+      el(
+        "span",
+        "volgende-vak-time",
+        `${formatTime(entry.from)} – ${formatTime(entry.to)}`
+      )
+    );
+    if (entry.teachers.length) {
+      meta.appendChild(
+        el("span", "volgende-vak-teacher", entry.teachers.join(", "))
+      );
     }
+    card.appendChild(meta);
 
-    const from = new Date(lesson.period.dateTimeFrom);
-    const to = new Date(lesson.period.dateTimeTo);
-
-    const teachers: string[] =
-      lesson.organisers?.users.map(
-        (user: any) => user.name.startingWithFirstName
-      ) || [];
-    const rooms: string[] = (lesson.locations || [])
-      .map((location: any) => location?.title || location?.name)
-      .filter((title: unknown): title is string => Boolean(title));
-
-    const subject = document.createElement("h3");
-    subject.classList.add("volgende-vak-subject");
-    subject.innerText = [
-      lesson.courses?.[0]?.name || lesson.name || "Les",
-      teachers.join(", "),
-      rooms.join(", "),
-    ]
-      .filter(Boolean)
-      .join(" - ");
-    card.appendChild(subject);
-
-    const time = document.createElement("p");
-    time.classList.add("volgende-vak-time");
-    time.innerText = `${formatTime(from)} - ${formatTime(to)}`;
-    card.appendChild(time);
-
-    const minutesLeft = Math.ceil((from.getTime() - Date.now()) / 60_000);
-    const countdown = document.createElement("p");
-    countdown.classList.add("volgende-vak-countdown");
-    if (minutesLeft >= 60) {
-      countdown.innerText = `Begint over ${Math.floor(minutesLeft / 60)}u ${minutesLeft % 60}min`;
-    } else {
-      countdown.innerText = `Begint over ${minutesLeft}min`;
+    // Topics, but not when they only repeat the title.
+    const topics = entry.topics.filter((topic) => topic !== entry.title);
+    if (topics.length) {
+      card.appendChild(el("p", "volgende-vak-topic", topics.join(" · ")));
     }
-    card.appendChild(countdown);
-
     return card;
   }
 
-  async #update() {
-    if (!this.#container) {
-      return;
-    }
-
-    if (!this.#lessons || Date.now() - this.#lastFetch > REFETCH_INTERVAL_MS) {
-      this.#lessons = await fetchTodaysLessons();
-      this.#lastFetch = Date.now();
-    }
-
-    const title = document.createElement("h3");
-    title.classList.add("volgende-vak-title");
-    title.innerText = "Volgende vak";
-
-    this.#container.innerHTML = "";
-    this.#container.appendChild(title);
-
-    if (!this.#lessons) {
-      this.#container.appendChild(
-        this.#createMessage("Kon de planner niet laden")
-      );
-      return;
-    }
-
-    const now = Date.now();
-    const nextLesson = this.#lessons.find(
-      (lesson) => new Date(lesson.period.dateTimeFrom).getTime() > now
+  #after(entry: Entry) {
+    const row = el("div", "volgende-vak-after");
+    row.appendChild(el("span", "volgende-vak-after-label", "Daarna"));
+    row.appendChild(el("span", "volgende-vak-after-title", titleText(entry)));
+    row.appendChild(
+      el("span", "volgende-vak-after-time", formatTime(entry.from))
     );
+    return row;
+  }
 
-    if (!nextLesson) {
-      this.#container.appendChild(
-        this.#createMessage("Geen lessen meer vandaag")
-      );
-      return;
+  async #update() {
+    const container = this.#container;
+    if (!container) return;
+
+    const user = getUserId();
+    let nodes: HTMLElement[];
+    let signature: string;
+    if (!user) {
+      nodes = [this.#message("Kon de planner niet laden")];
+      signature = "error";
+    } else {
+      try {
+        const now = new Date();
+        const { current, next, after } = await findSchedule(
+          window.location.host,
+          user
+        );
+        nodes = [];
+        // Only today's following lesson; the next day can wait.
+        const sameDay = (entry: Entry | null) =>
+          entry &&
+          next &&
+          startOfDay(entry.from).getTime() === startOfDay(next.from).getTime();
+        if (current) nodes.push(this.#current(current, now));
+        if (next) nodes.push(this.#card(next, now));
+        else nodes.push(this.#message("Geen lessen gepland"));
+        if (after && sameDay(after)) nodes.push(this.#after(after));
+        signature = [current?.key, next?.key, after?.key].join("|");
+      } catch (error) {
+        console.error("Volgend vak: failed to load the planner", error);
+        nodes = [this.#message("Kon de planner niet laden")];
+        signature = "error";
+      }
     }
+    if (container !== this.#container || !this.#body) return;
 
-    this.#container.appendChild(this.#createLessonCard(nextLesson));
+    const body = this.#body;
+    const swap = () => body.replaceChildren(...nodes);
+    if (signature === this.#signature) swap();
+    else animateHeight(container, swap);
+    this.#signature = signature;
   }
 
   override async createContent() {
-    this.#container = document.createElement("div");
-    this.#container.classList.add("volgende-vak-widget");
+    this.#container = el("div", "volgende-vak-widget");
+    this.#container.appendChild(el("h3", "volgende-vak-title", "Volgend vak"));
+    this.#body = el("div", "volgende-vak-body");
+    this.#container.appendChild(this.#body);
+    this.#signature = "";
 
     await this.#update();
     clearInterval(this.#interval);
@@ -176,32 +245,19 @@ class VolgendeVakWidget extends WidgetBase {
   }
 
   override async createPreview() {
-    const container = document.createElement("div");
-    container.classList.add("volgende-vak-widget", "volgende-vak-preview");
-
-    const title = document.createElement("h3");
-    title.classList.add("volgende-vak-title");
-    title.innerText = "Volgende vak";
-    container.appendChild(title);
-
-    const card = document.createElement("div");
-    card.classList.add("volgende-vak-card");
-
-    const subject = document.createElement("h3");
-    subject.classList.add("volgende-vak-subject");
-    subject.innerText = "volgende les";
-    card.appendChild(subject);
-
-
-
+    const container = el("div", "volgende-vak-widget volgende-vak-preview");
+    container.appendChild(el("h3", "volgende-vak-title", "Volgend vak"));
+    const card = el("div", "volgende-vak-card");
+    card.appendChild(el("span", "volgende-vak-countdown", "over 5 min"));
+    card.appendChild(el("h3", "volgende-vak-subject", "Wiskunde • B12"));
     container.appendChild(card);
     return container;
   }
 
   override async onRemove() {
     clearInterval(this.#interval);
-    this.#lessons = null;
     this.#container = null;
+    this.#body = null;
   }
 }
 

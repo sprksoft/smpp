@@ -1,0 +1,61 @@
+/* Smartschool's planner page, with "Planner colors follow theme" on
+   (.smpp-themed-planner-colors on <html>, see common/planner-colors.ts).
+
+   Planner items are Blueprint components: .bp-color-<name> sets the ramp
+   --bp-color-100..900 and .bp-tint-<shade> turns it into --bp-tint-background,
+   --bp-tint-text, ... Here those feed the shared planner color engine in
+   core/planner-colors.css (which computes --planner-bg, --planner-ink, ...),
+   and its results replace the tint variables. Every element keeps its own
+   color and shade, also ones a user picked for a course.
+   Off: nothing here applies and Smartschool's colors stay. */
+
+.smpp-themed-planner-colors
+  :is(
+    .ple-content,
+    .month-view .element,
+    [class*="iconAbbreviationWrapper-"],
+    [class*="abbreviation-"]
+  )[class*="bp-color-"]:not(
+    .bp-color-plain,
+    .bp-color-plain-outline,
+    .bp-color-white
+  ) {
+  --planner-color: var(--bp-color-500);
+  --bp-tint-background: var(--planner-bg) !important;
+  --bp-tint-text: var(--planner-ink) !important;
+  --bp-tint-text-secondary: var(--planner-ink-soft) !important;
+  --bp-tint-border: var(--planner-color) !important;
+  --ple-border-color: var(--planner-color) !important;
+}
+
+.smpp-themed-planner-colors
+  :is(.ple-content, .month-view .element)[class*="bp-color-"]:not(
+    .bp-color-plain,
+    .bp-color-plain-outline,
+    .bp-color-white
+  ):hover {
+  --bp-tint-background: var(--planner-bg-hover) !important;
+}
+
+/* Shade strength, the same steps as THEMED_SHADE_MIX. */
+.smpp-themed-planner-colors .bp-tint-100 {
+  --planner-shade-mix: 16%;
+}
+.smpp-themed-planner-colors .bp-tint-200 {
+  --planner-shade-mix: 30%;
+}
+.smpp-themed-planner-colors .bp-tint-300 {
+  --planner-shade-mix: 44%;
+}
+.smpp-themed-planner-colors .bp-tint-400 {
+  --planner-shade-mix: 53%;
+}
+.smpp-themed-planner-colors .bp-tint-500 {
+  --planner-shade-mix: 62%;
+}
+.smpp-themed-planner-colors .bp-tint-600 {
+  --planner-shade-mix: 74%;
+}
+.smpp-themed-planner-colors .bp-tint-700 {
+  --planner-shade-mix: 86%;
+}

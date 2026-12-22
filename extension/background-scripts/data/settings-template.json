@@ -10,6 +10,7 @@
     "randomThemeInterval": ["week", "day", "afternoon", "hour"],
     "topNavBackgroundHidden": "boolean",
     "glass": "boolean",
+    "themedPlannerColors": "boolean",
     "quickSettingsThemes": "array",
     "background": {
       "blur": "number"

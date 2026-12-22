@@ -1,362 +1,289 @@
 import { WidgetBase, registerWidget } from "./widgets.js";
-import { fetchPlannedElements } from "../common/planner-api.js";
+import {
+  type PlannedElement,
+  addDays,
+  elementsOnDay,
+  getPlannerWeek,
+  isPlannerWeekStale,
+  peekPlannerWeek,
+  plannerElementUrl,
+  prefetchPlannerWeeks,
+  startOfDay,
+} from "../common/planner-api.js";
+import { getUserId } from "../fixes-utils/utils.js";
+import { chevronLeftSvg } from "../fixes-utils/svgs.js";
+import { animateHeight } from "../main-features/appearance/height-animation.js";
+import { type DayLayout, layoutDay } from "./planner/layout.js";
+import { renderDay, updateClock } from "./planner/render.js";
 
-const pixelsPerMinute = 1.46;
+const CLOCK_INTERVAL_MS = 30_000;
 
-type PlannerUser = {
-  name: { startingWithFirstName: string };
-};
-
-type PlannerCourse = {
-  name: string;
-};
-
-type PlannerLocation = {
-  title?: string;
-  name?: string;
-};
-
-type PlannerPeriod = {
-  dateTimeFrom: string;
-  dateTimeTo: string;
-  wholeDay?: boolean;
-};
-
-type PlannedElement = {
-  color?: string;
-  name?: string;
-  period: PlannerPeriod;
-  courses?: PlannerCourse[];
-  organisers?: { users: PlannerUser[] };
-  locations?: PlannerLocation[];
-};
-
-type TimeSlot = {
-  from: Date;
-  to: Date;
-  elements: PlannedElement[];
-};
-
-async function fetchPlannerData(
-  date: string,
-  user: string
-): Promise<PlannedElement[] | null> {
-  try {
-    const currentUrl = window.location.href;
-    const school_name = currentUrl.split("/")[2] ?? "";
-    return (await fetchPlannedElements(
-      school_name,
-      user,
-      date
-    )) as PlannedElement[];
-  } catch (error) {
-    console.error(`Failed to fetch:`, error);
-    return null;
-  }
+function isWeekend(day: Date) {
+  return day.getDay() === 0 || day.getDay() === 6;
 }
 
-function calculateElementHeight(startTime: Date, endTime: Date): number {
-  const durationInSeconds = (endTime.getTime() - startTime.getTime()) / 1000;
-  const durationInMinutes = durationInSeconds / 60;
-  return durationInMinutes * pixelsPerMinute;
+function hasTimedElements(elements: PlannedElement[]) {
+  return elements.some((element) => !element.period.wholeDay);
 }
 
-function convertTo24HourFormat(time: string): string {
-  const [hoursPart = "", minutesPart = "", periodPart = ""] = time.split(":");
-  let hours = parseInt(hoursPart, 10);
-  const minutes = parseInt(minutesPart, 10);
-  if (periodPart.toLowerCase().includes("pm") && hours !== 12) {
-    hours += 12;
-  } else if (periodPart.toLowerCase().includes("am") && hours === 12) {
-    hours = 0;
-  }
-  return `${hours.toString().padStart(2, "0")}:${minutes
-    .toString()
-    .padStart(2, "0")}`;
+function capitalize(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function fancyfyTime(inputTime: string): string {
-  const [startTime = "", endTime = ""] = inputTime.split(" - ");
-  return `${convertTo24HourFormat(startTime)} - ${convertTo24HourFormat(endTime)}`;
+function dayTitle(day: Date, today: Date): string {
+  const difference = Math.round(
+    (startOfDay(day).getTime() - startOfDay(today).getTime()) / 86_400_000
+  );
+  if (difference === 0) return "Vandaag";
+  if (difference === 1) return "Morgen";
+  if (difference === -1) return "Gisteren";
+  return capitalize(day.toLocaleDateString("nl-BE", { weekday: "long" }));
 }
 
-function dateWithOffset(addend: number): Date {
-  const date = new Date();
-  date.setDate(date.getDate() + addend);
-  return date;
-}
-
-function formatDateForApi(addend: number): string {
-  const date = dateWithOffset(addend);
-  const day = date.getDate().toString().padStart(2, "0");
-  const month = (date.getMonth() + 1).toString().padStart(2, "0");
-  const year = date.getFullYear();
-  return `${year}-${month}-${day}`;
+function daySubtitle(day: Date, today: Date): string {
+  return day.toLocaleDateString("nl-BE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    ...(day.getFullYear() !== today.getFullYear() ? { year: "numeric" } : {}),
+  });
 }
 
 class PlannerWidget extends WidgetBase {
-  #daysAddedOnTop = 0;
-  #plannerContainer: HTMLDivElement | null = null;
-  #planningContainer: HTMLDivElement | null = null;
+  #host = "";
+  #user = "";
+  #day = startOfDay(new Date());
+  #followToday = true;
+  #request = 0;
+  #rendered: { signature: string; layout: DayLayout; day: Date } | null = null;
 
-  #nextDayPlanner() {
-    this.#daysAddedOnTop += 1;
-    this.#updatePlanner(this.#daysAddedOnTop);
+  #title: HTMLHeadingElement | null = null;
+  #subtitle: HTMLSpanElement | null = null;
+  #body: HTMLDivElement | null = null;
+  #clock: ReturnType<typeof setInterval> | undefined;
+  #onVisibility = () => {
+    if (document.visibilityState === "visible") this.#tick();
+  };
+
+  #createHeader(): HTMLElement {
+    const header = document.createElement("div");
+    header.className = "planner-header";
+
+    const previous = document.createElement("button");
+    previous.className = "planner-nav planner-nav--previous";
+    previous.title = "Vorige dag";
+    previous.innerHTML = chevronLeftSvg;
+    previous.addEventListener("click", () => this.#step(-1));
+
+    const title = document.createElement("button");
+    title.className = "planner-header-title";
+    title.title = "Naar vandaag";
+    title.addEventListener("click", () => this.#showToday());
+    this.#title = document.createElement("h3");
+    this.#subtitle = document.createElement("span");
+    this.#subtitle.className = "planner-header-date";
+    title.append(this.#title, this.#subtitle);
+
+    const next = document.createElement("button");
+    next.className = "planner-nav planner-nav--next";
+    next.title = "Volgende dag";
+    next.innerHTML = chevronLeftSvg;
+    next.addEventListener("click", () => this.#step(1));
+
+    header.append(previous, title, next);
+    return header;
   }
 
-  #previousDayPlanner() {
-    this.#daysAddedOnTop -= 1;
-    this.#updatePlanner(this.#daysAddedOnTop);
-  }
-
-  #createTitleElement(dateText: string): HTMLDivElement {
-    const titleContainer = document.createElement("div");
-    titleContainer.classList.add("planner-title-startpage");
-
-    const backButton = document.createElement("button");
-    backButton.style.width = "15%";
-    backButton.title = "back";
-    backButton.id = "back_button_planner";
-    backButton.addEventListener("click", () => this.#previousDayPlanner());
-
-    const title = document.createElement("h3");
-    title.style.width = "70%";
-    title.style.fontWeight = "500";
-    title.style.fontSize = "20px";
-    title.textContent = dateText;
-
-    const forwardButton = document.createElement("button");
-    forwardButton.style.width = "15%";
-    forwardButton.title = "forward";
-    forwardButton.id = "forward_button_planner";
-    forwardButton.addEventListener("click", () => this.#nextDayPlanner());
-
-    titleContainer.appendChild(backButton);
-    titleContainer.appendChild(title);
-    titleContainer.appendChild(forwardButton);
-
-    return titleContainer;
-  }
-
-  #createEmptyPlannerMessage(): HTMLDivElement {
-    const messageContainer = document.createElement("div");
-
-    const message = document.createElement("p");
-    message.style.textAlign = "center";
-    message.style.fontSize = "1.5rem";
-    message.style.fontWeight = "600";
-    message.textContent = "No planner data for this day";
-
-    const ghostIcon = document.createElement("div");
-    ghostIcon.classList.add("blue-ghost-96");
-
-    messageContainer.appendChild(message);
-    messageContainer.appendChild(ghostIcon);
-
-    return messageContainer;
-  }
-
-  #createPlannerSubElement(
-    element: PlannedElement,
-    index: number,
-    numElements: number,
-    elementWidthPercentage: number,
-    beginTime: Date,
-    slot: TimeSlot
-  ): HTMLDivElement {
-    const plannerElement = document.createElement("div");
-    plannerElement.classList.add("planner-element");
-
-    if (element.color) {
-      const [colorName, colorShade] = element.color.split("-");
-      plannerElement.classList.add(`c-${colorName}-combo--${colorShade}`);
+  #updateHeader() {
+    const today = new Date();
+    if (this.#title) this.#title.textContent = dayTitle(this.#day, today);
+    if (this.#subtitle) {
+      this.#subtitle.textContent = daySubtitle(this.#day, today);
     }
+  }
 
-    const itemName = element.courses?.[0]?.name || element.name || "Les";
-    const teachers =
-      element.organisers?.users.map(
-        (user) => user.name.startingWithFirstName
-      ) ?? [];
-    const rooms = (element.locations ?? [])
-      .map((location) => location.title || location.name)
-      .filter((room): room is string => Boolean(room));
+  #swap(content: HTMLElement) {
+    const body = this.#body;
+    if (!body) return;
+    animateHeight(body, () => body.replaceChildren(content));
+  }
 
-    const itemNameElement = document.createElement("h3");
-    let itemNameText = `${itemName} - ${teachers.join(", ")}`;
-    if (rooms.length > 0) {
-      itemNameText += ` · ${rooms.join(", ")}`;
+  #renderElements(day: Date, elements: PlannedElement[]) {
+    const signature = JSON.stringify(elements);
+    if (
+      this.#rendered &&
+      this.#rendered.signature === signature &&
+      this.#rendered.day.getTime() === day.getTime()
+    ) {
+      return;
     }
-    itemNameElement.textContent = itemNameText;
-    itemNameElement.classList.add("no-bottom-margin");
-    plannerElement.appendChild(itemNameElement);
-
-    const dateTimeFrom = new Date(element.period.dateTimeFrom);
-    const dateTimeTo = new Date(element.period.dateTimeTo);
-
-    const timeElement = document.createElement("p");
-    timeElement.textContent = fancyfyTime(
-      `${dateTimeFrom.toLocaleTimeString()} - ${dateTimeTo.toLocaleTimeString()}`
+    const layout = layoutDay(elements, day);
+    this.#rendered = { signature, layout, day };
+    this.#swap(
+      renderDay(layout, {
+        now: new Date(),
+        day,
+        linkFor: (element) =>
+          plannerElementUrl(this.#host, this.#user, element),
+      })
     );
-    timeElement.classList.add("no-bottom-margin");
-    plannerElement.appendChild(timeElement);
-
-    if (element.name) {
-      const itemDescriptionElement = document.createElement("p");
-      itemDescriptionElement.textContent = element.name;
-      itemDescriptionElement.classList.add("no-bottom-margin");
-      plannerElement.appendChild(itemDescriptionElement);
-    }
-
-    const height = calculateElementHeight(dateTimeFrom, dateTimeTo);
-    const top = calculateElementHeight(beginTime, dateTimeFrom);
-    const left = index * elementWidthPercentage;
-
-    plannerElement.style.height = `${height}px`;
-    plannerElement.style.top = `${top}px`;
-    plannerElement.style.left = `${left}%`;
-    plannerElement.style.width = `${elementWidthPercentage}%`;
-
-    const nextElement = slot.elements[index + 1];
-    if (index < numElements - 1 && nextElement) {
-      const nextStartTime = new Date(nextElement.period.dateTimeFrom);
-      const marginBottom =
-        (nextStartTime.getTime() - dateTimeTo.getTime()) / 60000;
-      plannerElement.style.marginBottom = `${marginBottom * pixelsPerMinute}px`;
-    }
-
-    const hoverPlannerElement = () => {
-      plannerElement.style.width = "100%";
-      if (height < 73) plannerElement.style.height = "73px";
-      plannerElement.style.left = "0";
-      plannerElement.style.zIndex = "100";
-    };
-
-    const noHoverPlannerElement = () => {
-      plannerElement.style.left = `${left}%`;
-      plannerElement.style.top = `${top}px`;
-      plannerElement.style.height = `${height}px`;
-      plannerElement.style.width = `${elementWidthPercentage}%`;
-      plannerElement.style.zIndex = "99";
-    };
-
-    plannerElement.addEventListener("mouseover", hoverPlannerElement);
-    plannerElement.addEventListener("mouseout", noHoverPlannerElement);
-
-    if (element.period.wholeDay) {
-      plannerElement.style.width = "100%";
-      plannerElement.style.height = "24px";
-      plannerElement.style.top = "0";
-      plannerElement.style.zIndex = "100";
-      plannerElement.removeEventListener("mouseover", hoverPlannerElement);
-      plannerElement.removeEventListener("mouseout", noHoverPlannerElement);
-    }
-
-    return plannerElement;
   }
 
-  async #updatePlanner(addend: number) {
-    const plannerContainer = this.#plannerContainer;
-    const planningContainer = this.#planningContainer;
-    if (!plannerContainer || !planningContainer) {
+  #renderSkeleton() {
+    this.#rendered = null;
+    const skeleton = document.createElement("div");
+    skeleton.className = "planner-skeleton";
+    for (let i = 0; i < 4; i++) {
+      skeleton.appendChild(document.createElement("div"));
+    }
+    this.#swap(skeleton);
+  }
+
+  #renderError() {
+    this.#rendered = null;
+    const error = document.createElement("div");
+    error.className = "planner-empty";
+    const text = document.createElement("p");
+    text.className = "planner-empty-text";
+    text.textContent = "Kon de planner niet laden";
+    const retry = document.createElement("button");
+    retry.className = "planner-retry";
+    retry.textContent = "Opnieuw proberen";
+    retry.addEventListener("click", () => this.#show(this.#day, true));
+    error.append(text, retry);
+    this.#swap(error);
+  }
+
+  /** Shows `day`: right away from the cache, then refreshed if needed. */
+  async #show(day: Date, force = false) {
+    this.#day = startOfDay(day);
+    this.#updateHeader();
+    const request = ++this.#request;
+
+    const cached = peekPlannerWeek(this.#host, this.#user, this.#day);
+    if (cached) {
+      this.#renderElements(this.#day, elementsOnDay(cached, this.#day));
+    } else {
+      this.#renderSkeleton();
+    }
+
+    if (cached && !force && !isPlannerWeekStale(this.#host, this.#user, day)) {
+      prefetchPlannerWeeks(this.#host, this.#user, this.#day);
       return;
     }
 
-    const plannerUrl = document
-      .getElementById("datePickerMenu")
-      ?.getAttribute("plannerurl");
-    const user = plannerUrl?.split("/")[4];
-    if (!user) {
-      throw new Error("Could not read the planner user from datePickerMenu");
-    }
-
-    const data = await fetchPlannerData(formatDateForApi(addend), user);
-
-    plannerContainer.innerHTML = "";
-    planningContainer.innerHTML = "";
-
-    const dateText = dateWithOffset(addend)
-      .toString()
-      .split(" ")
-      .slice(0, 4)
-      .join(" ");
-    plannerContainer.appendChild(this.#createTitleElement(dateText));
-
-    if (!data || data.length === 0) {
-      plannerContainer.appendChild(this.#createEmptyPlannerMessage());
-      planningContainer.style.height = "initial";
-    } else {
-      const earliestStartTime = Math.min(
-        ...data.map((element) =>
-          new Date(element.period.dateTimeFrom).getTime()
-        )
+    try {
+      const week = await getPlannerWeek(
+        this.#host,
+        this.#user,
+        this.#day,
+        force
       );
-      const beginTime = new Date(earliestStartTime);
-
-      const timeSlots: TimeSlot[] = [];
-      data.forEach((element) => {
-        const dateTimeFrom = new Date(element.period.dateTimeFrom);
-        const dateTimeTo = new Date(element.period.dateTimeTo);
-
-        if (element.period.wholeDay) {
-          dateTimeFrom.setHours(7, 30);
-          dateTimeTo.setHours(7, 35);
-          beginTime.setHours(7, 30);
-        }
-
-        const overlappingSlot = timeSlots.find(
-          (slot) => slot.from < dateTimeTo && slot.to > dateTimeFrom
-        );
-
-        if (overlappingSlot) {
-          overlappingSlot.elements.push(element);
-        } else {
-          timeSlots.push({
-            from: dateTimeFrom,
-            to: dateTimeTo,
-            elements: [element],
-          });
-        }
-      });
-
-      const allHeights: number[] = [];
-      timeSlots.forEach((slot) => {
-        const numElements = slot.elements.length;
-        const elementWidthPercentage = 100 / numElements;
-        slot.elements.forEach((element, index) => {
-          const plannerElement = this.#createPlannerSubElement(
-            element,
-            index,
-            numElements,
-            elementWidthPercentage,
-            beginTime,
-            slot
-          );
-          planningContainer.appendChild(plannerElement);
-          allHeights.push(
-            parseInt(plannerElement.style.height) +
-              parseInt(plannerElement.style.top)
-          );
-        });
-      });
-      planningContainer.style.height = Math.max(...allHeights) + "px";
+      if (request !== this.#request) return;
+      this.#renderElements(this.#day, elementsOnDay(week, this.#day));
+      prefetchPlannerWeeks(this.#host, this.#user, this.#day);
+    } catch (error) {
+      if (request !== this.#request) return;
+      console.error("Planner:", error);
+      if (!cached) this.#renderError();
     }
+  }
 
-    plannerContainer.appendChild(planningContainer);
+  // Weekend days without lessons are skipped.
+  async #skipEmptyWeekend(day: Date, direction: 1 | -1): Promise<Date> {
+    let target = day;
+    for (let i = 0; i < 2 && isWeekend(target); i++) {
+      let week = peekPlannerWeek(this.#host, this.#user, target);
+      if (!week) {
+        try {
+          week = await getPlannerWeek(this.#host, this.#user, target);
+        } catch {
+          return target;
+        }
+      }
+      if (hasTimedElements(elementsOnDay(week, target))) return target;
+      target = addDays(target, direction);
+    }
+    return target;
+  }
+
+  async #step(direction: 1 | -1) {
+    const request = ++this.#request;
+    // Move right away, so clicks made while a week loads still count.
+    this.#day = addDays(this.#day, direction);
+    this.#updateHeader();
+    const target = await this.#skipEmptyWeekend(this.#day, direction);
+    if (request !== this.#request) return;
+    this.#followToday = target.getTime() === startOfDay(new Date()).getTime();
+    await this.#show(target);
+  }
+
+  async #showToday() {
+    this.#followToday = true;
+    await this.#show(new Date());
+  }
+
+  #tick() {
+    const today = startOfDay(new Date());
+    if (this.#followToday && today.getTime() !== this.#day.getTime()) {
+      this.#show(today);
+      return;
+    }
+    if (isPlannerWeekStale(this.#host, this.#user, this.#day)) {
+      this.#show(this.#day);
+      return;
+    }
+    if (this.#rendered && this.#body) {
+      updateClock(
+        this.#body,
+        this.#rendered.layout,
+        this.#rendered.day,
+        new Date()
+      );
+    }
   }
 
   override async createContent() {
     this.element.classList.add("smpp-widget-transparent");
+    this.#host = window.location.host;
+    this.#user = getUserId() ?? "";
 
-    const plannerContainer = document.createElement("div");
-    plannerContainer.classList.add("planner-container");
-    this.#plannerContainer = plannerContainer;
+    const root = document.createElement("div");
+    root.className = "planner-widget";
+    root.appendChild(this.#createHeader());
+    this.#body = document.createElement("div");
+    this.#body.className = "planner-body";
+    root.appendChild(this.#body);
 
-    const planningContainer = document.createElement("div");
-    planningContainer.classList.add("planning-container");
-    this.#planningContainer = planningContainer;
+    if (!this.#user) {
+      this.#updateHeader();
+      this.#renderError();
+      return root;
+    }
 
-    await this.#updatePlanner(0); // Show current day by default
-    return plannerContainer;
+    this.#followToday = true;
+    const today = startOfDay(new Date());
+    const cached = peekPlannerWeek(this.#host, this.#user, today);
+    // Weekend without lessons: show monday. With a cached week this is
+    // decided right away, otherwise after loading.
+    if (cached || !isWeekend(today)) {
+      const target = cached ? await this.#skipEmptyWeekend(today, 1) : today;
+      this.#followToday = target.getTime() === today.getTime();
+      this.#show(target);
+    } else {
+      this.#day = today;
+      this.#updateHeader();
+      this.#renderSkeleton();
+      this.#skipEmptyWeekend(today, 1).then((target) => {
+        this.#followToday = target.getTime() === today.getTime();
+        this.#show(target);
+      });
+    }
+
+    clearInterval(this.#clock);
+    this.#clock = setInterval(() => this.#tick(), CLOCK_INTERVAL_MS);
+    document.addEventListener("visibilitychange", this.#onVisibility);
+    return root;
   }
 
   override async createPreview() {
@@ -374,6 +301,15 @@ class PlannerWidget extends WidgetBase {
     previewElement.appendChild(previewElementIcon);
 
     return previewElement;
+  }
+
+  override async onRemove() {
+    clearInterval(this.#clock);
+    this.#clock = undefined;
+    document.removeEventListener("visibilitychange", this.#onVisibility);
+    this.#request++;
+    this.#rendered = null;
+    this.#body = null;
   }
 }
 
