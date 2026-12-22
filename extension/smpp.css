@@ -4677,7 +4677,7 @@ button.open-theme-editor-button:hover {
   font-variant-numeric: tabular-nums;
 }
 .assignment-countdown[data-urgency] {
-  background: color-mix(in srgb, var(--countdown-color) 18%, transparent);
+  background: color-mix(in srgb, var(--countdown-color) 35%, #fff);
   color: color-mix(in srgb, var(--countdown-color) 75%, var(--color-text));
 }
 .assignment-countdown[data-urgency=normal] {
