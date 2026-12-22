@@ -3198,16 +3198,25 @@ Is it scaring you off?`,
     #endFunc;
     #inputEl;
     #itemListEl;
+    #titleEl;
     #userText;
     #selectedIndex;
+    #title = "";
+    #rootItems = [];
+    #scope = [];
+    #rowItems = /* @__PURE__ */ new WeakMap();
+    #refreshToken = 0;
+    #renderedScopeKey = null;
     constructor(itemList, endFunc = void 0, title = "dmenu:", openerEl = void 0) {
       this.endFunc = endFunc;
       this.openerEl = openerEl;
+      this.#title = title;
+      this.#rootItems = itemList;
       this.userText = "";
       this.selectedIndex = 0;
       this.#mkDmenu(itemList, title);
       this.#sort();
-      this.inputEl.focus();
+      this.#inputEl.focus();
     }
     isOpen() {
       return this.menuEl != null;
@@ -3219,21 +3228,83 @@ Is it scaring you off?`,
       this.menuEl.remove();
       this.menuEl = null;
     }
+    #norm(value) {
+      return String(value).toLowerCase().replace(/\s+/g, " ").trim();
+    }
+    #scopePrefix() {
+      if (this.#scope.length === 0) {
+        return "";
+      }
+      return this.#scope.map((entry) => this.#norm(entry.item.value)).join(" ") + " ";
+    }
+    #remaining() {
+      const prefix = this.#scopePrefix();
+      const value = this.#inputEl.value;
+      if (prefix !== "" && value.toLowerCase().startsWith(prefix.toLowerCase())) {
+        return value.slice(prefix.length);
+      }
+      return value;
+    }
+    #currentItems() {
+      if (this.#scope.length === 0) {
+        return this.#rootItems;
+      }
+      return this.#scope[this.#scope.length - 1].items;
+    }
+    #selectedRow() {
+      const row = this.#itemListEl.childNodes[this.selectedIndex];
+      if (row == void 0 || row.classList.contains("hidden")) {
+        return void 0;
+      }
+      return row;
+    }
     #accept(row = void 0) {
       if (row == void 0) {
-        row = this.itemListEl.childNodes[this.selectedIndex];
+        const selected = this.#selectedRow();
+        if (selected != void 0) {
+          row = selected;
+        }
       }
       if (row?.dataset?.header == "true") {
         return;
       }
-      let content = this.inputEl.value;
+      const item = row != void 0 ? this.#rowItems.get(row) : void 0;
+      if (item?.loadChildren && !item.onAccept && row != void 0) {
+        const prefix = this.#scopePrefix();
+        this.#inputEl.value = prefix + this.#norm(item.value) + " ";
+        void this.#refresh();
+        return;
+      }
+      let content = this.#inputEl.value;
       if (row != void 0 && !row.classList.contains("hidden")) {
         content = row.dataset.content;
       }
+      if (item?.onAccept) {
+        item.onAccept();
+        this.close();
+        return;
+      }
       if (this.endFunc != void 0 && content !== "") {
-        this.endFunc(content);
+        this.endFunc(content, false, item);
       }
       this.close();
+    }
+    #complete() {
+      const row = this.#selectedRow();
+      if (!row) {
+        return false;
+      }
+      const item = this.#rowItems.get(row);
+      const value = item ? String(item.value) : row.dataset.content;
+      const prefix = this.#scopePrefix();
+      const remaining = this.#remaining().trim();
+      const isContainer = typeof item?.loadChildren === "function";
+      if (this.#norm(remaining) === this.#norm(value)) {
+        return false;
+      }
+      this.#inputEl.value = prefix + this.#norm(value) + (isContainer ? " " : "");
+      void this.#refresh();
+      return true;
     }
     #onKeydown(e5) {
       if (e5.key == "Enter") {
@@ -3242,7 +3313,11 @@ Is it scaring you off?`,
         this.close();
       } else if (e5.key == "Tab" && e5.shiftKey || e5.key == "ArrowUp") {
         this.#selPrev();
-      } else if (e5.key == "Tab" && !e5.shiftKey || e5.key == "ArrowDown") {
+      } else if (e5.key == "Tab" && !e5.shiftKey) {
+        if (!this.#complete()) {
+          this.#selNext();
+        }
+      } else if (e5.key == "ArrowDown") {
         this.#selNext();
       } else {
         return;
@@ -3250,8 +3325,78 @@ Is it scaring you off?`,
       e5.preventDefault();
     }
     #oninput() {
-      this.#sort();
+      void this.#refresh();
       return;
+    }
+    async #refresh() {
+      const token = ++this.#refreshToken;
+      while (this.#scope.length > 0) {
+        const prefix = this.#scopePrefix();
+        if (this.#inputEl.value.toLowerCase().startsWith(prefix.toLowerCase())) {
+          break;
+        }
+        this.#scope.pop();
+      }
+      while (true) {
+        const remaining = this.#remaining().replace(/^\s+/, "");
+        const collapsed = remaining.replace(/\s+/g, " ");
+        const collapsedLower = collapsed.toLowerCase();
+        let match = null;
+        let rest = "";
+        for (const item of this.#currentItems()) {
+          if (!item || item.header == true || typeof item.loadChildren !== "function") {
+            continue;
+          }
+          const value = this.#norm(item.value);
+          if (!value || !collapsedLower.startsWith(value)) {
+            continue;
+          }
+          const after = collapsed.slice(value.length);
+          if (after.startsWith(" ")) {
+            match = item;
+            rest = after.replace(/^\s+/, "");
+            break;
+          }
+        }
+        if (!match) {
+          break;
+        }
+        let children = match.__children;
+        if (!children) {
+          if (this.#titleEl) {
+            this.#titleEl.innerText = this.#title + " laden...";
+          }
+          try {
+            children = await match.loadChildren();
+          } catch {
+            children = [];
+          }
+          if (token !== this.#refreshToken) {
+            return;
+          }
+          match.__children = children;
+        }
+        this.#scope.push({ item: match, items: children });
+        this.#inputEl.value = this.#scopePrefix() + rest;
+      }
+      const scopeKey = this.#scope.map((entry) => String(entry.item.value)).join("\0");
+      if (scopeKey !== this.#renderedScopeKey) {
+        this.#renderedScopeKey = scopeKey;
+        this.#renderItems(this.#currentItems());
+      }
+      this.#updateTitle();
+      this.#sort();
+    }
+    #updateTitle() {
+      if (!this.#titleEl) {
+        return;
+      }
+      if (this.#scope.length === 0) {
+        this.#titleEl.innerText = this.#title;
+        return;
+      }
+      const path = this.#scope.map((entry) => String(entry.item.value)).join(" > ");
+      this.#titleEl.innerText = this.#title + " " + path + " > ";
     }
     #selNext() {
       this.#select(this.selectedIndex + 1);
@@ -3260,28 +3405,28 @@ Is it scaring you off?`,
       this.#select(this.selectedIndex - 1);
     }
     #validIndex(index) {
-      if (index < 0 || index >= this.itemListEl.childNodes.length) {
+      if (index < 0 || index >= this.#itemListEl.childNodes.length) {
         return false;
       }
-      return !this.itemListEl.childNodes[index].classList.contains("hidden");
+      return !this.#itemListEl.childNodes[index].classList.contains("hidden");
     }
     #select(index) {
       if (!this.#validIndex(index)) {
         return;
       }
-      let row = this.itemListEl.childNodes[this.selectedIndex];
-      row.classList.remove("dmenu-selected");
+      let row = this.#itemListEl.childNodes[this.selectedIndex];
+      row?.classList.remove("dmenu-selected");
       this.selectedIndex = index;
-      let newrow = this.itemListEl.childNodes[this.selectedIndex];
+      let newrow = this.#itemListEl.childNodes[this.selectedIndex];
       newrow.classList.add("dmenu-selected");
       newrow.scrollIntoView(false);
     }
     #sort() {
       this.selectedIndex = 0;
-      let searchq = this.inputEl.value.trim();
+      let searchq = this.#remaining().trim();
       let items = [];
       let itemIndex = 0;
-      for (let node of this.itemListEl.childNodes) {
+      for (let node of this.#itemListEl.childNodes) {
         const isHeader = node.dataset.header == "true";
         const isFavorite = node.dataset.favorite == "true";
         if (isHeader) {
@@ -3328,7 +3473,17 @@ Is it scaring you off?`,
         } else {
           item.htmlNode.classList.remove("dmenu-selected");
         }
-        this.itemListEl.appendChild(item.htmlNode);
+        this.#itemListEl.appendChild(item.htmlNode);
+      }
+      if (sortedItems.length > 0 && (sortedItems[0].header || sortedItems[0].htmlNode.classList.contains("hidden"))) {
+        const firstVisible = sortedItems.findIndex(
+          (entry) => !entry.header && !entry.htmlNode.classList.contains("hidden")
+        );
+        if (firstVisible !== -1) {
+          sortedItems[0].htmlNode.classList.remove("dmenu-selected");
+          sortedItems[firstVisible].htmlNode.classList.add("dmenu-selected");
+          this.selectedIndex = firstVisible;
+        }
       }
     }
     #matchScore(str, match) {
@@ -3402,6 +3557,7 @@ Is it scaring you off?`,
       if (dmenuConfig.itemScore) {
         row.getElementsByClassName("dmenu-score")[0].innerText = "0";
       }
+      this.#rowItems.set(row, item);
       let klass = this;
       if (item.header) {
         row.addEventListener("click", function() {
@@ -3414,6 +3570,13 @@ Is it scaring you off?`,
       }
       parent.appendChild(row);
       return row;
+    }
+    #renderItems(items) {
+      this.#itemListEl.replaceChildren();
+      for (let item of items) {
+        this.#mkRow(item, this.#itemListEl);
+      }
+      this.#sort();
     }
     #mkDmenu(itemList, title) {
       this.menuEl = document.createElement("div");
@@ -3428,37 +3591,24 @@ Is it scaring you off?`,
       dtitle.innerText = title;
       dtitle.classList.add("dmenu-title");
       top.appendChild(dtitle);
-      this.inputEl = document.createElement("input");
-      this.inputEl.type = "text";
-      this.inputEl.classList.add("dmenu-input");
+      this.#titleEl = dtitle;
+      this.#inputEl = document.createElement("input");
+      this.#inputEl.type = "text";
+      this.#inputEl.classList.add("dmenu-input");
       let klass = this;
-      this.inputEl.addEventListener("keydown", (e5) => {
+      this.#inputEl.addEventListener("keydown", (e5) => {
         klass.#onKeydown(e5);
       });
-      this.inputEl.addEventListener("input", (e5) => {
+      this.#inputEl.addEventListener("input", (e5) => {
         klass.#oninput();
       });
-      top.appendChild(this.inputEl);
+      top.appendChild(this.#inputEl);
       this.menuEl.appendChild(top);
-      this.itemListEl = document.createElement("div");
-      this.itemListEl.classList.add("dmenu-itemlist");
-      this.menuEl.appendChild(this.itemListEl);
-      let first = true;
-      for (let item of itemList) {
-        let row = this.#mkRow(item, this.itemListEl);
-        if (first && row.dataset.header != "true") {
-          row.classList.add("dmenu-selected");
-          first = false;
-        }
-      }
-      if (first) {
-        const selectable = Array.from(this.itemListEl.childNodes).find(
-          (node) => node.dataset?.header != "true"
-        );
-        if (selectable) {
-          selectable.classList.add("dmenu-selected");
-        }
-      }
+      this.#itemListEl = document.createElement("div");
+      this.#itemListEl.classList.add("dmenu-itemlist");
+      this.menuEl.appendChild(this.#itemListEl);
+      this.#renderItems(itemList);
+      this.#renderedScopeKey = "";
       document.body.appendChild(this.menuEl);
     }
   };
@@ -11371,6 +11521,181 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     };
   }
 
+  // src/main-features/quick-menu/course-options.ts
+  var MODULES = [
+    { key: "news", label: "vaknieuws" },
+    { key: "documents", label: "documenten" },
+    { key: "uploadzone", label: "uploadzone" },
+    { key: "exercises", label: "oefeningen" },
+    { key: "tasks", label: "taken" },
+    { key: "lpaths", label: "leerpaden" },
+    { key: "weblinks", label: "weblinks" },
+    { key: "cooperate", label: "samenwerken" },
+    { key: "classmates", label: "studiegenoten" },
+    { key: "forum", label: "forum" },
+    { key: "survey", label: "enqu\xEAtes" },
+    { key: "wiki", label: "wiki" }
+  ];
+  var cache = /* @__PURE__ */ new Map();
+  function cached(key, load) {
+    const existing = cache.get(key);
+    if (existing) {
+      return existing;
+    }
+    const promise = load().catch(() => []);
+    cache.set(key, promise);
+    return promise;
+  }
+  function absoluteUrl(href, base) {
+    if (!href) {
+      return null;
+    }
+    const lower = href.toLowerCase();
+    if (lower.startsWith("#") || lower.startsWith("javascript:") || lower.startsWith("mailto:")) {
+      return null;
+    }
+    try {
+      return new URL(href, new URL(base, location.href)).href;
+    } catch {
+      return null;
+    }
+  }
+  async function fetchDocument(url) {
+    try {
+      const response = await fetch(url, { credentials: "same-origin" });
+      if (!response.ok) {
+        return null;
+      }
+      const contentType = response.headers.get("content-type") ?? "";
+      if (!contentType.includes("html")) {
+        return null;
+      }
+      const html = await response.text();
+      return new DOMParser().parseFromString(html, "text/html");
+    } catch {
+      return null;
+    }
+  }
+  function cleanText(text) {
+    return (text ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  async function loadModules(courseUrl) {
+    return cached("modules:" + courseUrl, async () => {
+      const doc = await fetchDocument(courseUrl);
+      if (!doc) {
+        return [];
+      }
+      const found = /* @__PURE__ */ new Map();
+      for (const anchor of Array.from(doc.querySelectorAll("a[href]"))) {
+        const raw = anchor.getAttribute("href");
+        const url = raw ? absoluteUrl(raw, courseUrl) : null;
+        if (!url) {
+          continue;
+        }
+        const href = url.toLowerCase();
+        const text = cleanText(anchor.textContent);
+        for (const mod of MODULES) {
+          if (found.has(mod.key)) {
+            continue;
+          }
+          const matchesHref = href.includes(`/${mod.key}`) || href.includes(`module=${mod.key}`) || href.includes(`module/${mod.key}`);
+          const matchesText = text === mod.label || text === mod.key || text === mod.key + "s";
+          if (matchesHref || matchesText) {
+            found.set(mod.key, url);
+          }
+        }
+      }
+      const options = [];
+      for (const mod of MODULES) {
+        const url = found.get(mod.key);
+        if (!url) {
+          continue;
+        }
+        options.push({
+          value: mod.label,
+          meta: "vak",
+          url,
+          onAccept: () => openURL2(url),
+          loadChildren: () => loadModuleItems(url)
+        });
+      }
+      return options;
+    });
+  }
+  async function loadModuleItems(pageUrl) {
+    return cached("items:" + pageUrl, async () => {
+      const doc = await fetchDocument(pageUrl);
+      if (!doc) {
+        return [];
+      }
+      for (const selector of [
+        "nav",
+        "header",
+        "footer",
+        ".topnav",
+        ".js-shortcuts-container",
+        "script",
+        "style"
+      ]) {
+        for (const el3 of Array.from(doc.querySelectorAll(selector))) {
+          el3.remove();
+        }
+      }
+      const root = doc.querySelector("main, #content, .content, #container") ?? doc.body;
+      if (!root) {
+        return [];
+      }
+      const seen = /* @__PURE__ */ new Set([pageUrl]);
+      const options = [];
+      for (const anchor of Array.from(root.querySelectorAll("a[href]"))) {
+        const raw = anchor.getAttribute("href");
+        const url = raw ? absoluteUrl(raw, pageUrl) : null;
+        if (!url || seen.has(url)) {
+          continue;
+        }
+        let parsed;
+        try {
+          parsed = new URL(url);
+        } catch {
+          continue;
+        }
+        if (parsed.origin !== location.origin) {
+          continue;
+        }
+        if (parsed.pathname === "/") {
+          continue;
+        }
+        const text = cleanText(anchor.textContent);
+        if (!text) {
+          continue;
+        }
+        seen.add(url);
+        options.push({
+          value: text,
+          meta: "item",
+          url,
+          onAccept: () => openURL2(url)
+        });
+        if (options.length >= 200) {
+          break;
+        }
+      }
+      return options;
+    });
+  }
+  async function getCourseOptions(courseUrl) {
+    const modules = await loadModules(courseUrl);
+    return [
+      {
+        value: "open vak",
+        meta: "vak",
+        url: courseUrl,
+        onAccept: () => openURL2(courseUrl)
+      },
+      ...modules
+    ];
+  }
+
   // src/main-features/quick-menu/quick.ts
   function loadGoogleFont(family) {
     const href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
@@ -11441,10 +11766,28 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
     };
   }
-  if (document.querySelector(".topnav")) {
-    fetch_links();
-    fetch_vakken();
+  var linksLoaded = false;
+  var vakkenLoaded = false;
+  async function ensureQuickData() {
     scrape_goto();
+    const tasks = [];
+    if (!linksLoaded) {
+      linksLoaded = true;
+      tasks.push(
+        fetch_links().catch(() => {
+          linksLoaded = false;
+        })
+      );
+    }
+    if (!vakkenLoaded) {
+      vakkenLoaded = true;
+      tasks.push(
+        fetch_vakken().catch(() => {
+          vakkenLoaded = false;
+        })
+      );
+    }
+    await Promise.all(tasks);
   }
   function quick_cmd_list() {
     let cmd_list = [];
@@ -11458,7 +11801,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return cmd_list;
   }
   function add_quick(name, url, favorite = void 0) {
-    let quick = { name: name.toLowerCase(), url, favorite: favorite ?? false };
+    let quick = {
+      name: name.toLowerCase(),
+      url,
+      favorite: favorite ?? false
+    };
     for (let i5 = 0; i5 < quicks.length; i5++) {
       if (quicks[i5].name == name) {
         quick.favorite = favorite ?? quicks[i5].favorite ?? false;
@@ -11491,7 +11838,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     }
     quicks = loadedQuicks.map(normalizeQuick);
     const migratedFavoriteKeys = quicks.filter((quick) => quick.favorite).map((quick) => makeFavoriteKey("quick", quick.name));
-    const mergedFavoriteKeys = [.../* @__PURE__ */ new Set([...favoriteKeys, ...migratedFavoriteKeys])];
+    const mergedFavoriteKeys = [
+      .../* @__PURE__ */ new Set([...favoriteKeys, ...migratedFavoriteKeys])
+    ];
     if (mergedFavoriteKeys.length !== favoriteKeys.length) {
       favoriteKeys = mergedFavoriteKeys;
       await saveFavoriteKeys();
@@ -11585,7 +11934,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       for (let i5 = 0; i5 < response_data.length; i5++) {
         links.push({
           url: response_data[i5].url,
-          value: response_data[i5].name.toLowerCase(),
+          value: response_data[i5].name.toLowerCase().replace(/\s+/g, " ").trim(),
           meta: "link"
         });
       }
@@ -11606,7 +11955,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         if (vak.descr != "") {
           meta += "  [ " + vak.descr + " ]";
         }
-        vakken.push({ url: vak.url, value: vak.name.toLowerCase(), meta });
+        vakken.push({
+          url: vak.url,
+          value: vak.name.toLowerCase().replace(/\s+/g, " ").trim(),
+          meta
+        });
       }
     } else {
       console.error("Fetching vakken failed (" + response.status + " http code)");
@@ -11620,7 +11973,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       const item = goto_items_html[i5];
       goto_items.push({
         url: item.href,
-        value: item.innerText.toLowerCase().trim(),
+        value: item.innerText.toLowerCase().replace(/\s+/g, " ").trim(),
         meta: "goto"
       });
     }
@@ -11629,14 +11982,17 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     document.body.innerHTML = "";
   }
   async function do_qm(opener = "") {
-    await loadFavoriteKeys();
+    await Promise.all([loadFavoriteKeys(), ensureQuickData()]);
     let cmd_list = quick_cmd_list().concat(
       goto_items.map(
         (item) => createQuickMenuItem("goto", item.value, item.meta, { url: item.url })
       )
     ).concat(
       vakken.map(
-        (item) => createQuickMenuItem("vak", item.value, item.meta, { url: item.url })
+        (item) => createQuickMenuItem("vak", item.value, item.meta, {
+          url: item.url,
+          loadChildren: () => getCourseOptions(item.url)
+        })
       )
     ).concat(
       links.map(
@@ -11664,7 +12020,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     }
     dmenu(
       cmd_list,
-      async function(cmd) {
+      async function(cmd, _shift, item) {
+        if (item?.onAccept) {
+          item.onAccept();
+          return;
+        }
         switch (cmd) {
           case "unbloat":
             unbloat();
@@ -11739,7 +12099,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
             );
             break;
           case "funny text":
-            loadGoogleFont("Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700");
+            loadGoogleFont(
+              "Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700"
+            );
             document.body.style.setProperty(
               "--font-family",
               `"Comic Neue", "Montserrat", "Trebuchet MS", sans-serif`
@@ -15875,9 +16237,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   }
   function loadWeek(host, user, monday, force = false) {
     const key = weekCacheKey(host, user, monday);
-    const cached = weeks.get(key);
-    if (cached && !force) {
-      if (Date.now() - cached.time < FRESH_MS || !cached.value) return cached;
+    const cached2 = weeks.get(key);
+    if (cached2 && !force) {
+      if (Date.now() - cached2.time < FRESH_MS || !cached2.value) return cached2;
     }
     const entry = {
       time: Date.now(),
@@ -15888,7 +16250,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         dateKey(addDays(monday, 6))
       )
     };
-    if (cached?.value) entry.value = cached.value;
+    if (cached2?.value) entry.value = cached2.value;
     weeks.set(key, entry);
     entry.data.then(
       (data) => {
@@ -15899,7 +16261,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       },
       () => {
         if (weeks.get(key) !== entry) return;
-        if (cached?.value) weeks.set(key, cached);
+        if (cached2?.value) weeks.set(key, cached2);
         else weeks.delete(key);
       }
     );
@@ -16764,13 +17126,13 @@ ${timeRange(rail.entry)}`;
       this.#day = startOfDay(day);
       this.#updateHeader();
       const request = ++this.#request;
-      const cached = peekPlannerWeek(this.#host, this.#user, this.#day);
-      if (cached) {
-        this.#renderElements(this.#day, elementsOnDay(cached, this.#day));
+      const cached2 = peekPlannerWeek(this.#host, this.#user, this.#day);
+      if (cached2) {
+        this.#renderElements(this.#day, elementsOnDay(cached2, this.#day));
       } else {
         this.#renderSkeleton();
       }
-      if (cached && !force && !isPlannerWeekStale(this.#host, this.#user, day)) {
+      if (cached2 && !force && !isPlannerWeekStale(this.#host, this.#user, day)) {
         prefetchPlannerWeeks(this.#host, this.#user, this.#day);
         return;
       }
@@ -16787,7 +17149,7 @@ ${timeRange(rail.entry)}`;
       } catch (error) {
         if (request !== this.#request) return;
         console.error("Planner:", error);
-        if (!cached) this.#renderError();
+        if (!cached2) this.#renderError();
       }
     }
     // Weekend days without lessons are skipped.
@@ -16870,9 +17232,9 @@ ${timeRange(rail.entry)}`;
       }
       this.#followToday = true;
       const today = startOfDay(/* @__PURE__ */ new Date());
-      const cached = peekPlannerWeek(this.#host, this.#user, today);
-      if (cached || !isWeekend(today)) {
-        const target = cached ? await this.#skipEmptyWeekend(today, 1) : today;
+      const cached2 = peekPlannerWeek(this.#host, this.#user, today);
+      if (cached2 || !isWeekend(today)) {
+        const target = cached2 ? await this.#skipEmptyWeekend(today, 1) : today;
         this.#followToday = target.getTime() === today.getTime();
         this.#show(target);
       } else {
@@ -17441,11 +17803,11 @@ ${code}`;
     try {
       const raw = sessionStorage.getItem(EVALUATIES_CACHE_KEY);
       if (!raw) return null;
-      const cached = JSON.parse(raw);
-      if (cached?.school !== schoolName || Date.now() - cached.time > EVALUATIES_CACHE_TTL_MS || !Array.isArray(cached.evaluaties)) {
+      const cached2 = JSON.parse(raw);
+      if (cached2?.school !== schoolName || Date.now() - cached2.time > EVALUATIES_CACHE_TTL_MS || !Array.isArray(cached2.evaluaties)) {
         return null;
       }
-      return cached.evaluaties;
+      return cached2.evaluaties;
     } catch {
       return null;
     }
@@ -17487,8 +17849,8 @@ ${code}`;
       if (!schoolName) {
         throw new Error("Schoolnaam kon niet bepaald worden.");
       }
-      const cached = readCachedEvaluaties(schoolName);
-      if (cached) return cached;
+      const cached2 = readCachedEvaluaties(schoolName);
+      if (cached2) return cached2;
       const url = `https://${schoolName}.smartschool.be/results/api/v1/evaluations/?itemsOnPage=1000`;
       const response = await fetch(url);
       if (!response.ok) {
@@ -19391,8 +19753,8 @@ ${code}`;
   var colorCache = /* @__PURE__ */ new Map();
   var colorContext;
   function readColor(color) {
-    const cached = colorCache.get(color);
-    if (cached !== void 0) return cached;
+    const cached2 = colorCache.get(color);
+    if (cached2 !== void 0) return cached2;
     let result = null;
     const parts = color.match(/^rgba?\((.*)\)$/)?.[1]?.split(",").map(parseFloat);
     if (parts && parts.length >= 3 && !parts.some(isNaN)) {

@@ -5,6 +5,7 @@ import { clearAllData } from "../../fixes-utils/utils.js";
 import { openGlobalChat } from "../globalchat.js";
 import { resetPlant } from "../../widgets/plant.js";
 import { openURL, browser } from "../../common/utils.ts";
+import { getCourseOptions } from "./course-options.js";
 
 // Fonts only the easter eggs use, so they aren't loaded on every page.
 function loadGoogleFont(family: string) {
@@ -90,10 +91,29 @@ function createQuickMenuItem(kind, value, meta, extra = {}) {
   };
 }
 
-if (document.querySelector(".topnav")) {
-  fetch_links();
-  fetch_vakken();
+let linksLoaded = false;
+let vakkenLoaded = false;
+
+async function ensureQuickData() {
   scrape_goto();
+  const tasks = [];
+  if (!linksLoaded) {
+    linksLoaded = true;
+    tasks.push(
+      fetch_links().catch(() => {
+        linksLoaded = false;
+      })
+    );
+  }
+  if (!vakkenLoaded) {
+    vakkenLoaded = true;
+    tasks.push(
+      fetch_vakken().catch(() => {
+        vakkenLoaded = false;
+      })
+    );
+  }
+  await Promise.all(tasks);
 }
 
 function quick_cmd_list() {
@@ -109,7 +129,11 @@ function quick_cmd_list() {
 }
 
 function add_quick(name, url, favorite = undefined) {
-  let quick = { name: name.toLowerCase(), url: url, favorite: favorite ?? false };
+  let quick = {
+    name: name.toLowerCase(),
+    url: url,
+    favorite: favorite ?? false,
+  };
   for (let i = 0; i < quicks.length; i++) {
     if (quicks[i].name == name) {
       quick.favorite = favorite ?? quicks[i].favorite ?? false;
@@ -146,7 +170,8 @@ export async function quickLoad() {
     action: "getSetting",
     name: "other.quicks",
   });
-  if (!loadedQuicks || Object.keys(loadedQuicks).length === 0) { // migrate older version of '{}' by setting to [] which on save+load does a correct map merge of objects in arr
+  if (!loadedQuicks || Object.keys(loadedQuicks).length === 0) {
+    // migrate older version of '{}' by setting to [] which on save+load does a correct map merge of objects in arr
     quicks = [];
     return [];
   }
@@ -154,7 +179,9 @@ export async function quickLoad() {
   const migratedFavoriteKeys = quicks
     .filter((quick) => quick.favorite)
     .map((quick) => makeFavoriteKey("quick", quick.name));
-  const mergedFavoriteKeys = [...new Set([...favoriteKeys, ...migratedFavoriteKeys])];
+  const mergedFavoriteKeys = [
+    ...new Set([...favoriteKeys, ...migratedFavoriteKeys]),
+  ];
   if (mergedFavoriteKeys.length !== favoriteKeys.length) {
     favoriteKeys = mergedFavoriteKeys;
     await saveFavoriteKeys();
@@ -255,7 +282,7 @@ async function fetch_links() {
     for (let i = 0; i < response_data.length; i++) {
       links.push({
         url: response_data[i].url,
-        value: response_data[i].name.toLowerCase(),
+        value: response_data[i].name.toLowerCase().replace(/\s+/g, " ").trim(),
         meta: "link",
       });
     }
@@ -277,7 +304,11 @@ async function fetch_vakken() {
       if (vak.descr != "") {
         meta += "  [ " + vak.descr + " ]";
       }
-      vakken.push({ url: vak.url, value: vak.name.toLowerCase(), meta: meta });
+      vakken.push({
+        url: vak.url,
+        value: vak.name.toLowerCase().replace(/\s+/g, " ").trim(),
+        meta: meta,
+      });
     }
   } else {
     console.error("Fetching vakken failed (" + response.status + " http code)");
@@ -292,7 +323,7 @@ function scrape_goto() {
     const item = goto_items_html[i];
     goto_items.push({
       url: item.href,
-      value: item.innerText.toLowerCase().trim(),
+      value: item.innerText.toLowerCase().replace(/\s+/g, " ").trim(),
       meta: "goto",
     });
   }
@@ -303,7 +334,7 @@ export function unbloat() {
 }
 
 export async function do_qm(opener = "") {
-  await loadFavoriteKeys();
+  await Promise.all([loadFavoriteKeys(), ensureQuickData()]);
   let cmd_list = quick_cmd_list()
     .concat(
       goto_items.map((item) =>
@@ -312,7 +343,10 @@ export async function do_qm(opener = "") {
     )
     .concat(
       vakken.map((item) =>
-        createQuickMenuItem("vak", item.value, item.meta, { url: item.url })
+        createQuickMenuItem("vak", item.value, item.meta, {
+          url: item.url,
+          loadChildren: () => getCourseOptions(item.url),
+        })
       )
     )
     .concat(
@@ -342,11 +376,13 @@ export async function do_qm(opener = "") {
     cmd_list = cmd_list.concat(await getDMenuOptionsForSettings(true));
   }
 
-
-
   dmenu(
     cmd_list,
-    async function (cmd) {
+    async function (cmd, _shift, item) {
+      if (item?.onAccept) {
+        item.onAccept();
+        return;
+      }
       switch (cmd) {
         case "unbloat":
           unbloat();
@@ -421,7 +457,9 @@ export async function do_qm(opener = "") {
           );
           break;
         case "funny text":
-          loadGoogleFont("Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700");
+          loadGoogleFont(
+            "Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700"
+          );
           document.body.style.setProperty(
             "--font-family",
             `"Comic Neue", "Montserrat", "Trebuchet MS", sans-serif`
