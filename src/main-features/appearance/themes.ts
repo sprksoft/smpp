@@ -45,6 +45,7 @@ import {
   catSvg,
   exportThemeSVG,
   importThemeSVG,
+  pipetteSvg,
 } from "../../fixes-utils/svgs.js";
 import {
   getImageURL,
@@ -64,6 +65,7 @@ import { isValidImage, Toast } from "../../fixes-utils/utils.js";
 import { recreateGlobalChat } from "../globalchat.js";
 import { setBackground } from "./background-image.js";
 import { isSmartschoolLook } from "./style-mode.js";
+import { pickColorFromImage } from "./eyedropper.js";
 
 export let currentThemeName: string;
 export let currentTheme: Theme;
@@ -248,9 +250,15 @@ export class ColorPicker {
 
   hueCursor: ColorCursor;
   fieldCursor: ColorCursor;
+  // When set, the picker shows a pipette button that calls this to pick a color.
+  eyedropper: (() => Promise<string | null>) | null;
 
-  constructor(width = "20rem") {
+  constructor(
+    width = "20rem",
+    eyedropper: (() => Promise<string | null>) | null = null,
+  ) {
     this.width = width;
+    this.eyedropper = eyedropper;
     this.hueCursor = this.createHueCursor();
     this.hueCursor.onDrag = async () => {
       await this.readColor();
@@ -374,10 +382,40 @@ export class ColorPicker {
       return colorPreview;
     }
 
+    let createEyedropperButton = (
+      eyedropper: () => Promise<string | null>,
+    ) => {
+      let button = document.createElement("button");
+      button.innerHTML = pipetteSvg;
+      button.title = "Pick a color from the background";
+      button.classList.add("copy-hex-button", "eyedropper-button");
+      button.addEventListener("click", async () => {
+        let hex: string | null = null;
+        try {
+          hex = await eyedropper();
+        } catch (error) {
+          console.error("Eyedropper failed:", error);
+          await new Toast(
+            "Couldn't read colors from this image",
+            "error",
+          ).render();
+        }
+        if (!hex) return;
+        this.currentColor = colord(hex);
+        this.updateFields();
+        await this.updateColorPicker();
+      });
+      return button;
+    };
+
     let bottomContainer = document.createElement("div");
     bottomContainer.classList.add("smpp-color-picker-bottom-container");
     bottomContainer.appendChild(createColorPreview());
     bottomContainer.appendChild(createHexInput());
+    if (this.eyedropper) {
+      bottomContainer.classList.add("has-eyedropper");
+      bottomContainer.appendChild(createEyedropperButton(this.eyedropper));
+    }
     bottomContainer.appendChild(createCopyButton());
 
     return bottomContainer;
@@ -1617,6 +1655,8 @@ export class CustomThemeCreator extends Dialog {
   backgroundImagePreview: HTMLImageElement;
   themeGeneratorIsOpen: boolean = false;
   imagePreviewContainer: HTMLDivElement;
+  // Full resolution background (the preview may be a compressed thumbnail).
+  fullBackgroundSrc = "";
 
   getEditableValues(cssProperties: Theme["cssProperties"]) {
     let nonEditableValues = [
@@ -1701,7 +1741,20 @@ export class CustomThemeCreator extends Dialog {
   displayNameInput = document.createElement("input");
 
   openColorPicker(name: string, colorPreview: HTMLDivElement, e: Event) {
-    let colorPicker = new ColorPicker();
+    let hasImage =
+      !this.content.classList.contains("no-image-available") &&
+      !!this.fullBackgroundSrc;
+    let colorPicker = new ColorPicker(
+      "20rem",
+      hasImage
+        ? () =>
+            pickColorFromImage({
+              src: this.fullBackgroundSrc,
+              origin: this.backgroundImagePreview.parentElement,
+              container: this.wrapper,
+            })
+        : null,
+    );
 
     colorPicker.element.style.position = "absolute";
     colorPicker.element.classList.add("floating-picker");
@@ -1841,9 +1894,14 @@ export class CustomThemeCreator extends Dialog {
     })) as SMPPImage;
 
     if (result.metaData.type == "default") {
+      this.fullBackgroundSrc = await getExtensionImage(
+        "theme-backgrounds/" + this.name + ".jpg",
+      );
       result.imageData = await getExtensionImage(
         "theme-backgrounds/compressed/" + this.name + ".jpg",
       );
+    } else {
+      this.fullBackgroundSrc = result.imageData;
     }
     if (await isValidImage(result.imageData)) {
       this.backgroundImagePreview.src = result.imageData;

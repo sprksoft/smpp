@@ -13,6 +13,7 @@
 @import "./core/widgets.css";
 @import "./core/tutorial-widget.css";
 @import "./core/settings.css";
+@import "./core/eyedropper.css";
 @import "./smpp/tooltips.css";
 @import "./core/assignments.css";
 @import "./core/profile.css";

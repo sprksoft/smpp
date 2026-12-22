@@ -277,6 +277,7 @@
 <path xmlns="http://www.w3.org/2000/svg" d="M11.2691 4.41115C11.5006 3.89177 11.6164 3.63208 11.7776 3.55211C11.9176 3.48263 12.082 3.48263 12.222 3.55211C12.3832 3.63208 12.499 3.89177 12.7305 4.41115L14.5745 8.54808C14.643 8.70162 14.6772 8.77839 14.7302 8.83718C14.777 8.8892 14.8343 8.93081 14.8982 8.95929C14.9705 8.99149 15.0541 9.00031 15.2213 9.01795L19.7256 9.49336C20.2911 9.55304 20.5738 9.58288 20.6997 9.71147C20.809 9.82316 20.8598 9.97956 20.837 10.1342C20.8108 10.3122 20.5996 10.5025 20.1772 10.8832L16.8125 13.9154C16.6877 14.0279 16.6252 14.0842 16.5857 14.1527C16.5507 14.2134 16.5288 14.2807 16.5215 14.3503C16.5132 14.429 16.5306 14.5112 16.5655 14.6757L17.5053 19.1064C17.6233 19.6627 17.6823 19.9408 17.5989 20.1002C17.5264 20.2388 17.3934 20.3354 17.2393 20.3615C17.0619 20.3915 16.8156 20.2495 16.323 19.9654L12.3995 17.7024C12.2539 17.6184 12.1811 17.5765 12.1037 17.56C12.0352 17.5455 11.9644 17.5455 11.8959 17.56C11.8185 17.5765 11.7457 17.6184 11.6001 17.7024L7.67662 19.9654C7.18404 20.2495 6.93775 20.3915 6.76034 20.3615C6.60623 20.3354 6.47319 20.2388 6.40075 20.1002C6.31736 19.9408 6.37635 19.6627 6.49434 19.1064L7.4341 14.6757C7.46898 14.5112 7.48642 14.429 7.47814 14.3503C7.47081 14.2807 7.44894 14.2134 7.41394 14.1527C7.37439 14.0842 7.31195 14.0279 7.18708 13.9154L3.82246 10.8832C3.40005 10.5025 3.18884 10.3122 3.16258 10.1342C3.13978 9.97956 3.19059 9.82316 3.29993 9.71147C3.42581 9.58288 3.70856 9.55304 4.27406 9.49336L8.77835 9.01795C8.94553 9.00031 9.02911 8.99149 9.10139 8.95929C9.16534 8.93081 9.2226 8.8892 9.26946 8.83718C9.32241 8.77839 9.35663 8.70162 9.42508 8.54808L11.2691 4.41115Z"  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   var exportThemeSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>`;
   var importThemeSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  var pipetteSvg = `<svg class="pipette-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>`;
 
   // src/fixes-utils/login.ts
   function updateLoginPanel() {
@@ -8040,6 +8041,241 @@ Is it scaring you off?`,
     }
   }
 
+  // src/main-features/appearance/eyedropper.ts
+  var LOUPE_CELLS = 43;
+  var LOUPE_CELL_SIZE = 3;
+  var SAMPLE_SIZE = 7;
+  var LOUPE_SIZE = LOUPE_CELLS * LOUPE_CELL_SIZE;
+  var MAX_SAMPLE_SIZE = 2560;
+  var ANIMATION_MS = 380;
+  var EASING = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+  var activeSession = null;
+  async function loadSampleCanvas(src) {
+    const blob = await (await fetch(src)).blob();
+    const bitmap = await createImageBitmap(blob);
+    const scale = Math.min(
+      1,
+      MAX_SAMPLE_SIZE / Math.max(bitmap.width, bitmap.height)
+    );
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) throw new Error("No 2d context");
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    return { canvas, pixels, blob };
+  }
+  function animationsEnabled() {
+    return document.body.classList.contains("enableAnimations");
+  }
+  function originKeyframe(image, origin) {
+    const from = origin.getBoundingClientRect();
+    const to = image.getBoundingClientRect();
+    if (!from.width || !to.width) return { opacity: 0 };
+    const scale = Math.max(from.width / to.width, from.height / to.height);
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    const insetX = (to.width - from.width / scale) / 2;
+    const insetY = (to.height - from.height / scale) / 2;
+    const radius = parseFloat(getComputedStyle(origin).borderTopLeftRadius) || 0;
+    return {
+      transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
+      clipPath: `inset(${insetY}px ${insetX}px round ${radius / scale}px)`
+    };
+  }
+  function pickColorFromImage(options) {
+    if (activeSession) return activeSession;
+    activeSession = runEyedropper(options).finally(() => {
+      activeSession = null;
+    });
+    return activeSession;
+  }
+  async function runEyedropper({
+    src,
+    origin,
+    container = document.body
+  }) {
+    const { canvas, pixels, blob } = await loadSampleCanvas(src);
+    const objectUrl = URL.createObjectURL(blob);
+    const overlay = document.createElement("div");
+    overlay.classList.add("smpp-eyedropper-overlay");
+    const image = document.createElement("img");
+    image.classList.add("smpp-eyedropper-image");
+    image.draggable = false;
+    image.src = objectUrl;
+    image.style.width = `min(92vw, 160rem, calc((100vh - 10rem) * ${canvas.width / canvas.height}))`;
+    const hint = document.createElement("div");
+    hint.classList.add("smpp-eyedropper-hint");
+    const hintIcon = document.createElement("span");
+    hintIcon.classList.add("smpp-eyedropper-hint-icon");
+    hintIcon.innerHTML = pipetteSvg;
+    const hintText = document.createElement("span");
+    hintText.textContent = "Click anywhere on the image to pick a color";
+    const hintKey = document.createElement("span");
+    hintKey.classList.add("smpp-eyedropper-hint-sub");
+    hintKey.textContent = "Esc to cancel";
+    hint.append(hintIcon, hintText, hintKey);
+    const loupe = document.createElement("div");
+    loupe.classList.add("smpp-eyedropper-loupe");
+    const loupeCanvas = document.createElement("canvas");
+    loupeCanvas.width = LOUPE_SIZE;
+    loupeCanvas.height = LOUPE_SIZE;
+    loupeCanvas.classList.add("smpp-eyedropper-loupe-canvas");
+    const loupeLabel = document.createElement("div");
+    loupeLabel.classList.add("smpp-eyedropper-loupe-label");
+    const loupeSwatch = document.createElement("span");
+    loupeSwatch.classList.add("smpp-eyedropper-loupe-swatch");
+    const loupeHex = document.createElement("span");
+    loupeLabel.append(loupeSwatch, loupeHex);
+    loupe.append(loupeCanvas, loupeLabel);
+    overlay.append(image, hint, loupe);
+    container.appendChild(overlay);
+    try {
+      await image.decode();
+    } catch {
+    }
+    const loupeCtx = loupeCanvas.getContext("2d");
+    if (loupeCtx) loupeCtx.imageSmoothingEnabled = false;
+    const animate = animationsEnabled();
+    const fromFrame = origin ? originKeyframe(image, origin) : { opacity: 0 };
+    const toFrame = {
+      transform: "translate(0px, 0px) scale(1)",
+      clipPath: `inset(0px 0px round ${parseFloat(getComputedStyle(image).borderTopLeftRadius) || 0}px)`,
+      opacity: 1
+    };
+    if (origin) origin.style.visibility = "hidden";
+    overlay.classList.add("open");
+    if (animate) {
+      image.animate([fromFrame, toFrame], {
+        duration: ANIMATION_MS,
+        easing: EASING
+      });
+    }
+    let currentHex = null;
+    function sampleAt(clientX, clientY) {
+      const rect = image.getBoundingClientRect();
+      const rx = (clientX - rect.left) / rect.width;
+      const ry = (clientY - rect.top) / rect.height;
+      if (rx < 0 || rx >= 1 || ry < 0 || ry >= 1) return null;
+      const x3 = Math.min(canvas.width - 1, Math.floor(rx * canvas.width));
+      const y3 = Math.min(canvas.height - 1, Math.floor(ry * canvas.height));
+      const half = Math.floor(SAMPLE_SIZE / 2);
+      let r5 = 0;
+      let g2 = 0;
+      let b3 = 0;
+      let count = 0;
+      for (let sy = y3 - half; sy <= y3 + half; sy++) {
+        if (sy < 0 || sy >= canvas.height) continue;
+        for (let sx = x3 - half; sx <= x3 + half; sx++) {
+          if (sx < 0 || sx >= canvas.width) continue;
+          const i5 = (sy * canvas.width + sx) * 4;
+          r5 += pixels[i5] ?? 0;
+          g2 += pixels[i5 + 1] ?? 0;
+          b3 += pixels[i5 + 2] ?? 0;
+          count++;
+        }
+      }
+      const hex = w({
+        r: Math.round(r5 / count),
+        g: Math.round(g2 / count),
+        b: Math.round(b3 / count)
+      }).toHex();
+      return { x: x3, y: y3, hex };
+    }
+    const sampleRadius = 0.5 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
+    function drawLoupe(x3, y3) {
+      if (!loupeCtx) return;
+      const half = Math.floor(LOUPE_CELLS / 2);
+      loupeCtx.clearRect(0, 0, LOUPE_SIZE, LOUPE_SIZE);
+      loupeCtx.drawImage(
+        canvas,
+        x3 - half,
+        y3 - half,
+        LOUPE_CELLS,
+        LOUPE_CELLS,
+        0,
+        0,
+        LOUPE_SIZE,
+        LOUPE_SIZE
+      );
+      const c5 = (half - Math.floor(SAMPLE_SIZE / 2)) * LOUPE_CELL_SIZE;
+      const size = SAMPLE_SIZE * LOUPE_CELL_SIZE;
+      loupeCtx.lineWidth = 2;
+      loupeCtx.strokeStyle = "rgba(0, 0, 0, 0.6)";
+      loupeCtx.beginPath();
+      loupeCtx.roundRect(c5 - 1, c5 - 1, size + 2, size + 2, sampleRadius + 2);
+      loupeCtx.stroke();
+      loupeCtx.strokeStyle = "rgba(255, 255, 255, 0.95)";
+      loupeCtx.beginPath();
+      loupeCtx.roundRect(c5 + 1, c5 + 1, size - 2, size - 2, sampleRadius);
+      loupeCtx.stroke();
+    }
+    function update(e5) {
+      const sample = sampleAt(e5.clientX, e5.clientY);
+      overlay.classList.toggle("over-image", !!sample);
+      if (!sample) {
+        currentHex = null;
+        return;
+      }
+      currentHex = sample.hex;
+      loupe.style.left = `${e5.clientX}px`;
+      loupe.style.top = `${e5.clientY}px`;
+      loupe.style.setProperty("--picked-color", sample.hex);
+      loupeHex.textContent = sample.hex;
+      drawLoupe(sample.x, sample.y);
+    }
+    return new Promise((resolve) => {
+      let finished = false;
+      const stop = (e5) => e5.stopPropagation();
+      function finish(result) {
+        if (finished) return;
+        finished = true;
+        window.removeEventListener("keydown", onKeyDown, true);
+        overlay.classList.remove("open", "over-image");
+        overlay.classList.add("closing");
+        const cleanup = () => {
+          overlay.remove();
+          URL.revokeObjectURL(objectUrl);
+          if (origin) origin.style.visibility = "";
+        };
+        if (animate && origin && origin.isConnected) {
+          const back = originKeyframe(image, origin);
+          image.animate([toFrame, back], {
+            duration: ANIMATION_MS * 0.8,
+            easing: EASING,
+            fill: "forwards"
+          }).finished.then(cleanup, cleanup);
+        } else if (animate) {
+          setTimeout(cleanup, 200);
+        } else {
+          cleanup();
+        }
+        resolve(result);
+      }
+      function onKeyDown(e5) {
+        if (e5.key !== "Escape") return;
+        e5.stopImmediatePropagation();
+        e5.preventDefault();
+        finish(null);
+      }
+      overlay.addEventListener("pointermove", update);
+      overlay.addEventListener("mousedown", stop);
+      overlay.addEventListener("pointerdown", stop);
+      overlay.addEventListener("click", (e5) => {
+        e5.stopPropagation();
+        update(e5);
+        finish(currentHex);
+      });
+      overlay.addEventListener("contextmenu", (e5) => {
+        e5.preventDefault();
+        finish(null);
+      });
+      window.addEventListener("keydown", onKeyDown, true);
+    });
+  }
+
   // src/main-features/appearance/themes.ts
   k([lch_default, mix_default]);
   var currentThemeName;
@@ -8152,8 +8388,11 @@ Is it scaring you off?`,
     fieldContainer = document.createElement("div");
     hueCursor;
     fieldCursor;
-    constructor(width = "20rem") {
+    // When set, the picker shows a pipette button that calls this to pick a color.
+    eyedropper;
+    constructor(width = "20rem", eyedropper = null) {
       this.width = width;
+      this.eyedropper = eyedropper;
       this.hueCursor = this.createHueCursor();
       this.hueCursor.onDrag = async () => {
         await this.readColor();
@@ -8259,10 +8498,37 @@ Is it scaring you off?`,
         colorPreview.classList.add("color-preview");
         return colorPreview;
       }
+      let createEyedropperButton = (eyedropper) => {
+        let button = document.createElement("button");
+        button.innerHTML = pipetteSvg;
+        button.title = "Pick a color from the background";
+        button.classList.add("copy-hex-button", "eyedropper-button");
+        button.addEventListener("click", async () => {
+          let hex = null;
+          try {
+            hex = await eyedropper();
+          } catch (error) {
+            console.error("Eyedropper failed:", error);
+            await new Toast(
+              "Couldn't read colors from this image",
+              "error"
+            ).render();
+          }
+          if (!hex) return;
+          this.currentColor = w(hex);
+          this.updateFields();
+          await this.updateColorPicker();
+        });
+        return button;
+      };
       let bottomContainer = document.createElement("div");
       bottomContainer.classList.add("smpp-color-picker-bottom-container");
       bottomContainer.appendChild(createColorPreview());
       bottomContainer.appendChild(createHexInput());
+      if (this.eyedropper) {
+        bottomContainer.classList.add("has-eyedropper");
+        bottomContainer.appendChild(createEyedropperButton(this.eyedropper));
+      }
       bottomContainer.appendChild(createCopyButton());
       return bottomContainer;
     }
@@ -9267,6 +9533,8 @@ Is it scaring you off?`,
     backgroundImagePreview;
     themeGeneratorIsOpen = false;
     imagePreviewContainer;
+    // Full resolution background (the preview may be a compressed thumbnail).
+    fullBackgroundSrc = "";
     getEditableValues(cssProperties) {
       let nonEditableValues = [
         "--color-homepage-sidebars-bg",
@@ -9342,7 +9610,15 @@ Is it scaring you off?`,
     content = document.createElement("div");
     displayNameInput = document.createElement("input");
     openColorPicker(name, colorPreview, e5) {
-      let colorPicker = new ColorPicker();
+      let hasImage = !this.content.classList.contains("no-image-available") && !!this.fullBackgroundSrc;
+      let colorPicker = new ColorPicker(
+        "20rem",
+        hasImage ? () => pickColorFromImage({
+          src: this.fullBackgroundSrc,
+          origin: this.backgroundImagePreview.parentElement,
+          container: this.wrapper
+        }) : null
+      );
       colorPicker.element.style.position = "absolute";
       colorPicker.element.classList.add("floating-picker");
       let _docEventHandler = (docEvent) => {
@@ -9450,9 +9726,14 @@ Is it scaring you off?`,
         id: this.name
       });
       if (result.metaData.type == "default") {
+        this.fullBackgroundSrc = await getExtensionImage(
+          "theme-backgrounds/" + this.name + ".jpg"
+        );
         result.imageData = await getExtensionImage(
           "theme-backgrounds/compressed/" + this.name + ".jpg"
         );
+      } else {
+        this.fullBackgroundSrc = result.imageData;
       }
       if (await isValidImage(result.imageData)) {
         this.backgroundImagePreview.src = result.imageData;
@@ -13829,7 +14110,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     easing: "cubic-bezier(0,.87,0,1.11)"
   };
   var runningAnimations = /* @__PURE__ */ new WeakMap();
-  function animationsEnabled() {
+  function animationsEnabled2() {
     return document.body.classList.contains("enableAnimations");
   }
   function stopHeightAnimation(element) {
@@ -13843,7 +14124,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return parseFloat(getComputedStyle(element).height) || 0;
   }
   function animateHeight(element, update) {
-    if (!animationsEnabled() || !element.isConnected || element.getClientRects().length === 0) {
+    if (!animationsEnabled2() || !element.isConnected || element.getClientRects().length === 0) {
       stopHeightAnimation(element);
       update();
       return;

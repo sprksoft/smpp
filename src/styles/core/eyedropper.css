@@ -1,0 +1,173 @@
+/* Eyedropper: pick a theme color from the background image
+   (main-features/appearance/eyedropper.ts). */
+
+.smpp-color-picker-bottom-container.has-eyedropper .smpp-text-input {
+  width: 45% !important;
+}
+
+.smpp-color-picker-bottom-container .eyedropper-button > svg {
+  width: 80%;
+  height: 80%;
+  fill: none !important;
+}
+
+.smpp-eyedropper-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100; /* above .base-window (20) in the same wrapper */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  background-color: color-mix(in srgb, var(--color-base00) 75%, transparent);
+  backdrop-filter: blur(6px);
+  cursor: not-allowed;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.smpp-eyedropper-overlay.closing {
+  pointer-events: none;
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.enableAnimations .smpp-eyedropper-overlay {
+  animation: smppEyedropperFade 0.3s ease-out;
+  transition:
+    background-color 0.25s ease-in,
+    backdrop-filter 0.25s ease-in;
+}
+
+@keyframes smppEyedropperFade {
+  from {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+  }
+}
+
+.smpp-eyedropper-image {
+  display: block;
+  max-width: min(92vw, 160rem);
+  max-height: calc(100vh - 10rem);
+  width: auto;
+  height: auto;
+  border-radius: 1.5rem;
+  box-shadow: 0px 10px 40px 0px var(--color-shadow);
+  cursor: none;
+  transform-origin: center center;
+}
+
+.smpp-eyedropper-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 100000px;
+  background: var(--color-base01);
+  border: 2px solid var(--color-base02);
+  box-shadow: 0px 5px 15px 0px var(--color-shadow);
+  color: var(--color-text);
+  font-size: 1.4rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.smpp-eyedropper-hint-icon {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+}
+
+.smpp-eyedropper-hint-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--color-accent);
+}
+
+.smpp-eyedropper-hint-sub {
+  font-weight: 500;
+  opacity: 0.6;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-base03);
+}
+
+.enableAnimations .smpp-eyedropper-overlay.open .smpp-eyedropper-hint {
+  animation: smppEyedropperHint 0.4s 0.15s ease-out backwards;
+}
+
+@keyframes smppEyedropperHint {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.smpp-eyedropper-overlay.closing .smpp-eyedropper-hint {
+  opacity: 0;
+}
+
+/* The loupe is the cursor: centered on the pointer, the outlined middle
+   pixel is the one that gets picked. */
+.smpp-eyedropper-loupe {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 129px;
+  height: 129px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: none;
+  z-index: 1;
+}
+
+.smpp-eyedropper-overlay.over-image .smpp-eyedropper-loupe {
+  display: block;
+}
+
+.smpp-eyedropper-loupe-canvas {
+  display: block;
+  width: 129px;
+  height: 129px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  border: 6px solid var(--picked-color, white);
+  margin: -6px;
+  box-shadow:
+    0px 0px 0px 2px rgba(255, 255, 255, 0.9),
+    0px 0px 0px 3px rgba(0, 0, 0, 0.25),
+    0px 8px 20px 0px rgba(0, 0, 0, 0.35);
+  image-rendering: pixelated;
+  background-color: var(--color-base00);
+}
+
+.smpp-eyedropper-loupe-label {
+  position: absolute;
+  top: calc(100% + 1.2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.3rem;
+  border-radius: 100000px;
+  background: var(--color-base01);
+  border: 2px solid var(--color-base02);
+  box-shadow: 0px 5px 15px 0px var(--color-shadow);
+  color: var(--color-text);
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.smpp-eyedropper-loupe-swatch {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background-color: var(--picked-color);
+  border: 2px solid var(--color-base03);
+}
