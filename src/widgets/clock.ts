@@ -10,10 +10,6 @@ class ClockWidget extends WidgetBase {
     return "other";
   }
 
-  get name() {
-    return "ClockWidget";
-  }
-
   async createContent() {
     this.element.classList.add("smpp-widget-transparent");
     let clockContainer = document.createElement("div");

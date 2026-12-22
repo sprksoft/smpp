@@ -8,10 +8,6 @@ class CalendarWidget extends WidgetBase {
     return "other";
   }
 
-  get name() {
-    return "CalendarWidget";
-  }
-
   defaultSettings() {
     return {};
   }

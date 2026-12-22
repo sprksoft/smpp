@@ -99,10 +99,6 @@ class VolgendeVakWidget extends WidgetBase {
   #body: HTMLDivElement | null = null;
   #signature = "";
 
-  override get name() {
-    return "VolgendeVakWidget";
-  }
-
   #message(text: string) {
     const message = el("div", "volgende-vak-message");
     message.appendChild(el("p", "", text));

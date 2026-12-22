@@ -11,10 +11,6 @@ class NotesWidget extends WidgetBase {
     return "other";
   }
 
-  override get name() {
-    return "NotesWidget";
-  }
-
   override defaultSettings() {
     return { text: "" };
   }
@@ -85,7 +81,7 @@ class NotesWidget extends WidgetBase {
     downloadButton.addEventListener("click", () => {
       this.#download(textarea.value);
     });
-    
+
     newButton.addEventListener("click", () => {
       if (!newButton.classList.contains("notes-confirm")) {
         newButton.classList.add("notes-confirm");

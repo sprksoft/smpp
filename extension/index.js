@@ -5301,8 +5301,8 @@ Is it scaring you off?`,
   }
   async function setOverlayBasedOnConditions(amount, opacity) {
     async function getWeatherDescription(widget) {
-      const weatherData = await getWidgetSetting(
-        widget + ".cache.weatherData"
+      const weatherData = await widget.getSetting(
+        "cache.weatherData"
       );
       if (weatherData == null) return null;
       if (weatherData.cod != 200) return null;
@@ -5312,8 +5312,10 @@ Is it scaring you off?`,
       (item) => item.name.toLowerCase().includes("weather") && item.isActive
     );
     const weathers = (await Promise.all(
-      weatherWidgets.map((widget) => getWeatherDescription(widget.name))
-    )).filter((description) => description != null);
+      weatherWidgets.map((widget) => getWeatherDescription(widget))
+    )).filter(
+      (description) => description != null
+    );
     if (weathers.includes("Rain") || weathers.includes("Drizzle")) {
       setRainLevel(amount, opacity);
     }
@@ -7255,6 +7257,9 @@ Is it scaring you off?`,
   var widgetEditModeInit = false;
   var widgetEditMode = false;
   var widgets = [];
+  var widgetDefinitions = [];
+  var uniqueWidgets = [];
+  var usedWidgetNames = /* @__PURE__ */ new Set();
   var hoveringBag = false;
   var newsState = false;
   var curDragInfo = null;
@@ -7262,8 +7267,63 @@ Is it scaring you off?`,
   var widgetBag = null;
   var widgetBagHandle = null;
   var doneButton = null;
-  function registerWidget(widget) {
+  function registerWidget(widget, options) {
+    if (options?.unique) {
+      widget.markUnique();
+      uniqueWidgets.push(widget);
+      widgets.push(widget);
+      usedWidgetNames.add(widget.name);
+      return;
+    }
+    const WidgetConstructor = widget.constructor;
+    widget.markTemplate();
+    widgetDefinitions.push({
+      template: widget,
+      typeName: widget.typeName,
+      create: () => new WidgetConstructor()
+    });
+  }
+  function getDefinitionByType(typeName) {
+    return widgetDefinitions.find(
+      (definition) => definition.typeName === typeName
+    );
+  }
+  function getDefinitionByTemplate(template) {
+    return widgetDefinitions.find(
+      (definition) => definition.template === template
+    );
+  }
+  function getDefinitionForName(name) {
+    const typeName = name.includes("#") ? name.slice(0, name.indexOf("#")) : name;
+    return getDefinitionByType(typeName);
+  }
+  function hasActiveWidgetOfType(typeName) {
+    return widgets.some((widget) => widget.typeName === typeName);
+  }
+  function allocateWidgetName(typeName) {
+    if (!hasActiveWidgetOfType(typeName) && !usedWidgetNames.has(typeName)) {
+      return typeName;
+    }
+    let suffix = 1;
+    while (usedWidgetNames.has(`${typeName}#${suffix}`)) {
+      suffix++;
+    }
+    return `${typeName}#${suffix}`;
+  }
+  function createWidgetInstance(definition, forcedName) {
+    const widget = definition.create();
+    const name = forcedName ?? allocateWidgetName(definition.typeName);
+    widget.setInstanceName(name);
     widgets.push(widget);
+    usedWidgetNames.add(name);
+    return widget;
+  }
+  function removeActiveWidget(widget) {
+    const index = widgets.indexOf(widget);
+    if (index !== -1) {
+      widgets.splice(index, 1);
+    }
+    usedWidgetNames.delete(widget.name);
   }
   var WidgetDragInfo = class {
     offset;
@@ -7286,6 +7346,9 @@ Is it scaring you off?`,
     #bagGroup = null;
     #aboutToDel;
     #settings = void 0;
+    #instanceName = null;
+    #isTemplate = false;
+    #movesToBag = false;
     constructor() {
       this.element = this.#createWidgetDiv();
       this.isActive = false;
@@ -7309,7 +7372,7 @@ Is it scaring you off?`,
     async clearWidgetSettings() {
       await browser.runtime.sendMessage({
         action: "setWidgetData",
-        widget: this.constructor.name,
+        widget: this.name,
         data: this.defaultSettings()
       });
       this.#settings = this.defaultSettings();
@@ -7422,9 +7485,18 @@ Is it scaring you off?`,
       bagHoverExit();
       curDragInfo = null;
       if (targetIp == null) {
-        this.onRemove();
+        await this.onRemove();
         this.isActive = false;
-        await this.#intoBag();
+        if (this.#movesToBag) {
+          await this.#intoBag();
+        } else {
+          this.element.remove();
+          removeActiveWidget(this);
+          await browser.runtime.sendMessage({
+            action: "deleteWidgetData",
+            widget: this.name
+          });
+        }
       } else {
         if (targetIp.classList.contains("smpp-widget-insertion-point-pannel")) {
           let pannelContainer = targetIp.parentElement;
@@ -7457,8 +7529,32 @@ Is it scaring you off?`,
       document.body.classList.remove("smpp-widget-dragging-something");
       await saveWidgets();
     }
-    startDragging(grabX, grabY) {
-      if (!widgetEditMode) {
+    async #dragNewInstanceFromTemplate(grabX, grabY) {
+      const definition = getDefinitionByTemplate(this);
+      if (!definition) {
+        return;
+      }
+      const rect = this.element.getBoundingClientRect();
+      const offset = { x: grabX - rect.left, y: grabY - rect.top };
+      const instance = createWidgetInstance(definition);
+      await instance.#setPreview(true);
+      const el3 = instance.element;
+      curDragInfo = new WidgetDragInfo(instance, null, offset);
+      document.body.classList.add("smpp-widget-dragging-something");
+      el3.style.width = rect.width + "px";
+      el3.style.left = rect.left + "px";
+      el3.style.top = rect.top + "px";
+      el3.style.setProperty("transform-origin", `${offset.x}px ${offset.y}px`);
+      el3.classList.add("smpp-widget-dragging");
+      document.body.appendChild(el3);
+      closeBag();
+    }
+    async startDragging(grabX, grabY) {
+      if (!widgetEditMode || curDragInfo) {
+        return;
+      }
+      if (this.#isTemplate) {
+        await this.#dragNewInstanceFromTemplate(grabX, grabY);
         return;
       }
       const el3 = this.element;
@@ -7494,7 +7590,7 @@ Is it scaring you off?`,
       }
       const settings = await browser.runtime.sendMessage({
         action: "getWidgetData",
-        widget: this.constructor.name
+        widget: this.name
       });
       this.#settings = fillObjectWithDefaults(settings, this.defaultSettings());
     }
@@ -7504,7 +7600,7 @@ Is it scaring you off?`,
       setByPath(this.#settings, path, value);
       await browser.runtime.sendMessage({
         action: "setWidgetData",
-        widget: this.constructor.name,
+        widget: this.name,
         data: this.#settings
       });
       if (this.isActive) {
@@ -7523,10 +7619,29 @@ Is it scaring you off?`,
       }
       return this.#settings;
     }
-    // Override us
-    // Name of the widget
-    get name() {
+    markTemplate() {
+      this.#isTemplate = true;
+    }
+    markUnique() {
+      this.#movesToBag = true;
+    }
+    get isTemplate() {
+      return this.#isTemplate;
+    }
+    get movesToBag() {
+      return this.#movesToBag;
+    }
+    setInstanceName(name) {
+      this.#instanceName = name;
+      this.element.dataset["widgetName"] = name;
+    }
+    get typeName() {
       return this.constructor.name;
+    }
+    // Override us
+    // Name of the widget. Unique for each placed widget.
+    get name() {
+      return this.#instanceName ?? this.typeName;
     }
     // The category the widget is in
     get category() {
@@ -7666,9 +7781,15 @@ Is it scaring you off?`,
     for (let widgetName of pannel.widgets) {
       let widget = getWidgetByName(widgetName);
       if (!widget) {
-        console.error("Widget " + widgetName + " doesn't exist.");
-        widget = new ErrorWidget(widgetName);
-        registerWidget(widget);
+        const definition = getDefinitionForName(widgetName);
+        if (definition) {
+          widget = createWidgetInstance(definition, widgetName);
+        } else {
+          console.error("Widget " + widgetName + " doesn't exist.");
+          widget = new ErrorWidget(widgetName);
+          widgets.push(widget);
+          usedWidgetNames.add(widget.name);
+        }
       }
       await widget.addToPannel(pannelDiv);
     }
@@ -7780,7 +7901,7 @@ Is it scaring you off?`,
       "#rightcontainer .homepage__block"
     )) {
       let wName = "SmartschoolWidget-" + smWidget.id;
-      registerWidget(new SmartschoolWidget(smWidget));
+      registerWidget(new SmartschoolWidget(smWidget), { unique: true });
       if (setDefaults) {
         widgetData.rightPannels[0]?.widgets.push(wName);
       }
@@ -7789,7 +7910,7 @@ Is it scaring you off?`,
       "#leftcontainer .homepage__block"
     )) {
       let wName = "SmartschoolWidget-" + smWidget.id;
-      registerWidget(new SmartschoolWidget(smWidget));
+      registerWidget(new SmartschoolWidget(smWidget), { unique: true });
       if (setDefaults) {
         widgetData.leftPannels[0]?.widgets.push(wName);
       }
@@ -7867,13 +7988,18 @@ Is it scaring you off?`,
   async function createGroup(bag, name, displayName) {
     let group = document.createElement("div");
     group.classList.add("smpp-widget-bag-group");
-    for (let widget of widgets) {
-      if (widget.category == name) {
-        let pl = document.createElement("div");
-        pl.classList.add("smpp-widget-bag-placeholder");
-        await widget.setBagPlaceHolder(group, pl);
-        group.appendChild(pl);
-      }
+    const bagWidgets = [
+      ...widgetDefinitions.map((definition) => definition.template),
+      ...uniqueWidgets
+    ].filter((widget) => widget.category == name);
+    for (let widget of bagWidgets) {
+      let pl = document.createElement("div");
+      pl.classList.add("smpp-widget-bag-placeholder");
+      await widget.setBagPlaceHolder(group, pl);
+      group.appendChild(pl);
+    }
+    for (let widget of bagWidgets) {
+      await widget.createIfNotExist();
     }
     let groupTitle = document.createElement("h2");
     groupTitle.classList.add("smpp-widget-bag-group-title");
@@ -7903,9 +8029,6 @@ Is it scaring you off?`,
 <svg class="smpp-widget-bag-handle-icon" version="1.1" viewBox="0 0 448 448" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-.898 -124.01)"><path d="m26.458 288.48 198.44 119.06 198.44-119.06" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.511"/></g></svg>
 `;
     bag.appendChild(handle);
-    for (let widget of widgets) {
-      await widget.createIfNotExist();
-    }
     document.body.appendChild(bag);
     return bag;
   }
@@ -7999,8 +8122,54 @@ Is it scaring you off?`,
     }
     return null;
   }
+  async function getTypeWidgetSetting(definition, settingPath) {
+    const instances = widgets.filter(
+      (widget) => widget.typeName === definition.typeName
+    );
+    const primary = instances.find((widget) => widget.name === definition.typeName) ?? instances[0];
+    if (primary) {
+      return await primary.getSetting(settingPath);
+    }
+    const stored = await browser.runtime.sendMessage({
+      action: "getWidgetData",
+      widget: definition.typeName
+    });
+    const settings = fillObjectWithDefaults(
+      stored,
+      definition.template.defaultSettings()
+    );
+    return getByPath(settings, settingPath);
+  }
+  async function setTypeWidgetSetting(definition, settingPath, value) {
+    const instances = widgets.filter(
+      (widget) => widget.typeName === definition.typeName
+    );
+    for (const widget of instances) {
+      await widget.setSetting(settingPath, value);
+    }
+    if (!instances.some((widget) => widget.name === definition.typeName)) {
+      const stored = await browser.runtime.sendMessage({
+        action: "getWidgetData",
+        widget: definition.typeName
+      });
+      const settings = fillObjectWithDefaults(
+        stored,
+        definition.template.defaultSettings()
+      );
+      setByPath(settings, settingPath, value);
+      await browser.runtime.sendMessage({
+        action: "setWidgetData",
+        widget: definition.typeName,
+        data: settings
+      });
+    }
+  }
   async function getWidgetSetting(path) {
     const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
+    const definition = getDefinitionByType(widgetName);
+    if (definition) {
+      return await getTypeWidgetSetting(definition, settingPath);
+    }
     const widget = getWidgetByName(widgetName);
     if (!widget) {
       console.error(`Widget "${widgetName}" doesn't exist.`);
@@ -8010,6 +8179,11 @@ Is it scaring you off?`,
   }
   async function setWidgetSetting(path, value) {
     const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
+    const definition = getDefinitionByType(widgetName);
+    if (definition) {
+      await setTypeWidgetSetting(definition, settingPath, value);
+      return;
+    }
     const widget = getWidgetByName(widgetName);
     if (!widget) {
       console.error(`Widget "${widgetName}" doesn't exist.`);
@@ -10248,8 +10422,22 @@ Is it scaring you off?`,
     let currentTime = /* @__PURE__ */ new Date();
     let lastWaterTime = new Date(data.lastWaterTime);
     let timeSinceLastWater = currentTime - lastWaterTime;
-    document.getElementById("glass-fill").style.height = calculatePercentile(timeSinceLastWater / 1e3) + `%`;
-    document.getElementById("water_time").innerText = getTimeInCorrectFormat(timeSinceLastWater);
+    document.querySelectorAll("#plantWidget").forEach((plantDiv) => {
+      const glassFill = plantDiv.querySelector("#glass-fill");
+      if (glassFill) {
+        glassFill.style.height = calculatePercentile(timeSinceLastWater / 1e3) + `%`;
+      }
+      const waterTime = plantDiv.querySelector("#water_time");
+      if (waterTime) {
+        waterTime.innerText = getTimeInCorrectFormat(timeSinceLastWater);
+      }
+    });
+  }
+  async function refreshPlantWidgets() {
+    const plantWidgets = Array.from(document.querySelectorAll("#plantWidget"));
+    await Promise.all(
+      plantWidgets.map((plantDiv) => createPlantWidget(plantDiv))
+    );
   }
   function createPlantStreak(data) {
     let plantStreak = document.createElement("h2");
@@ -10282,7 +10470,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       action: "setPlantAppData",
       data: null
     });
-    createPlantWidget(document.getElementById("plantWidget"));
+    await refreshPlantWidgets();
   }
   function calculatePercentile(t5) {
     const totalTime = 259200;
@@ -10318,7 +10506,10 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     removeInfo.id = "plant_remove_info_text";
     if (isAlive) {
       removeInfo.innerText = "Your plant is fully grown, remove it to plant a new one (optional)";
-      removeButton.addEventListener("click", displayConfirmButton);
+      removeButton.addEventListener(
+        "click",
+        () => displayConfirmButton(removeButton)
+      );
     } else {
       removeInfo.innerText = "Your plant has died, remove it to plant a new one";
       removeButton.addEventListener("click", resetPlant);
@@ -10330,8 +10521,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     removeButtonDiv.appendChild(removeButtonBottomDiv);
     return removeButtonDiv;
   }
-  function displayConfirmButton() {
-    let removeplantButton = document.getElementById("removeplantButton");
+  function displayConfirmButton(removeplantButton) {
+    if (!removeplantButton) return;
     removeplantButton.innerText = "Are you sure?";
     removeplantButton.classList.add("plantConfirmationButton");
     removeplantButton.addEventListener("click", resetPlant);
@@ -10372,7 +10563,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     });
     return data;
   }
-  function plantThePlant() {
+  async function plantThePlant() {
     const colorArray = [
       "#fcb528",
       "#00adfe",
@@ -10395,11 +10586,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       daysSinceBirthday: 0,
       isAlive: true
     };
-    browser.runtime.sendMessage({
+    await browser.runtime.sendMessage({
       action: "setPlantAppData",
       data: plantData
     });
-    createPlantWidget(document.getElementById("plantWidget"));
+    await refreshPlantWidgets();
   }
   function createPlantThePlantVisual() {
     let plantThePlantButton = document.createElement("button");
@@ -16980,9 +17171,6 @@ ${code}`;
     get category() {
       return "other";
     }
-    get name() {
-      return "ClockWidget";
-    }
     async createContent() {
       this.element.classList.add("smpp-widget-transparent");
       let clockContainer = document.createElement("div");
@@ -17093,9 +17281,6 @@ ${code}`;
   var CalendarWidget = class extends WidgetBase {
     get category() {
       return "other";
-    }
-    get name() {
-      return "CalendarWidget";
     }
     defaultSettings() {
       return {};
@@ -17234,9 +17419,6 @@ ${code}`;
     body = null;
     get category() {
       return "other";
-    }
-    get name() {
-      return "PuntenWidget";
     }
     defaultSettings() {
       return {
@@ -17419,9 +17601,6 @@ ${code}`;
     get category() {
       return "other";
     }
-    get name() {
-      return "NotesWidget";
-    }
     defaultSettings() {
       return { text: "" };
     }
@@ -17578,9 +17757,6 @@ ${code}`;
     #container = null;
     #body = null;
     #signature = "";
-    get name() {
-      return "VolgendeVakWidget";
-    }
     #message(text) {
       const message = el2("div", "volgende-vak-message");
       message.appendChild(el2("p", "", text));
@@ -17728,9 +17904,6 @@ ${code}`;
     #tickInterval;
     get category() {
       return "other";
-    }
-    get name() {
-      return "CountdownWidget";
     }
     defaultSettings() {
       return { date: "", label: "" };
@@ -18095,9 +18268,6 @@ ${code}`;
     startBtn;
     ring;
     circumference = 2 * Math.PI * 54;
-    get name() {
-      return "PomodoroWidget";
-    }
     get category() {
       return "other";
     }
@@ -18216,6 +18386,18 @@ ${code}`;
     }
     async start() {
       if (this.isRunning || this.confirming) return;
+      const { pomoEndTime, pomoTotal } = await chrome.storage.local.get([
+        "pomoEndTime",
+        "pomoTotal"
+      ]);
+      if (pomoEndTime && pomoEndTime > Date.now()) {
+        this.totalTime = pomoTotal || this.minutes * 60;
+        this.timeLeft = Math.round((pomoEndTime - Date.now()) / 1e3);
+        this.lockUI(true);
+        this.render();
+        this.tick();
+        return;
+      }
       const showWarning2 = await this.getSetting("showStartWarning");
       if (showWarning2) {
         this.confirming = true;

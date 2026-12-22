@@ -12,10 +12,6 @@ class CountdownWidget extends WidgetBase {
     return "other";
   }
 
-  override get name() {
-    return "CountdownWidget";
-  }
-
   override defaultSettings() {
     return { date: "", label: "" };
   }

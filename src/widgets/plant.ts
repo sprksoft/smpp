@@ -127,10 +127,24 @@ async function updatePlantBottomUI(data) {
   let currentTime = new Date();
   let lastWaterTime = new Date(data.lastWaterTime);
   let timeSinceLastWater = currentTime - lastWaterTime;
-  document.getElementById("glass-fill").style.height =
-    calculatePercentile(timeSinceLastWater / 1000) + `%`;
-  document.getElementById("water_time").innerText =
-    getTimeInCorrectFormat(timeSinceLastWater);
+  document.querySelectorAll("#plantWidget").forEach((plantDiv) => {
+    const glassFill = plantDiv.querySelector("#glass-fill");
+    if (glassFill) {
+      glassFill.style.height =
+        calculatePercentile(timeSinceLastWater / 1000) + `%`;
+    }
+    const waterTime = plantDiv.querySelector("#water_time");
+    if (waterTime) {
+      waterTime.innerText = getTimeInCorrectFormat(timeSinceLastWater);
+    }
+  });
+}
+
+async function refreshPlantWidgets() {
+  const plantWidgets = Array.from(document.querySelectorAll("#plantWidget"));
+  await Promise.all(
+    plantWidgets.map((plantDiv) => createPlantWidget(plantDiv))
+  );
 }
 function createPlantStreak(data) {
   let plantStreak = document.createElement("h2");
@@ -167,7 +181,7 @@ export async function resetPlant() {
     action: "setPlantAppData",
     data: null,
   });
-  createPlantWidget(document.getElementById("plantWidget"));
+  await refreshPlantWidgets();
 }
 function calculatePercentile(t) {
   const totalTime = 259200;
@@ -217,7 +231,9 @@ function createRemoveButton(isAlive) {
   if (isAlive) {
     removeInfo.innerText =
       "Your plant is fully grown, remove it to plant a new one (optional)";
-    removeButton.addEventListener("click", displayConfirmButton);
+    removeButton.addEventListener("click", () =>
+      displayConfirmButton(removeButton)
+    );
   } else {
     removeInfo.innerText = "Your plant has died, remove it to plant a new one";
     removeButton.addEventListener("click", resetPlant);
@@ -233,8 +249,8 @@ function createRemoveButton(isAlive) {
   return removeButtonDiv;
 }
 
-function displayConfirmButton() {
-  let removeplantButton = document.getElementById("removeplantButton");
+function displayConfirmButton(removeplantButton) {
+  if (!removeplantButton) return;
   removeplantButton.innerText = "Are you sure?";
   removeplantButton.classList.add("plantConfirmationButton");
   removeplantButton.addEventListener("click", resetPlant);
@@ -282,7 +298,7 @@ function calculateGrowth(data) {
   });
   return data;
 }
-function plantThePlant() {
+async function plantThePlant() {
   const colorArray = [
     "#fcb528",
     "#00adfe",
@@ -305,11 +321,11 @@ function plantThePlant() {
     daysSinceBirthday: 0,
     isAlive: true,
   };
-  browser.runtime.sendMessage({
+  await browser.runtime.sendMessage({
     action: "setPlantAppData",
     data: plantData,
   });
-  createPlantWidget(document.getElementById("plantWidget"));
+  await refreshPlantWidgets();
 }
 function createPlantThePlantVisual() {
   let plantThePlantButton = document.createElement("button");

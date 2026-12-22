@@ -14,12 +14,21 @@ const PANNELIP_MARGIN_PX = 20;
 type PannelData = { widgets: string[] };
 type WidgetLayout = { leftPannels: PannelData[]; rightPannels: PannelData[] };
 type Offset = { x: number; y: number };
+type WidgetDefinition = {
+  template: WidgetBase;
+  typeName: string;
+  create: () => WidgetBase;
+};
 
 let widgetSystemCreated = false;
 
 export let widgetEditModeInit = false;
 export let widgetEditMode = false;
 export let widgets: WidgetBase[] = [];
+
+const widgetDefinitions: WidgetDefinition[] = [];
+const uniqueWidgets: WidgetBase[] = [];
+const usedWidgetNames = new Set<string>();
 
 let hoveringBag = false;
 let newsState = false; // Used for if the news state is changed before it could be created.
@@ -32,8 +41,77 @@ let widgetBag: HTMLElement | null = null;
 let widgetBagHandle: HTMLElement | null = null;
 let doneButton: HTMLButtonElement | null = null;
 
-export function registerWidget(widget: WidgetBase) {
+export function registerWidget(
+  widget: WidgetBase,
+  options?: { unique?: boolean }
+) {
+  if (options?.unique) {
+    widget.markUnique();
+    uniqueWidgets.push(widget);
+    widgets.push(widget);
+    usedWidgetNames.add(widget.name);
+    return;
+  }
+
+  const WidgetConstructor = widget.constructor as new () => WidgetBase;
+  widget.markTemplate();
+  widgetDefinitions.push({
+    template: widget,
+    typeName: widget.typeName,
+    create: () => new WidgetConstructor(),
+  });
+}
+
+function getDefinitionByType(typeName: string): WidgetDefinition | undefined {
+  return widgetDefinitions.find(
+    (definition) => definition.typeName === typeName
+  );
+}
+
+function getDefinitionByTemplate(template: WidgetBase) {
+  return widgetDefinitions.find(
+    (definition) => definition.template === template
+  );
+}
+
+function getDefinitionForName(name: string): WidgetDefinition | undefined {
+  const typeName = name.includes("#") ? name.slice(0, name.indexOf("#")) : name;
+  return getDefinitionByType(typeName);
+}
+
+function hasActiveWidgetOfType(typeName: string): boolean {
+  return widgets.some((widget) => widget.typeName === typeName);
+}
+
+function allocateWidgetName(typeName: string): string {
+  if (!hasActiveWidgetOfType(typeName) && !usedWidgetNames.has(typeName)) {
+    return typeName;
+  }
+  let suffix = 1;
+  while (usedWidgetNames.has(`${typeName}#${suffix}`)) {
+    suffix++;
+  }
+  return `${typeName}#${suffix}`;
+}
+
+function createWidgetInstance(
+  definition: WidgetDefinition,
+  forcedName?: string
+): WidgetBase {
+  const widget = definition.create();
+  const name = forcedName ?? allocateWidgetName(definition.typeName);
+  widget.setInstanceName(name);
   widgets.push(widget);
+  usedWidgetNames.add(name);
+  return widget;
+}
+
+function removeActiveWidget(widget: WidgetBase) {
+  const index = widgets.indexOf(widget);
+  if (index !== -1) {
+    widgets.splice(index, 1);
+  }
+  usedWidgetNames.delete(widget.name);
 }
 
 class WidgetDragInfo {
@@ -63,6 +141,9 @@ export class WidgetBase {
   #bagGroup: HTMLElement | null = null;
   #aboutToDel: boolean;
   #settings: any = undefined;
+  #instanceName: string | null = null;
+  #isTemplate = false;
+  #movesToBag = false;
 
   constructor() {
     this.element = this.#createWidgetDiv();
@@ -90,7 +171,7 @@ export class WidgetBase {
   async clearWidgetSettings() {
     await browser.runtime.sendMessage({
       action: "setWidgetData",
-      widget: this.constructor.name,
+      widget: this.name,
       data: this.defaultSettings(),
     });
     this.#settings = this.defaultSettings();
@@ -223,9 +304,18 @@ export class WidgetBase {
     bagHoverExit();
     curDragInfo = null;
     if (targetIp == null) {
-      this.onRemove();
+      await this.onRemove();
       this.isActive = false;
-      await this.#intoBag();
+      if (this.#movesToBag) {
+        await this.#intoBag();
+      } else {
+        this.element.remove();
+        removeActiveWidget(this);
+        await browser.runtime.sendMessage({
+          action: "deleteWidgetData",
+          widget: this.name,
+        });
+      }
     } else {
       if (targetIp.classList.contains("smpp-widget-insertion-point-pannel")) {
         let pannelContainer = targetIp.parentElement;
@@ -264,8 +354,35 @@ export class WidgetBase {
     await saveWidgets();
   }
 
-  startDragging(grabX: number, grabY: number) {
-    if (!widgetEditMode) {
+  async #dragNewInstanceFromTemplate(grabX: number, grabY: number) {
+    const definition = getDefinitionByTemplate(this);
+    if (!definition) {
+      return;
+    }
+
+    const rect = this.element.getBoundingClientRect();
+    const offset: Offset = { x: grabX - rect.left, y: grabY - rect.top };
+    const instance = createWidgetInstance(definition);
+    await instance.#setPreview(true);
+
+    const el = instance.element;
+    curDragInfo = new WidgetDragInfo(instance, null, offset);
+    document.body.classList.add("smpp-widget-dragging-something");
+    el.style.width = rect.width + "px";
+    el.style.left = rect.left + "px";
+    el.style.top = rect.top + "px";
+    el.style.setProperty("transform-origin", `${offset.x}px ${offset.y}px`);
+    el.classList.add("smpp-widget-dragging");
+    document.body.appendChild(el);
+    closeBag();
+  }
+
+  async startDragging(grabX: number, grabY: number) {
+    if (!widgetEditMode || curDragInfo) {
+      return;
+    }
+    if (this.#isTemplate) {
+      await this.#dragNewInstanceFromTemplate(grabX, grabY);
       return;
     }
     const el = this.element;
@@ -308,7 +425,7 @@ export class WidgetBase {
     }
     const settings = await browser.runtime.sendMessage({
       action: "getWidgetData",
-      widget: this.constructor.name,
+      widget: this.name,
     });
 
     this.#settings = fillObjectWithDefaults(settings, this.defaultSettings());
@@ -320,7 +437,7 @@ export class WidgetBase {
     setByPath(this.#settings, path, value);
     await browser.runtime.sendMessage({
       action: "setWidgetData",
-      widget: this.constructor.name,
+      widget: this.name,
       data: this.#settings,
     });
 
@@ -342,10 +459,36 @@ export class WidgetBase {
     }
     return this.#settings;
   }
-  // Override us
-  // Name of the widget
-  get name(): string {
+  markTemplate() {
+    this.#isTemplate = true;
+  }
+
+  markUnique() {
+    this.#movesToBag = true;
+  }
+
+  get isTemplate(): boolean {
+    return this.#isTemplate;
+  }
+
+  get movesToBag(): boolean {
+    return this.#movesToBag;
+  }
+
+  setInstanceName(name: string) {
+    this.#instanceName = name;
+    this.element.dataset["widgetName"] = name;
+  }
+
+
+  get typeName(): string {
     return this.constructor.name;
+  }
+
+  // Override us
+  // Name of the widget. Unique for each placed widget.
+  get name(): string {
+    return this.#instanceName ?? this.typeName;
   }
   // The category the widget is in
   get category(): string | null {
@@ -507,9 +650,15 @@ async function createPannelHTML(pannel: PannelData): Promise<HTMLElement> {
   for (let widgetName of pannel.widgets) {
     let widget = getWidgetByName(widgetName);
     if (!widget) {
-      console.error("Widget " + widgetName + " doesn't exist.");
-      widget = new ErrorWidget(widgetName);
-      registerWidget(widget);
+      const definition = getDefinitionForName(widgetName);
+      if (definition) {
+        widget = createWidgetInstance(definition, widgetName);
+      } else {
+        console.error("Widget " + widgetName + " doesn't exist.");
+        widget = new ErrorWidget(widgetName);
+        widgets.push(widget);
+        usedWidgetNames.add(widget.name);
+      }
     }
     await widget.addToPannel(pannelDiv);
   }
@@ -647,7 +796,7 @@ export async function createWidgetSystem() {
     "#rightcontainer .homepage__block"
   )) {
     let wName = "SmartschoolWidget-" + smWidget.id;
-    registerWidget(new SmartschoolWidget(smWidget));
+    registerWidget(new SmartschoolWidget(smWidget), { unique: true });
     if (setDefaults) {
       widgetData.rightPannels[0]?.widgets.push(wName);
     }
@@ -656,7 +805,7 @@ export async function createWidgetSystem() {
     "#leftcontainer .homepage__block"
   )) {
     let wName = "SmartschoolWidget-" + smWidget.id;
-    registerWidget(new SmartschoolWidget(smWidget));
+    registerWidget(new SmartschoolWidget(smWidget), { unique: true });
     if (setDefaults) {
       widgetData.leftPannels[0]?.widgets.push(wName);
     }
@@ -746,13 +895,18 @@ async function createGroup(
 ) {
   let group = document.createElement("div");
   group.classList.add("smpp-widget-bag-group");
-  for (let widget of widgets) {
-    if (widget.category == name) {
-      let pl = document.createElement("div");
-      pl.classList.add("smpp-widget-bag-placeholder");
-      await widget.setBagPlaceHolder(group, pl);
-      group.appendChild(pl);
-    }
+  const bagWidgets = [
+    ...widgetDefinitions.map((definition) => definition.template),
+    ...uniqueWidgets,
+  ].filter((widget) => widget.category == name);
+  for (let widget of bagWidgets) {
+    let pl = document.createElement("div");
+    pl.classList.add("smpp-widget-bag-placeholder");
+    await widget.setBagPlaceHolder(group, pl);
+    group.appendChild(pl);
+  }
+  for (let widget of bagWidgets) {
+    await widget.createIfNotExist();
   }
   let groupTitle = document.createElement("h2");
   groupTitle.classList.add("smpp-widget-bag-group-title");
@@ -787,10 +941,6 @@ async function createWidgetBag(): Promise<HTMLElement> {
 <svg class="smpp-widget-bag-handle-icon" version="1.1" viewBox="0 0 448 448" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-.898 -124.01)"><path d="m26.458 288.48 198.44 119.06 198.44-119.06" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.511"/></g></svg>
 `;
   bag.appendChild(handle);
-
-  for (let widget of widgets) {
-    await widget.createIfNotExist();
-  }
 
   document.body.appendChild(bag);
   return bag;
@@ -885,7 +1035,7 @@ function splitWidgetNameAndSettingPath(path: string): [string, string] {
   return [widgetName, settingPath];
 }
 
-// Gets a widget by its name.
+// Gets a widget by its unique name.
 // Use shorthands: setWidgetSetting/getWidgetSetting to set and get settings of a widget
 function getWidgetByName(name: string): WidgetBase | null {
   for (let widget of widgets) {
@@ -895,10 +1045,71 @@ function getWidgetByName(name: string): WidgetBase | null {
   }
   return null;
 }
+
+async function getTypeWidgetSetting(
+  definition: WidgetDefinition,
+  settingPath: string
+) {
+  const instances = widgets.filter(
+    (widget) => widget.typeName === definition.typeName
+  );
+  const primary =
+    instances.find((widget) => widget.name === definition.typeName) ??
+    instances[0];
+  if (primary) {
+    return await primary.getSetting(settingPath);
+  }
+
+  const stored = await browser.runtime.sendMessage({
+    action: "getWidgetData",
+    widget: definition.typeName,
+  });
+  const settings = fillObjectWithDefaults(
+    stored,
+    definition.template.defaultSettings()
+  );
+  return getByPath(settings, settingPath);
+}
+
+async function setTypeWidgetSetting(
+  definition: WidgetDefinition,
+  settingPath: string,
+  value: any
+) {
+  const instances = widgets.filter(
+    (widget) => widget.typeName === definition.typeName
+  );
+  for (const widget of instances) {
+    await widget.setSetting(settingPath, value);
+  }
+
+  if (!instances.some((widget) => widget.name === definition.typeName)) {
+    const stored = await browser.runtime.sendMessage({
+      action: "getWidgetData",
+      widget: definition.typeName,
+    });
+    const settings = fillObjectWithDefaults(
+      stored,
+      definition.template.defaultSettings()
+    );
+    setByPath(settings, settingPath, value);
+    await browser.runtime.sendMessage({
+      action: "setWidgetData",
+      widget: definition.typeName,
+      data: settings,
+    });
+  }
+}
+
 // Get the value of a widget setting.
-// path is: WidgetName.SettingsPath
+// path is: WidgetName.SettingsPath. The widget name can be a type name (for
+// all copies) or the unique name of one placed widget.
 export async function getWidgetSetting(path: string) {
   const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
+  const definition = getDefinitionByType(widgetName);
+  if (definition) {
+    return await getTypeWidgetSetting(definition, settingPath);
+  }
   const widget = getWidgetByName(widgetName);
   if (!widget) {
     console.error(`Widget "${widgetName}" doesn't exist.`);
@@ -908,9 +1119,15 @@ export async function getWidgetSetting(path: string) {
 }
 
 // Set the value of a widget setting.
-// path is: WidgetName.SettingsPath
+// path is: WidgetName.SettingsPath. The widget name can be a type name (for
+// all copies) or the unique name of one placed widget.
 export async function setWidgetSetting(path: string, value: any) {
   const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
+  const definition = getDefinitionByType(widgetName);
+  if (definition) {
+    await setTypeWidgetSetting(definition, settingPath, value);
+    return;
+  }
 
   const widget = getWidgetByName(widgetName);
   if (!widget) {

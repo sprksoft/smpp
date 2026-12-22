@@ -240,6 +240,11 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
       await browser.storage.local.set(data);
       sendResponse({ success: true });
     }
+    if (message.action === "deleteWidgetData") {
+      console.log("Deleting widget data...");
+      await browser.storage.local.remove("Game." + message.widget);
+      sendResponse({ success: true });
+    }
     // Migration
     if (message.action === "getDataVersion") {
       let dataVersion = await browser.storage.local.get("dataVersion");

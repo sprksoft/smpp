@@ -1,6 +1,5 @@
 import { getExtensionImage } from "../../common/utils.js";
-import { getWidgetSetting } from "../../widgets/widgets.js";
-import { widgets } from "../../widgets/widgets.js";
+import { widgets, type WidgetBase } from "../../widgets/widgets.js";
 import { currentThemeName } from "./themes.js";
 import { isSmartschoolLook } from "./style-mode.js";
 import type { Settings } from "../settings/main-settings.js";
@@ -165,27 +164,26 @@ async function setOverlayBasedOnConditions(
   opacity: number
 ): Promise<void> {
   async function getWeatherDescription(
-    widget: string
+    widget: WidgetBase
   ): Promise<WeatherCondition | null> {
-    const weatherData = (await getWidgetSetting(
-      widget + ".cache.weatherData"
+    const weatherData = (await widget.getSetting(
+      "cache.weatherData"
     )) as WeatherApiResponse | null;
     if (weatherData == null) return null;
     if (weatherData.cod != 200) return null;
     return weatherData.weather[0]?.main ?? null;
   }
 
-  // widgets.ts is still untyped, so describe the fields used here.
-  const weatherWidgets = (
-    widgets as { name: string; isActive: boolean }[]
-  ).filter(
+  const weatherWidgets = widgets.filter(
     (item) => item.name.toLowerCase().includes("weather") && item.isActive
   );
   const weathers: WeatherCondition[] = (
     await Promise.all(
-      weatherWidgets.map((widget) => getWeatherDescription(widget.name))
+      weatherWidgets.map((widget) => getWeatherDescription(widget))
     )
-  ).filter((description): description is WeatherCondition => description != null);
+  ).filter(
+    (description): description is WeatherCondition => description != null
+  );
 
   if (weathers.includes("Rain") || weathers.includes("Drizzle")) {
     setRainLevel(amount, opacity);

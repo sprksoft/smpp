@@ -72,10 +72,6 @@ class PuntenWidget extends WidgetBase {
     return "other";
   }
 
-  override get name() {
-    return "PuntenWidget";
-  }
-
   override defaultSettings() {
     return {
       monochrome: false,

@@ -122,10 +122,6 @@ export class PomodoroWidget extends WidgetBase {
   private ring!: SVGCircleElement;
   private circumference = 2 * Math.PI * 54;
 
-  override get name() {
-    return "PomodoroWidget";
-  }
-
   override get category() {
     return "other";
   }
@@ -264,6 +260,19 @@ export class PomodoroWidget extends WidgetBase {
 
   private async start() {
     if (this.isRunning || this.confirming) return;
+
+    const { pomoEndTime, pomoTotal } = await chrome.storage.local.get([
+      "pomoEndTime",
+      "pomoTotal",
+    ]);
+    if (pomoEndTime && pomoEndTime > Date.now()) {
+      this.totalTime = pomoTotal || this.minutes * 60;
+      this.timeLeft = Math.round((pomoEndTime - Date.now()) / 1000);
+      this.lockUI(true);
+      this.render();
+      this.tick();
+      return;
+    }
 
     const showWarning = await this.getSetting("showStartWarning");
     if (showWarning) {
