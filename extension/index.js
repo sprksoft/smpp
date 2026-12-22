@@ -18080,8 +18080,6 @@ ${code}`;
     minutes = 50;
     confirming = false;
     display;
-    hoursSeg;
-    minutesSeg;
     label;
     startBtn;
     ring;
@@ -18106,7 +18104,7 @@ ${code}`;
         </svg>
         <div class="smpp-pomo-center">
           <div class="smpp-pomo-timer" id="pomo-timer">
-            <span class="pomo-seg" data-part="h">00</span>:<span class="pomo-seg" data-part="m">50</span>
+            <span class="pomo-seg">~50min</span>
           </div>
           <div class="smpp-pomo-label" id="pomo-label">Focus</div>
         </div>
@@ -18114,9 +18112,7 @@ ${code}`;
       <div class="smpp-pomo-controls">
         <button id="pomo-start-btn" class="smpp-pomo-btn">Start</button>
       </div>`;
-      this.display = el3.querySelector("#pomo-timer");
-      this.hoursSeg = el3.querySelector('[data-part="h"]');
-      this.minutesSeg = el3.querySelector('[data-part="m"]');
+      this.display = el3.querySelector(".pomo-seg");
       this.label = el3.querySelector("#pomo-label");
       this.startBtn = el3.querySelector("#pomo-start-btn");
       this.ring = el3.querySelector("#pomo-ring");
@@ -18143,22 +18139,21 @@ ${code}`;
         this.render();
         document.body.classList.remove("smpp-pomodoro-active");
       }
-      this.hoursSeg.addEventListener("click", () => this.startEdit("h"));
-      this.minutesSeg.addEventListener("click", () => this.startEdit("m"));
+      this.display.addEventListener("click", () => this.startEdit());
       this.startBtn.addEventListener("click", () => this.start());
       return el3;
     }
-    startEdit(part) {
+    startEdit() {
       if (this.isRunning) return;
-      const seg = part === "h" ? this.hoursSeg : this.minutesSeg;
-      const currentValue = seg.textContent || "0";
-      const maxValue = part === "h" ? 24 : 59;
+      const hours = Math.floor(this.minutes / 60);
+      const minutes = this.minutes % 60;
       const input = document.createElement("input");
       input.type = "text";
-      input.maxLength = 2;
-      input.value = currentValue;
+      input.maxLength = 5;
+      input.value = `${hours}:${String(minutes).padStart(2, "0")}`;
       input.className = "pomo-edit-input";
-      input.style.width = "2ch";
+      input.setAttribute("aria-label", "Focus session duration");
+      input.style.width = "5ch";
       input.style.background = "transparent";
       input.style.border = "none";
       input.style.color = "inherit";
@@ -18167,23 +18162,23 @@ ${code}`;
       input.style.textAlign = "center";
       input.style.outline = "none";
       input.style.padding = "0";
-      seg.textContent = "";
-      seg.appendChild(input);
+      this.display.textContent = "";
+      this.display.appendChild(input);
       input.focus();
       input.select();
       const finish = async (save) => {
         if (save) {
-          const raw = input.value;
-          const num = parseInt(raw, 10);
-          if (!isNaN(num) && num >= 0) {
-            if (part === "h") {
-              const hours = Math.min(num, 24);
-              this.minutes = hours * 60 + this.minutes % 60;
-            } else {
-              const minutes = Math.min(num, 59);
-              this.minutes = Math.floor(this.minutes / 60) * 60 + minutes;
-            }
-            this.minutes = Math.max(1, Math.min(1440, this.minutes));
+          const raw = input.value.trim();
+          const hm = raw.match(/^(\d{1,3})\s*[:h]\s*(\d{1,2})$/i);
+          const onlyMinutes = raw.match(/^(\d{1,3})$/);
+          let total = Number.NaN;
+          if (hm) {
+            total = Number(hm[1]) * 60 + Number(hm[2]);
+          } else if (onlyMinutes) {
+            total = Number(onlyMinutes[1]);
+          }
+          if (!Number.isNaN(total)) {
+            this.minutes = Math.max(1, Math.min(1440, total));
             await this.setSetting("focusMinutes", this.minutes);
             this.totalTime = this.minutes * 60;
             this.timeLeft = this.totalTime;
@@ -18247,9 +18242,8 @@ ${code}`;
       this.isRunning = on;
       this.startBtn.disabled = on;
       this.startBtn.textContent = on ? "Bezig..." : "Start";
-      this.hoursSeg.classList.toggle("disabled", on);
-      this.minutesSeg.classList.toggle("disabled", on);
       this.label.textContent = on ? "Focus" : "Klaar";
+      this.display.classList.toggle("disabled", on);
       document.body.classList.toggle("smpp-pomodoro-active", on);
     }
     tick() {
@@ -18277,12 +18271,17 @@ ${code}`;
         this.timer = null;
       }
       this.lockUI(false);
+      this.timeLeft = this.totalTime;
+      this.render();
     }
     render() {
-      const hours = String(Math.floor(this.timeLeft / 3600)).padStart(2, "0");
-      const minutes = String(Math.floor(this.timeLeft % 3600 / 60)).padStart(2, "0");
-      this.hoursSeg.textContent = hours;
-      this.minutesSeg.textContent = minutes;
+      const totalMinutes = Math.max(0, Math.ceil(this.timeLeft / 60));
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+      const parts = [];
+      if (hours > 0) parts.push(`${hours}h`);
+      if (minutes > 0 || hours === 0) parts.push(`${minutes}min`);
+      this.display.textContent = `~${parts.join(" ")}`;
       const progress = this.totalTime > 0 ? this.timeLeft / this.totalTime : 1;
       this.ring.style.strokeDashoffset = String(
         this.circumference * (1 - progress)

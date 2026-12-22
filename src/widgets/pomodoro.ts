@@ -117,8 +117,6 @@ export class PomodoroWidget extends WidgetBase {
   private minutes = 50;
   private confirming = false;
   private display!: HTMLElement;
-  private hoursSeg!: HTMLElement;
-  private minutesSeg!: HTMLElement;
   private label!: HTMLElement;
   private startBtn!: HTMLButtonElement;
   private ring!: SVGCircleElement;
@@ -147,7 +145,7 @@ export class PomodoroWidget extends WidgetBase {
         </svg>
         <div class="smpp-pomo-center">
           <div class="smpp-pomo-timer" id="pomo-timer">
-            <span class="pomo-seg" data-part="h">00</span>:<span class="pomo-seg" data-part="m">50</span>
+            <span class="pomo-seg">~50min</span>
           </div>
           <div class="smpp-pomo-label" id="pomo-label">Focus</div>
         </div>
@@ -156,9 +154,7 @@ export class PomodoroWidget extends WidgetBase {
         <button id="pomo-start-btn" class="smpp-pomo-btn">Start</button>
       </div>`;
 
-    this.display = el.querySelector("#pomo-timer")!;
-    this.hoursSeg = el.querySelector('[data-part="h"]')!;
-    this.minutesSeg = el.querySelector('[data-part="m"]')!;
+    this.display = el.querySelector(".pomo-seg")!;
     this.label = el.querySelector("#pomo-label")!;
     this.startBtn = el.querySelector("#pomo-start-btn")!;
     this.ring = el.querySelector("#pomo-ring")!;
@@ -191,26 +187,25 @@ export class PomodoroWidget extends WidgetBase {
       document.body.classList.remove("smpp-pomodoro-active");
     }
 
-    this.hoursSeg.addEventListener("click", () => this.startEdit("h"));
-    this.minutesSeg.addEventListener("click", () => this.startEdit("m"));
+    this.display.addEventListener("click", () => this.startEdit());
     this.startBtn.addEventListener("click", () => this.start());
 
     return el;
   }
 
-  private startEdit(part: "h" | "m"): void {
+  private startEdit(): void {
     if (this.isRunning) return;
 
-    const seg = part === "h" ? this.hoursSeg : this.minutesSeg;
-    const currentValue = seg.textContent || "0";
-    const maxValue = part === "h" ? 24 : 59;
+    const hours = Math.floor(this.minutes / 60);
+    const minutes = this.minutes % 60;
 
     const input = document.createElement("input");
     input.type = "text";
-    input.maxLength = 2;
-    input.value = currentValue;
+    input.maxLength = 5;
+    input.value = `${hours}:${String(minutes).padStart(2, "0")}`;
     input.className = "pomo-edit-input";
-    input.style.width = "2ch";
+    input.setAttribute("aria-label", "Focus session duration");
+    input.style.width = "5ch";
     input.style.background = "transparent";
     input.style.border = "none";
     input.style.color = "inherit";
@@ -220,24 +215,26 @@ export class PomodoroWidget extends WidgetBase {
     input.style.outline = "none";
     input.style.padding = "0";
 
-    seg.textContent = "";
-    seg.appendChild(input);
+    this.display.textContent = "";
+    this.display.appendChild(input);
     input.focus();
     input.select();
 
     const finish = async (save: boolean) => {
       if (save) {
-        const raw = input.value;
-        const num = parseInt(raw, 10);
-        if (!isNaN(num) && num >= 0) {
-          if (part === "h") {
-            const hours = Math.min(num, 24);
-            this.minutes = hours * 60 + (this.minutes % 60);
-          } else {
-            const minutes = Math.min(num, 59);
-            this.minutes = Math.floor(this.minutes / 60) * 60 + minutes;
-          }
-          this.minutes = Math.max(1, Math.min(1440, this.minutes));
+        // Accepteert "1:30", "1h30" of enkel minuten ("90")
+        const raw = input.value.trim();
+        const hm = raw.match(/^(\d{1,3})\s*[:h]\s*(\d{1,2})$/i);
+        const onlyMinutes = raw.match(/^(\d{1,3})$/);
+        let total = Number.NaN;
+        if (hm) {
+          total = Number(hm[1]) * 60 + Number(hm[2]);
+        } else if (onlyMinutes) {
+          total = Number(onlyMinutes[1]);
+        }
+
+        if (!Number.isNaN(total)) {
+          this.minutes = Math.max(1, Math.min(1440, total));
           await this.setSetting("focusMinutes", this.minutes);
           this.totalTime = this.minutes * 60;
           this.timeLeft = this.totalTime;
@@ -311,9 +308,8 @@ export class PomodoroWidget extends WidgetBase {
     this.isRunning = on;
     this.startBtn.disabled = on;
     this.startBtn.textContent = on ? "Bezig..." : "Start";
-    this.hoursSeg.classList.toggle("disabled", on);
-    this.minutesSeg.classList.toggle("disabled", on);
     this.label.textContent = on ? "Focus" : "Klaar";
+    this.display.classList.toggle("disabled", on);
     document.body.classList.toggle("smpp-pomodoro-active", on);
   }
 
@@ -349,14 +345,23 @@ export class PomodoroWidget extends WidgetBase {
     }
 
     this.lockUI(false);
+    // Geen 0:00 op het scherm: val terug op de volledige duur.
+    this.timeLeft = this.totalTime;
+    this.render();
   }
 
   private render() {
-    const hours = String(Math.floor(this.timeLeft / 3600)).padStart(2, "0");
-    const minutes = String(Math.floor((this.timeLeft % 3600) / 60)).padStart(2, "0");
+    // Naar boven afgerond, zodat er nooit "0:00" / "0min" getoond wordt
+    // zolang er nog tijd over is.
+    const totalMinutes = Math.max(0, Math.ceil(this.timeLeft / 60));
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
 
-    this.hoursSeg.textContent = hours;
-    this.minutesSeg.textContent = minutes;
+    const parts: string[] = [];
+    if (hours > 0) parts.push(`${hours}h`);
+    if (minutes > 0 || hours === 0) parts.push(`${minutes}min`);
+
+    this.display.textContent = `~${parts.join(" ")}`;
 
     const progress = this.totalTime > 0 ? this.timeLeft / this.totalTime : 1;
     this.ring.style.strokeDashoffset = String(

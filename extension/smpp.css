@@ -17163,7 +17163,7 @@ h2.assignments-title {
   justify-content: center;
 }
 .smpp-pomo-timer {
-  font-size: 34px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.5px;
@@ -17171,6 +17171,7 @@ h2.assignments-title {
   display: inline-flex;
   align-items: baseline;
   gap: 0;
+  white-space: nowrap;
 }
 .smpp-pomo-label {
   font-size: 11px;
@@ -17224,7 +17225,7 @@ h2.assignments-title {
   opacity: 0.6;
 }
 .pomo-seg .pomo-edit-input {
-  width: 2ch;
+  width: 5ch;
   background: transparent;
   border: none;
   color: inherit;
