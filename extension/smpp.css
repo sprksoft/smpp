@@ -12083,6 +12083,57 @@ button.button-ZR3rz.bp-c-combo-hover-plain-outline--300 {
   color: var(--color-accent) !important;
 }
 
+/* src/styles/smpp/classmates.css */
+main.bp-root[class*=app-] {
+  --bp-text-primary: var(--color-text);
+  --bp-text-secondary: color-mix(in srgb, var(--color-text) 70%, transparent);
+  --bp-text-accent: var(--color-accent);
+  --bp-text-error: var(--color-red);
+  --bp-text-link: var(--color-accent);
+  --bp-text-link-button: var(--color-accent);
+  --bp-surface-1: var(--color-base00);
+  --bp-surface-2: var(--color-base01);
+  --bp-surface-3: var(--color-base02);
+  --bp-surface-4: var(--color-base03);
+  --bp-surface-5: var(--color-text);
+  --bp-border-default: var(--color-base02);
+  --bp-focus-ring: var(--color-accent);
+  --bp-focus-ring-inner: var(--color-base00);
+  --bp-skeleton-base: var(--color-base02);
+  --bp-skeleton-highlight: var(--color-base03);
+  --bp-shadow-raised: none;
+  --bp-shadow-raised-subtle: none;
+  --leftnav-frame-border: 2px solid var(--color-base02);
+  --leftnav-frame-shadow: none;
+  color: var(--color-text);
+  border: 2px solid var(--color-base02);
+  box-shadow: none;
+}
+.glass main.bp-root[class*=app-] {
+  --bp-surface-1: var(--darken-background);
+  --bp-surface-2: var(--darken-background);
+  backdrop-filter: var(--medium-blur);
+}
+main.bp-root[class*=app-] .bp-color-plain-outline.bp-tint-300 {
+  --bp-tint-background: var(--color-base01);
+  --bp-tint-border: var(--color-base02);
+  --bp-tint-text: var(--color-text);
+  --bp-tint-text-secondary: var(--color-text);
+  --bp-tint-icon: var(--color-text);
+}
+main.bp-root[class*=app-] .bp-color-plain-outline.bp-tint-hover.bp-tint-300:hover:not(:disabled) {
+  --bp-tint-background: var(--color-base02);
+  --bp-tint-border: var(--color-accent);
+}
+main.bp-root[class*=app-] [class*=card-]:not([class*=skeletonCard-]) {
+  background-color: var(--color-base01);
+  border: 2px solid var(--color-base02);
+  box-shadow: none;
+}
+main.bp-root[class*=app-] button[class*=disclosure-module_button__]:hover {
+  background-color: var(--color-base02);
+}
+
 /* src/styles/smpp/startpage.css */
 body {
   background-color: var(--base-00) !important;
