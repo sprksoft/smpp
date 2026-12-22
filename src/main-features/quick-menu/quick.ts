@@ -174,6 +174,40 @@ async function quick_save() {
   });
 }
 
+export function getQuicks() {
+  return quicks.map((quick) => ({ ...quick }));
+}
+
+export async function addQuick(name, url) {
+  const cleanName = String(name).trim().toLowerCase();
+  let cleanUrl = String(url).trim();
+  if (!cleanUrl) {
+    return;
+  }
+  if (!cleanUrl.startsWith("http")) {
+    cleanUrl = "https://" + cleanUrl;
+  }
+  for (let i = 0; i < quicks.length; i++) {
+    if (quicks[i].name == cleanName) {
+      quicks[i] = {
+        name: cleanName,
+        url: cleanUrl,
+        favorite: quicks[i].favorite ?? false,
+      };
+      await quick_save();
+      return;
+    }
+  }
+  quicks.push({ name: cleanName, url: cleanUrl, favorite: false });
+  await quick_save();
+}
+
+export async function removeQuick(name) {
+  const cleanName = String(name).trim().toLowerCase();
+  quicks = quicks.filter((quick) => quick.name != cleanName);
+  await quick_save();
+}
+
 function add_quick_interactive() {
   let cmd_list = quick_cmd_list();
   dmenu(

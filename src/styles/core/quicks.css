@@ -1,0 +1,181 @@
+.quicks-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quicks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quicks-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.quicks-add-button {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-base01);
+  color: var(--color-text);
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.quicks-add-button:hover {
+  background-color: var(--color-base02);
+}
+
+.quicks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quicks-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--color-base01);
+  color: var(--color-text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.quicks-item:hover {
+  background-color: var(--color-base02);
+}
+
+.quicks-item-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quicks-delete-button {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  opacity: 0;
+  background: none;
+  color: var(--color-text);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.quicks-item:hover .quicks-delete-button,
+.quicks-delete-button:focus-visible {
+  opacity: 1;
+}
+
+.quicks-delete-button svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+}
+
+.quicks-empty {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.6;
+}
+
+.quicks-form {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quicks-form.quicks-form-visible {
+  display: flex;
+}
+
+.quicks-input {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--darken-background);
+  color: var(--color-text);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.quicks-input:focus {
+  outline: 2px solid var(--color-accent);
+}
+
+.quicks-save-button {
+  background-color: var(--color-base01);
+  color: var(--color-text);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.quicks-save-button:hover {
+  background-color: var(--color-base02);
+}
+
+/* Preview in the widget bag */
+
+.quicks-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.quicks-preview-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.quicks-preview-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 70%;
+}
+
+.quicks-preview-row {
+  background-color: var(--darken-background);
+  color: var(--color-text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
