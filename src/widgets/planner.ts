@@ -243,8 +243,25 @@ class PlannerWidget extends WidgetBase {
     }
   }
 
+  override defaultSettings() {
+    return { monochrome: false };
+  }
+
+  override async onSettingsChange() {
+    this.#applyMonochrome();
+  }
+
+  // Monochrome: every element in the theme's accent (core/planner-colors.css).
+  #applyMonochrome() {
+    this.element.classList.toggle(
+      "planner-widget--monochrome",
+      Boolean(this.settings.monochrome)
+    );
+  }
+
   override async createContent() {
     this.element.classList.add("smpp-widget-transparent");
+    this.#applyMonochrome();
     this.#host = window.location.host;
     this.#user = getUserId() ?? "";
 

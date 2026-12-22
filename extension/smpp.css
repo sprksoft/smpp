@@ -11204,7 +11204,7 @@ kbd.hint-BhrXn.bp-c-combo-white--100 {
 .planner-card--deadline {
   --planner-bg: color-mix( in srgb, var(--planner-original-bg, var(--color-base02)) 35%, #fff );
 }
-.smpp-themed-planner-colors :is(.planner-card, .wrapperdiv:not(.wrapperdiv--monochrome), .volgende-vak-card, .volgende-vak-now, .ple-content, .month-view .element, [class*=iconAbbreviationWrapper-], [class*=abbreviation-]) {
+:is(.smpp-themed-planner-colors, .planner-widget--monochrome) :is(.planner-card, .wrapperdiv:not(.wrapperdiv--monochrome), .volgende-vak-card, .volgende-vak-now, .ple-content, .month-view .element, [class*=iconAbbreviationWrapper-], [class*=abbreviation-]) {
   --planner-mixed: color-mix( in srgb, var(--planner-color) var(--planner-mix, var(--planner-shade-mix, 30%)), var(--color-base01) );
   --planner-bg: oklch( from var(--planner-mixed) calc( min(l, 0.44) + clamp(0, (l - 0.62) * 1000, 1) * (max(l, 0.78) - min(l, 0.44)) ) c h );
   --planner-ink: oklch( from var(--planner-bg) calc(0.98 - clamp(0, (l - 0.62) * 1000, 1) * 0.76) min(c, 0.07) h );
@@ -11213,8 +11213,14 @@ kbd.hint-BhrXn.bp-c-combo-white--100 {
 }
 .smpp-themed-planner-colors .planner-card--placeholder,
 .smpp-themed-planner-colors .volgende-vak-card--placeholder,
-.smpp-themed-planner-colors .planner-card--deadline {
+.smpp-themed-planner-colors .planner-card--deadline,
+.planner-widget--monochrome .planner-card--placeholder,
+.planner-widget--monochrome .planner-card--deadline {
   --planner-mix: calc(var(--planner-shade-mix, 30%) / 2);
+}
+.planner-widget--monochrome :is(.planner-card, .planner-banner, .planner-rail) {
+  --planner-color: var(--color-accent) !important;
+  --planner-shade-mix: 30% !important;
 }
 
 /* src/styles/smpp/results.css */

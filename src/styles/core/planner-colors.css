@@ -55,7 +55,7 @@
    or near-white, tinted with the color, whichever contrasts. Checked against
    every theme, color and shade: small text stays above 4.5:1 (WCAG AA).
    "--planner-side" is 0 for dark cards and 1 for light cards. */
-.smpp-themed-planner-colors
+:is(.smpp-themed-planner-colors, .planner-widget--monochrome)
   :is(
     .planner-card,
     .wrapperdiv:not(.wrapperdiv--monochrome),
@@ -99,6 +99,17 @@
 /* Unnamed lessons and loose deadlines: half as strong. */
 .smpp-themed-planner-colors .planner-card--placeholder,
 .smpp-themed-planner-colors .volgende-vak-card--placeholder,
-.smpp-themed-planner-colors .planner-card--deadline {
+.smpp-themed-planner-colors .planner-card--deadline,
+.planner-widget--monochrome .planner-card--placeholder,
+.planner-widget--monochrome .planner-card--deadline {
   --planner-mix: calc(var(--planner-shade-mix, 30%) / 2);
+}
+
+/* Monochrome planner widget (widget setting PlannerWidget.monochrome): every
+   element takes the theme's accent instead of its own color, at one strength,
+   and is mixed like the themed colors above. !important beats the per-element
+   colors that setPlannerColorVars() sets inline. */
+.planner-widget--monochrome :is(.planner-card, .planner-banner, .planner-rail) {
+  --planner-color: var(--color-accent) !important;
+  --planner-shade-mix: 30% !important;
 }

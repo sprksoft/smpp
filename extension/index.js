@@ -6223,6 +6223,12 @@ Is it scaring you off?`,
           if (assignmentsCountdownButton) {
             assignmentsCountdownButton.checked = await getWidgetSetting("TakenWidget.showCountdown");
           }
+          const plannerMonochromeButton = document.getElementById(
+            "settings-page-planner-monochrome-button"
+          );
+          if (plannerMonochromeButton) {
+            plannerMonochromeButton.checked = await getWidgetSetting("PlannerWidget.monochrome");
+          }
           const puntenMonochromeButton = document.getElementById(
             "settings-page-punten-monochrome-button"
           );
@@ -6470,6 +6476,11 @@ Is it scaring you off?`,
           await updateWidgetSetting(
             "settings-page-assignments-countdown-button",
             "TakenWidget.showCountdown",
+            "boolean"
+          );
+          await updateWidgetSetting(
+            "settings-page-planner-monochrome-button",
+            "PlannerWidget.monochrome",
             "boolean"
           );
           await updateWidgetSetting(
@@ -7082,6 +7093,16 @@ Is it scaring you off?`,
             createSettingsButtonWithLabel(
               "settings-page-assignments-countdown-button",
               "Show countdown"
+            )
+          );
+          this.settingsPage.appendChild(createSectionTitle("Planner"));
+          this.settingsPage.appendChild(
+            createDescription("Color every item with your theme's accent.")
+          );
+          this.settingsPage.appendChild(
+            createSettingsButtonWithLabel(
+              "settings-page-planner-monochrome-button",
+              "Monochrome"
             )
           );
           this.settingsPage.appendChild(createSectionTitle("Punten"));
@@ -16506,8 +16527,22 @@ ${timeRange(rail.entry)}`;
         );
       }
     }
+    defaultSettings() {
+      return { monochrome: false };
+    }
+    async onSettingsChange() {
+      this.#applyMonochrome();
+    }
+    // Monochrome: every element in the theme's accent (core/planner-colors.css).
+    #applyMonochrome() {
+      this.element.classList.toggle(
+        "planner-widget--monochrome",
+        Boolean(this.settings.monochrome)
+      );
+    }
     async createContent() {
       this.element.classList.add("smpp-widget-transparent");
+      this.#applyMonochrome();
       this.#host = window.location.host;
       this.#user = getUserId() ?? "";
       const root = document.createElement("div");

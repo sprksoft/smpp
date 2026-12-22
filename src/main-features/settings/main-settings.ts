@@ -628,6 +628,15 @@ export class SettingsWindow extends BaseWindow {
             await getWidgetSetting("TakenWidget.showCountdown");
         }
 
+        // Planner
+        const plannerMonochromeButton = document.getElementById(
+          "settings-page-planner-monochrome-button"
+        );
+        if (plannerMonochromeButton) {
+          (plannerMonochromeButton as HTMLInputElement).checked =
+            await getWidgetSetting("PlannerWidget.monochrome");
+        }
+
         // Punten
         const puntenMonochromeButton = document.getElementById(
           "settings-page-punten-monochrome-button"
@@ -977,6 +986,13 @@ export class SettingsWindow extends BaseWindow {
         await updateWidgetSetting(
           "settings-page-assignments-countdown-button",
           "TakenWidget.showCountdown",
+          "boolean"
+        );
+
+        // Planner
+        await updateWidgetSetting(
+          "settings-page-planner-monochrome-button",
+          "PlannerWidget.monochrome",
           "boolean"
         );
 
@@ -1726,6 +1742,17 @@ export class SettingsWindow extends BaseWindow {
           createSettingsButtonWithLabel(
             "settings-page-assignments-countdown-button",
             "Show countdown"
+          )
+        );
+
+        this.settingsPage.appendChild(createSectionTitle("Planner"));
+        this.settingsPage.appendChild(
+          createDescription("Color every item with your theme's accent.")
+        );
+        this.settingsPage.appendChild(
+          createSettingsButtonWithLabel(
+            "settings-page-planner-monochrome-button",
+            "Monochrome"
           )
         );
 
