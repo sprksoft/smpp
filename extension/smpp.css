@@ -7055,6 +7055,13 @@ span.empty-state__label.js-empty-state-label {
   color: var(--color-accent) !important;
 }
 
+/* src/styles/smpp/grain.css */
+:root .smpp-grainy:not(#\#) {
+  background-size: var(--smpp-grain-size) var(--smpp-grain-size) !important;
+  background-repeat: repeat !important;
+  background-attachment: local !important;
+}
+
 /* src/styles/core/icons.css */
 .st1,
 .st2 {

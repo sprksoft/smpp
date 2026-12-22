@@ -3100,7 +3100,7 @@ Is it scaring you off?`,
     }
     const existingImgs = Array.from(document.getElementsByTagName("img"));
     existingImgs.forEach(processImg);
-    const observer = new MutationObserver((mutations) => {
+    const observer2 = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         for (const htmlNode of mutation.addedNodes) {
           if (htmlNode.nodeType !== Node.ELEMENT_NODE) continue;
@@ -3122,13 +3122,13 @@ Is it scaring you off?`,
         }
       }
     });
-    observer.observe(document.body, {
+    observer2.observe(document.body, {
       childList: true,
       subtree: true,
       attributes: true,
       attributeFilter: ["src"]
     });
-    return observer;
+    return observer2;
   }
   async function applyUsername(customName) {
     if (customName) {
@@ -6079,6 +6079,12 @@ Is it scaring you off?`,
           }
           this.backgroundImageSelector.id = settings.appearance.theme;
           this.backgroundImageSelector.loadImageData();
+          const grainSlider = document.getElementById(
+            "settings-page-grain-slider"
+          );
+          if (grainSlider) {
+            grainSlider.value = String(settings.appearance.grain);
+          }
           const blurSlider = document.getElementById("settings-page-blur-slider");
           if (blurSlider) {
             blurSlider.value = String(
@@ -6329,6 +6335,9 @@ Is it scaring you off?`,
           if (selectedTheme && selectedTheme.dataset["theme"]) {
             settings.appearance.theme = selectedTheme.dataset["theme"];
           }
+          settings.appearance.grain = getSliderValue(
+            "settings-page-grain-slider"
+          );
           settings.appearance.background.blur = getSliderValue("settings-page-blur-slider") / 10;
           if (!liteMode) {
             const chosenWeather = document.querySelector(
@@ -6805,6 +6814,15 @@ Is it scaring you off?`,
               "settings-page-topnav-background-button",
               "Transparent top bar"
             )
+          );
+          this.settingsPage.appendChild(createSectionTitle("Grain"));
+          this.settingsPage.appendChild(
+            createDescription(
+              "Add a noise texture to the UI for a softer, earthy look."
+            )
+          );
+          this.settingsPage.appendChild(
+            createSlider("0", "100", "settings-page-grain-slider")
           );
           this.settingsPage.appendChild(createSectionTitle("Planner colors"));
           this.settingsPage.appendChild(
@@ -8228,7 +8246,7 @@ Is it scaring you off?`,
     }
     return new Promise((resolve) => {
       let finished = false;
-      const stop = (e5) => e5.stopPropagation();
+      const stop2 = (e5) => e5.stopPropagation();
       function finish(result) {
         if (finished) return;
         finished = true;
@@ -8261,8 +8279,8 @@ Is it scaring you off?`,
         finish(null);
       }
       overlay.addEventListener("pointermove", update);
-      overlay.addEventListener("mousedown", stop);
-      overlay.addEventListener("pointerdown", stop);
+      overlay.addEventListener("mousedown", stop2);
+      overlay.addEventListener("pointerdown", stop2);
       overlay.addEventListener("click", (e5) => {
         e5.stopPropagation();
         update(e5);
@@ -9208,7 +9226,7 @@ Is it scaring you off?`,
       });
     }
     updateSizes() {
-      this.contentWidth = this.content.getBoundingClientRect().width;
+      this.contentWidth = this.content.offsetWidth;
     }
     async renderSelectorContent() {
       this.content.innerHTML = "";
@@ -9390,14 +9408,14 @@ Is it scaring you off?`,
       });
       return tile;
     }
-    async renderTiles(tiles) {
+    async renderTiles(tiles2) {
       function getTileDelay(number) {
         return 200 / number;
       }
-      this.content.style.height = this.calculateContentHeight(tiles.length) + "px";
-      const delayAmount = getTileDelay(tiles.length);
-      for (let i5 = 1; i5 <= tiles.length; i5++) {
-        const tile = tiles[i5 - 1];
+      this.content.style.height = this.calculateContentHeight(tiles2.length) + "px";
+      const delayAmount = getTileDelay(tiles2.length);
+      for (let i5 = 1; i5 <= tiles2.length; i5++) {
+        const tile = tiles2[i5 - 1];
         if (!tile) break;
         await tile.render();
         this.content.appendChild(tile.element);
@@ -9413,11 +9431,13 @@ Is it scaring you off?`,
     calculateContentHeight(tileAmount) {
       const TILE_HEIGHT = 104;
       const TILE_WIDTH = 168;
-      const GAP = 6;
+      const style = getComputedStyle(this.content);
+      const GAP = parseFloat(style.columnGap) || 8;
+      const ROW_GAP = parseFloat(style.rowGap) || GAP;
       const totalWidth = this.contentWidth;
       const tilesPerRow = Math.floor((totalWidth + GAP) / (TILE_WIDTH + GAP));
       const numRows = Math.ceil(tileAmount / tilesPerRow);
-      const totalHeight = numRows * TILE_HEIGHT + (numRows - 1) * GAP;
+      const totalHeight = numRows * TILE_HEIGHT + (numRows - 1) * ROW_GAP;
       return totalHeight;
     }
     async renderFolderTiles() {
@@ -9425,16 +9445,16 @@ Is it scaring you off?`,
         action: "getThemeCategories",
         includeHidden: false
       });
-      let tiles = Object.keys(categories).map((category) => {
+      let tiles2 = Object.keys(categories).map((category) => {
         let tile = new ThemeFolder(category);
         tile.onClick = async () => {
           this.changeCategory(category);
         };
         return tile;
       });
-      tiles.push(this.createImportTile());
-      this.currentTiles = tiles;
-      await this.renderTiles(tiles);
+      tiles2.push(this.createImportTile());
+      this.currentTiles = tiles2;
+      await this.renderTiles(tiles2);
     }
     updateContentHeight() {
       this.content.style.height = String(this.calculateContentHeight(this.currentTiles.length)) + "px";
@@ -9479,7 +9499,7 @@ Is it scaring you off?`,
       let data = await browser.runtime.sendMessage({
         action: "getSettingsData"
       });
-      let tiles = await Promise.all(
+      let tiles2 = await Promise.all(
         Object.keys(themes).map(async (name) => {
           let isFavorite = data.appearance.quickSettingsThemes.includes(name);
           let isCustom = Object.keys(customThemes).includes(name);
@@ -9489,9 +9509,9 @@ Is it scaring you off?`,
         })
       );
       if (this.currentCategory == "custom") {
-        tiles.push(new AddCustomTheme());
+        tiles2.push(new AddCustomTheme());
       }
-      this.currentTiles = tiles;
+      this.currentTiles = tiles2;
       if (Object.keys(themes).length == 0 && this.currentCategory != "custom") {
         this.currentTiles.push(new noThemes());
       }
@@ -14664,23 +14684,23 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return [station.standardname, station.name, station.id].join(" ").toLowerCase();
   }
   function normalizeStopData(rawStop) {
-    const stop = {
+    const stop2 = {
       station: rawStop.stationinfo?.standardname || rawStop.stationinfo?.name || rawStop.station || String(rawStop),
       delay: 0,
       canceled: false
     };
     if (rawStop.time) {
-      stop.time = Number(rawStop.time);
+      stop2.time = Number(rawStop.time);
     }
     const platformValue = rawStop.platform || rawStop.platforminfo?.name;
     if (platformValue) {
-      stop.platform = platformValue;
+      stop2.platform = platformValue;
     }
     if (rawStop.delay != null) {
-      stop.delay = Number(rawStop.delay) || 0;
+      stop2.delay = Number(rawStop.delay) || 0;
     }
-    stop.canceled = rawStop.canceled === "1" || rawStop.canceled === 1 || rawStop.canceled === true;
-    return stop;
+    stop2.canceled = rawStop.canceled === "1" || rawStop.canceled === 1 || rawStop.canceled === true;
+    return stop2;
   }
   function normalizeDepartureStops(departure) {
     if (Array.isArray(departure.via)) {
@@ -14703,11 +14723,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     }
     const origin = normalizeText(originStationName);
     let originIndex = stops.findIndex(
-      (stop) => normalizeText(stop.station) === origin
+      (stop2) => normalizeText(stop2.station) === origin
     );
     if (originIndex === -1) {
-      originIndex = stops.findIndex((stop) => {
-        const station = normalizeText(stop.station);
+      originIndex = stops.findIndex((stop2) => {
+        const station = normalizeText(stop2.station);
         return station.includes(origin) || origin.includes(station);
       });
     }
@@ -14801,7 +14821,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     if (!Array.isArray(stops)) {
       stops = [stops];
     }
-    return stops.map(normalizeStopData).filter((stop) => Boolean(stop.station));
+    return stops.map(normalizeStopData).filter((stop2) => Boolean(stop2.station));
   }
   async function getStationList() {
     if (stationSearchCache) {
@@ -14901,7 +14921,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     let isLoadingRoute = false;
     const renderStopList = (stopItems) => {
       routeStops.innerHTML = "";
-      stopItems.forEach((stop, index) => {
+      stopItems.forEach((stop2, index) => {
         const item = document.createElement("div");
         item.classList.add("routeStopItem");
         if (index === 0) {
@@ -14914,26 +14934,26 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         leftDetails.classList.add("routeStopLeft");
         const stationName = document.createElement("span");
         stationName.classList.add("routeStopStation");
-        stationName.textContent = stop.station;
+        stationName.textContent = stop2.station;
         leftDetails.appendChild(stationName);
-        if (stop.time) {
+        if (stop2.time) {
           const stopTime = document.createElement("span");
           stopTime.classList.add("routeStopTime");
-          stopTime.textContent = formatTime(stop.time);
-          if (stop.canceled || stop.delay && stop.delay > 0) {
+          stopTime.textContent = formatTime(stop2.time);
+          if (stop2.canceled || stop2.delay && stop2.delay > 0) {
             const stopDelay = document.createElement("span");
             stopDelay.classList.add("routeStopDelay");
-            stopDelay.textContent = formatDelay(stop.delay, stop.canceled);
+            stopDelay.textContent = formatDelay(stop2.delay, stop2.canceled);
             stopTime.appendChild(stopDelay);
           }
           leftDetails.appendChild(stopTime);
         }
         const rightDetails = document.createElement("div");
         rightDetails.classList.add("routeStopRight");
-        if (stop.platform) {
+        if (stop2.platform) {
           const platformLabel2 = document.createElement("span");
           platformLabel2.classList.add("routeStopPlatform");
-          platformLabel2.textContent = `Spoor ${stop.platform}`;
+          platformLabel2.textContent = `Spoor ${stop2.platform}`;
           rightDetails.appendChild(platformLabel2);
         }
         item.appendChild(leftDetails);
@@ -15878,7 +15898,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     const cards = [];
     let cluster = [];
     let clusterEnd = -Infinity;
-    const flush = () => {
+    const flush2 = () => {
       const columnEnds = [];
       for (const item of cluster) {
         let column = columnEnds.findIndex(
@@ -15907,7 +15927,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     };
     for (const entry of timeline) {
       const end = visualEnd(entry, trimmedEnd);
-      if (entry.startMinute >= clusterEnd) flush();
+      if (entry.startMinute >= clusterEnd) flush2();
       const top = clampedY(entry.startMinute);
       cluster.push({
         card: {
@@ -15922,7 +15942,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       });
       clusterEnd = Math.max(clusterEnd, end);
     }
-    flush();
+    flush2();
     const rails = [];
     if (timeline.length) {
       banners.filter((banner) => banner.span === "time").forEach((banner, index) => {
@@ -18222,14 +18242,14 @@ ${code}`;
     }
   }
   function tryShowWhenPossible() {
-    const start = Date.now();
+    const start2 = Date.now();
     const tryShow = () => {
       if (warned || dismissed || !themeSeen) return;
       if (canShowPopup()) {
         void showWarning();
         return;
       }
-      if (Date.now() - start < SHOW_RETRY_MAX_MS) {
+      if (Date.now() - start2 < SHOW_RETRY_MAX_MS) {
         window.setTimeout(tryShow, SHOW_RETRY_INTERVAL_MS);
       }
     };
@@ -18240,31 +18260,31 @@ ${code}`;
       markThemeSeen();
       return;
     }
-    const observer = new MutationObserver(() => {
+    const observer2 = new MutationObserver(() => {
       if (ssThemeActive()) {
-        observer.disconnect();
+        observer2.disconnect();
         markThemeSeen();
       }
     });
-    observer.observe(document.documentElement || document, {
+    observer2.observe(document.documentElement || document, {
       childList: true,
       subtree: true
     });
-    const start = Date.now();
+    const start2 = Date.now();
     const poll = () => {
       if (themeSeen || dismissed || warned) {
-        observer.disconnect();
+        observer2.disconnect();
         return;
       }
       if (ssThemeActive()) {
-        observer.disconnect();
+        observer2.disconnect();
         markThemeSeen();
         return;
       }
-      if (Date.now() - start < POLL_MAX_MS) {
+      if (Date.now() - start2 < POLL_MAX_MS) {
         window.setTimeout(poll, POLL_INTERVAL_MS);
       } else {
-        observer.disconnect();
+        observer2.disconnect();
       }
     };
     window.setTimeout(poll, POLL_INTERVAL_MS);
@@ -18466,6 +18486,288 @@ ${code}`;
         title.innerText = prepend + " - Smartschool";
       }
     }
+  }
+
+  // src/main-features/appearance/grain.ts
+  var GRAINY = "smpp-grainy";
+  var BANDS = 10;
+  var BAND_CLASSES = Array.from(
+    { length: BANDS },
+    (_, band) => `smpp-grain-b${band}`
+  );
+  var observer = null;
+  var pending = /* @__PURE__ */ new Set();
+  var flushTimer = null;
+  var TILE_SIZE = 155;
+  var MAX_SPREAD = 5;
+  var tileStyle = null;
+  var spread = 0;
+  var generation = 0;
+  var tiles = /* @__PURE__ */ new Map();
+  var making = /* @__PURE__ */ new Map();
+  var toLinear = (v3) => v3 <= 0.04045 ? v3 / 12.92 : ((v3 + 0.055) / 1.055) ** 2.4;
+  var fromLinear = (y3) => y3 <= 31308e-7 ? y3 * 12.92 : 1.055 * y3 ** (1 / 2.4) - 0.055;
+  var lightness = (y3) => y3 > 216 / 24389 ? 116 * Math.cbrt(y3) - 16 : y3 * 24389 / 27;
+  var fromLightness = (l4) => l4 > 8 ? ((l4 + 16) / 116) ** 3 : l4 * 27 / 24389;
+  var noise = null;
+  function getNoise(size) {
+    if (noise?.length === size * size) return noise;
+    noise = new Float32Array(size * size);
+    for (let i5 = 0; i5 < noise.length; i5++) {
+      noise[i5] = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
+    }
+    return noise;
+  }
+  function measure(gray, specks, sample) {
+    let sum = 0;
+    let sumL = 0;
+    let sumL2 = 0;
+    for (const n4 of sample) {
+      const alpha = Math.min(1, n4 > 0 ? specks.white * n4 : -specks.black * n4);
+      const y3 = toLinear(gray * (1 - alpha) + (n4 > 0 ? alpha : 0));
+      const l4 = lightness(y3);
+      sum += y3;
+      sumL += l4;
+      sumL2 += l4 * l4;
+    }
+    const count = sample.length;
+    const meanL = sumL / count;
+    return {
+      mean: sum / count,
+      spread: Math.sqrt(Math.max(0, sumL2 / count - meanL * meanL))
+    };
+  }
+  function bisect(low, high, tooLow) {
+    for (let i5 = 0; i5 < 14; i5++) {
+      const middle = (low + high) / 2;
+      if (tooLow(middle)) low = middle;
+      else high = middle;
+    }
+    return (low + high) / 2;
+  }
+  function solveSpecks(band, sample) {
+    const y3 = fromLightness((band + 0.5) * 100 / BANDS);
+    const gray = fromLinear(y3);
+    const balanced = (white2) => ({
+      white: white2,
+      black: bisect(
+        0,
+        8,
+        (black) => measure(gray, { white: white2, black }, sample).mean > y3
+      )
+    });
+    const white = bisect(
+      0,
+      8,
+      (white2) => measure(gray, balanced(white2), sample).spread < spread
+    );
+    return balanced(white);
+  }
+  function drawTile(band) {
+    const size = Math.round(TILE_SIZE * (window.devicePixelRatio || 1));
+    const values = getNoise(size);
+    const specks = solveSpecks(band, values.subarray(0, 1024));
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = size;
+    const context = canvas.getContext("2d");
+    if (!context) return null;
+    const image = context.createImageData(size, size);
+    const data = image.data;
+    for (let i5 = 0; i5 < values.length; i5++) {
+      const n4 = values[i5] ?? 0;
+      const alpha = Math.min(1, n4 > 0 ? specks.white * n4 : -specks.black * n4);
+      const value = n4 > 0 ? 255 : 0;
+      data[i5 * 4] = data[i5 * 4 + 1] = data[i5 * 4 + 2] = value;
+      data[i5 * 4 + 3] = Math.round(alpha * 255);
+    }
+    context.putImageData(image, 0, 0);
+    return canvas;
+  }
+  function encodeTile(canvas) {
+    const dataUrl = canvas.toDataURL("image/png");
+    if (isFirefox)
+      return { css: `url("${dataUrl}")`, blobUrl: null, src: dataUrl };
+    const binary = atob(dataUrl.slice(dataUrl.indexOf(",") + 1));
+    const bytes = new Uint8Array(binary.length);
+    for (let i5 = 0; i5 < binary.length; i5++) bytes[i5] = binary.charCodeAt(i5);
+    const blobUrl = URL.createObjectURL(new Blob([bytes], { type: "image/png" }));
+    return { css: `url("${blobUrl}")`, blobUrl, src: blobUrl };
+  }
+  function writeStyle() {
+    if (!tileStyle) {
+      tileStyle = document.createElement("style");
+      tileStyle.id = "smpp-grain-tiles";
+      (document.head ?? document.documentElement).appendChild(tileStyle);
+    }
+    let css = `:root { --smpp-grain-size: ${TILE_SIZE}px; }`;
+    for (const [band, tile] of tiles) {
+      css += `
+:root .${GRAINY}.${BAND_CLASSES[band]}:not(#\\#) { background-image: ${tile.css} !important; }`;
+    }
+    tileStyle.textContent = css;
+  }
+  function revokeLater(tile) {
+    if (tile?.blobUrl) {
+      const url = tile.blobUrl;
+      setTimeout(() => URL.revokeObjectURL(url), 1e3);
+    }
+  }
+  function makeTile(band) {
+    if (making.get(band) === generation) return;
+    const forGeneration = generation;
+    making.set(band, forGeneration);
+    const canvas = drawTile(band);
+    if (!canvas) {
+      making.delete(band);
+      return;
+    }
+    const tile = encodeTile(canvas);
+    const image = new Image();
+    image.src = tile.src;
+    image.decode().catch(() => {
+    }).then(() => {
+      if (forGeneration !== generation || !observer) {
+        if (tile.blobUrl) URL.revokeObjectURL(tile.blobUrl);
+        return;
+      }
+      making.delete(band);
+      revokeLater(tiles.get(band));
+      tiles.set(band, { css: tile.css, blobUrl: tile.blobUrl });
+      writeStyle();
+    });
+  }
+  var SKIPPED_TAGS = /* @__PURE__ */ new Set([
+    "IMG",
+    "CANVAS",
+    "VIDEO",
+    "IFRAME",
+    "OPTION",
+    "SCRIPT",
+    "STYLE"
+  ]);
+  function bandOf(color) {
+    const parts = color.match(/^rgba?\((.*)\)$/)?.[1]?.split(",").map(parseFloat);
+    if (!parts || parts.length < 3 || parts.some(isNaN)) return null;
+    const [r5 = 0, g2 = 0, b3 = 0, alpha = 1] = parts;
+    if (alpha <= 0) return null;
+    const y3 = 0.2126 * toLinear(r5 / 255) + 0.7152 * toLinear(g2 / 255) + 0.0722 * toLinear(b3 / 255);
+    return Math.min(BANDS - 1, Math.floor(lightness(y3) * BANDS / 100));
+  }
+  var IMAGE_LIKE = /image|img|picture|photo|preview|thumb|avatar|pfp|icon|logo/i;
+  function isImageLike(element) {
+    return IMAGE_LIKE.test(element.id) || IMAGE_LIKE.test(element.getAttribute("class") ?? "");
+  }
+  function collect(root, into) {
+    if (!(root instanceof HTMLElement) || SKIPPED_TAGS.has(root.tagName)) return;
+    into.push(root);
+    for (const element of root.getElementsByTagName("*")) {
+      if (element instanceof HTMLElement && !SKIPPED_TAGS.has(element.tagName))
+        into.push(element);
+    }
+  }
+  function classify(elements) {
+    for (const element of elements)
+      element.classList.remove(GRAINY, ...BAND_CLASSES);
+    const surfaces = [];
+    for (const element of elements) {
+      if (!element.isConnected || isImageLike(element)) continue;
+      const style = getComputedStyle(element);
+      if (style.backgroundImage !== "none") continue;
+      const band = bandOf(style.backgroundColor);
+      if (band !== null) surfaces.push([element, band]);
+    }
+    for (const [element, band] of surfaces) {
+      element.classList.add(GRAINY, BAND_CLASSES[band] ?? GRAINY);
+      if (!tiles.has(band)) makeTile(band);
+    }
+    observer?.takeRecords();
+  }
+  function flush() {
+    flushTimer = null;
+    const elements = [];
+    for (const element of pending) {
+      if (element.isConnected) elements.push(element);
+    }
+    pending.clear();
+    classify(elements);
+  }
+  function queue(element) {
+    pending.add(element);
+    flushTimer ??= window.setTimeout(flush, 100);
+  }
+  function queueTree(root) {
+    const elements = [];
+    collect(root, elements);
+    for (const element of elements) queue(element);
+  }
+  function backgroundDeclarations(style) {
+    if (!style) return "";
+    return style.split(";").map((declaration) => declaration.trim()).filter((declaration) => /^(--|background)/.test(declaration)).join(";");
+  }
+  function onMutations(mutations) {
+    for (const mutation of mutations) {
+      const target = mutation.target;
+      if (mutation.type === "attributes") {
+        if (!(target instanceof Element)) continue;
+        if (mutation.attributeName === "style") {
+          if (backgroundDeclarations(mutation.oldValue) === backgroundDeclarations(target.getAttribute("style")))
+            continue;
+        }
+        queueTree(target);
+        continue;
+      }
+      for (const node of mutation.addedNodes) {
+        if (node instanceof Element) queueTree(node);
+      }
+    }
+  }
+  function start() {
+    const elements = [];
+    collect(document.documentElement, elements);
+    observer = new MutationObserver(onMutations);
+    classify(elements);
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "style"],
+      attributeOldValue: true
+    });
+  }
+  function stop() {
+    observer?.disconnect();
+    observer = null;
+    if (flushTimer !== null) clearTimeout(flushTimer);
+    flushTimer = null;
+    pending.clear();
+    for (const element of [...document.getElementsByClassName(GRAINY)]) {
+      element.classList.remove(GRAINY, ...BAND_CLASSES);
+    }
+    tileStyle?.remove();
+    tileStyle = null;
+    for (const tile of tiles.values()) {
+      if (tile.blobUrl) URL.revokeObjectURL(tile.blobUrl);
+    }
+    tiles.clear();
+    making.clear();
+    spread = 0;
+    generation++;
+  }
+  function applyGrain(grain) {
+    if (!(grain > 0)) {
+      stop();
+      return;
+    }
+    const newSpread = Math.min(grain, 100) / 100 * MAX_SPREAD;
+    if (newSpread === spread) return;
+    spread = newSpread;
+    generation++;
+    if (!observer) {
+      start();
+      return;
+    }
+    const bands = /* @__PURE__ */ new Set([...tiles.keys(), ...making.keys()]);
+    for (const band of bands) makeTile(band);
   }
 
   // src/main-features/main.ts
@@ -18765,6 +19067,7 @@ ${code}`;
       document.body.classList.remove("glass");
     }
     setGlobalGlass(appearance.glass);
+    applyGrain(appearance.grain);
     applyThemedPlannerColors(appearance.themedPlannerColors);
     document.body.classList.toggle(
       "smpp-topbar-transparent",

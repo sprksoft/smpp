@@ -1233,7 +1233,9 @@ export class ThemeSelector {
   }
 
   updateSizes() {
-    this.contentWidth = this.content.getBoundingClientRect().width;
+    // offsetWidth, not getBoundingClientRect: the settings window pops in with
+    // a scale animation, and a scaled width gives the wrong number of columns.
+    this.contentWidth = this.content.offsetWidth;
   }
 
   async renderSelectorContent() {
@@ -1490,11 +1492,14 @@ export class ThemeSelector {
   calculateContentHeight(tileAmount: number) {
     const TILE_HEIGHT = 104;
     const TILE_WIDTH = 168;
-    const GAP = 6;
+    // The gap is 0.5rem in settings.css: read it so the two never disagree.
+    const style = getComputedStyle(this.content);
+    const GAP = parseFloat(style.columnGap) || 8;
+    const ROW_GAP = parseFloat(style.rowGap) || GAP;
     const totalWidth = this.contentWidth;
     const tilesPerRow = Math.floor((totalWidth + GAP) / (TILE_WIDTH + GAP));
     const numRows = Math.ceil(tileAmount / tilesPerRow);
-    const totalHeight = numRows * TILE_HEIGHT + (numRows - 1) * GAP;
+    const totalHeight = numRows * TILE_HEIGHT + (numRows - 1) * ROW_GAP;
     return totalHeight;
   }
 

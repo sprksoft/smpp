@@ -40,6 +40,7 @@ export type Settings = {
     randomThemeInterval: "week" | "day" | "afternoon" | "hour";
     topNavBackgroundHidden: boolean;
     glass: boolean;
+    grain: number;
     themedPlannerColors: boolean;
     quickSettingsThemes: string[];
     background: { blur: number };
@@ -438,6 +439,14 @@ export class SettingsWindow extends BaseWindow {
         this.backgroundImageSelector.id = settings.appearance.theme;
         this.backgroundImageSelector.loadImageData();
 
+        // Grain slider
+        const grainSlider = document.getElementById(
+          "settings-page-grain-slider"
+        ) as HTMLInputElement | null;
+        if (grainSlider) {
+          grainSlider.value = String(settings.appearance.grain);
+        }
+
         // Blur slider
         const blurSlider = document.getElementById("settings-page-blur-slider");
         if (blurSlider) {
@@ -767,6 +776,10 @@ export class SettingsWindow extends BaseWindow {
           settings.appearance.theme = selectedTheme.dataset["theme"];
         }
 
+        settings.appearance.grain = getSliderValue(
+          "settings-page-grain-slider"
+        );
+
         // Blur slider
         settings.appearance.background.blur =
           getSliderValue("settings-page-blur-slider") / 10;
@@ -825,10 +838,7 @@ export class SettingsWindow extends BaseWindow {
         ) as HTMLInputElement | null;
         const newRandomThemeInterval =
           (checkedRandomThemeInterval?.value as
-            | "week"
-            | "day"
-            | "afternoon"
-            | "hour") ?? "day";
+            "week" | "day" | "afternoon" | "hour") ?? "day";
         const randomThemeIntervalChanged =
           previousSettings.appearance.randomThemeInterval !==
           newRandomThemeInterval;
@@ -1420,6 +1430,16 @@ export class SettingsWindow extends BaseWindow {
             "settings-page-topnav-background-button",
             "Transparent top bar"
           )
+        );
+
+        this.settingsPage.appendChild(createSectionTitle("Grain"));
+        this.settingsPage.appendChild(
+          createDescription(
+            "Add a noise texture to the UI for a softer, earthy look."
+          )
+        );
+        this.settingsPage.appendChild(
+          createSlider("0", "100", "settings-page-grain-slider")
         );
 
         this.settingsPage.appendChild(createSectionTitle("Planner colors"));

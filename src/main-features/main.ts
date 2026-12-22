@@ -82,6 +82,7 @@ import {
   updateCurrentThemeName,
 } from "./appearance/themes.js";
 import { ensureStyleMode, isSmartschoolLook } from "./appearance/style-mode.js";
+import { applyGrain } from "./appearance/grain.js";
 import { setBackground } from "./appearance/background-image.js";
 import { updateNews } from "../widgets/widgets.js";
 import { updateSplashText } from "../fixes-utils/login.js";
@@ -472,6 +473,7 @@ export async function applyAppearance(
     document.body.classList.remove("glass");
   }
   setGlobalGlass(appearance.glass);
+  applyGrain(appearance.grain);
   applyThemedPlannerColors(appearance.themedPlannerColors);
   document.body.classList.toggle(
     "smpp-topbar-transparent",
