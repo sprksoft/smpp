@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   browser,
   fillObjectWithDefaults,
@@ -6,40 +5,48 @@ import {
   setByPath,
 } from "../common/utils.js";
 import { createButtonWithLabel } from "../main-features/appearance/ui.js";
-import { liteMode } from "../main-features/main.ts";
+import { liteMode } from "../main-features/main.js";
 import { doneSvg, editIconSvg } from "../fixes-utils/svgs.js";
 import { settingsWindow } from "../main-features/settings/main-settings.js";
 import { loadQuickSettings } from "../main-features/settings/quick-settings.js";
 const PANNELIP_MARGIN_PX = 20;
 
+type PannelData = { widgets: string[] };
+type WidgetLayout = { leftPannels: PannelData[]; rightPannels: PannelData[] };
+type Offset = { x: number; y: number };
+
 let widgetSystemCreated = false;
 
 export let widgetEditModeInit = false;
 export let widgetEditMode = false;
-export let widgets = [];
+export let widgets: WidgetBase[] = [];
 
 let hoveringBag = false;
-let newsState = false;// Used for if the news state is changed before it could be created.
+let newsState = false; // Used for if the news state is changed before it could be created.
 // The widget drag info of the widget currently being dragged.
 
-let curDragInfo = null;
+let curDragInfo: WidgetDragInfo | null = null;
 
-let widgetsContainer;
-let widgetBag;
-let widgetBagHandle;
-let doneButton;
+let widgetsContainer: HTMLElement | null = null;
+let widgetBag: HTMLElement | null = null;
+let widgetBagHandle: HTMLElement | null = null;
+let doneButton: HTMLButtonElement | null = null;
 
-export function registerWidget(widget) {
+export function registerWidget(widget: WidgetBase) {
   widgets.push(widget);
 }
 
 class WidgetDragInfo {
-  offset;
-  widget;
-  sourceInsertionPoint;
-  targetInsertionPoint;
+  offset: Offset;
+  widget: WidgetBase;
+  sourceInsertionPoint: Element | null;
+  targetInsertionPoint: Element | null;
 
-  constructor(widget, sourceInsertionPoint, offset) {
+  constructor(
+    widget: WidgetBase,
+    sourceInsertionPoint: Element | null,
+    offset: Offset
+  ) {
     this.widget = widget;
     this.sourceInsertionPoint = sourceInsertionPoint;
     this.targetInsertionPoint = null;
@@ -48,14 +55,14 @@ class WidgetDragInfo {
 }
 
 export class WidgetBase {
-  element;
-  isActive;
-  #content;
-  #preview;
-  #bagPlaceHolder;
-  #bagGroup;
-  #aboutToDel;
-  #settings;
+  element: HTMLElement;
+  isActive: boolean;
+  #content: HTMLElement | null;
+  #preview: boolean;
+  #bagPlaceHolder: HTMLElement | null = null;
+  #bagGroup: HTMLElement | null = null;
+  #aboutToDel: boolean;
+  #settings: any = undefined;
 
   constructor() {
     this.element = this.#createWidgetDiv();
@@ -65,13 +72,16 @@ export class WidgetBase {
     this.#aboutToDel = false;
   }
 
-  createWidgetErrorContent(name) {
+  createWidgetErrorContent(name: string): HTMLParagraphElement {
     let p = document.createElement("p");
     p.classList.add("smpp-error-widget");
     p.innerHTML =
       "<span>Probleem bij het laden van de widget: </span><code class='widgetName'></code><button>Reset widget</button>";
-    p.querySelector(".widgetName").innerText = name;
-    p.querySelector("button").addEventListener("click", async () => {
+    const nameEl = p.querySelector<HTMLElement>(".widgetName");
+    if (nameEl) {
+      nameEl.innerText = name;
+    }
+    p.querySelector("button")?.addEventListener("click", async () => {
       this.clearWidgetSettings();
     });
     return p;
@@ -104,7 +114,7 @@ export class WidgetBase {
       return;
     }
 
-    if (this.#bagPlaceHolder) {
+    if (this.#bagPlaceHolder && this.#bagGroup) {
       this.#bagGroup.insertBefore(this.element, this.#bagPlaceHolder);
       this.#bagPlaceHolder.remove();
     } else {
@@ -113,12 +123,12 @@ export class WidgetBase {
     await this.#setPreview(true);
   }
 
-  async #setPreview(preview) {
+  async #setPreview(preview: boolean) {
     if (this.#preview == preview && this.#content !== null) {
       return;
     }
 
-    let newContent;
+    let newContent: HTMLElement | undefined = undefined;
     try {
       if (preview) {
         this.element.classList.remove("smpp-widget-transparent");
@@ -145,10 +155,10 @@ export class WidgetBase {
     }
     this.#content?.remove();
     newContent.classList.add("smpp-widget-content");
-    this.#content = newContent;
-    this.element.dataset.widgetName = this.name;
+    this.element.dataset["widgetName"] = this.name;
     this.element.innerHTML = "";
-    this.element.appendChild(this.#content);
+    this.element.appendChild(newContent);
+    this.#content = newContent;
     this.#preview = preview;
   }
 
@@ -158,18 +168,18 @@ export class WidgetBase {
     }
   }
 
-  async setBagPlaceHolder(group, placeholder) {
+  async setBagPlaceHolder(group: HTMLElement, placeholder: HTMLElement) {
     this.#bagPlaceHolder = placeholder;
     this.#bagGroup = group;
   }
 
-  async addToPannel(pannel) {
+  async addToPannel(pannel: HTMLElement) {
     await this.#setPreview(false);
     pannel.appendChild(this.element);
     pannel.appendChild(createInsertionPointHTML(false));
   }
 
-  aboutToDel(value) {
+  aboutToDel(value: boolean) {
     this.#aboutToDel = value;
     if (value) {
       this.element.classList.add("smpp-widget-delete");
@@ -178,7 +188,7 @@ export class WidgetBase {
     }
   }
 
-  dragMove(x, y) {
+  dragMove(x: number, y: number) {
     if (!curDragInfo || curDragInfo.widget != this) {
       return;
     }
@@ -196,7 +206,7 @@ export class WidgetBase {
 
     let el = this.element;
     el.classList.remove("smpp-widget-dragging");
-    el.style = "";
+    el.style.cssText = "";
 
     let sourceIp = curDragInfo.sourceInsertionPoint;
     let targetIp = curDragInfo.targetInsertionPoint;
@@ -220,28 +230,32 @@ export class WidgetBase {
       if (targetIp.classList.contains("smpp-widget-insertion-point-pannel")) {
         let pannelContainer = targetIp.parentElement;
         let pannel = await createPannelHTML({ widgets: [] });
-        pannelContainer.insertBefore(
-          createInsertionPointHTML(true),
-          targetIp.nextElementSibling
-        );
-        pannelContainer.insertBefore(pannel, targetIp.nextElementSibling);
-        targetIp = pannel.firstChild;
+        if (pannelContainer) {
+          pannelContainer.insertBefore(
+            createInsertionPointHTML(true),
+            targetIp.nextElementSibling
+          );
+          pannelContainer.insertBefore(pannel, targetIp.nextElementSibling);
+        }
+        targetIp = pannel.firstElementChild;
       }
 
-      let targetPannel = targetIp.parentElement;
-      targetPannel.style.display = "block";
-      targetPannel.insertBefore(
-        createInsertionPointHTML(),
-        targetIp.nextElementSibling
-      );
-      targetPannel.insertBefore(el, targetIp.nextElementSibling);
+      let targetPannel = targetIp?.parentElement;
+      if (targetIp && targetPannel) {
+        targetPannel.style.display = "block";
+        targetPannel.insertBefore(
+          createInsertionPointHTML(),
+          targetIp.nextElementSibling
+        );
+        targetPannel.insertBefore(el, targetIp.nextElementSibling);
 
-      await this.#setPreview(false);
+        await this.#setPreview(false);
+      }
     }
     let sourcePannel = sourceIp?.parentElement;
     if (sourcePannel && sourcePannel.childNodes.length == 1) {
-       // Check if the pannel is empty (1 is because of the insertion point)
-      sourcePannel.nextElementSibling.remove();
+      // Check if the pannel is empty (1 is because of the insertion point)
+      sourcePannel.nextElementSibling?.remove();
       sourcePannel.remove();
     }
 
@@ -250,33 +264,35 @@ export class WidgetBase {
     await saveWidgets();
   }
 
-  startDragging(grabX, grabY) {
+  startDragging(grabX: number, grabY: number) {
     if (!widgetEditMode) {
       return;
     }
     const el = this.element;
 
-    let sourceIp = this.element.previousElementSibling;
+    let sourceIp: Element | null = this.element.previousElementSibling;
     let rect = this.element.getBoundingClientRect();
 
-    if (el.parentElement == this.#bagGroup) {
+    if (this.#bagGroup && el.parentElement == this.#bagGroup) {
       sourceIp = null;
-      this.#bagGroup.insertBefore(this.#bagPlaceHolder, el);
+      if (this.#bagPlaceHolder) {
+        this.#bagGroup.insertBefore(this.#bagPlaceHolder, el);
+      }
       el.remove();
     } else {
-      el.nextElementSibling.remove();
+      el.nextElementSibling?.remove();
     }
 
-    curDragInfo = new WidgetDragInfo(this, sourceIp, {
+    const offset: Offset = {
       x: grabX - rect.left,
       y: grabY - rect.top,
-    });
+    };
+    curDragInfo = new WidgetDragInfo(this, sourceIp, offset);
     document.body.classList.add("smpp-widget-dragging-something");
     el.style.width = rect.width + "px";
     el.style.left = rect.left + "px";
     el.style.top = rect.top + "px";
-    el.style["transform-origin"] =
-      `${curDragInfo.offset.x}px ${curDragInfo.offset.y}px`;
+    el.style.setProperty("transform-origin", `${offset.x}px ${offset.y}px`);
 
     el.classList.add("smpp-widget-dragging");
 
@@ -299,7 +315,7 @@ export class WidgetBase {
   }
 
   // modifies a setting
-  async setSetting(path, value) {
+  async setSetting(path: string, value: any) {
     await this.#loadSettings();
     setByPath(this.#settings, path, value);
     await browser.runtime.sendMessage({
@@ -313,12 +329,12 @@ export class WidgetBase {
     }
   }
 
-  async getSetting(path) {
+  async getSetting(path: string) {
     await this.#loadSettings();
     return getByPath(this.#settings, path);
   }
 
-  get settings() {
+  get settings(): any {
     if (this.#settings === undefined) {
       console.error(
         "Settings were not loaded before access. Don't use .settings outside of the widget. Call await widget.getSetting(path)"
@@ -326,16 +342,16 @@ export class WidgetBase {
     }
     return this.#settings;
   }
-    // Override us
-    // Name of the widget
-  get name() {
+  // Override us
+  // Name of the widget
+  get name(): string {
     return this.constructor.name;
   }
-    // The category the widget is in
-  get category() {
+  // The category the widget is in
+  get category(): string | null {
     return "other";
   }
-    // Returns the default settings. (will be filled in so that you always get a valid settings object inside onSettingsChange )
+  // Returns the default settings. (will be filled in so that you always get a valid settings object inside onSettingsChange )
   defaultSettings() {
     return {};
   }
@@ -359,48 +375,52 @@ export class WidgetBase {
 }
 
 class ErrorWidget extends WidgetBase {
-  origWidgetName;
+  origWidgetName: string;
 
-  constructor(origWidgetName) {
+  constructor(origWidgetName: string) {
     super();
     this.origWidgetName = origWidgetName;
   }
-  get category() {
+
+  override get category() {
     return null;
   }
 
-  get name() {
+  override get name() {
     return this.origWidgetName;
   }
 
-  async createContent() {
+  override async createContent() {
     return this.createWidgetErrorContent(this.origWidgetName);
   }
 }
 
 class SmartschoolWidget extends WidgetBase {
-  smContent;
+  smContent: HTMLElement;
 
-  constructor(content) {
+  constructor(content: HTMLElement) {
     super();
     this.smContent = content;
     this.smContent.classList.add("smpp-widget-smartschool");
   }
 
-  get category() {
+  override get category() {
     return "smartschool";
   }
 
-  get name() {
+  override get name() {
     return this.constructor.name + "-" + this.smContent.id;
   }
 
-  async createContent() {
+  override async createContent() {
     return this.smContent;
   }
 }
 
-function targetInsertionPoint(target) {
+function targetInsertionPoint(target: Element | null) {
+  if (!curDragInfo) {
+    return;
+  }
   if (target !== curDragInfo.targetInsertionPoint) {
     curDragInfo.targetInsertionPoint?.classList.remove(
       "smpp-widget-insertion-point-targeted"
@@ -412,30 +432,36 @@ function targetInsertionPoint(target) {
   }
 }
 
-function onPannelHover(pannel, e) {
+function onPannelHover(pannel: HTMLElement, e: MouseEvent) {
   if (!widgetEditMode || curDragInfo == null || hoveringBag) {
     return;
   }
 
-  const bounds = e.target.getBoundingClientRect();
+  const hovered = e.target as Element | null;
+  if (!hovered) {
+    return;
+  }
+
+  const bounds = hovered.getBoundingClientRect();
 
   if (e.clientX < bounds.left + PANNELIP_MARGIN_PX) {
-    targetInsertionPoint(e.target.previousElementSibling);
+    targetInsertionPoint(hovered.previousElementSibling);
     return;
   }
 
   if (e.clientX > bounds.right - PANNELIP_MARGIN_PX) {
-    targetInsertionPoint(e.target.nextElementSibling);
+    targetInsertionPoint(hovered.nextElementSibling);
     return;
   }
 
-  let target = pannel.firstChild;
-  for (let child of pannel.childNodes) {
+  let target: Element | null = pannel.firstElementChild;
+  for (let child of pannel.children) {
     if (!child.classList.contains("smpp-widget")) {
       continue;
     }
-    const bounds = child.getBoundingClientRect();
-    let centerY = bounds.top + (bounds.bottom - bounds.top) * 0.5;
+    const childBounds = child.getBoundingClientRect();
+    let centerY =
+      childBounds.top + (childBounds.bottom - childBounds.top) * 0.5;
     if (e.clientY > centerY) {
       target = child.nextElementSibling;
     }
@@ -443,14 +469,14 @@ function onPannelHover(pannel, e) {
   targetInsertionPoint(target);
 }
 
-function onPannelInsertionPointHover(e) {
+function onPannelInsertionPointHover(e: MouseEvent) {
   if (!widgetEditMode || curDragInfo == null || hoveringBag) {
     return;
   }
-  targetInsertionPoint(e.target);
+  targetInsertionPoint(e.target as Element | null);
 }
 
-function onCenterHover(div, e) {
+function onCenterHover(div: HTMLElement, e: MouseEvent) {
   if (!widgetEditMode || curDragInfo == null || hoveringBag) {
     return;
   }
@@ -462,7 +488,7 @@ function onCenterHover(div, e) {
   }
 }
 
-function createInsertionPointHTML(pannel = false) {
+function createInsertionPointHTML(pannel = false): HTMLElement {
   let ipoint = document.createElement("div");
   ipoint.classList.add("smpp-widget-insertion-point");
   if (pannel) {
@@ -472,7 +498,7 @@ function createInsertionPointHTML(pannel = false) {
   return ipoint;
 }
 
-async function createPannelHTML(pannel) {
+async function createPannelHTML(pannel: PannelData): Promise<HTMLElement> {
   let pannelDiv = document.createElement("div");
   pannelDiv.addEventListener("mousemove", (e) => onPannelHover(pannelDiv, e));
   pannelDiv.classList.add("smpp-widget-pannel");
@@ -482,21 +508,25 @@ async function createPannelHTML(pannel) {
     let widget = getWidgetByName(widgetName);
     if (!widget) {
       console.error("Widget " + widgetName + " doesn't exist.");
-      registerWidget(new ErrorWidget(widgetName));
-      widget = getWidgetByName(widgetName);
+      widget = new ErrorWidget(widgetName);
+      registerWidget(widget);
     }
     await widget.addToPannel(pannelDiv);
   }
   return pannelDiv;
 }
 
-async function createWidgetsContainerHTML(widgetData, newsContent, news) {
+async function createWidgetsContainerHTML(
+  widgetData: WidgetLayout,
+  newsContent: HTMLElement,
+  news: boolean
+): Promise<HTMLElement> {
   let widgetsContainer = document.createElement("div");
   widgetsContainer.classList.add("smpp-widgets-container");
 
   widgetsContainer.appendChild(createInsertionPointHTML(true));
 
-  async function createAppendPannel(pannel) {
+  async function createAppendPannel(pannel: PannelData) {
     let pannelDiv = await createPannelHTML(pannel);
     widgetsContainer.appendChild(pannelDiv);
     widgetsContainer.appendChild(createInsertionPointHTML(true));
@@ -535,19 +565,24 @@ export function updateNews(value: boolean) {
   }
 }
 
-function setNewsEditMode(value) {
+function setNewsEditMode(value: boolean) {
   const newsCon = document.querySelector(".smpp-news-container");
-  document.querySelector(".smpp-news-editor").style.display = value
-    ? ""
-    : "none";
+  const editor = document.querySelector<HTMLElement>(".smpp-news-editor");
+  if (editor) {
+    editor.style.display = value ? "" : "none";
+  }
 
-  const button = document.getElementById("smpp-widget-news-toggle");
-  button.checked = newsState;
+  const button = document.querySelector<HTMLInputElement>(
+    "#smpp-widget-news-toggle"
+  );
+  if (button) {
+    button.checked = newsState;
+  }
 
   if (value) {
-    newsCon.classList.add("smpp-news-editmode");
+    newsCon?.classList.add("smpp-news-editmode");
   } else {
-    newsCon.classList.remove("smpp-news-editmode");
+    newsCon?.classList.remove("smpp-news-editmode");
   }
 }
 function initNewsEditMode() {
@@ -556,17 +591,21 @@ function initNewsEditMode() {
 
   const button = createButtonWithLabel("smpp-widget-news-toggle", "Show News");
   button.addEventListener("change", async (e) => {
-    updateNews(e.target.checked);
+    const input = e.target as HTMLInputElement | null;
+    if (!input) {
+      return;
+    }
+    updateNews(input.checked);
     await browser.runtime.sendMessage({
       action: "setSetting",
       name: "appearance.news",
-      data: e.target.checked,
+      data: input.checked,
     });
     await settingsWindow?.loadPage();
     await loadQuickSettings();
   });
   div.appendChild(button);
-  document.querySelector(".smpp-news-container").appendChild(div);
+  document.querySelector(".smpp-news-container")?.appendChild(div);
 
   setNewsEditMode(false);
 }
@@ -590,7 +629,7 @@ export async function createWidgetSystem() {
     console.error(`"centercontainer" doesn't exist`);
     return false;
   }
-  let widgetData = await browser.runtime.sendMessage({
+  let widgetData: WidgetLayout = await browser.runtime.sendMessage({
     action: "getWidgetLayout",
   });
   console.log("Applying widgets with data: \n", widgetData);
@@ -604,45 +643,49 @@ export async function createWidgetSystem() {
   }
 
   // Create smartschool default widgets
-  for (let smWidget of document.querySelectorAll(
+  for (let smWidget of document.querySelectorAll<HTMLElement>(
     "#rightcontainer .homepage__block"
   )) {
     let wName = "SmartschoolWidget-" + smWidget.id;
     registerWidget(new SmartschoolWidget(smWidget));
     if (setDefaults) {
-      widgetData.rightPannels[0].widgets.push(wName);
+      widgetData.rightPannels[0]?.widgets.push(wName);
     }
   }
-  for (let smWidget of document.querySelectorAll(
+  for (let smWidget of document.querySelectorAll<HTMLElement>(
     "#leftcontainer .homepage__block"
   )) {
     let wName = "SmartschoolWidget-" + smWidget.id;
     registerWidget(new SmartschoolWidget(smWidget));
     if (setDefaults) {
-      widgetData.leftPannels[0].widgets.push(wName);
+      widgetData.leftPannels[0]?.widgets.push(wName);
     }
   }
   if (setDefaults) {
-    widgetData.rightPannels[0].widgets.unshift("TutorialWidget");
+    widgetData.rightPannels[0]?.widgets.unshift("TutorialWidget");
   }
 
-  widgetsContainer = await createWidgetsContainerHTML(
+  const containerEl = await createWidgetsContainerHTML(
     widgetData,
     news,
     newsState
   );
+  widgetsContainer = containerEl;
 
   container.innerHTML = "";
-  container.appendChild(widgetsContainer);
+  container.appendChild(containerEl);
 
   widgetSystemCreated = true;
   return true;
 }
 
 async function saveWidgets() {
-  let widgetData = { leftPannels: [], rightPannels: [] };
+  if (!widgetsContainer) {
+    return;
+  }
+  let widgetData: WidgetLayout = { leftPannels: [], rightPannels: [] };
   let onLeftPannels = true;
-  for (let pan of widgetsContainer.childNodes) {
+  for (let pan of widgetsContainer.children) {
     if (pan.classList.contains("smpp-widget-insertion-point")) {
       continue;
     }
@@ -650,12 +693,15 @@ async function saveWidgets() {
       onLeftPannels = false;
       continue;
     }
-    let pannelData = { widgets: [] };
-    for (let wid of pan.childNodes) {
+    let pannelData: PannelData = { widgets: [] };
+    for (let wid of pan.children) {
       if (wid.classList.contains("smpp-widget-insertion-point")) {
         continue;
       }
-      pannelData.widgets.push(wid.dataset.widgetName);
+      const widgetName = (wid as HTMLElement).dataset["widgetName"];
+      if (widgetName) {
+        pannelData.widgets.push(widgetName);
+      }
     }
 
     if (onLeftPannels) {
@@ -693,7 +739,11 @@ function bagHoverExit() {
   }
 }
 
-async function createGroup(bag, name, displayName) {
+async function createGroup(
+  bag: HTMLElement,
+  name: string,
+  displayName: string
+) {
   let group = document.createElement("div");
   group.classList.add("smpp-widget-bag-group");
   for (let widget of widgets) {
@@ -711,7 +761,7 @@ async function createGroup(bag, name, displayName) {
   bag.appendChild(group);
 }
 
-async function createWidgetBag() {
+async function createWidgetBag(): Promise<HTMLElement> {
   let bag = document.createElement("div");
   bag.classList.add("smpp-widget-bag");
 
@@ -746,7 +796,7 @@ async function createWidgetBag() {
   return bag;
 }
 
-function isBagOpen() {
+function isBagOpen(): boolean {
   if (!widgetBag) {
     return false;
   }
@@ -775,7 +825,7 @@ function openBag() {
     bagHoverEnter();
   }
 }
-export function toggleBag(params) {
+export function toggleBag() {
   if (isBagOpen()) {
     closeBag();
   } else {
@@ -788,38 +838,47 @@ export function toggleBag(params) {
 const setEditModeFalse = () => setEditMode(false);
 
 function createWidgetsDoneButton() {
-  doneButton = document.createElement("button");
-  doneButton.innerHTML = `Done ${doneSvg}`;
-  doneButton.classList.add("widgets-done-button");
-  doneButton.classList.add("hidden");
-  doneButton.addEventListener("click", setEditModeFalse);
-  document.body.appendChild(doneButton);
+  const btn = document.createElement("button");
+  btn.innerHTML = `Done ${doneSvg}`;
+  btn.classList.add("widgets-done-button");
+  btn.classList.add("hidden");
+  btn.addEventListener("click", setEditModeFalse);
+  document.body.appendChild(btn);
+  doneButton = btn;
 }
 
-function changeDoneButtonState(state) {
-  doneButton.removeEventListener("click", setEditModeFalse);
-  doneButton.removeEventListener("click", toggleBag);
+function changeDoneButtonState(state: "noBag" | "inBag") {
+  const btn = doneButton;
+  if (!btn) {
+    return;
+  }
+  btn.removeEventListener("click", setEditModeFalse);
+  btn.removeEventListener("click", toggleBag);
   switch (state) {
     case "noBag":
-      doneButton.addEventListener("click", setEditModeFalse);
+      btn.addEventListener("click", setEditModeFalse);
       break;
     case "inBag":
-      doneButton.addEventListener("click", toggleBag);
+      btn.addEventListener("click", toggleBag);
       break;
   }
 }
 
-function updateDoneButtonState(value) {
+function updateDoneButtonState(value: boolean) {
+  const btn = doneButton;
+  if (!btn) {
+    return;
+  }
   requestAnimationFrame(() => {
     if (value) {
-      doneButton.classList.remove("hidden");
+      btn.classList.remove("hidden");
     } else {
-      doneButton.classList.add("hidden");
+      btn.classList.add("hidden");
     }
   });
 }
 
-function splitWidgetNameAndSettingPath(path) {
+function splitWidgetNameAndSettingPath(path: string): [string, string] {
   const index = path.indexOf(".");
   const widgetName = path.slice(0, index);
   const settingPath = path.slice(index + 1);
@@ -828,7 +887,7 @@ function splitWidgetNameAndSettingPath(path) {
 
 // Gets a widget by its name.
 // Use shorthands: setWidgetSetting/getWidgetSetting to set and get settings of a widget
-function getWidgetByName(name) {
+function getWidgetByName(name: string): WidgetBase | null {
   for (let widget of widgets) {
     if (widget.name == name) {
       return widget;
@@ -838,22 +897,30 @@ function getWidgetByName(name) {
 }
 // Get the value of a widget setting.
 // path is: WidgetName.SettingsPath
-export async function getWidgetSetting(path) {
+export async function getWidgetSetting(path: string) {
   const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
   const widget = getWidgetByName(widgetName);
+  if (!widget) {
+    console.error(`Widget "${widgetName}" doesn't exist.`);
+    return undefined;
+  }
   return await widget.getSetting(settingPath);
 }
 
 // Set the value of a widget setting.
 // path is: WidgetName.SettingsPath
-export async function setWidgetSetting(path, value) {
+export async function setWidgetSetting(path: string, value: any) {
   const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
 
   const widget = getWidgetByName(widgetName);
+  if (!widget) {
+    console.error(`Widget "${widgetName}" doesn't exist.`);
+    return;
+  }
   await widget.setSetting(settingPath, value);
 }
 
-export async function setEditMode(value) {
+export async function setEditMode(value: boolean) {
   if (value && !widgetEditModeInit) {
     console.error(
       "Widget edit mode has not been initalized. setEditMode(true) has been called. (call initWidgetEditMode first) (This is a bug)"
@@ -869,7 +936,9 @@ export async function setEditMode(value) {
     document.body.classList.add("smpp-widget-edit-mode");
     if (!widgetBag) {
       widgetBag = await createWidgetBag();
-      widgetBagHandle = widgetBag.querySelector(".smpp-widget-bag-handle");
+      widgetBagHandle = widgetBag.querySelector<HTMLElement>(
+        ".smpp-widget-bag-handle"
+      );
     }
   } else {
     if (curDragInfo) {
@@ -904,19 +973,23 @@ export function initWidgetEditMode() {
   });
 
   document.addEventListener("mousemove", (e) => {
-    if (curDragInfo) {
-      curDragInfo.widget.dragMove(e.clientX, e.clientY);
+    if (!curDragInfo) {
+      return;
+    }
+    curDragInfo.widget.dragMove(e.clientX, e.clientY);
 
-      let handleBounds = widgetBagHandle.getBoundingClientRect();
-      if (
-        e.clientY < handleBounds.bottom &&
-        e.clientX > handleBounds.left &&
-        e.clientX < handleBounds.right
-      ) {
-        bagHoverEnter();
-      } else if (hoveringBag) {
-        bagHoverExit();
-      }
+    if (!widgetBagHandle) {
+      return;
+    }
+    let handleBounds = widgetBagHandle.getBoundingClientRect();
+    if (
+      e.clientY < handleBounds.bottom &&
+      e.clientX > handleBounds.left &&
+      e.clientX < handleBounds.right
+    ) {
+      bagHoverEnter();
+    } else if (hoveringBag) {
+      bagHoverExit();
     }
   });
 }

@@ -7258,10 +7258,10 @@ Is it scaring you off?`,
   var hoveringBag = false;
   var newsState = false;
   var curDragInfo = null;
-  var widgetsContainer;
-  var widgetBag;
-  var widgetBagHandle;
-  var doneButton;
+  var widgetsContainer = null;
+  var widgetBag = null;
+  var widgetBagHandle = null;
+  var doneButton = null;
   function registerWidget(widget) {
     widgets.push(widget);
   }
@@ -7282,10 +7282,10 @@ Is it scaring you off?`,
     isActive;
     #content;
     #preview;
-    #bagPlaceHolder;
-    #bagGroup;
+    #bagPlaceHolder = null;
+    #bagGroup = null;
     #aboutToDel;
-    #settings;
+    #settings = void 0;
     constructor() {
       this.element = this.#createWidgetDiv();
       this.isActive = false;
@@ -7297,8 +7297,11 @@ Is it scaring you off?`,
       let p4 = document.createElement("p");
       p4.classList.add("smpp-error-widget");
       p4.innerHTML = "<span>Probleem bij het laden van de widget: </span><code class='widgetName'></code><button>Reset widget</button>";
-      p4.querySelector(".widgetName").innerText = name;
-      p4.querySelector("button").addEventListener("click", async () => {
+      const nameEl = p4.querySelector(".widgetName");
+      if (nameEl) {
+        nameEl.innerText = name;
+      }
+      p4.querySelector("button")?.addEventListener("click", async () => {
         this.clearWidgetSettings();
       });
       return p4;
@@ -7326,7 +7329,7 @@ Is it scaring you off?`,
       if (this.element.parentElement == this.#bagGroup) {
         return;
       }
-      if (this.#bagPlaceHolder) {
+      if (this.#bagPlaceHolder && this.#bagGroup) {
         this.#bagGroup.insertBefore(this.element, this.#bagPlaceHolder);
         this.#bagPlaceHolder.remove();
       } else {
@@ -7338,7 +7341,7 @@ Is it scaring you off?`,
       if (this.#preview == preview && this.#content !== null) {
         return;
       }
-      let newContent;
+      let newContent = void 0;
       try {
         if (preview) {
           this.element.classList.remove("smpp-widget-transparent");
@@ -7363,10 +7366,10 @@ Is it scaring you off?`,
       }
       this.#content?.remove();
       newContent.classList.add("smpp-widget-content");
-      this.#content = newContent;
-      this.element.dataset.widgetName = this.name;
+      this.element.dataset["widgetName"] = this.name;
       this.element.innerHTML = "";
-      this.element.appendChild(this.#content);
+      this.element.appendChild(newContent);
+      this.#content = newContent;
       this.#preview = preview;
     }
     async createIfNotExist() {
@@ -7406,7 +7409,7 @@ Is it scaring you off?`,
       }
       let el3 = this.element;
       el3.classList.remove("smpp-widget-dragging");
-      el3.style = "";
+      el3.style.cssText = "";
       let sourceIp = curDragInfo.sourceInsertionPoint;
       let targetIp = curDragInfo.targetInsertionPoint;
       targetIp?.classList.remove("smpp-widget-insertion-point-targeted");
@@ -7426,25 +7429,29 @@ Is it scaring you off?`,
         if (targetIp.classList.contains("smpp-widget-insertion-point-pannel")) {
           let pannelContainer = targetIp.parentElement;
           let pannel = await createPannelHTML({ widgets: [] });
-          pannelContainer.insertBefore(
-            createInsertionPointHTML(true),
+          if (pannelContainer) {
+            pannelContainer.insertBefore(
+              createInsertionPointHTML(true),
+              targetIp.nextElementSibling
+            );
+            pannelContainer.insertBefore(pannel, targetIp.nextElementSibling);
+          }
+          targetIp = pannel.firstElementChild;
+        }
+        let targetPannel = targetIp?.parentElement;
+        if (targetIp && targetPannel) {
+          targetPannel.style.display = "block";
+          targetPannel.insertBefore(
+            createInsertionPointHTML(),
             targetIp.nextElementSibling
           );
-          pannelContainer.insertBefore(pannel, targetIp.nextElementSibling);
-          targetIp = pannel.firstChild;
+          targetPannel.insertBefore(el3, targetIp.nextElementSibling);
+          await this.#setPreview(false);
         }
-        let targetPannel = targetIp.parentElement;
-        targetPannel.style.display = "block";
-        targetPannel.insertBefore(
-          createInsertionPointHTML(),
-          targetIp.nextElementSibling
-        );
-        targetPannel.insertBefore(el3, targetIp.nextElementSibling);
-        await this.#setPreview(false);
       }
       let sourcePannel = sourceIp?.parentElement;
       if (sourcePannel && sourcePannel.childNodes.length == 1) {
-        sourcePannel.nextElementSibling.remove();
+        sourcePannel.nextElementSibling?.remove();
         sourcePannel.remove();
       }
       document.body.classList.remove("smpp-widget-dragging-something");
@@ -7457,22 +7464,25 @@ Is it scaring you off?`,
       const el3 = this.element;
       let sourceIp = this.element.previousElementSibling;
       let rect = this.element.getBoundingClientRect();
-      if (el3.parentElement == this.#bagGroup) {
+      if (this.#bagGroup && el3.parentElement == this.#bagGroup) {
         sourceIp = null;
-        this.#bagGroup.insertBefore(this.#bagPlaceHolder, el3);
+        if (this.#bagPlaceHolder) {
+          this.#bagGroup.insertBefore(this.#bagPlaceHolder, el3);
+        }
         el3.remove();
       } else {
-        el3.nextElementSibling.remove();
+        el3.nextElementSibling?.remove();
       }
-      curDragInfo = new WidgetDragInfo(this, sourceIp, {
+      const offset = {
         x: grabX - rect.left,
         y: grabY - rect.top
-      });
+      };
+      curDragInfo = new WidgetDragInfo(this, sourceIp, offset);
       document.body.classList.add("smpp-widget-dragging-something");
       el3.style.width = rect.width + "px";
       el3.style.left = rect.left + "px";
       el3.style.top = rect.top + "px";
-      el3.style["transform-origin"] = `${curDragInfo.offset.x}px ${curDragInfo.offset.y}px`;
+      el3.style.setProperty("transform-origin", `${offset.x}px ${offset.y}px`);
       el3.classList.add("smpp-widget-dragging");
       document.body.appendChild(el3);
       closeBag();
@@ -7579,6 +7589,9 @@ Is it scaring you off?`,
     }
   };
   function targetInsertionPoint(target) {
+    if (!curDragInfo) {
+      return;
+    }
     if (target !== curDragInfo.targetInsertionPoint) {
       curDragInfo.targetInsertionPoint?.classList.remove(
         "smpp-widget-insertion-point-targeted"
@@ -7593,22 +7606,26 @@ Is it scaring you off?`,
     if (!widgetEditMode || curDragInfo == null || hoveringBag) {
       return;
     }
-    const bounds = e5.target.getBoundingClientRect();
+    const hovered = e5.target;
+    if (!hovered) {
+      return;
+    }
+    const bounds = hovered.getBoundingClientRect();
     if (e5.clientX < bounds.left + PANNELIP_MARGIN_PX) {
-      targetInsertionPoint(e5.target.previousElementSibling);
+      targetInsertionPoint(hovered.previousElementSibling);
       return;
     }
     if (e5.clientX > bounds.right - PANNELIP_MARGIN_PX) {
-      targetInsertionPoint(e5.target.nextElementSibling);
+      targetInsertionPoint(hovered.nextElementSibling);
       return;
     }
-    let target = pannel.firstChild;
-    for (let child of pannel.childNodes) {
+    let target = pannel.firstElementChild;
+    for (let child of pannel.children) {
       if (!child.classList.contains("smpp-widget")) {
         continue;
       }
-      const bounds2 = child.getBoundingClientRect();
-      let centerY = bounds2.top + (bounds2.bottom - bounds2.top) * 0.5;
+      const childBounds = child.getBoundingClientRect();
+      let centerY = childBounds.top + (childBounds.bottom - childBounds.top) * 0.5;
       if (e5.clientY > centerY) {
         target = child.nextElementSibling;
       }
@@ -7650,8 +7667,8 @@ Is it scaring you off?`,
       let widget = getWidgetByName(widgetName);
       if (!widget) {
         console.error("Widget " + widgetName + " doesn't exist.");
-        registerWidget(new ErrorWidget(widgetName));
-        widget = getWidgetByName(widgetName);
+        widget = new ErrorWidget(widgetName);
+        registerWidget(widget);
       }
       await widget.addToPannel(pannelDiv);
     }
@@ -7694,13 +7711,20 @@ Is it scaring you off?`,
   }
   function setNewsEditMode(value) {
     const newsCon = document.querySelector(".smpp-news-container");
-    document.querySelector(".smpp-news-editor").style.display = value ? "" : "none";
-    const button = document.getElementById("smpp-widget-news-toggle");
-    button.checked = newsState;
+    const editor = document.querySelector(".smpp-news-editor");
+    if (editor) {
+      editor.style.display = value ? "" : "none";
+    }
+    const button = document.querySelector(
+      "#smpp-widget-news-toggle"
+    );
+    if (button) {
+      button.checked = newsState;
+    }
     if (value) {
-      newsCon.classList.add("smpp-news-editmode");
+      newsCon?.classList.add("smpp-news-editmode");
     } else {
-      newsCon.classList.remove("smpp-news-editmode");
+      newsCon?.classList.remove("smpp-news-editmode");
     }
   }
   function initNewsEditMode() {
@@ -7708,17 +7732,21 @@ Is it scaring you off?`,
     div.classList.add("smpp-news-editor");
     const button = createButtonWithLabel("smpp-widget-news-toggle", "Show News");
     button.addEventListener("change", async (e5) => {
-      updateNews(e5.target.checked);
+      const input = e5.target;
+      if (!input) {
+        return;
+      }
+      updateNews(input.checked);
       await browser.runtime.sendMessage({
         action: "setSetting",
         name: "appearance.news",
-        data: e5.target.checked
+        data: input.checked
       });
       await settingsWindow?.loadPage();
       await loadQuickSettings();
     });
     div.appendChild(button);
-    document.querySelector(".smpp-news-container").appendChild(div);
+    document.querySelector(".smpp-news-container")?.appendChild(div);
     setNewsEditMode(false);
   }
   async function widgetSystemNotifyThemeChange() {
@@ -7754,7 +7782,7 @@ Is it scaring you off?`,
       let wName = "SmartschoolWidget-" + smWidget.id;
       registerWidget(new SmartschoolWidget(smWidget));
       if (setDefaults) {
-        widgetData.rightPannels[0].widgets.push(wName);
+        widgetData.rightPannels[0]?.widgets.push(wName);
       }
     }
     for (let smWidget of document.querySelectorAll(
@@ -7763,26 +7791,30 @@ Is it scaring you off?`,
       let wName = "SmartschoolWidget-" + smWidget.id;
       registerWidget(new SmartschoolWidget(smWidget));
       if (setDefaults) {
-        widgetData.leftPannels[0].widgets.push(wName);
+        widgetData.leftPannels[0]?.widgets.push(wName);
       }
     }
     if (setDefaults) {
-      widgetData.rightPannels[0].widgets.unshift("TutorialWidget");
+      widgetData.rightPannels[0]?.widgets.unshift("TutorialWidget");
     }
-    widgetsContainer = await createWidgetsContainerHTML(
+    const containerEl = await createWidgetsContainerHTML(
       widgetData,
       news,
       newsState
     );
+    widgetsContainer = containerEl;
     container.innerHTML = "";
-    container.appendChild(widgetsContainer);
+    container.appendChild(containerEl);
     widgetSystemCreated = true;
     return true;
   }
   async function saveWidgets() {
+    if (!widgetsContainer) {
+      return;
+    }
     let widgetData = { leftPannels: [], rightPannels: [] };
     let onLeftPannels = true;
-    for (let pan of widgetsContainer.childNodes) {
+    for (let pan of widgetsContainer.children) {
       if (pan.classList.contains("smpp-widget-insertion-point")) {
         continue;
       }
@@ -7791,11 +7823,14 @@ Is it scaring you off?`,
         continue;
       }
       let pannelData = { widgets: [] };
-      for (let wid of pan.childNodes) {
+      for (let wid of pan.children) {
         if (wid.classList.contains("smpp-widget-insertion-point")) {
           continue;
         }
-        pannelData.widgets.push(wid.dataset.widgetName);
+        const widgetName = wid.dataset["widgetName"];
+        if (widgetName) {
+          pannelData.widgets.push(widgetName);
+        }
       }
       if (onLeftPannels) {
         widgetData.leftPannels.push(pannelData);
@@ -7902,7 +7937,7 @@ Is it scaring you off?`,
       bagHoverEnter();
     }
   }
-  function toggleBag(params) {
+  function toggleBag() {
     if (isBagOpen()) {
       closeBag();
     } else {
@@ -7913,31 +7948,40 @@ Is it scaring you off?`,
   }
   var setEditModeFalse = () => setEditMode(false);
   function createWidgetsDoneButton() {
-    doneButton = document.createElement("button");
-    doneButton.innerHTML = `Done ${doneSvg}`;
-    doneButton.classList.add("widgets-done-button");
-    doneButton.classList.add("hidden");
-    doneButton.addEventListener("click", setEditModeFalse);
-    document.body.appendChild(doneButton);
+    const btn = document.createElement("button");
+    btn.innerHTML = `Done ${doneSvg}`;
+    btn.classList.add("widgets-done-button");
+    btn.classList.add("hidden");
+    btn.addEventListener("click", setEditModeFalse);
+    document.body.appendChild(btn);
+    doneButton = btn;
   }
   function changeDoneButtonState(state) {
-    doneButton.removeEventListener("click", setEditModeFalse);
-    doneButton.removeEventListener("click", toggleBag);
+    const btn = doneButton;
+    if (!btn) {
+      return;
+    }
+    btn.removeEventListener("click", setEditModeFalse);
+    btn.removeEventListener("click", toggleBag);
     switch (state) {
       case "noBag":
-        doneButton.addEventListener("click", setEditModeFalse);
+        btn.addEventListener("click", setEditModeFalse);
         break;
       case "inBag":
-        doneButton.addEventListener("click", toggleBag);
+        btn.addEventListener("click", toggleBag);
         break;
     }
   }
   function updateDoneButtonState(value) {
+    const btn = doneButton;
+    if (!btn) {
+      return;
+    }
     requestAnimationFrame(() => {
       if (value) {
-        doneButton.classList.remove("hidden");
+        btn.classList.remove("hidden");
       } else {
-        doneButton.classList.add("hidden");
+        btn.classList.add("hidden");
       }
     });
   }
@@ -7958,11 +8002,19 @@ Is it scaring you off?`,
   async function getWidgetSetting(path) {
     const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
     const widget = getWidgetByName(widgetName);
+    if (!widget) {
+      console.error(`Widget "${widgetName}" doesn't exist.`);
+      return void 0;
+    }
     return await widget.getSetting(settingPath);
   }
   async function setWidgetSetting(path, value) {
     const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
     const widget = getWidgetByName(widgetName);
+    if (!widget) {
+      console.error(`Widget "${widgetName}" doesn't exist.`);
+      return;
+    }
     await widget.setSetting(settingPath, value);
   }
   async function setEditMode(value) {
@@ -7979,7 +8031,9 @@ Is it scaring you off?`,
       document.body.classList.add("smpp-widget-edit-mode");
       if (!widgetBag) {
         widgetBag = await createWidgetBag();
-        widgetBagHandle = widgetBag.querySelector(".smpp-widget-bag-handle");
+        widgetBagHandle = widgetBag.querySelector(
+          ".smpp-widget-bag-handle"
+        );
       }
     } else {
       if (curDragInfo) {
@@ -8009,14 +8063,18 @@ Is it scaring you off?`,
       }
     });
     document.addEventListener("mousemove", (e5) => {
-      if (curDragInfo) {
-        curDragInfo.widget.dragMove(e5.clientX, e5.clientY);
-        let handleBounds = widgetBagHandle.getBoundingClientRect();
-        if (e5.clientY < handleBounds.bottom && e5.clientX > handleBounds.left && e5.clientX < handleBounds.right) {
-          bagHoverEnter();
-        } else if (hoveringBag) {
-          bagHoverExit();
-        }
+      if (!curDragInfo) {
+        return;
+      }
+      curDragInfo.widget.dragMove(e5.clientX, e5.clientY);
+      if (!widgetBagHandle) {
+        return;
+      }
+      let handleBounds = widgetBagHandle.getBoundingClientRect();
+      if (e5.clientY < handleBounds.bottom && e5.clientX > handleBounds.left && e5.clientX < handleBounds.right) {
+        bagHoverEnter();
+      } else if (hoveringBag) {
+        bagHoverExit();
       }
     });
   }
