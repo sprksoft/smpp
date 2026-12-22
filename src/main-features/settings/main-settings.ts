@@ -655,6 +655,15 @@ export class SettingsWindow extends BaseWindow {
             await getWidgetSetting("PomodoroWidget.showStartWarning");
         }
 
+        // Photo widget
+        const photoWidgetBorderButton = document.getElementById(
+          "settings-page-photo-widget-border-button"
+        );
+        if (photoWidgetBorderButton) {
+          (photoWidgetBorderButton as HTMLInputElement).checked =
+            await getWidgetSetting("PhotoWidget.showBorder");
+        }
+
         // Snake
         if (!liteMode) {
           const showSnakeGridButton = document.getElementById(
@@ -1007,6 +1016,13 @@ export class SettingsWindow extends BaseWindow {
         await updateWidgetSetting(
           "settings-page-pomodoro-warning-button",
           "PomodoroWidget.showStartWarning",
+          "boolean"
+        );
+
+        // Photo widget
+        await updateWidgetSetting(
+          "settings-page-photo-widget-border-button",
+          "PhotoWidget.showBorder",
           "boolean"
         );
 
@@ -1775,6 +1791,17 @@ export class SettingsWindow extends BaseWindow {
           createSettingsButtonWithLabel(
             "settings-page-pomodoro-warning-button",
             "Show start warning"
+          )
+        );
+
+        this.settingsPage.appendChild(createSectionTitle("Photo widget"));
+        this.settingsPage.appendChild(
+          createDescription("Show a border around the photo widget.")
+        );
+        this.settingsPage.appendChild(
+          createSettingsButtonWithLabel(
+            "settings-page-photo-widget-border-button",
+            "Show border"
           )
         );
 

@@ -30,6 +30,7 @@ import "../widgets/punten.ts";
 import "../widgets/notes.ts";
 import "../widgets/volgende-vak.ts";
 import "../widgets/countdown.ts";
+import "../widgets/photo-widget.ts";
 import { initPomodoroBlock } from "../widgets/pomodoro.js";
 import { initSmarterSmartschoolWarning } from "./smarter-smartschool.js";
 

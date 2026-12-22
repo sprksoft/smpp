@@ -21,6 +21,7 @@
 @import "./core/notes.css";
 @import "./core/volgende-vak.css";
 @import "./core/countdown.css";
+@import "./core/photo-widget.css";
 @import "./core/tokens.css";
 @import "./smpp/general.css";
 @import "./smpp/grain.css";
