@@ -12542,15 +12542,25 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   var PIECES = Object.fromEntries(
     PIECE_TYPES.map((name) => [name, generateRotations(BASE_PIECES[name])])
   );
-  var PIECE_COLORS = {
-    I: "#00FFFF",
-    O: "#FFFF00",
-    T: "#800080",
-    S: "#00FF00",
-    Z: "#FF0000",
-    J: "#0000FF",
-    L: "#FFA500"
-  };
+  var pieceColorCache = null;
+  function getPieceColors() {
+    const accent = themeColor5("--color-accent");
+    const background = themeColor5("--color-base01");
+    const key = `${accent}|${background}`;
+    if (pieceColorCache?.key === key) return pieceColorCache.colors;
+    const accentHsl = w(accent).toHsl();
+    const saturation = Math.min(95, Math.max(60, accentHsl.s));
+    const baseLightness = w(background).isLight() ? 46 : 62;
+    const colors = Object.fromEntries(
+      PIECE_TYPES.map((type, index) => {
+        const hue = (accentHsl.h + index * 360 / PIECE_TYPES.length) % 360;
+        const lightness2 = baseLightness + (index % 3 - 1) * 5;
+        return [type, w({ h: hue, s: saturation, l: lightness2 }).toHex()];
+      })
+    );
+    pieceColorCache = { key, colors };
+    return colors;
+  }
   var KICKS = {
     JLTSZ: {
       "0>1": [
@@ -12781,6 +12791,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
       ctx.fillStyle = themeColor5("--color-base01");
       ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+      const pieceColors = getPieceColors();
       const offsetX = (this.canvas.width - BOARD_WIDTH * CELL_SIZE) / 2;
       ctx.strokeStyle = themeColor5("--color-base03");
       ctx.lineWidth = 1;
@@ -12801,7 +12812,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         for (let x3 = 0; x3 < BOARD_WIDTH; x3++) {
           const cell = this.#board[y3]?.[x3];
           if (cell) {
-            ctx.fillStyle = PIECE_COLORS[cell];
+            ctx.fillStyle = pieceColors[cell];
             drawRoundedRect(
               ctx,
               offsetX + x3 * CELL_SIZE,
@@ -12820,7 +12831,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         this.#currentPiece,
         this.#currentRotation
       );
-      ctx.fillStyle = PIECE_COLORS[this.#currentPiece];
+      ctx.fillStyle = pieceColors[this.#currentPiece];
       for (let py = 0; py < 4; py++) {
         for (let px = 0; px < 4; px++) {
           if (shape[py]?.[px]) {

@@ -1,3 +1,4 @@
+import { colord } from "colord";
 import { GameBase, GameOption, drawRoundedRect } from "./games.js";
 import { registerWidget } from "../widgets/widgets.js";
 import { getThemeVar } from "../main-features/appearance/themes.js";
@@ -90,15 +91,30 @@ const PIECES = Object.fromEntries(
   PIECE_TYPES.map((name) => [name, generateRotations(BASE_PIECES[name])])
 ) as Record<PieceType, Matrix[]>;
 
-const PIECE_COLORS: Record<PieceType, string> = {
-  I: "#00FFFF",
-  O: "#FFFF00",
-  T: "#800080",
-  S: "#00FF00",
-  Z: "#FF0000",
-  J: "#0000FF",
-  L: "#FFA500",
-};
+let pieceColorCache: { key: string; colors: Record<PieceType, string> } | null =
+  null;
+
+function getPieceColors(): Record<PieceType, string> {
+  const accent = themeColor("--color-accent");
+  const background = themeColor("--color-base01");
+  const key = `${accent}|${background}`;
+  if (pieceColorCache?.key === key) return pieceColorCache.colors;
+
+  const accentHsl = colord(accent).toHsl();
+  const saturation = Math.min(95, Math.max(60, accentHsl.s));
+  const baseLightness = colord(background).isLight() ? 46 : 62;
+
+  const colors = Object.fromEntries(
+    PIECE_TYPES.map((type, index) => {
+      const hue = (accentHsl.h + (index * 360) / PIECE_TYPES.length) % 360;
+      const lightness = baseLightness + ((index % 3) - 1) * 5;
+      return [type, colord({ h: hue, s: saturation, l: lightness }).toHex()];
+    })
+  ) as Record<PieceType, string>;
+
+  pieceColorCache = { key, colors };
+  return colors;
+}
 
 const KICKS: { JLTSZ: KickTable; I: KickTable; O: KickTable } = {
   JLTSZ: {
@@ -352,6 +368,8 @@ class TetrisWidget extends GameBase {
     ctx.fillStyle = themeColor("--color-base01");
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
+    const pieceColors = getPieceColors();
+
     const offsetX = (this.canvas.width - BOARD_WIDTH * CELL_SIZE) / 2;
     ctx.strokeStyle = themeColor("--color-base03");
     ctx.lineWidth = 1;
@@ -375,7 +393,7 @@ class TetrisWidget extends GameBase {
       for (let x = 0; x < BOARD_WIDTH; x++) {
         const cell = this.#board[y]?.[x];
         if (cell) {
-          ctx.fillStyle = PIECE_COLORS[cell];
+          ctx.fillStyle = pieceColors[cell];
           drawRoundedRect(
             ctx,
             offsetX + x * CELL_SIZE,
@@ -395,7 +413,7 @@ class TetrisWidget extends GameBase {
       this.#currentPiece,
       this.#currentRotation
     );
-    ctx.fillStyle = PIECE_COLORS[this.#currentPiece];
+    ctx.fillStyle = pieceColors[this.#currentPiece];
     for (let py = 0; py < 4; py++) {
       for (let px = 0; px < 4; px++) {
         if (shape[py]?.[px]) {
@@ -463,8 +481,6 @@ class TetrisWidget extends GameBase {
     this.#dropTime = 0;
   }
 
-      
-    
   #startMoveLeft() {
     if (!this.#leftHeld) {
       this.#move(-1, 0);
@@ -517,7 +533,7 @@ class TetrisWidget extends GameBase {
         this.#startMoveDown();
         break;
       case "ArrowUp":
-      e.preventDefault();
+        e.preventDefault();
         this.#rotate();
         break;
       case " ":
