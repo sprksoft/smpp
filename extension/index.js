@@ -18680,11 +18680,44 @@ ${code}`;
     "SCRIPT",
     "STYLE"
   ]);
-  function bandOf(color) {
+  var colorCache = /* @__PURE__ */ new Map();
+  var colorContext;
+  function readColor(color) {
+    const cached = colorCache.get(color);
+    if (cached !== void 0) return cached;
+    let result = null;
     const parts = color.match(/^rgba?\((.*)\)$/)?.[1]?.split(",").map(parseFloat);
-    if (!parts || parts.length < 3 || parts.some(isNaN)) return null;
-    const [r5 = 0, g2 = 0, b3 = 0, alpha = 1] = parts;
-    if (alpha <= 0) return null;
+    if (parts && parts.length >= 3 && !parts.some(isNaN)) {
+      const [r5 = 0, g2 = 0, b3 = 0, alpha = 1] = parts;
+      result = [r5, g2, b3, alpha];
+    } else {
+      if (colorContext === void 0) {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        colorContext = canvas.getContext("2d", { willReadFrequently: true });
+      }
+      if (colorContext) {
+        colorContext.clearRect(0, 0, 1, 1);
+        colorContext.fillStyle = color;
+        colorContext.fillRect(0, 0, 1, 1);
+        const [r5 = 0, g2 = 0, b3 = 0, a5 = 0] = colorContext.getImageData(
+          0,
+          0,
+          1,
+          1
+        ).data;
+        result = a5 ? [r5, g2, b3, a5 / 255] : null;
+      }
+    }
+    if (colorCache.size > 500) colorCache.clear();
+    colorCache.set(color, result);
+    return result;
+  }
+  function bandOf(color) {
+    if (color === "transparent") return null;
+    const rgba = readColor(color);
+    if (!rgba || rgba[3] <= 0) return null;
+    const [r5, g2, b3] = rgba;
     const y3 = 0.2126 * toLinear(r5 / 255) + 0.7152 * toLinear(g2 / 255) + 0.0722 * toLinear(b3 / 255);
     return Math.min(BANDS - 1, Math.floor(lightness(y3) * BANDS / 100));
   }

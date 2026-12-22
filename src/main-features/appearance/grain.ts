@@ -231,17 +231,56 @@ const SKIPPED_TAGS = new Set([
   "STYLE",
 ]);
 
-// The lightness band of a computed background color ("rgb(1, 2, 3)" or
-// "rgba(1, 2, 3, 0.5)"), or null if it is transparent or can't be read.
-// See-through colors (glass) count by their own color.
-function bandOf(color: string): number | null {
+// A computed color as [r, g, b] (0-255) and alpha (0-1). Plain rgb()/rgba()
+// is read directly; anything else (oklch(), color(srgb ...) from color-mix,
+// like the themed planner colors) is painted into a 1x1 canvas and read
+// back, so the browser does the conversion. Cached per color string.
+const colorCache = new Map<string, [number, number, number, number] | null>();
+let colorContext: CanvasRenderingContext2D | null | undefined;
+function readColor(color: string): [number, number, number, number] | null {
+  const cached = colorCache.get(color);
+  if (cached !== undefined) return cached;
+  let result: [number, number, number, number] | null = null;
   const parts = color
     .match(/^rgba?\((.*)\)$/)?.[1]
     ?.split(",")
     .map(parseFloat);
-  if (!parts || parts.length < 3 || parts.some(isNaN)) return null;
-  const [r = 0, g = 0, b = 0, alpha = 1] = parts;
-  if (alpha <= 0) return null;
+  if (parts && parts.length >= 3 && !parts.some(isNaN)) {
+    const [r = 0, g = 0, b = 0, alpha = 1] = parts;
+    result = [r, g, b, alpha];
+  } else {
+    if (colorContext === undefined) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      colorContext = canvas.getContext("2d", { willReadFrequently: true });
+    }
+    if (colorContext) {
+      colorContext.clearRect(0, 0, 1, 1);
+      colorContext.fillStyle = color;
+      colorContext.fillRect(0, 0, 1, 1);
+      const [r = 0, g = 0, b = 0, a = 0] = colorContext.getImageData(
+        0,
+        0,
+        1,
+        1
+      ).data;
+      // ImageData is not premultiplied: the values are the color itself.
+      result = a ? [r, g, b, a / 255] : null;
+    }
+  }
+  if (colorCache.size > 500) colorCache.clear();
+  colorCache.set(color, result);
+  return result;
+}
+
+// The lightness band of a computed background color, or null if it is
+// transparent or can't be read. See-through colors (glass) count by their
+// own color.
+function bandOf(color: string): number | null {
+  if (color === "transparent") return null;
+  const rgba = readColor(color);
+  if (!rgba || rgba[3] <= 0) return null;
+  const [r, g, b] = rgba;
   const y =
     0.2126 * toLinear(r / 255) +
     0.7152 * toLinear(g / 255) +
