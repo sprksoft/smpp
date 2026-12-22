@@ -609,6 +609,7 @@ function createProfileSettingButton() {
 
   button.classList.add("topnav__menuitem");
   button.classList.add("topnav__menuitem--img");
+  button.classList.add("smpp-profile-menu-item");
 
   let textContent = document.createElement("span");
   textContent.textContent = "Smartschool++ Profile";

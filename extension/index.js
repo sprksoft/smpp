@@ -18672,20 +18672,26 @@ ${code}`;
       }
       if (document.body.classList.contains("smpp-pomodoro-active")) {
         const elements = document.querySelectorAll(
-          ".smpp-settings-window, .smpp-settings-modal, [class*='settings-window'], [class*='settings-modal'], #global_chat_window"
+          "#settings-window, .smpp-settings-window, .smpp-settings-modal, #global_chat_window"
         );
         elements.forEach((el3) => el3.remove());
       }
     };
     if (!keyboardBlockInstalled) {
       keyboardBlockInstalled = true;
+      const isQuickMenuKey = (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return false;
+        const key = event.key === " " ? "Space" : event.key.length === 1 ? event.key.toUpperCase() : event.key;
+        const hasKeybinds = !!keybinds && Object.keys(keybinds).length > 0;
+        return hasKeybinds ? key === keybinds.dmenu : key === ":";
+      };
       const blockHandler = (event) => {
         if (!document.body.classList.contains("smpp-pomodoro-active")) return;
         const target = event.target;
         const typing = !!target?.closest(
           "input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']"
         );
-        if (typing) return;
+        if (typing || isQuickMenuKey(event)) return;
         event.preventDefault();
         event.stopPropagation();
         event.stopImmediatePropagation();
@@ -19939,6 +19945,7 @@ ${code}`;
     });
     button.classList.add("topnav__menuitem");
     button.classList.add("topnav__menuitem--img");
+    button.classList.add("smpp-profile-menu-item");
     let textContent = document.createElement("span");
     textContent.textContent = "Smartschool++ Profile";
     let image = document.createElement("img");

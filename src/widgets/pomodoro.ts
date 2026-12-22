@@ -2,6 +2,7 @@ declare const chrome: any;
 
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { showPopup } from "../common/popup.js";
+import { keybinds } from "../main-features/main.js";
 
 let blockEndTimer: number | undefined;
 let keyboardBlockInstalled = false;
@@ -62,7 +63,7 @@ export function initPomodoroBlock(): void {
 
     if (document.body.classList.contains("smpp-pomodoro-active")) {
       const elements = document.querySelectorAll(
-        ".smpp-settings-window, .smpp-settings-modal, [class*='settings-window'], [class*='settings-modal'], #global_chat_window"
+        "#settings-window, .smpp-settings-window, .smpp-settings-modal, #global_chat_window"
       );
       elements.forEach((el) => el.remove());
     }
@@ -70,6 +71,18 @@ export function initPomodoroBlock(): void {
 
   if (!keyboardBlockInstalled) {
     keyboardBlockInstalled = true;
+
+    const isQuickMenuKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return false;
+      const key =
+        event.key === " "
+          ? "Space"
+          : event.key.length === 1
+            ? event.key.toUpperCase()
+            : event.key;
+      const hasKeybinds = !!keybinds && Object.keys(keybinds).length > 0;
+      return hasKeybinds ? key === keybinds.dmenu : key === ":";
+    };
 
     const blockHandler = (event: KeyboardEvent) => {
       if (!document.body.classList.contains("smpp-pomodoro-active")) return;
@@ -79,7 +92,7 @@ export function initPomodoroBlock(): void {
         "input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']"
       );
 
-      if (typing) return;
+      if (typing || isQuickMenuKey(event)) return;
 
       event.preventDefault();
       event.stopPropagation();
