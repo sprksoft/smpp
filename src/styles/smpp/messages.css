@@ -177,6 +177,8 @@ quick-reply {
 .compose_title,
 .compose_title label {
   color: var(--color-text) !important;
+  font-weight: 600 !important;
+  text-align: left !important;
 }
 
 #smscTopContainer {
@@ -593,10 +595,18 @@ td.msg_bottom {
   color: var(--color-text) !important;
   border-radius: 1rem !important;
   border: 2px solid var(--color-base02) !important;
-  width: 40rem !important;
   margin-right: 0 !important;
   min-height: 3rem !important;
   padding-top: 1px;
+}
+
+.searchDivContent {
+  width: 40rem !important;
+}
+
+.composeUsers,
+.compose_subject {
+  width: 100% !important;
 }
 
 #subjectInput.subjectInput {
@@ -608,12 +618,34 @@ td.msg_bottom {
   width: 100px !important;
 }
 
+#msgForm {
+  position: relative !important;
+}
+
+#msg_bg,
+.compose-layout__header {
+  border: none !important;
+}
+
+#msg_bg :focus,
+#msg_bg :focus-within {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#msg_bg .composeUsers:focus-within,
+#msg_bg .compose_subject:focus-within {
+  outline: 2px solid var(--color-accent) !important;
+}
+
 .accswitch--top {
   position: absolute !important;
+  top: 0 !important;
   left: 250px !important;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
+  gap: 0.5rem;
 }
 
 .searchDivContent {
@@ -627,7 +659,7 @@ td.msg_bottom {
   border-top-right-radius: 0 !important;
 }
 
-td#msg_bg,
+#msg_bg,
 td.msg_left,
 td.msg_right {
   background-color: transparent !important;
@@ -663,10 +695,9 @@ button.accswitchco.mbselected,
 button.accswitchmain.mbselected {
   background: none !important;
   background-color: var(--color-base02) !important;
-  border: 2px solid var(--color-base03) !important;
+  border: 2px solid var(--color-accent) !important;
   border-radius: 0.75rem !important;
-  padding: 0px !important;
-  height: 25px;
+  padding: 0.3rem 0.85rem !important;
   line-height: normal;
   color: var(--color-text) !important;
 }
@@ -674,11 +705,10 @@ button.accswitchmain.mbselected {
 button.accswitchco.mbnotselected,
 button.accswitchmain.mbnotselected {
   background: none !important;
-  background-color: var(--color-base01) !important;
-  border: 2px solid var(--color-base02) !important;
+  background-color: transparent !important;
+  border: 2px solid var(--color-text) !important;
   border-radius: 0.75rem !important;
-  padding: 0px !important;
-  height: 25px;
+  padding: 0.3rem 0.85rem !important;
   line-height: normal;
   color: var(--color-text) !important;
 }
@@ -688,7 +718,8 @@ button.accswitchmain.mbnotselected {
   backdrop-filter: var(--small-blur) !important;
 }
 
-td#tabmaina {
+td#tabmaina,
+td#tabmains {
   border: 2px solid var(--color-base02) !important;
   border-radius: 10px !important;
   padding: 10px !important;
@@ -855,7 +886,70 @@ smsc-tabs .smsc-tabslist__item {
 }
 
 .compose-options {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
   padding-top: 12px !important;
+}
+
+.compose-options__option {
+  position: relative !important;
+}
+
+.compose-options button,
+.compose-options input[type="button"] {
+  background-color: var(--color-base01) !important;
+  border: 2px solid var(--color-base02) !important;
+  border-radius: 0.75rem !important;
+  color: var(--color-text) !important;
+  padding: 0.35rem 0.85rem !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  cursor: pointer !important;
+}
+
+.compose-options button:hover,
+.compose-options input[type="button"]:hover {
+  background-color: var(--color-base02) !important;
+  border-color: var(--color-accent) !important;
+}
+
+.compose-options .msg_button--mail-pen,
+.compose-options .msg_button--paperclip,
+.compose-options .msg_button--green-arrow {
+  padding-left: 3rem !important;
+}
+
+.attachinfobubble {
+  position: absolute !important;
+  top: -0.6rem !important;
+  right: -0.6rem !important;
+  padding: 0.05rem 0.35rem !important;
+  background-color: var(--color-base03) !important;
+  border: 2px solid var(--color-accent) !important;
+  border-radius: 1000px !important;
+  color: var(--color-text) !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+.attachinfobubble > div {
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+.attachinfotellerleft,
+.attachinfotellerright {
+  color: var(--color-text) !important;
+  border-color: var(--color-text) !important;
 }
 
 .organisers-participants-view__send-message-btn.icon-btn.icon-btn--16 {
