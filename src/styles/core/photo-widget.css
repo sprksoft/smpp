@@ -125,15 +125,4 @@
 
 .photo-widget-cancel {
   padding: 0.35rem 0.9rem;
-  border-radius: 999999px;
-  border: 2px solid var(--color-base03);
-  background-color: var(--color-base01);
-  color: var(--color-text);
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-
-.photo-widget-cancel:hover,
-.photo-widget-cancel:focus-visible {
-  border-color: var(--color-accent);
 }

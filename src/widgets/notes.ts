@@ -63,7 +63,7 @@ class NotesWidget extends WidgetBase {
     container.classList.add("notes-widget");
 
     const header = document.createElement("div");
-    header.classList.add("notes-header");
+    header.classList.add("smpp-widget-header", "notes-header");
     container.appendChild(header);
 
     const title = document.createElement("div");
@@ -76,17 +76,23 @@ class NotesWidget extends WidgetBase {
     header.appendChild(buttons);
 
     const newButton = document.createElement("button");
-    newButton.classList.add("notes-button", "notes-new-button");
+    newButton.type = "button";
+    newButton.classList.add(
+      "smpp-widget-button",
+      "notes-button",
+      "notes-new-button"
+    );
     newButton.innerText = "Nieuw";
     buttons.appendChild(newButton);
 
     const downloadButton = document.createElement("button");
-    downloadButton.classList.add("notes-button");
+    downloadButton.type = "button";
+    downloadButton.classList.add("smpp-widget-button", "notes-button");
     downloadButton.innerText = "Download";
     buttons.appendChild(downloadButton);
 
     const textarea = document.createElement("textarea");
-    textarea.classList.add("notes-textarea");
+    textarea.classList.add("smpp-widget-input", "notes-textarea");
     textarea.placeholder = "Typ hier je notities...";
     textarea.spellcheck = false;
     textarea.value = text;

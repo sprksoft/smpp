@@ -168,7 +168,7 @@ class PhotoWidget extends WidgetBase {
     if (showCancel) {
       const cancel = document.createElement("button");
       cancel.type = "button";
-      cancel.classList.add("photo-widget-cancel");
+      cancel.classList.add("smpp-widget-button", "photo-widget-cancel");
       cancel.innerText = "Annuleren";
       cancel.addEventListener("click", () => {
         this.#editing = false;

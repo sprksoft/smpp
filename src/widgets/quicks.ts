@@ -139,7 +139,7 @@ class QuicksWidget extends WidgetBase {
     container.classList.add("quicks-widget");
 
     const header = document.createElement("div");
-    header.classList.add("quicks-header");
+    header.classList.add("smpp-widget-header", "quicks-header");
     container.appendChild(header);
 
     const title = document.createElement("div");
@@ -149,7 +149,7 @@ class QuicksWidget extends WidgetBase {
 
     const addButton = document.createElement("button");
     addButton.type = "button";
-    addButton.classList.add("quicks-add-button");
+    addButton.classList.add("smpp-widget-button", "quicks-add-button");
     addButton.innerText = "+";
     addButton.title = "Quick toevoegen";
     header.appendChild(addButton);
@@ -164,21 +164,21 @@ class QuicksWidget extends WidgetBase {
 
     const nameInput = document.createElement("input");
     nameInput.type = "text";
-    nameInput.classList.add("quicks-input");
+    nameInput.classList.add("smpp-widget-input", "quicks-input");
     nameInput.placeholder = "Naam";
     nameInput.spellcheck = false;
     form.appendChild(nameInput);
 
     const urlInput = document.createElement("input");
     urlInput.type = "text";
-    urlInput.classList.add("quicks-input");
+    urlInput.classList.add("smpp-widget-input", "quicks-input");
     urlInput.placeholder = "URL";
     urlInput.spellcheck = false;
     form.appendChild(urlInput);
 
     const saveButton = document.createElement("button");
     saveButton.type = "button";
-    saveButton.classList.add("quicks-save-button");
+    saveButton.classList.add("smpp-widget-button", "quicks-save-button");
     saveButton.innerText = "Toevoegen";
     form.appendChild(saveButton);
 

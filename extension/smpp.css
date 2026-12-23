@@ -802,6 +802,68 @@ body:has(.smsc-topnav) .smpp-background-image-container {
 }
 
 /* src/styles/core/ui.css */
+.smpp-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.smpp-widget-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+.smpp-widget-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  box-sizing: border-box;
+  padding: 0.4rem 0.85rem;
+  border: 2px solid var(--color-base03);
+  border-radius: 0.75rem;
+  background-color: var(--color-base01);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.smpp-widget-button:hover {
+  background-color: var(--color-base02);
+  border-color: var(--color-accent);
+}
+.smpp-widget-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.smpp-widget-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.smpp-widget-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 0.75rem;
+  background-color: var(--darken-background);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.smpp-widget-input::placeholder {
+  color: var(--color-text);
+  opacity: 0.5;
+}
+.smpp-widget-input:focus {
+  outline: 2px solid var(--color-accent);
+}
 .smpp-input-with-label {
   border-radius: 999999999px;
   min-width: 20rem;
@@ -5569,10 +5631,8 @@ button.open-theme-editor-button:hover {
   flex-direction: column;
   width: 100%;
 }
-.punten-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin: 0 0 0.75rem 0;
+.punten-header {
+  margin-bottom: 0.75rem;
 }
 .punten-body {
   display: flex;
@@ -5583,22 +5643,23 @@ button.open-theme-editor-button:hover {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--color-base02);
 }
 .punten-overall-value {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 800;
   line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 .punten-groep-titel {
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin: 0.75rem 0 0.4rem 0;
-  color: var(--color-base04);
+  opacity: 0.65;
 }
 .punten-vakken-list {
   display: flex;
@@ -5616,7 +5677,7 @@ button.open-theme-editor-button:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 .punten-vak-bar-container {
   flex: 1;
@@ -5635,8 +5696,9 @@ button.open-theme-editor-button:hover {
   flex: 0 0 auto;
   width: 3.2rem;
   text-align: right;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .punten-geen-data {
   text-align: center;
@@ -5649,60 +5711,31 @@ button.open-theme-editor-button:hover {
 .notes-widget {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.75rem;
   height: 100%;
 }
 .notes-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.notes-title {
-  font-size: 1.2rem;
-  font-weight: 700;
+  margin-bottom: 0;
 }
 .notes-buttons {
   display: flex;
-  gap: 6px;
+  gap: 0.4rem;
 }
 .notes-button {
-  background-color: var(--color-base01);
-  color: var(--color-text);
-  border: none;
-  border-radius: 8px;
-  padding: 4px 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-.notes-button:hover {
-  background-color: var(--color-base02);
+  padding: 0.35rem 0.75rem;
 }
 .notes-new-button.notes-confirm {
   background-color: var(--color-red);
-  color: var(--color-black);
+  border-color: var(--color-red);
+  color: var(--color-base00);
 }
 .notes-textarea {
   flex: 1;
   min-height: 180px;
   resize: none;
-  background-color: var(--darken-background);
-  color: var(--color-text);
-  border: none;
-  border-radius: 8px;
-  padding: 10px;
-  font-family: inherit;
+  padding: 0.75rem;
   font-size: 1rem;
-  line-height: 1.4;
-}
-.notes-textarea:focus {
-  outline: 2px solid var(--color-accent);
-}
-.notes-textarea::placeholder {
-  color: var(--color-text);
-  opacity: 0.5;
+  line-height: 1.5;
 }
 
 /* src/styles/core/volgende-vak.css */
@@ -5974,59 +6007,40 @@ a.volgende-vak-now:hover {
 .quicks-widget {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.75rem;
 }
 .quicks-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.quicks-title {
-  font-size: 1.2rem;
-  font-weight: 700;
+  margin-bottom: 0;
 }
 .quicks-add-button {
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--color-base01);
-  color: var(--color-text);
-  border: none;
-  border-radius: 8px;
-  font-size: 1.2rem;
-  font-weight: 700;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  font-size: 1.1rem;
   line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-.quicks-add-button:hover {
-  background-color: var(--color-base02);
 }
 .quicks-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.35rem;
 }
 .quicks-item {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  background-color: var(--color-base01);
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: color-mix(in srgb, var(--color-text) 7%, transparent);
   color: var(--color-text);
-  border-radius: 8px;
-  padding: 6px 10px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 .quicks-item:hover {
-  background-color: var(--color-base02);
+  background-color: color-mix(in srgb, var(--color-text) 13%, transparent);
 }
 .quicks-item-name {
   min-width: 0;
@@ -6039,14 +6053,14 @@ a.volgende-vak-now:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   padding: 0;
   opacity: 0;
   background: none;
   color: var(--color-text);
   border: none;
-  border-radius: 6px;
+  border-radius: 0.5rem;
   cursor: pointer;
   transition:
     opacity 0.15s ease,
@@ -6057,12 +6071,17 @@ a.volgende-vak-now:hover {
 .quicks-delete-button:focus-visible {
   opacity: 1;
 }
+.quicks-delete-button:hover {
+  color: var(--color-red);
+  background-color: color-mix(in srgb, var(--color-red) 15%, transparent);
+}
 .quicks-delete-button svg {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   stroke: currentColor;
 }
 .quicks-empty {
+  padding: 0.25rem 0;
   font-size: 0.9rem;
   color: var(--color-text);
   opacity: 0.6;
@@ -6070,38 +6089,13 @@ a.volgende-vak-now:hover {
 .quicks-form {
   display: none;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.4rem;
 }
 .quicks-form.quicks-form-visible {
   display: flex;
 }
-.quicks-input {
-  width: 100%;
-  box-sizing: border-box;
-  background-color: var(--darken-background);
-  color: var(--color-text);
-  border: none;
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-family: inherit;
-  font-size: 0.95rem;
-}
-.quicks-input:focus {
-  outline: 2px solid var(--color-accent);
-}
 .quicks-save-button {
-  background-color: var(--color-base01);
-  color: var(--color-text);
-  border: none;
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-.quicks-save-button:hover {
-  background-color: var(--color-base02);
+  padding: 0.45rem 0.75rem;
 }
 
 /* src/styles/core/photo-widget.css */
@@ -6212,16 +6206,6 @@ a.volgende-vak-now:hover {
 }
 .photo-widget-cancel {
   padding: 0.35rem 0.9rem;
-  border-radius: 999999px;
-  border: 2px solid var(--color-base03);
-  background-color: var(--color-base01);
-  color: var(--color-text);
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-.photo-widget-cancel:hover,
-.photo-widget-cancel:focus-visible {
-  border-color: var(--color-accent);
 }
 
 /* src/styles/core/tokens.css */
@@ -18420,12 +18404,16 @@ h2.assignments-title {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 16px 14px 14px;
-  gap: 14px;
+  padding: 0;
+  gap: 0.75rem;
   font-family: inherit;
   color: inherit;
   width: 100%;
   box-sizing: border-box;
+}
+.pomo-header {
+  width: 100%;
+  margin-bottom: 0;
 }
 .smpp-pomo-ring-wrap {
   position: relative;
@@ -18439,7 +18427,7 @@ h2.assignments-title {
 }
 .smpp-pomo-ring-bg {
   fill: none;
-  stroke: color-mix(in srgb, currentColor 12%, transparent);
+  stroke: var(--color-base03);
   stroke-width: 5;
 }
 .smpp-pomo-ring-fg {
@@ -18458,10 +18446,10 @@ h2.assignments-title {
   justify-content: center;
 }
 .smpp-pomo-timer {
-  font-size: 30px;
+  font-size: 1.9rem;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
   color: inherit;
   display: inline-flex;
   align-items: baseline;
@@ -18469,11 +18457,11 @@ h2.assignments-title {
   white-space: nowrap;
 }
 .smpp-pomo-label {
-  font-size: 11px;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1.6px;
-  margin-top: 6px;
+  letter-spacing: 0.1em;
+  margin-top: 0.35rem;
   opacity: 0.6;
   color: inherit;
 }
@@ -18484,36 +18472,19 @@ h2.assignments-title {
 }
 .smpp-pomo-btn {
   width: 100%;
-  max-width: 200px;
-  height: 44px;
-  background: color-mix(in srgb, currentColor 6%, transparent);
-  border: 2px solid color-mix(in srgb, currentColor 16%, transparent);
-  color: inherit;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-  transition: background 0.2s, border-color 0.2s;
-}
-.smpp-pomo-btn:hover {
-  background: color-mix(in srgb, currentColor 12%, transparent);
-  border-color: color-mix(in srgb, currentColor 26%, transparent);
-}
-.smpp-pomo-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  max-width: 12rem;
+  height: 2.5rem;
+  font-size: 1rem;
 }
 .pomo-seg {
   cursor: pointer;
   user-select: none;
   transition: background 0.15s, color 0.15s;
-  border-radius: 4px;
-  padding: 0 2px;
+  border-radius: 0.5rem;
+  padding: 0 0.15rem;
 }
 .pomo-seg:hover:not(.disabled) {
-  background: color-mix(in srgb, currentColor 10%, transparent);
+  background-color: var(--color-base02);
 }
 .pomo-seg.disabled {
   cursor: not-allowed;
@@ -18529,6 +18500,9 @@ h2.assignments-title {
   text-align: center;
   outline: none;
   padding: 0;
+}
+.smpp-tray-tile-preview .pomo-header {
+  display: none;
 }
 body.smpp-pomodoro-active .smpp-tray,
 body.smpp-pomodoro-active .smpp-cmdbar-backdrop,

@@ -170,10 +170,14 @@ class PuntenWidget extends WidgetBase {
     const container = document.createElement("div");
     container.classList.add("punten-widget");
 
+    const header = document.createElement("div");
+    header.classList.add("smpp-widget-header", "punten-header");
+    container.appendChild(header);
+
     const title = document.createElement("h2");
     title.classList.add("punten-title", "smpp-widget-title");
     title.innerText = this.displayName;
-    container.appendChild(title);
+    header.appendChild(title);
 
     const body = document.createElement("div");
     body.classList.add("punten-body");
@@ -298,7 +302,10 @@ class PuntenWidget extends WidgetBase {
   }
 
   loadPunten(body: HTMLElement) {
-    body.innerText = "Bezig met laden...";
+    const loading = document.createElement("div");
+    loading.classList.add("punten-geen-data");
+    loading.innerText = "Bezig met laden...";
+    body.replaceChildren(loading);
     const monochrome = Boolean(this.settings.monochrome);
 
     this.fetchEvaluaties()

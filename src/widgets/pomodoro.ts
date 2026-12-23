@@ -165,6 +165,9 @@ export class PomodoroWidget extends WidgetBase {
     const el = document.createElement("div");
     el.className = "smpp-pomodoro";
     el.innerHTML = `
+      <div class="smpp-widget-header pomo-header">
+        <div class="smpp-widget-title">${this.displayName}</div>
+      </div>
       <div class="smpp-pomo-ring-wrap">
         <svg class="smpp-pomo-ring" viewBox="0 0 120 120">
           <circle class="smpp-pomo-ring-bg" cx="60" cy="60" r="54"/>
@@ -178,7 +181,7 @@ export class PomodoroWidget extends WidgetBase {
         </div>
       </div>
       <div class="smpp-pomo-controls">
-        <button class="smpp-pomo-btn pomo-start-btn">Start</button>
+        <button type="button" class="smpp-widget-button smpp-pomo-btn pomo-start-btn">Start</button>
       </div>`;
     const ring = el.querySelector<SVGCircleElement>(".pomo-ring")!;
     ring.style.strokeDasharray = String(this.circumference);
