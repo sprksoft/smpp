@@ -1,7 +1,9 @@
+import { widgetTimerIcon } from "../fixes-utils/svgs.js";
 declare const chrome: any;
 
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { showPopup } from "../common/popup.js";
+import { keybinds } from "../main-features/main.js";
 
 let blockEndTimer: number | undefined;
 let keyboardBlockInstalled = false;
@@ -62,7 +64,7 @@ export function initPomodoroBlock(): void {
 
     if (document.body.classList.contains("smpp-pomodoro-active")) {
       const elements = document.querySelectorAll(
-        ".smpp-settings-window, .smpp-settings-modal, [class*='settings-window'], [class*='settings-modal'], #global_chat_window"
+        "#settings-window, .smpp-settings-window, .smpp-settings-modal, #global_chat_window"
       );
       elements.forEach((el) => el.remove());
     }
@@ -70,6 +72,18 @@ export function initPomodoroBlock(): void {
 
   if (!keyboardBlockInstalled) {
     keyboardBlockInstalled = true;
+
+    const isQuickMenuKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return false;
+      const key =
+        event.key === " "
+          ? "Space"
+          : event.key.length === 1
+            ? event.key.toUpperCase()
+            : event.key;
+      const hasKeybinds = !!keybinds && Object.keys(keybinds).length > 0;
+      return hasKeybinds ? key === keybinds.dmenu : key === ":";
+    };
 
     const blockHandler = (event: KeyboardEvent) => {
       if (!document.body.classList.contains("smpp-pomodoro-active")) return;
@@ -79,7 +93,7 @@ export function initPomodoroBlock(): void {
         "input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']"
       );
 
-      if (typing) return;
+      if (typing || isQuickMenuKey(event)) return;
 
       event.preventDefault();
       event.stopPropagation();
@@ -110,6 +124,26 @@ export function initPomodoroBlock(): void {
 }
 
 export class PomodoroWidget extends WidgetBase {
+  override get displayName() {
+    return "Pomodoro";
+  }
+
+  override get category() {
+    return "school" as const;
+  }
+
+  override get description() {
+    return "Een focustimer die afleiding blokkeert.";
+  }
+
+  override get keywords() {
+    return ["focus", "studeren", "timer", "concentratie", "study"];
+  }
+
+  override get icon() {
+    return widgetTimerIcon;
+  }
+
   private timer: number | null = null;
   private timeLeft = 0;
   private totalTime = 0;
@@ -122,45 +156,52 @@ export class PomodoroWidget extends WidgetBase {
   private ring!: SVGCircleElement;
   private circumference = 2 * Math.PI * 54;
 
-  override get name() {
-    return "PomodoroWidget";
-  }
-
-  override get category() {
-    return "other";
-  }
-
   override defaultSettings() {
     return { focusMinutes: 50, showStartWarning: true };
   }
 
-  override async createContent(): Promise<HTMLElement> {
+  // The widget's markup, shared by the widget and its preview.
+  #build() {
     const el = document.createElement("div");
     el.className = "smpp-pomodoro";
     el.innerHTML = `
       <div class="smpp-pomo-ring-wrap">
         <svg class="smpp-pomo-ring" viewBox="0 0 120 120">
           <circle class="smpp-pomo-ring-bg" cx="60" cy="60" r="54"/>
-          <circle class="smpp-pomo-ring-fg" id="pomo-ring" cx="60" cy="60" r="54"/>
+          <circle class="smpp-pomo-ring-fg pomo-ring" cx="60" cy="60" r="54"/>
         </svg>
         <div class="smpp-pomo-center">
-          <div class="smpp-pomo-timer" id="pomo-timer">
+          <div class="smpp-pomo-timer pomo-timer">
             <span class="pomo-seg">~50min</span>
           </div>
-          <div class="smpp-pomo-label" id="pomo-label">Focus</div>
+          <div class="smpp-pomo-label pomo-label">Focus</div>
         </div>
       </div>
       <div class="smpp-pomo-controls">
-        <button id="pomo-start-btn" class="smpp-pomo-btn">Start</button>
+        <button class="smpp-pomo-btn pomo-start-btn">Start</button>
       </div>`;
+    const ring = el.querySelector<SVGCircleElement>(".pomo-ring")!;
+    ring.style.strokeDasharray = String(this.circumference);
+    ring.style.strokeDashoffset = "0";
+    return {
+      el,
+      display: el.querySelector<HTMLElement>(".pomo-seg")!,
+      label: el.querySelector<HTMLElement>(".pomo-label")!,
+      startBtn: el.querySelector<HTMLButtonElement>(".pomo-start-btn")!,
+      ring,
+    };
+  }
 
-    this.display = el.querySelector(".pomo-seg")!;
-    this.label = el.querySelector("#pomo-label")!;
-    this.startBtn = el.querySelector("#pomo-start-btn")!;
-    this.ring = el.querySelector("#pomo-ring")!;
+  override createPreview() {
+    return this.#build().el;
+  }
 
-    this.ring.style.strokeDasharray = String(this.circumference);
-    this.ring.style.strokeDashoffset = "0";
+  override async createContent(): Promise<HTMLElement> {
+    const { el, display, label, startBtn, ring } = this.#build();
+    this.display = display;
+    this.label = label;
+    this.startBtn = startBtn;
+    this.ring = ring;
 
     this.minutes = await this.getSetting("focusMinutes");
     this.render();
@@ -264,6 +305,19 @@ export class PomodoroWidget extends WidgetBase {
 
   private async start() {
     if (this.isRunning || this.confirming) return;
+
+    const { pomoEndTime, pomoTotal } = await chrome.storage.local.get([
+      "pomoEndTime",
+      "pomoTotal",
+    ]);
+    if (pomoEndTime && pomoEndTime > Date.now()) {
+      this.totalTime = pomoTotal || this.minutes * 60;
+      this.timeLeft = Math.round((pomoEndTime - Date.now()) / 1000);
+      this.lockUI(true);
+      this.render();
+      this.tick();
+      return;
+    }
 
     const showWarning = await this.getSetting("showStartWarning");
     if (showWarning) {

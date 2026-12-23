@@ -16,6 +16,11 @@ html {
 
   --border-size: 1px;
 
+  /* Widgets sit closer together, and are as wide as before the panels got
+     scrollbar gutters (300px + 2rem panel, minus the 4px margins). */
+  --smpp-widget-gap: 4px;
+  --smpp-widget-width: 316px;
+
   /* Unset: our elements inherit Smartschool's own font. */
   --font-family: initial;
 

@@ -1200,6 +1200,9 @@ export class ThemeSelector {
   currentTiles: Tiles = [];
   contentWidth = 0;
   resizeListenerAdded = false;
+  // The content render that render() starts: the settings window waits for
+  // it before it is first shown, so tiles never pop in during the open.
+  ready: Promise<void> = Promise.resolve();
 
   createTopContainer() {
     this.topContainer = document.createElement("div");
@@ -1222,7 +1225,7 @@ export class ThemeSelector {
 
     this.element.appendChild(this.topContainer);
 
-    this.renderSelectorContent();
+    this.ready = this.renderSelectorContent();
     return this.element;
   }
 
@@ -1479,7 +1482,12 @@ export class ThemeSelector {
       this.content.appendChild(tile.element);
       tile.updateImage(currentThemeName, true);
 
-      if (document.body.classList.contains("enableAnimations"))
+      // Stagger only what can be seen: in a hidden window it only delays the
+      // moment the window is ready to open.
+      if (
+        document.body.classList.contains("enableAnimations") &&
+        this.content.getClientRects().length > 0
+      )
         await delay(delayAmount);
     }
   }

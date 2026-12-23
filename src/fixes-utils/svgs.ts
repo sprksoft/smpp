@@ -126,68 +126,6 @@ export const noLocationSvg = `<svg xmlns="http://www.w3.org/2000/svg" height="10
 <path d="M10 8L14 12M14 8L10 12M19 10.2C19 14.1764 15.5 17.4 12 21C8.5 17.4 5 14.1764 5 10.2C5 6.22355 8.13401 3 12 3C15.866 3 19 6.22355 19 10.2Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 
-export const lijnIconSvg = `<svg id="Laag_2" data-name="Laag 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 379.84 373.13">
-  <defs>
-<style>
-  .base-gray {
-    fill: #627881; /* likely for base UI surfaces or background */
-  }
-
-  .light-blue {
-    fill: #d0e0e7; /* possibly main body or screen area */
-  }
-
-  .accent-yellow {
-    fill: #e1bf00; /* accent or highlight */
-  }
-
-  .pure-white {
-    fill: #ffffff; /* buttons or indicators */
-  }
-
-  .dark-surface {
-    fill: #3a444f; /* dark screen or panel */
-  }
-
-  .dark-gray {
-    fill: #1c1c1c; /* likely used for a base bar or footer */
-  }
-
-  .black-fill {
-    fill: #0b0b0b; /* possibly button bases */
-  }
-</style>
-
-  </defs>
-  <g id="Laag_1-2" data-name="Laag 1">
-    <path class="accent-yellow" d="M39.83,83v17.9c-4.05-.28-7.87-.03-9.15,4.59-1.23,16.73,1.53,35.46.02,51.93-.51,5.56-2.85,7.79-8.51,8.46-7.96.95-20.59,1.86-21.55-8.44-.98-10.42-1.15-47.59,1.78-56.25,3.05-9.03,14.08-18.19,23.74-18.19h13.67Z"/>
-    <path class="accent-yellow" d="M340.01,83.25v17.9c4.05-.28,7.87-.03,9.15,4.59,1.23,16.73-1.53,35.46-.02,51.93.51,5.56,2.85,7.79,8.51,8.46,7.96.95,20.59,1.86,21.55-8.44.98-10.42,1.15-47.59-1.78-56.25-3.05-9.03-14.08-18.19-23.74-18.19h-13.67Z"/>
-    <path class="base-gray" d="M339.92,295.1v34.75c0,11.04-8.95,20-20,20H59.92c-11.04,0-20-8.96-20-20v-34.75h300Z"/>
-    <path class="light-blue" d="M339.92,40v255.25H39.92V40C39.92,17.91,57.83,0,79.92,0h220c22.09,0,40,17.91,40,40Z"/>
-    <rect class="dark-surface" x="59.92" y="66" width="260" height="175" rx="20" ry="20"/>
-    <rect class="dark-surface" x="59.92" y="20" width="260" height="33" rx="16.5" ry="16.5"/>
-    <path class="black-fill" d="M94.54,350v12.55c0,5.84-4.74,10.58-10.58,10.58h-11.83c-5.85,0-10.59-4.74-10.59-10.58v-12.55h33Z"/>
-    <path class="black-fill" d="M318.82,350v12.48c0,5.84-4.74,10.58-10.58,10.58h-11.83c-5.85,0-10.59-4.74-10.59-10.58v-12.48h33Z"/>
-    <polygon class="accent-yellow" points="254.49 349.85 285.33 240.89 228.85 240.89 198.01 349.85 254.49 349.85"/>
-    <rect class="dark-gray" x="39.92" y="281.58" width="300" height="26"/>
-    <rect class="pure-white" x="61.31" y="286.08" width="55" height="17" rx="5" ry="5"/>
-    <rect class="pure-white" x="264.31" y="286.08" width="55" height="17" rx="5" ry="5"/>
-  </g>
-</svg>`;
-
-export const assignmentsSvg = `<svg class="assignments-icon-160" viewBox="0 0 500 500" style=" mix-blend-mode: normal !important;" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="500" fill="#1E1E1E"/>
-<rect width="500" height="500" rx="54" fill="#ddddea"/>
-<rect x="31" y="265" width="436" height="200" rx="37" fill="#B2B2BE"/>
-<rect x="58" y="297" width="136" height="136" rx="30" fill="#1a96f1"/>
-<rect x="210" y="321" width="230" height="39" rx="19.5" fill="#7C7C87"/>
-<rect x="210" y="380" width="171" height="30" rx="15" fill="#7C7C87"/>
-<rect x="31" y="33" width="436" height="200" rx="37" fill="#B2B2BE"/>
-<rect x="58" y="65" width="136" height="136" rx="30" fill="#ff520e"/>
-<rect x="210" y="89" width="230" height="39" rx="19.5" fill="#7C7C87"/>
-<rect x="210" y="148" width="171" height="30" rx="15" fill="#7C7C87"/>
-</svg>`;
-
 export const exitIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="var(--color-red)" stroke-width="2">
 <g xmlns="http://www.w3.org/2000/svg">
 <path d="M7 7.00006L17 17.0001M7 17.0001L17 7.00006" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -296,3 +234,91 @@ export const filledStarSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0
 export const exportThemeSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>`;
 export const importThemeSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 export const pipetteSvg = `<svg class="pipette-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>`;
+
+const widgetIcon = (body: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+export const widgetGenericIcon = widgetIcon(
+  `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>`
+);
+export const widgetTasksIcon = widgetIcon(
+  `<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>`
+);
+export const widgetResultsIcon = widgetIcon(
+  `<path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-7"/>`
+);
+export const widgetPlannerIcon = widgetIcon(
+  `<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M7 14h5M7 18h9"/>`
+);
+export const widgetNextLessonIcon = widgetIcon(
+  `<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>`
+);
+export const widgetCalendarIcon = widgetIcon(
+  `<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>`
+);
+export const widgetNotesIcon = widgetIcon(
+  `<path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5z"/><path d="M15 3v6h6"/><path d="M7 13h6M7 17h10"/>`
+);
+export const widgetTimerIcon = widgetIcon(
+  `<path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/>`
+);
+export const widgetBusIcon = widgetIcon(
+  `<path d="M8 6v6M16 6v6M2 12h20"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>`
+);
+export const widgetTrainIcon = widgetIcon(
+  `<rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8"/><path d="m8 19-2 3M16 19l2 3"/><path d="M8 15h.01M16 15h.01"/>`
+);
+export const widgetWeatherIcon = widgetIcon(
+  `<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 12.65a4 4 0 0 0-5.93-4.13"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>`
+);
+export const widgetCloudIcon = widgetIcon(
+  `<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>`
+);
+export const widgetClockIcon = widgetIcon(
+  `<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>`
+);
+export const widgetHourglassIcon = widgetIcon(
+  `<path d="M5 22h14M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>`
+);
+export const widgetLinkIcon = widgetIcon(
+  `<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>`
+);
+export const widgetImageIcon = widgetIcon(
+  `<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>`
+);
+export const widgetPlantIcon = widgetIcon(
+  `<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>`
+);
+export const widgetGameIcon = widgetIcon(
+  `<path d="M6 12h4M8 10v4"/><path d="M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/>`
+);
+export const widgetSmartschoolIcon = widgetIcon(
+  `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M7 13h10M7 17h6"/>`
+);
+
+export const uiSearchIcon = widgetIcon(
+  `<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>`
+);
+export const uiChevronLeftIcon = widgetIcon(`<path d="m15 18-6-6 6-6"/>`);
+export const uiChevronRightIcon = widgetIcon(`<path d="m9 18 6-6-6-6"/>`);
+export const uiChevronDownIcon = widgetIcon(`<path d="m6 9 6 6 6-6"/>`);
+export const uiChevronUpIcon = widgetIcon(`<path d="m18 15-6-6-6 6"/>`);
+export const uiPlusIcon = widgetIcon(`<path d="M12 5v14M5 12h14"/>`);
+export const uiGripIcon = widgetIcon(`<path d="M5 9h14M5 15h14"/>`);
+export const uiCheckIcon = widgetIcon(`<path d="M20 6 9 17l-5-5"/>`);
+
+export const dmenuQuickIcon = widgetIcon(
+  `<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>`
+);
+export const dmenuCourseIcon = widgetIcon(
+  `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>`
+);
+export const dmenuGotoIcon = widgetIcon(
+  `<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>`
+);
+export const dmenuCommandIcon = widgetIcon(
+  `<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m7 10 3 3-3 3"/><path d="M13 16h4"/>`
+);
+export const dmenuConfigIcon = widgetIcon(
+  `<path d="M21 4H14"/><path d="M10 4H3"/><path d="M21 12H12"/><path d="M8 12H3"/><path d="M21 20H16"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>`
+);

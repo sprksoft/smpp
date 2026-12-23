@@ -26,10 +26,10 @@ The extension version lives in `extension/manifest.json`. The `package.json` ver
 
 There are two bundles, which talk to each other through `browser.runtime.sendMessage`:
 
-| Bundle | Entry | Role |
-|---|---|---|
-| Content script | `src/index.ts` → `src/main-features/main.ts` | Runs in every Smartschool frame. Builds all UI. |
-| Background service worker | `src/background-scripts/index.ts` | Owns `browser.storage.local`, settings, themes, images, external API calls, and stylesheet registration. |
+| Bundle                    | Entry                                        | Role                                                                                                     |
+| ------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Content script            | `src/index.ts` → `src/main-features/main.ts` | Runs in every Smartschool frame. Builds all UI.                                                          |
+| Background service worker | `src/background-scripts/index.ts`            | Owns `browser.storage.local`, settings, themes, images, external API calls, and stylesheet registration. |
 
 - **Message bus:** the content script sends `{ action: "...", ...args }`. `handleMessage` in `src/background-scripts/index.ts` is one long `if (message.action === ...)` chain. To add a capability, add a branch there and call `sendResponse`. Actions marked `// for migration, NEVER use this!!!` are only for `src/fixes-utils/migration.ts`.
 - **Network requests** to third-party APIs (OpenWeather, De Lijn, iRail, theme sharing) go through the background script, not the content script. Validate URLs that come in through messages (see `fetchIRailData`).
@@ -48,8 +48,15 @@ There are two bundles, which talk to each other through `browser.runtime.sendMes
 
 ### Widgets and games
 
-- `src/widgets/widgets.ts` holds the widget system: the drag-and-drop panels, the "bag" of available widgets, edit mode, and `WidgetBase`.
-- A new widget is a class that extends `WidgetBase`. Override `name`, `category`, `defaultSettings()`, `createContent()` (required, returns an element) and `createPreview()`, plus optionally `onSettingsChange()`, `onThemeChange()` and `onRemove()`. Use `this.settings`, `this.getSetting(path)` and `this.setSetting(path, value)` for per-widget storage. Finish the file with `registerWidget(new MyWidget());` and import it in `main.ts`.
+- `src/widgets/widgets.ts` holds the widget system: the drag-and-drop panels, edit mode, dragging and removing, and `WidgetBase`. The UI to add widgets lives in separate modules that hook in through `setWidgetUiHooks` (so `widgets.ts` never imports them):
+  - `widget-tray.ts`: the bottom tray, open in edit mode. Tabs per category, a row of preview tiles, collapses to a thin bar (`widgetBag` key, Space), and is the remove zone while a placed widget is dragged.
+  - `widget-command-bar.ts`: the search bar (`widgetSearch` key, W), on the homepage also outside edit mode.
+  - `widget-catalog.ts`: the list of addable widgets, category labels and search (accent-insensitive; Dutch names, English keywords).
+  - `widget-preview.ts`: builds and scales preview frames.
+- A new widget is a class that extends `WidgetBase`. Override `name`, `defaultSettings()`, `createContent()` (required, returns an element) and `createPreview()`, plus optionally `onSettingsChange()`, `onThemeChange()` and `onRemove()`. Use `this.settings`, `this.getSetting(path)` and `this.setSetting(path, value)` for per-widget storage. Finish the file with `registerWidget(new MyWidget());` and import it in `main.ts`.
+- Catalog metadata, all in Dutch: `displayName` (also used as the widget's own title), `description`, `keywords` (add English and synonyms, search matches them), `icon` (an SVG from `svgs.ts` made with `widgetIcon()`: 24x24, no fill, `stroke="currentColor"`, width 1.8, round caps and joins) and `category` (`"school" | "travel" | "everyday" | "games" | "smartschool"`, or `null` to keep it out of the tray). `frameClasses` adds classes to the widget frame (for example `smpp-widget-transparent`), on the homepage and in previews alike.
+- **Previews share the render code.** Split a widget into getting data and rendering data: `createContent()` loads data (network, storage) and calls a render method, and `createPreview()` calls the _same_ render method with fixed sample data. The preview must have no side effects: no network, no storage writes, no timers, no `document` listeners, no `id`s (use classes, a preview and the placed widget can exist at the same time). Pass an `interactive = false` flag to skip event handlers. Sample data is Dutch, uses no real names and dates relative to today (see `planner/sample.ts`). It should render synchronously or nearly so. Previews are shown inert, scaled to fit a tile; set `previewFit` to `"contain"` when the whole widget must stay visible (clock, calendar).
+- To swap a placed widget's content after a settings change, use `replaceContent(element)`, not `innerHTML`: it keeps the remove button.
 - Per-widget data is stored under `"Game." + constructor.name`. **Renaming a widget class orphans users' saved data.** The saved layout (`widgets` key) refers to widgets by name in the same way.
 - Games extend `GameBase` (`src/games/games.ts`), which extends `WidgetBase`. Implement `title`, `options` (`GameOption.slider(...)`), `onGameStart`, `onGameTick`, `onGameDraw(ctx, dt)` and the key/mouse handlers. Score and options are handled by the base class.
 - Shared UI helpers: `BaseWindow` / `Dialog` (`main-features/modules/windows.ts`), `showPopup` (`common/popup.ts`), `Toast` (`fixes-utils/utils.ts`), `createButton` and similar (`main-features/appearance/ui.ts`), SVG icons (`fixes-utils/svgs.ts`).
@@ -84,6 +91,7 @@ Where CSS goes in `src/styles/`:
 
 ## Conventions and gotchas
 
+- Do not add comments to code. No `//` or `/* */` comments in new or changed code.
 - Text the user sees is a mix of Dutch and English, with Dutch as the target audience's language. Match the language of the surrounding feature. Code and identifiers are in English, and comments are in either language.
 - TypeScript is strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`, `verbatimModuleSyntax`, so use `import { type X }` for types). About 15 older files (mostly widgets and some UI) begin with `// @ts-nocheck`. Don't add it to new files, and don't remove it from an existing one unless you fix the resulting errors.
 - The content script runs with `all_frames: true`, so code can run inside iframes as well. Guard with `window === window.top` where it matters.

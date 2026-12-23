@@ -1,0 +1,386 @@
+/* WIDGET COMMAND BAR (widget-command-bar.ts): search and add widgets with
+   the keyboard, over a dimmed page. */
+
+.smpp-cmdbar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  background-color: var(--darken-background);
+}
+
+.smpp-cmdbar-backdrop[hidden] {
+  display: none;
+}
+
+.smpp-cmdbar {
+  display: flex;
+  flex-direction: column;
+  width: min(1000px, calc(100vw - 2rem));
+  height: min(680px, 80vh);
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background-color: var(--color-base01);
+  color: var(--color-text);
+  border: 2px solid var(--color-base03);
+  border-radius: 2rem;
+  box-shadow: 0 16px 48px var(--color-shadow);
+  font-size: 1.25rem;
+}
+
+.glass .smpp-cmdbar {
+  background: var(--darken-background);
+  backdrop-filter: var(--surface-blur);
+}
+
+/* Only the bar's own controls, not the buttons inside the preview. */
+.smpp-cmdbar-top button,
+.smpp-cmdbar-results button,
+.smpp-cmdbar-preview-header button,
+.smpp-cmdbar-bottom button {
+  font: inherit;
+  color: inherit;
+}
+
+.smpp-cmdbar-top :is(button, [tabindex]):focus-visible,
+.smpp-cmdbar-results :is(button, [tabindex]):focus-visible,
+.smpp-cmdbar-preview-header :is(button, [tabindex]):focus-visible,
+.smpp-cmdbar-bottom :is(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.smpp-cmdbar-key {
+  display: inline-block;
+  min-width: 1.1em;
+  padding: 0.1rem 0.45rem;
+  border: 2px solid var(--color-base03);
+  border-radius: 0.5rem;
+  background-color: var(--color-base02);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* SEARCH INPUT */
+.smpp-cmdbar-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+  border-bottom: 2px solid var(--color-base03);
+}
+
+.smpp-cmdbar-input {
+  flex: 1;
+  min-width: 0;
+  height: 5rem;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 2rem;
+}
+
+.smpp-cmdbar-input::placeholder {
+  color: var(--color-text);
+  opacity: 0.5;
+}
+
+/* RESULTS + PREVIEW */
+.smpp-cmdbar-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.smpp-cmdbar-results {
+  flex: 0 0 40%;
+  overflow-y: auto;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  border-right: 2px solid var(--color-base03);
+}
+
+.smpp-cmdbar-list[hidden],
+.smpp-cmdbar-empty[hidden],
+.smpp-cmdbar-preview[hidden],
+.smpp-cmdbar-badge[hidden],
+.smpp-cmdbar-handle[hidden] {
+  display: none;
+}
+
+.smpp-cmdbar-group + .smpp-cmdbar-group {
+  margin-top: 0.5rem;
+}
+
+.smpp-cmdbar-group-label {
+  padding: 0.75rem 1rem 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.smpp-cmdbar-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1.25rem;
+  cursor: pointer;
+}
+
+.smpp-cmdbar-option:hover {
+  background-color: var(--color-base02);
+}
+
+.smpp-cmdbar-option[aria-selected="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-base00);
+}
+
+/* Keep the description readable on the accent. */
+.smpp-cmdbar-option[aria-selected="true"] .smpp-cmdbar-option-description {
+  opacity: 0.85;
+}
+
+.smpp-cmdbar-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.smpp-cmdbar-icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.smpp-cmdbar-option-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.smpp-cmdbar-option-name {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.smpp-cmdbar-option-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+.smpp-cmdbar-badge {
+  flex-shrink: 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--color-base02);
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.smpp-cmdbar-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.smpp-cmdbar-empty-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.smpp-cmdbar-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3rem;
+  padding: 0 1.1rem;
+  border: 2px solid var(--color-base03);
+  border-radius: 1rem;
+  background-color: var(--color-base01);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.smpp-cmdbar-button:hover {
+  background-color: var(--color-base02);
+}
+
+.smpp-cmdbar-preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.smpp-cmdbar-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1rem;
+}
+
+.smpp-cmdbar-preview-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.smpp-cmdbar-preview-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.smpp-cmdbar-preview-description {
+  font-size: 1.15rem;
+  opacity: 0.7;
+}
+
+.smpp-cmdbar-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid var(--color-base03);
+  border-radius: 1rem;
+  background-color: var(--color-base01);
+  cursor: grab;
+}
+
+.smpp-cmdbar-handle:hover {
+  background-color: var(--color-base02);
+}
+
+.smpp-cmdbar-handle svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* The preview at real size, not cropped: scroll when it's taller. */
+.smpp-cmdbar-preview-body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.5rem 1.5rem 1.5rem;
+  cursor: grab;
+}
+
+.smpp-cmdbar-preview-body > .smpp-widget-preview {
+  flex-shrink: 0;
+}
+
+.smpp-cmdbar-preview-body--placed {
+  cursor: default;
+}
+
+.smpp-cmdbar-preview-body--placed > .smpp-widget-preview {
+  opacity: 0.6;
+}
+
+/* FOOTER */
+.smpp-cmdbar-bottom {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem 0.75rem 1.5rem;
+  border-top: 2px solid var(--color-base03);
+}
+
+.smpp-cmdbar-hints {
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+  font-size: 1.1rem;
+  opacity: 0.75;
+}
+
+.smpp-cmdbar-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.smpp-cmdbar-add {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-base00) !important;
+  font-weight: 600;
+}
+
+.smpp-cmdbar-add:hover {
+  background-color: var(--color-accent);
+  filter: brightness(1.08);
+}
+
+.smpp-cmdbar-add:disabled {
+  opacity: 0.5;
+  cursor: default;
+  filter: none;
+}
+
+.smpp-cmdbar-add .smpp-cmdbar-key {
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--color-base00) 25%, transparent);
+  color: inherit;
+}
+
+.enableAnimations .smpp-cmdbar-backdrop:not([hidden]) {
+  animation: smppCmdbarFade 0.15s ease-out;
+}
+
+.enableAnimations .smpp-cmdbar-backdrop:not([hidden]) .smpp-cmdbar {
+  animation: smppCmdbarIn 0.2s ease-out;
+}
+
+@keyframes smppCmdbarFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes smppCmdbarIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smpp-cmdbar-backdrop,
+  .smpp-cmdbar {
+    animation: none !important;
+  }
+}
+
+.smpp-cmdbar-key--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.2rem;
+}
+
+.smpp-cmdbar-key--icon svg {
+  width: 1rem;
+  height: 1rem;
+}

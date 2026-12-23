@@ -130,31 +130,15 @@
   padding: 0;
 }
 
-body.smpp-pomodoro-active .smpp-widget-bag,
-body.smpp-pomodoro-active .smpp-widget-bag-handle,
+body.smpp-pomodoro-active .smpp-tray,
+body.smpp-pomodoro-active .smpp-cmdbar-backdrop,
 body.smpp-pomodoro-active #smpp-widget-edit-mode-btn,
-body.smpp-pomodoro-active .widgets-done-button,
 body.smpp-pomodoro-active .smpp-news-editor,
 body.smpp-pomodoro-active .smpp-button,
-body.smpp-pomodoro-active .smpp-dmenu,
-body.smpp-pomodoro-active .smpp-dmenu-btn,
-body.smpp-pomodoro-active #quick-menu-button,
 body.smpp-pomodoro-active #global_chat_button,
-body.smpp-pomodoro-active [id*="quick-menu"],
-body.smpp-pomodoro-active [class*="quick-menu"],
 body.smpp-pomodoro-active #smpp-settings-btn,
-body.smpp-pomodoro-active .smpp-user-menu-item,
 body.smpp-pomodoro-active .smpp-profile-menu-item,
-body.smpp-pomodoro-active .js-btn-profile,
-body.smpp-pomodoro-active #js-btn-profile,
-body.smpp-pomodoro-active .topnav__btn--profile,
 body.smpp-pomodoro-active [class*="smpp-game"],
-body.smpp-pomodoro-active [class*="smpp-profile"],
-body.smpp-pomodoro-active [class*="profile-menu"],
-body.smpp-pomodoro-active [id*="profile-menu"],
-body.smpp-pomodoro-active [class*="user-menu"],
-body.smpp-pomodoro-active [id*="user-menu"],
-body.smpp-pomodoro-active [data-menu="profile"],
 body.smpp-pomodoro-active .smpp-widget.smpp-game-widget {
   opacity: 0.4 !important;
   filter: blur(2px) !important;
@@ -166,18 +150,14 @@ body.smpp-pomodoro-active .smpp-widget.smpp-game-widget {
     opacity 0.3s !important;
 }
 
+body.smpp-pomodoro-active #settings-window,
 body.smpp-pomodoro-active .smpp-settings-window,
 body.smpp-pomodoro-active .smpp-settings-modal,
-body.smpp-pomodoro-active .js-profile-menu,
-body.smpp-pomodoro-active #js-profile-menu,
-body.smpp-pomodoro-active .topnav__menu--profile,
-body.smpp-pomodoro-active .smpp-profile-modal,
-body.smpp-pomodoro-active .smpp-profile-window,
 body.smpp-pomodoro-active [id*="smpp-settings"],
 body.smpp-pomodoro-active [class*="smpp-settings"],
-body.smpp-pomodoro-active .smpp-dmenu-container,
-body.smpp-pomodoro-active [id*="dmenu-window"],
-body.smpp-pomodoro-active #global_chat_window {
+body.smpp-pomodoro-active #global_chat_window,
+body.smpp-pomodoro-active .window-wrapper:has(#settings-window),
+body.smpp-pomodoro-active .window-wrapper:has(#global_chat_window) {
   display: none !important;
   pointer-events: none !important;
   visibility: hidden !important;

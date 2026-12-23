@@ -26,6 +26,10 @@ type Obstacle =
   | { type: "bird"; x: number; y: number; flap: number };
 
 class DinoWidget extends GameBase {
+  override get keywords() {
+    return [...super.keywords, ...["springen", "runner", "jump", "dinosaurus"]];
+  }
+
   dinoY = 0;
   dinoVel = 0;
   ducking = false;
@@ -51,7 +55,7 @@ class DinoWidget extends GameBase {
   #gameSpeed(): number {
     return Math.min(
       BASE_SPEED * 2,
-      BASE_SPEED * (this.getOpt("speed") * 0.01) + this.score * SPEEDUP,
+      BASE_SPEED * (this.getOpt("speed") * 0.01) + this.score * SPEEDUP
     );
   }
 
@@ -90,7 +94,6 @@ class DinoWidget extends GameBase {
     const box = this.#dinoHitbox();
     ctx.fillStyle = themeColor("--color-accent");
 
-
     ctx.fillRect(box.x, box.y, box.w, box.h - 6);
     ctx.fillRect(box.x + box.w - 9, box.y - 6, 12, 9);
     ctx.fillStyle = themeColor("--color-base01");
@@ -113,10 +116,13 @@ class DinoWidget extends GameBase {
     const canBird = this.score > 100;
     if (canBird && Math.random() < 0.3) {
       const high = Math.random() < 0.5;
-      const y = high
-        ? this.#groundY() - DINO_H - 3
-        : this.#groundY() - BIRD_H;
-      this.obstacles.push({ type: "bird", x: this.canvas.width, y: y, flap: 0 });
+      const y = high ? this.#groundY() - DINO_H - 3 : this.#groundY() - BIRD_H;
+      this.obstacles.push({
+        type: "bird",
+        x: this.canvas.width,
+        y: y,
+        flap: 0,
+      });
     } else {
       const count = 1 + Math.floor(Math.random() * 3);
       const h = 21 + Math.random() * 15;

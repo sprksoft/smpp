@@ -15,7 +15,6 @@ const BAND_CLASSES = Array.from(
 );
 
 let observer: MutationObserver | null = null;
-let pending = new Set<Element>();
 let flushTimer: number | null = null;
 
 // The tile is 155 CSS pixels, like Zen's grain. It is drawn at the screen's
@@ -273,19 +272,41 @@ function readColor(color: string): [number, number, number, number] | null {
   return result;
 }
 
-// The lightness band of a computed background color, or null if it is
-// transparent or can't be read. See-through colors (glass) count by their
-// own color.
-function bandOf(color: string): number | null {
-  if (color === "transparent") return null;
-  const rgba = readColor(color);
-  if (!rgba || rgba[3] <= 0) return null;
-  const [r, g, b] = rgba;
-  const y =
+// The lightness (L*, 0-100) of an sRGB color (0-255 channels).
+function lightnessOfRgb(r: number, g: number, b: number): number {
+  return lightness(
     0.2126 * toLinear(r / 255) +
-    0.7152 * toLinear(g / 255) +
-    0.0722 * toLinear(b / 255);
-  return Math.min(BANDS - 1, Math.floor((lightness(y) * BANDS) / 100));
+      0.7152 * toLinear(g / 255) +
+      0.0722 * toLinear(b / 255)
+  );
+}
+
+// How far, in bands, the lightness may move past the edges of the band an
+// element already has before it gets another one. Each band's tile keeps the
+// brightness exact only in the middle of its band, so switching tiles is a
+// small but visible jump in brightness: a hover from one base color to the
+// next, or a check halfway through a fade, would show it on every crossing.
+// Only a real change of color (to the accent, light to dark) switches.
+const STICKY_BANDS = 1;
+
+function bandFor(l: number, previous: number | null): number {
+  const width = 100 / BANDS;
+  if (
+    previous !== null &&
+    l >= (previous - STICKY_BANDS) * width &&
+    l < (previous + 1 + STICKY_BANDS) * width
+  )
+    return previous;
+  return Math.max(0, Math.min(BANDS - 1, Math.floor(l / width)));
+}
+
+// The band an element has now, from its classes.
+function currentBand(element: Element): number | null {
+  if (!element.classList.contains(GRAINY)) return null;
+  const band = BAND_CLASSES.findIndex((name) =>
+    element.classList.contains(name)
+  );
+  return band < 0 ? null : band;
 }
 
 // Pictures don't get grain: photos, previews, thumbnails, icons and avatars
@@ -309,47 +330,234 @@ function collect(root: Element, into: Element[]) {
   }
 }
 
-// Writes, then reads, then writes, so the browser recalculates styles once.
-function classify(elements: Element[]) {
-  for (const element of elements)
-    element.classList.remove(GRAINY, ...BAND_CLASSES);
-  // A surface has a visible background color and no background image of its
-  // own (icons, photos and gradients keep their look).
-  const surfaces: [Element, number][] = [];
-  for (const element of elements) {
-    if (!element.isConnected || isImageLike(element)) continue;
+// --- Deciding which elements are surfaces -----------------------------------
+//
+// The decision only looks at the element's resting look as far as it can,
+// and is made again whenever that look may have changed, so a state that
+// happened to be on screen while it was made (hover, focus, a transition
+// halfway) doesn't stick:
+// - class/style mutations and added nodes re-check the subtree (a "full"
+//   check, which also re-reads whether the element has an image of its own);
+// - hover, focus and finished transitions/animations re-check the elements
+//   involved (a "state" check: only the colors can have changed).
+//
+// See-through backgrounds are judged by what they look like on screen: the
+// color composited over what is behind it. A faint tint (hover highlights,
+// selection washes, glass inside glass) over a surface that already has
+// grain gets none of its own: the grain below shows through, and a second
+// layer on top would double it, at a strength tuned for the wrong color.
+
+// Below this alpha a see-through background over a grainy surface gets no
+// grain of its own.
+const TINT_ALPHA = 0.5;
+// From this alpha a background counts as opaque.
+const OPAQUE_ALPHA = 0.98;
+
+type Rgba = [number, number, number, number];
+
+// What one pass knows about an element, so ancestors are read once.
+type Info = {
+  // Its background color, or null if it has none (transparent).
+  color: Rgba | null;
+  // It shows a picture of its own (not our grain): what is behind it is
+  // unknown.
+  picture: boolean;
+  // It has grain after this pass.
+  grainy: boolean;
+};
+
+class Pass {
+  private infos = new Map<Element, Info>();
+
+  constructor(private readonly batch: Map<Element, boolean>) {}
+
+  // Info for an element outside the batch: its classes stay as they are.
+  private info(element: Element): Info {
+    let info = this.infos.get(element);
+    if (info) return info;
     const style = getComputedStyle(element);
-    if (style.backgroundImage !== "none") continue;
-    const band = bandOf(style.backgroundColor);
-    if (band !== null) surfaces.push([element, band]);
+    const grainy = element.classList.contains(GRAINY);
+    info = {
+      color: this.readBackground(style.backgroundColor),
+      // A grainy element's image is our grain.
+      picture: !grainy && style.backgroundImage !== "none",
+      grainy,
+    };
+    this.infos.set(element, info);
+    return info;
   }
-  for (const [element, band] of surfaces) {
-    element.classList.add(GRAINY, BAND_CLASSES[band] ?? GRAINY);
-    if (!tiles.has(band)) makeTile(band);
+
+  private readBackground(color: string): Rgba | null {
+    if (color === "transparent") return null;
+    const rgba = readColor(color);
+    return rgba && rgba[3] > 0 ? rgba : null;
+  }
+
+  // Decides an element of the batch: the lightness its grain is tuned to,
+  // or null for no grain. Its ancestors in the batch must have been decided
+  // already (the batch is in document order).
+  decide(element: Element): number | null {
+    const full = this.batch.get(element) ?? true;
+    const style = getComputedStyle(element);
+    const wasGrainy = element.classList.contains(GRAINY);
+    // In a full check our classes were taken off first, so the image is the
+    // element's own. In a state check an element with grain keeps the
+    // finding that it has no image of its own (images change through
+    // classes and styles, which get a full check).
+    const picture = (full || !wasGrainy) && style.backgroundImage !== "none";
+    const color = this.readBackground(style.backgroundColor);
+    const info: Info = { color, picture, grainy: false };
+    this.infos.set(element, info);
+    if (!element.isConnected || picture || !color || isImageLike(element))
+      return null;
+    const l = this.visibleLightness(element, color);
+    info.grainy = l !== null;
+    return l;
+  }
+
+  // The lightness the background shows on screen, or null if it is a faint
+  // tint over grain.
+  private visibleLightness(element: Element, color: Rgba): number | null {
+    if (color[3] >= OPAQUE_ALPHA)
+      return lightnessOfRgb(color[0], color[1], color[2]);
+    // The layers from the element down to the first opaque one, or to a
+    // picture or the top of the document.
+    const layers: Rgba[] = [color];
+    let overGrain = false;
+    for (let parent = element.parentElement; parent;) {
+      const info = this.info(parent);
+      if (info.grainy) overGrain = true;
+      if (info.picture) break;
+      if (info.color) {
+        layers.push(info.color);
+        if (info.color[3] >= OPAQUE_ALPHA) break;
+      }
+      parent = parent.parentElement;
+    }
+    if (overGrain && color[3] < TINT_ALPHA) return null;
+    // Composite from the bottom up. The bottom layer counts as opaque: what
+    // is below it is a picture or unknown, and the grain is tuned to the
+    // colors that are known.
+    const bottom = layers[layers.length - 1] ?? color;
+    let [r, g, b] = bottom;
+    for (let i = layers.length - 2; i >= 0; i--) {
+      const layer = layers[i];
+      if (!layer) continue;
+      const a = layer[3];
+      r = layer[0] * a + r * (1 - a);
+      g = layer[1] * a + g * (1 - a);
+      b = layer[2] * a + b * (1 - a);
+    }
+    return lightnessOfRgb(r, g, b);
+  }
+}
+
+// Elements to check, with whether the check is full (true) or state-only.
+let pending = new Map<Element, boolean>();
+
+function byDocumentOrder(a: Element, b: Element) {
+  if (a === b) return 0;
+  return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+    ? -1
+    : 1;
+}
+
+// `batch` must be in document order, so parents are decided before their
+// children. Writes, then reads, then writes, so the browser recalculates
+// styles once.
+function classify(batch: Map<Element, boolean>) {
+  const previous = new Map<Element, number | null>();
+  for (const [element, full] of batch) {
+    previous.set(element, currentBand(element));
+    if (full) element.classList.remove(GRAINY, ...BAND_CLASSES);
+  }
+  const pass = new Pass(batch);
+  const decisions: [Element, number | null][] = [];
+  for (const element of batch.keys()) {
+    const l = pass.decide(element);
+    decisions.push([
+      element,
+      l === null ? null : bandFor(l, previous.get(element) ?? null),
+    ]);
+  }
+  // Only touch the classes that change.
+  for (const [element, band] of decisions) {
+    const bandClass = band === null ? null : BAND_CLASSES[band];
+    for (const other of BAND_CLASSES) {
+      if (other !== bandClass && element.classList.contains(other))
+        element.classList.remove(other);
+    }
+    if (bandClass) {
+      if (!element.classList.contains(GRAINY)) element.classList.add(GRAINY);
+      if (!element.classList.contains(bandClass))
+        element.classList.add(bandClass);
+      if (band !== null && !tiles.has(band)) makeTile(band);
+    } else if (element.classList.contains(GRAINY)) {
+      element.classList.remove(GRAINY);
+    }
   }
   // Our own class changes are not changes to react to.
   observer?.takeRecords();
 }
 
-function flush() {
-  flushTimer = null;
-  const elements: Element[] = [];
-  for (const element of pending) {
-    if (element.isConnected) elements.push(element);
+// Elements whose background color is transitioning right now. Read halfway,
+// a hover would get the band of a color it only shows for a moment, and then
+// another one when it settles: two visible jumps instead of at most one.
+function backgroundsInTransition(): Set<Element> {
+  const settling = new Set<Element>();
+  if (typeof document.getAnimations !== "function") return settling;
+  for (const animation of document.getAnimations()) {
+    if (
+      animation instanceof CSSTransition &&
+      animation.playState === "running" &&
+      animation.transitionProperty.startsWith("background") &&
+      animation.effect instanceof KeyframeEffect &&
+      animation.effect.target
+    )
+      settling.add(animation.effect.target);
   }
-  pending.clear();
-  classify(elements);
+  return settling;
 }
 
-function queue(element: Element) {
-  pending.add(element);
+function flush() {
+  flushTimer = null;
+  const settling = backgroundsInTransition();
+  const waiting = new Map<Element, boolean>();
+  const elements: Element[] = [];
+  for (const [element, full] of pending) {
+    if (!element.isConnected) continue;
+    // Its transitionend (or transitioncancel) queues it again.
+    if (settling.has(element)) waiting.set(element, full);
+    else elements.push(element);
+  }
+  elements.sort(byDocumentOrder);
+  const batch = new Map<Element, boolean>();
+  for (const element of elements)
+    batch.set(element, pending.get(element) ?? true);
+  pending = waiting;
+  classify(batch);
+}
+
+function queue(element: Element, full: boolean) {
+  if (!(element instanceof HTMLElement) || SKIPPED_TAGS.has(element.tagName))
+    return;
+  pending.set(element, full || (pending.get(element) ?? false));
   flushTimer ??= window.setTimeout(flush, 100);
 }
 
-function queueTree(root: Element) {
+function queueTree(root: Element, full: boolean) {
   const elements: Element[] = [];
   collect(root, elements);
-  for (const element of elements) queue(element);
+  for (const element of elements) queue(element, full);
+}
+
+function queueAncestors(element: Element) {
+  for (
+    let parent = element.parentElement;
+    parent && parent !== document.documentElement;
+    parent = parent.parentElement
+  )
+    queue(parent, false);
 }
 
 // The inline declarations that can change whether an element or its
@@ -379,21 +587,56 @@ function onMutations(mutations: MutationRecord[]) {
         )
           continue;
       }
-      // A class or a custom property can give descendants an image too.
-      queueTree(target);
+      // A class or a custom property can give descendants an image too, and
+      // a see-through child's look depends on what is behind it.
+      queueTree(target, true);
       continue;
     }
     for (const node of mutation.addedNodes) {
-      if (node instanceof Element) queueTree(node);
+      if (node instanceof Element) queueTree(node, true);
     }
   }
 }
+
+// Hover and focus change the look of the element under the pointer or in
+// focus, of its ancestors (:hover and :focus-within apply to them too) and
+// of its descendants (`.row:hover .cell`).
+// The pointer is usually over a small, deep element; over a big container
+// (the page background) only the container itself is re-checked, not the
+// whole page below it.
+const MAX_STATE_TREE = 300;
+function onStateChange(event: Event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (target.getElementsByTagName("*").length <= MAX_STATE_TREE)
+    queueTree(target, false);
+  else queue(target, false);
+  queueAncestors(target);
+}
+
+// A finished transition or animation: the element now shows its resting
+// colors. Checked mid-way it may have been given the band of a color in
+// between.
+function onSettled(event: Event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (
+    event instanceof TransitionEvent &&
+    !/^(background|all)/.test(event.propertyName)
+  )
+    return;
+  queueTree(target, false);
+}
+
+const STATE_EVENTS = ["mouseover", "mouseout", "focusin", "focusout"];
+const SETTLE_EVENTS = ["transitionend", "transitioncancel", "animationend"];
+const LISTENER_OPTIONS = { capture: true, passive: true };
 
 function start() {
   const elements: Element[] = [];
   collect(document.documentElement, elements);
   observer = new MutationObserver(onMutations);
-  classify(elements);
+  classify(new Map(elements.map((element) => [element, true])));
   observer.observe(document.documentElement, {
     childList: true,
     subtree: true,
@@ -401,11 +644,24 @@ function start() {
     attributeFilter: ["class", "style"],
     attributeOldValue: true,
   });
+  for (const type of STATE_EVENTS)
+    document.addEventListener(type, onStateChange, LISTENER_OPTIONS);
+  for (const type of SETTLE_EVENTS)
+    document.addEventListener(type, onSettled, LISTENER_OPTIONS);
+  // Make every band's tile now, not the first time a hover needs one: a tile
+  // made then rewrites the grain stylesheet in the middle of the hover.
+  for (let band = 0; band < BANDS; band++) {
+    if (!tiles.has(band)) makeTile(band);
+  }
 }
 
 function stop() {
   observer?.disconnect();
   observer = null;
+  for (const type of STATE_EVENTS)
+    document.removeEventListener(type, onStateChange, LISTENER_OPTIONS);
+  for (const type of SETTLE_EVENTS)
+    document.removeEventListener(type, onSettled, LISTENER_OPTIONS);
   if (flushTimer !== null) clearTimeout(flushTimer);
   flushTimer = null;
   pending.clear();

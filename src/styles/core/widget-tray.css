@@ -1,0 +1,381 @@
+/* WIDGET TRAY (widget-tray.ts): the bottom panel with widgets to add, shown
+   in edit mode. Collapses to a thin bar, and becomes the remove zone while an
+   existing widget is dragged. */
+
+.smpp-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.smpp-tray {
+  --smpp-tray-tile-width: 240px;
+  --smpp-tray-tile-height: 210px;
+
+  /* It reaches 24px below the screen, so the springy slide-in and height
+     change can overshoot without lifting its bottom edge off the screen. */
+  --smpp-tray-overhang: 24px;
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--smpp-tray-overhang) * -1);
+  padding-bottom: var(--smpp-tray-overhang);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: min(1400px, calc(100vw - 2rem));
+  height: calc(300px + var(--smpp-tray-overhang));
+  box-sizing: border-box;
+  transform: translateX(-50%);
+
+  background-color: var(--color-base01);
+  color: var(--color-text);
+  border: 2px solid var(--color-base03);
+  border-bottom: none;
+  border-radius: 2rem 2rem 0 0;
+  box-shadow: 0 -4px 24px var(--color-shadow);
+  font-size: 1.25rem;
+}
+
+.smpp-tray[hidden] {
+  display: none;
+}
+
+.glass .smpp-tray {
+  background: var(--darken-background);
+  backdrop-filter: var(--surface-blur);
+}
+
+/* Only the tray's own controls: the previews in the tiles keep their own
+   buttons and icons. */
+.smpp-tray-bar button {
+  font: inherit;
+  color: inherit;
+}
+
+.smpp-tray-bar svg,
+.smpp-tray-tile-icon svg {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* TOP BAR */
+.smpp-tray-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding: 0 0.75rem 0 1rem;
+  box-sizing: border-box;
+}
+
+.smpp-tray-tabs {
+  display: flex;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.smpp-tray-tab {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.smpp-tray-tab:hover {
+  background-color: var(--color-base02);
+}
+
+.smpp-tray-tab[aria-selected="true"] {
+  background-color: var(--color-accent);
+  /* !important: the SMPP look colors every button with --color-text. */
+  color: var(--color-base00) !important;
+}
+
+.smpp-tray-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: auto;
+}
+
+.smpp-tray-button,
+.smpp-tray-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  border: 2px solid var(--color-base03);
+  border-radius: 1rem;
+  background-color: var(--color-base01);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.smpp-tray-button {
+  padding: 0 1rem;
+}
+
+.smpp-tray-icon-button {
+  width: 3rem;
+  padding: 0;
+}
+
+.smpp-tray-button:hover,
+.smpp-tray-icon-button:hover {
+  background-color: var(--color-base02);
+}
+
+.smpp-tray-done {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-base00) !important;
+  font-weight: 600;
+}
+
+.smpp-tray-done:hover {
+  background-color: var(--color-accent);
+  filter: brightness(1.08);
+}
+
+.smpp-tray-key {
+  padding: 0.1rem 0.45rem;
+  border: 2px solid var(--color-base03);
+  border-radius: 0.5rem;
+  background-color: var(--color-base02);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.smpp-tray-key[hidden] {
+  display: none;
+}
+
+.smpp-tray-bar :is(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Collapsed and remove-only parts, hidden while open. */
+.smpp-tray-expand,
+.smpp-tray-remove-hint {
+  display: none;
+}
+
+/* TILE ROW */
+.smpp-tray-row {
+  display: flex;
+  gap: 0.75rem;
+  flex: 1;
+  min-height: 0;
+  padding: 0.25rem 1rem 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-padding: 0 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-base03) transparent;
+}
+
+.smpp-tray-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--smpp-tray-tile-width);
+  height: var(--smpp-tray-tile-height);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2px solid var(--color-base03);
+  border-radius: 1.5rem;
+  background-color: var(--color-base00);
+}
+
+.smpp-tray-tile:hover {
+  border-color: var(--color-accent);
+}
+
+.smpp-tray-tile:has(.smpp-tray-tile-hit:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.smpp-tray-tile-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3.25rem;
+  padding: 0 1rem;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.smpp-tray-tile-icon {
+  display: flex;
+  color: var(--color-text);
+}
+
+.smpp-tray-tile-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smpp-tray-tile-badge {
+  display: none;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--color-base02);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.smpp-tray-tile-preview {
+  flex: 1;
+  margin: 0 0.75rem 0.75rem;
+}
+
+/* The tile header already shows the name. */
+.smpp-tray-tile-preview .smpp-widget-title {
+  display: none;
+}
+
+/* The button that covers the whole tile: click adds, press and move drags. */
+.smpp-tray-tile-hit {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: grab;
+}
+
+.smpp-tray-tile-hit:focus-visible {
+  outline: none;
+}
+
+/* Already on the homepage (Smartschool blocks): dimmed, not draggable. */
+.smpp-tray-tile--placed .smpp-tray-tile-preview,
+.smpp-tray-tile--placed .smpp-tray-tile-icon,
+.smpp-tray-tile--placed .smpp-tray-tile-name {
+  opacity: 0.45;
+}
+
+.smpp-tray-tile--placed .smpp-tray-tile-badge {
+  display: inline-block;
+}
+
+.smpp-tray-tile--placed .smpp-tray-tile-hit {
+  cursor: pointer;
+}
+
+/* The empty slot a dragged tile leaves behind. */
+.smpp-tray-tile--dragging {
+  border: 2px dashed var(--color-base03);
+  background: transparent;
+}
+
+.smpp-tray-tile--dragging > * {
+  visibility: hidden;
+}
+
+/* PREVIEW AREA (also used by the command bar) */
+.smpp-preview-area {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.smpp-preview-area > .smpp-widget-preview:not(.smpp-widget-dragging) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.smpp-preview-area--overflowing {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 24px),
+    transparent
+  );
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
+}
+
+/* COLLAPSED: a thin bar with "Widgets toevoegen" and Klaar. */
+.smpp-tray[data-state="collapsed"] {
+  height: calc(64px + var(--smpp-tray-overhang));
+}
+
+.smpp-tray[data-state="collapsed"] .smpp-tray-row,
+.smpp-tray[data-state="collapsed"] .smpp-tray-tabs,
+.smpp-tray[data-state="collapsed"] .smpp-tray-search,
+.smpp-tray[data-state="collapsed"] .smpp-tray-previous,
+.smpp-tray[data-state="collapsed"] .smpp-tray-next {
+  display: none;
+}
+
+.smpp-tray[data-state="collapsed"] .smpp-tray-expand {
+  display: inline-flex;
+}
+
+/* REMOVE ZONE: while an existing widget is dragged. */
+.smpp-tray.smpp-tray--remove .smpp-tray-bar > :not(.smpp-tray-remove-hint) {
+  display: none;
+}
+
+.smpp-tray.smpp-tray--remove .smpp-tray-remove-hint {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.smpp-tray.smpp-tray--remove {
+  border: 2px dashed var(--color-base03);
+  border-bottom: none;
+}
+
+.smpp-tray.smpp-tray--remove-hover {
+  border-color: var(--color-red);
+  color: var(--color-red);
+}
+
+/* Collapsing and expanding: the same springy curve as the slide-in. */
+.enableAnimations .smpp-tray {
+  transition:
+    height 0.4s cubic-bezier(0, 0.87, 0, 1.11),
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.enableAnimations .smpp-tray-tab,
+.enableAnimations .smpp-tray-button,
+.enableAnimations .smpp-tray-icon-button,
+.enableAnimations .smpp-tray-tile {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smpp-tray,
+  .smpp-tray * {
+    transition: none !important;
+  }
+}

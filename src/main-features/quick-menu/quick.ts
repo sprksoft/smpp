@@ -5,8 +5,8 @@ import { clearAllData } from "../../fixes-utils/utils.js";
 import { openGlobalChat } from "../globalchat.js";
 import { resetPlant } from "../../widgets/plant.js";
 import { openURL, browser } from "../../common/utils.ts";
+import { getCourseOptions } from "./course-options.js";
 
-// Fonts only the easter eggs use, so they aren't loaded on every page.
 function loadGoogleFont(family: string) {
   const href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
   if (document.querySelector(`link[href="${href}"]`)) return;
@@ -77,6 +77,7 @@ function createQuickMenuItem(kind, value, meta, extra = {}) {
   const extraFavoriteToggle = extra.onFavoriteToggle;
   return {
     ...extra,
+    kind,
     value,
     meta,
     favorite,
@@ -90,17 +91,36 @@ function createQuickMenuItem(kind, value, meta, extra = {}) {
   };
 }
 
-if (document.querySelector(".topnav")) {
-  fetch_links();
-  fetch_vakken();
+let linksLoaded = false;
+let vakkenLoaded = false;
+
+async function ensureQuickData() {
   scrape_goto();
+  const tasks = [];
+  if (!linksLoaded) {
+    linksLoaded = true;
+    tasks.push(
+      fetch_links().catch(() => {
+        linksLoaded = false;
+      })
+    );
+  }
+  if (!vakkenLoaded) {
+    vakkenLoaded = true;
+    tasks.push(
+      fetch_vakken().catch(() => {
+        vakkenLoaded = false;
+      })
+    );
+  }
+  await Promise.all(tasks);
 }
 
 function quick_cmd_list() {
   let cmd_list = [];
   for (let quick of quicks) {
     cmd_list.push(
-      createQuickMenuItem("quick", quick.name, "quick", {
+      createQuickMenuItem("quick", quick.name, quick.url, {
         url: quick.url,
       })
     );
@@ -109,7 +129,11 @@ function quick_cmd_list() {
 }
 
 function add_quick(name, url, favorite = undefined) {
-  let quick = { name: name.toLowerCase(), url: url, favorite: favorite ?? false };
+  let quick = {
+    name: name.toLowerCase(),
+    url: url,
+    favorite: favorite ?? false,
+  };
   for (let i = 0; i < quicks.length; i++) {
     if (quicks[i].name == name) {
       quick.favorite = favorite ?? quicks[i].favorite ?? false;
@@ -146,7 +170,7 @@ export async function quickLoad() {
     action: "getSetting",
     name: "other.quicks",
   });
-  if (!loadedQuicks || Object.keys(loadedQuicks).length === 0) { // migrate older version of '{}' by setting to [] which on save+load does a correct map merge of objects in arr
+  if (!loadedQuicks || Object.keys(loadedQuicks).length === 0) {
     quicks = [];
     return [];
   }
@@ -154,7 +178,9 @@ export async function quickLoad() {
   const migratedFavoriteKeys = quicks
     .filter((quick) => quick.favorite)
     .map((quick) => makeFavoriteKey("quick", quick.name));
-  const mergedFavoriteKeys = [...new Set([...favoriteKeys, ...migratedFavoriteKeys])];
+  const mergedFavoriteKeys = [
+    ...new Set([...favoriteKeys, ...migratedFavoriteKeys]),
+  ];
   if (mergedFavoriteKeys.length !== favoriteKeys.length) {
     favoriteKeys = mergedFavoriteKeys;
     await saveFavoriteKeys();
@@ -172,6 +198,40 @@ async function quick_save() {
     name: "other.quicks",
     data: quicks,
   });
+}
+
+export function getQuicks() {
+  return quicks.map((quick) => ({ ...quick }));
+}
+
+export async function addQuick(name, url) {
+  const cleanName = String(name).trim().toLowerCase();
+  let cleanUrl = String(url).trim();
+  if (!cleanUrl) {
+    return;
+  }
+  if (!cleanUrl.startsWith("http")) {
+    cleanUrl = "https://" + cleanUrl;
+  }
+  for (let i = 0; i < quicks.length; i++) {
+    if (quicks[i].name == cleanName) {
+      quicks[i] = {
+        name: cleanName,
+        url: cleanUrl,
+        favorite: quicks[i].favorite ?? false,
+      };
+      await quick_save();
+      return;
+    }
+  }
+  quicks.push({ name: cleanName, url: cleanUrl, favorite: false });
+  await quick_save();
+}
+
+export async function removeQuick(name) {
+  const cleanName = String(name).trim().toLowerCase();
+  quicks = quicks.filter((quick) => quick.name != cleanName);
+  await quick_save();
 }
 
 function add_quick_interactive() {
@@ -221,8 +281,8 @@ async function fetch_links() {
     for (let i = 0; i < response_data.length; i++) {
       links.push({
         url: response_data[i].url,
-        value: response_data[i].name.toLowerCase(),
-        meta: "link",
+        value: response_data[i].name.toLowerCase().replace(/\s+/g, " ").trim(),
+        meta: response_data[i].url,
       });
     }
   } else {
@@ -239,11 +299,11 @@ async function fetch_vakken() {
     let response_data = await response.json();
     for (let i = 0; i < response_data.own.length; i++) {
       let vak = response_data.own[i];
-      let meta = "vak";
-      if (vak.descr != "") {
-        meta += "  [ " + vak.descr + " ]";
-      }
-      vakken.push({ url: vak.url, value: vak.name.toLowerCase(), meta: meta });
+      vakken.push({
+        url: vak.url,
+        value: vak.name.toLowerCase().replace(/\s+/g, " ").trim(),
+        meta: vak.descr,
+      });
     }
   } else {
     console.error("Fetching vakken failed (" + response.status + " http code)");
@@ -256,10 +316,14 @@ function scrape_goto() {
   let goto_items_html = document.querySelectorAll(".js-shortcuts-container a");
   for (let i = 0; i < goto_items_html.length; i++) {
     const item = goto_items_html[i];
+    let path = item.href;
+    try {
+      path = new URL(item.href).pathname || item.href;
+    } catch {}
     goto_items.push({
       url: item.href,
-      value: item.innerText.toLowerCase().trim(),
-      meta: "goto",
+      value: item.innerText.toLowerCase().replace(/\s+/g, " ").trim(),
+      meta: path,
     });
   }
 }
@@ -269,50 +333,80 @@ export function unbloat() {
 }
 
 export async function do_qm(opener = "") {
-  await loadFavoriteKeys();
-  let cmd_list = quick_cmd_list()
-    .concat(
-      goto_items.map((item) =>
-        createQuickMenuItem("goto", item.value, item.meta, { url: item.url })
-      )
-    )
-    .concat(
+  await Promise.all([loadFavoriteKeys(), ensureQuickData()]);
+
+  const groups = [
+    ["quicks", quick_cmd_list()],
+    [
+      "vakken",
       vakken.map((item) =>
-        createQuickMenuItem("vak", item.value, item.meta, { url: item.url })
-      )
-    )
-    .concat(
+        createQuickMenuItem("vak", item.value, item.meta, {
+          url: item.url,
+          loadChildren: () => getCourseOptions(item.url),
+        })
+      ),
+    ],
+    [
+      "links",
       links.map((item) =>
         createQuickMenuItem("link", item.value, item.meta, { url: item.url })
-      )
-    )
-    .concat([
-      createQuickMenuItem("cmd", "home", "command"),
-      createQuickMenuItem("cmd", "quick add", "command"),
-      createQuickMenuItem("cmd", "quick remove", "command"),
-      createQuickMenuItem("cmd", "unbloat", "command"),
-      createQuickMenuItem("cmd", "config", "command"),
-      createQuickMenuItem("cmd", "clearsettings", "command"),
-      createQuickMenuItem("cmd", "discord", "command"),
-      createQuickMenuItem("cmd", "dizzy", "command"),
-      createQuickMenuItem("cmd", "breakdmenu", "command"),
-      createQuickMenuItem("cmd", "glass", "command"),
-      createQuickMenuItem("cmd", "ridge", "command"),
-      createQuickMenuItem("cmd", "reset plant", "command"),
-      createQuickMenuItem("cmd", "remove current theme", "command"),
-      createQuickMenuItem("cmd", "posh text", "command"),
-      createQuickMenuItem("cmd", "funny text", "command"),
-    ]);
+      ),
+    ],
+    [
+      "go to",
+      goto_items.map((item) =>
+        createQuickMenuItem("goto", item.value, item.meta, { url: item.url })
+      ),
+    ],
+    [
+      "commando's",
+      [
+        createQuickMenuItem("cmd", "home", "Ga naar de startpagina"),
+        createQuickMenuItem("cmd", "quick add", "Voeg een quick toe"),
+        createQuickMenuItem("cmd", "quick remove", "Verwijder een quick"),
+        createQuickMenuItem("cmd", "unbloat", "Wis de hele pagina"),
+        createQuickMenuItem("cmd", "config", "Bewerk de instellingen"),
+        createQuickMenuItem("cmd", "clearsettings", "Wis alle SMPP-data"),
+        createQuickMenuItem("cmd", "discord", "Open de SMPP-Discord"),
+        createQuickMenuItem("cmd", "dizzy", "Laat alles draaien"),
+        createQuickMenuItem("cmd", "breakdmenu", "Zet de match-scores uit"),
+        createQuickMenuItem("cmd", "glass", "Zet glas-modus aan"),
+        createQuickMenuItem("cmd", "ridge", "Zet ridge-modus aan"),
+        createQuickMenuItem("cmd", "reset plant", "Herstart de plant"),
+        createQuickMenuItem(
+          "cmd",
+          "remove current theme",
+          "Verwijder het huidige thema"
+        ),
+        createQuickMenuItem("cmd", "posh text", "Chique lettertype aanzetten"),
+        createQuickMenuItem(
+          "cmd",
+          "funny text",
+          "Grappig lettertype aanzetten"
+        ),
+      ],
+    ],
+  ];
+
+  let cmd_list = [];
+  for (const [label, items] of groups) {
+    if (items.length == 0) continue;
+    cmd_list.push({ header: true, value: label });
+    cmd_list = cmd_list.concat(items);
+  }
 
   if (dmenuConfig.toplevelConfig) {
+    cmd_list.push({ header: true, value: "config" });
     cmd_list = cmd_list.concat(await getDMenuOptionsForSettings(true));
   }
 
-
-
   dmenu(
     cmd_list,
-    async function (cmd) {
+    async function (cmd, _shift, item) {
+      if (item?.onAccept) {
+        item.onAccept();
+        return;
+      }
       switch (cmd) {
         case "unbloat":
           unbloat();
@@ -342,7 +436,7 @@ export async function do_qm(opener = "") {
           remove_quick_interactive();
           return;
         case "discord":
-          openURL("https://discord.com/invite/qCHZYepDqZ");
+          openURL("https://discord.com/invite/A77xPC9qdW");
           return;
         case "home":
           openURL("/");
@@ -352,6 +446,9 @@ export async function do_qm(opener = "") {
           return;
         case "ridge":
           document.body.classList.add("ridge");
+          return;
+        case "glass":
+          document.body.classList.add("glass");
           return;
         case "gcbeta":
           openGlobalChat(null, true);
@@ -387,7 +484,9 @@ export async function do_qm(opener = "") {
           );
           break;
         case "funny text":
-          loadGoogleFont("Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700");
+          loadGoogleFont(
+            "Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700"
+          );
           document.body.style.setProperty(
             "--font-family",
             `"Comic Neue", "Montserrat", "Trebuchet MS", sans-serif`
@@ -422,7 +521,7 @@ export async function do_qm(opener = "") {
         }
       }
     },
-    "quick:",
+    "",
     (opener = opener)
   );
 }

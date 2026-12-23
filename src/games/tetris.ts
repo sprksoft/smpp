@@ -246,6 +246,10 @@ const KICKS: { JLTSZ: KickTable; I: KickTable; O: KickTable } = {
 };
 
 class TetrisWidget extends GameBase {
+  override get keywords() {
+    return [...super.keywords, ...["puzzel", "blokken", "puzzle", "blocks"]];
+  }
+
   #board: Cell[][] = [];
   #currentPiece: PieceType = "I";
   #currentRotation = 0;

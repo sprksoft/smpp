@@ -5,15 +5,68 @@ import {
   setByPath,
 } from "../common/utils.js";
 import { createButtonWithLabel } from "../main-features/appearance/ui.js";
-import { liteMode } from "../main-features/main.js";
-import { doneSvg, editIconSvg } from "../fixes-utils/svgs.js";
+import {
+  editIconSvg,
+  trashSvg,
+  widgetGenericIcon,
+  widgetSmartschoolIcon,
+} from "../fixes-utils/svgs.js";
 import { settingsWindow } from "../main-features/settings/main-settings.js";
 import { loadQuickSettings } from "../main-features/settings/quick-settings.js";
+import { createPreviewFrame } from "./widget-preview.js";
+
+// The layout and drag system of the homepage widgets. The tray
+// (widget-tray.ts) and the command bar (widget-command-bar.ts) are built on
+// top of this through getWidgetCatalog(), addWidgetFromCatalog(),
+// startNewWidgetDrag() and setWidgetUiHooks(); this file never imports them.
+
 const PANNELIP_MARGIN_PX = 20;
+// Height of an insertion point that isn't targeted, see core/widgets.css.
+const INSERTION_POINT_PX = 4;
+// How far past a widget's centre the cursor must go to move the drop spot.
+const DROP_BUFFER_PX = 24;
+const HIGHLIGHT_MS = 1000;
+
+export type WidgetCategory =
+  "school" | "travel" | "everyday" | "games" | "smartschool";
 
 type PannelData = { widgets: string[] };
 type WidgetLayout = { leftPannels: PannelData[]; rightPannels: PannelData[] };
 type Offset = { x: number; y: number };
+type WidgetDefinition = {
+  template: WidgetBase;
+  typeName: string;
+  create: () => WidgetBase;
+};
+
+/** Something that can be added to the homepage: a widget type, or a
+ * Smartschool block (which exists once). */
+export type WidgetCatalogEntry = {
+  /** The type name, or the block's widget name. */
+  id: string;
+  /** The registered template (for a block: the block's widget itself). Only
+   * use it to read metadata and to create previews. */
+  template: WidgetBase;
+  unique: boolean;
+};
+
+/** Callbacks for the tray, which this file can't import. */
+export type WidgetUiHooks = {
+  editModeChanged?: (on: boolean) => void;
+  dragStarted?: (kind: "move" | "new") => void;
+  dragEnded?: () => void;
+  layoutChanged?: () => void;
+  themeChanged?: () => void;
+  /** The element that removes a widget dropped on it, while dragging. */
+  removeZone?: () => HTMLElement | null;
+  removeHoverChanged?: (on: boolean) => void;
+};
+
+let uiHooks: WidgetUiHooks = {};
+
+export function setWidgetUiHooks(hooks: WidgetUiHooks) {
+  uiHooks = hooks;
+}
 
 let widgetSystemCreated = false;
 
@@ -21,55 +74,128 @@ export let widgetEditModeInit = false;
 export let widgetEditMode = false;
 export let widgets: WidgetBase[] = [];
 
-let hoveringBag = false;
-let newsState = false; // Used for if the news state is changed before it could be created.
-// The widget drag info of the widget currently being dragged.
+const widgetDefinitions: WidgetDefinition[] = [];
+const uniqueWidgets: WidgetBase[] = [];
+const usedWidgetNames = new Set<string>();
 
-let curDragInfo: WidgetDragInfo | null = null;
+let newsState = false; // Used for if the news state is changed before it could be created.
 
 let widgetsContainer: HTMLElement | null = null;
-let widgetBag: HTMLElement | null = null;
-let widgetBagHandle: HTMLElement | null = null;
-let doneButton: HTMLButtonElement | null = null;
 
-export function registerWidget(widget: WidgetBase) {
-  widgets.push(widget);
+export function registerWidget(
+  widget: WidgetBase,
+  options?: { unique?: boolean }
+) {
+  if (options?.unique) {
+    widget.markUnique();
+    uniqueWidgets.push(widget);
+    widgets.push(widget);
+    usedWidgetNames.add(widget.name);
+    return;
+  }
+
+  const WidgetConstructor = widget.constructor as new () => WidgetBase;
+  widget.markTemplate();
+  widgetDefinitions.push({
+    template: widget,
+    typeName: widget.typeName,
+    create: () => new WidgetConstructor(),
+  });
 }
 
-class WidgetDragInfo {
-  offset: Offset;
-  widget: WidgetBase;
-  sourceInsertionPoint: Element | null;
-  targetInsertionPoint: Element | null;
+function getDefinitionByType(typeName: string): WidgetDefinition | undefined {
+  return widgetDefinitions.find(
+    (definition) => definition.typeName === typeName
+  );
+}
 
-  constructor(
-    widget: WidgetBase,
-    sourceInsertionPoint: Element | null,
-    offset: Offset
-  ) {
-    this.widget = widget;
-    this.sourceInsertionPoint = sourceInsertionPoint;
-    this.targetInsertionPoint = null;
-    this.offset = offset;
+function getDefinitionForName(name: string): WidgetDefinition | undefined {
+  const typeName = name.includes("#") ? name.slice(0, name.indexOf("#")) : name;
+  return getDefinitionByType(typeName);
+}
+
+function hasActiveWidgetOfType(typeName: string): boolean {
+  return widgets.some((widget) => widget.typeName === typeName);
+}
+
+function allocateWidgetName(typeName: string): string {
+  if (!hasActiveWidgetOfType(typeName) && !usedWidgetNames.has(typeName)) {
+    return typeName;
   }
+  let suffix = 1;
+  while (usedWidgetNames.has(`${typeName}#${suffix}`)) {
+    suffix++;
+  }
+  return `${typeName}#${suffix}`;
+}
+
+function createWidgetInstance(
+  definition: WidgetDefinition,
+  forcedName?: string
+): WidgetBase {
+  const widget = definition.create();
+  const name = forcedName ?? allocateWidgetName(definition.typeName);
+  widget.setInstanceName(name);
+  widgets.push(widget);
+  usedWidgetNames.add(name);
+  return widget;
+}
+
+function removeActiveWidget(widget: WidgetBase) {
+  const index = widgets.indexOf(widget);
+  if (index !== -1) {
+    widgets.splice(index, 1);
+  }
+  usedWidgetNames.delete(widget.name);
+}
+
+/** Everything the tray and command bar can list, in registration order. */
+export function getWidgetCatalog(): WidgetCatalogEntry[] {
+  return [
+    ...widgetDefinitions.map((definition) => ({
+      id: definition.typeName,
+      template: definition.template,
+      unique: false,
+    })),
+    ...uniqueWidgets.map((widget) => ({
+      id: widget.name,
+      template: widget,
+      unique: true,
+    })),
+  ].filter((entry) => entry.template.category !== null);
+}
+
+function isPlaced(widget: WidgetBase): boolean {
+  return widget.element.closest(".smpp-widget-pannel") !== null;
+}
+
+/** Whether a Smartschool block is already on the homepage. Other widgets can
+ * be added any number of times. */
+export function isCatalogEntryPlaced(entry: WidgetCatalogEntry): boolean {
+  return entry.unique && isPlaced(entry.template);
+}
+
+function instantiate(entry: WidgetCatalogEntry): WidgetBase | null {
+  if (entry.unique) return entry.template;
+  const definition = getDefinitionByType(entry.id);
+  return definition ? createWidgetInstance(definition) : null;
 }
 
 export class WidgetBase {
   element: HTMLElement;
   isActive: boolean;
   #content: HTMLElement | null;
-  #preview: boolean;
-  #bagPlaceHolder: HTMLElement | null = null;
-  #bagGroup: HTMLElement | null = null;
-  #aboutToDel: boolean;
+  #removeButton: HTMLButtonElement;
   #settings: any = undefined;
+  #instanceName: string | null = null;
+  #isTemplate = false;
+  #returnsToTray = false;
 
   constructor() {
     this.element = this.#createWidgetDiv();
+    this.#removeButton = this.#createRemoveButton();
     this.isActive = false;
     this.#content = null;
-    this.#preview = false;
-    this.#aboutToDel = false;
   }
 
   createWidgetErrorContent(name: string): HTMLParagraphElement {
@@ -90,58 +216,56 @@ export class WidgetBase {
   async clearWidgetSettings() {
     await browser.runtime.sendMessage({
       action: "setWidgetData",
-      widget: this.constructor.name,
+      widget: this.name,
       data: this.defaultSettings(),
     });
     this.#settings = this.defaultSettings();
     console.log("Clearing", this.name, "'s settings");
     this.#content = null;
-    this.#setPreview(false);
+    await this.mount();
   }
 
   #createWidgetDiv() {
     let widgetDiv = document.createElement("div");
     widgetDiv.addEventListener("mousedown", (e) => {
-      this.startDragging(e.clientX, e.clientY);
+      if (e.button !== 0) return;
+      startMoveDrag(this, e.clientX, e.clientY);
     });
     widgetDiv.classList.add("smpp-widget");
 
     return widgetDiv;
   }
 
-  async #intoBag() {
-    if (this.element.parentElement == this.#bagGroup) {
-      return;
-    }
-
-    if (this.#bagPlaceHolder && this.#bagGroup) {
-      this.#bagGroup.insertBefore(this.element, this.#bagPlaceHolder);
-      this.#bagPlaceHolder.remove();
-    } else {
-      this.element.remove();
-    }
-    await this.#setPreview(true);
+  // Shown in edit mode on hover and keyboard focus, see core/widgets.css.
+  #createRemoveButton() {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.classList.add("smpp-widget-remove");
+    button.setAttribute("aria-label", "Widget verwijderen");
+    button.title = "Widget verwijderen";
+    button.innerHTML = trashSvg;
+    // Not a drag, and not the widget's own mousedown handlers.
+    button.addEventListener("mousedown", (e) => e.stopPropagation());
+    button.addEventListener("click", (e) => {
+      e.stopPropagation();
+      void removeWidget(this);
+    });
+    return button;
   }
 
-  async #setPreview(preview: boolean) {
-    if (this.#preview == preview && this.#content !== null) {
+  /** Creates the widget's content if it doesn't have it yet. */
+  async mount() {
+    if (this.#content !== null) {
+      this.isActive = true;
       return;
     }
 
     let newContent: HTMLElement | undefined = undefined;
     try {
-      if (preview) {
-        this.element.classList.remove("smpp-widget-transparent");
-        this.element.classList.add("smpp-widget-preview");
-        newContent = await this.createPreview();
-      } else {
-        this.element.classList.remove("smpp-widget-preview");
-
-        await this.#loadSettings();
-
-        newContent = await this.createContent();
-        this.isActive = true;
-      }
+      this.element.classList.add(...this.frameClasses);
+      await this.#loadSettings();
+      newContent = await this.createContent();
+      this.isActive = true;
     } catch (e) {
       console.error("Failed to create widget content");
       console.error(e);
@@ -149,156 +273,35 @@ export class WidgetBase {
     }
     if (!newContent) {
       console.error(
-        "createContent and createPreview method's needs to return an html object. in widget impl"
+        "createContent needs to return an html element. in widget impl"
       );
       newContent = this.createWidgetErrorContent(this.name);
     }
-    this.#content?.remove();
     newContent.classList.add("smpp-widget-content");
     this.element.dataset["widgetName"] = this.name;
-    this.element.innerHTML = "";
-    this.element.appendChild(newContent);
+    this.element.replaceChildren(newContent, this.#removeButton);
     this.#content = newContent;
-    this.#preview = preview;
   }
 
-  async createIfNotExist() {
-    if (!this.#content) {
-      await this.#intoBag();
+  // Swaps the widget's content for `content`. Use this instead of clearing
+  // `this.element`, which also holds the widget's remove button.
+  replaceContent(content: HTMLElement) {
+    content.classList.add("smpp-widget-content");
+    if (this.#content && this.#content.parentElement === this.element) {
+      this.#content.replaceWith(content);
+    } else {
+      this.element.prepend(content);
     }
-  }
-
-  async setBagPlaceHolder(group: HTMLElement, placeholder: HTMLElement) {
-    this.#bagPlaceHolder = placeholder;
-    this.#bagGroup = group;
+    this.#content = content;
+    if (this.#removeButton.parentElement !== this.element) {
+      this.element.appendChild(this.#removeButton);
+    }
   }
 
   async addToPannel(pannel: HTMLElement) {
-    await this.#setPreview(false);
+    await this.mount();
     pannel.appendChild(this.element);
     pannel.appendChild(createInsertionPointHTML(false));
-  }
-
-  aboutToDel(value: boolean) {
-    this.#aboutToDel = value;
-    if (value) {
-      this.element.classList.add("smpp-widget-delete");
-    } else {
-      this.element.classList.remove("smpp-widget-delete");
-    }
-  }
-
-  dragMove(x: number, y: number) {
-    if (!curDragInfo || curDragInfo.widget != this) {
-      return;
-    }
-
-    let el = this.element;
-    let offset = curDragInfo.offset;
-    el.style.left = x - offset.x + "px";
-    el.style.top = y - offset.y + "px";
-  }
-
-  async drop(cancel = false) {
-    if (!curDragInfo || curDragInfo.widget != this) {
-      return;
-    }
-
-    let el = this.element;
-    el.classList.remove("smpp-widget-dragging");
-    el.style.cssText = "";
-
-    let sourceIp = curDragInfo.sourceInsertionPoint;
-    let targetIp = curDragInfo.targetInsertionPoint;
-
-    targetIp?.classList.remove("smpp-widget-insertion-point-targeted");
-    if (cancel || !targetIp) {
-      // Put back were came from if targetInsertionPoint is null or when we
-      // cancel
-      targetIp = sourceIp;
-    }
-    if (!cancel && this.#aboutToDel) {
-      targetIp = null;
-    }
-    bagHoverExit();
-    curDragInfo = null;
-    if (targetIp == null) {
-      this.onRemove();
-      this.isActive = false;
-      await this.#intoBag();
-    } else {
-      if (targetIp.classList.contains("smpp-widget-insertion-point-pannel")) {
-        let pannelContainer = targetIp.parentElement;
-        let pannel = await createPannelHTML({ widgets: [] });
-        if (pannelContainer) {
-          pannelContainer.insertBefore(
-            createInsertionPointHTML(true),
-            targetIp.nextElementSibling
-          );
-          pannelContainer.insertBefore(pannel, targetIp.nextElementSibling);
-        }
-        targetIp = pannel.firstElementChild;
-      }
-
-      let targetPannel = targetIp?.parentElement;
-      if (targetIp && targetPannel) {
-        targetPannel.style.display = "block";
-        targetPannel.insertBefore(
-          createInsertionPointHTML(),
-          targetIp.nextElementSibling
-        );
-        targetPannel.insertBefore(el, targetIp.nextElementSibling);
-
-        await this.#setPreview(false);
-      }
-    }
-    let sourcePannel = sourceIp?.parentElement;
-    if (sourcePannel && sourcePannel.childNodes.length == 1) {
-      // Check if the pannel is empty (1 is because of the insertion point)
-      sourcePannel.nextElementSibling?.remove();
-      sourcePannel.remove();
-    }
-
-    document.body.classList.remove("smpp-widget-dragging-something");
-
-    await saveWidgets();
-  }
-
-  startDragging(grabX: number, grabY: number) {
-    if (!widgetEditMode) {
-      return;
-    }
-    const el = this.element;
-
-    let sourceIp: Element | null = this.element.previousElementSibling;
-    let rect = this.element.getBoundingClientRect();
-
-    if (this.#bagGroup && el.parentElement == this.#bagGroup) {
-      sourceIp = null;
-      if (this.#bagPlaceHolder) {
-        this.#bagGroup.insertBefore(this.#bagPlaceHolder, el);
-      }
-      el.remove();
-    } else {
-      el.nextElementSibling?.remove();
-    }
-
-    const offset: Offset = {
-      x: grabX - rect.left,
-      y: grabY - rect.top,
-    };
-    curDragInfo = new WidgetDragInfo(this, sourceIp, offset);
-    document.body.classList.add("smpp-widget-dragging-something");
-    el.style.width = rect.width + "px";
-    el.style.left = rect.left + "px";
-    el.style.top = rect.top + "px";
-    el.style.setProperty("transform-origin", `${offset.x}px ${offset.y}px`);
-
-    el.classList.add("smpp-widget-dragging");
-
-    document.body.appendChild(el);
-
-    closeBag();
   }
 
   /// Loads widget settings if needed.
@@ -308,7 +311,7 @@ export class WidgetBase {
     }
     const settings = await browser.runtime.sendMessage({
       action: "getWidgetData",
-      widget: this.constructor.name,
+      widget: this.name,
     });
 
     this.#settings = fillObjectWithDefaults(settings, this.defaultSettings());
@@ -320,7 +323,7 @@ export class WidgetBase {
     setByPath(this.#settings, path, value);
     await browser.runtime.sendMessage({
       action: "setWidgetData",
-      widget: this.constructor.name,
+      widget: this.name,
       data: this.#settings,
     });
 
@@ -342,14 +345,67 @@ export class WidgetBase {
     }
     return this.#settings;
   }
-  // Override us
-  // Name of the widget
-  get name(): string {
+  markTemplate() {
+    this.#isTemplate = true;
+  }
+
+  markUnique() {
+    this.#returnsToTray = true;
+  }
+
+  get isTemplate(): boolean {
+    return this.#isTemplate;
+  }
+
+  get returnsToTray(): boolean {
+    return this.#returnsToTray;
+  }
+
+  setInstanceName(name: string) {
+    this.#instanceName = name;
+    this.element.dataset["widgetName"] = name;
+  }
+
+  get typeName(): string {
     return this.constructor.name;
   }
-  // The category the widget is in
-  get category(): string | null {
-    return "other";
+
+  // Override us
+  // Name of the widget. Unique for each placed widget. This is a storage key:
+  // never rename a widget class, change displayName instead.
+  get name(): string {
+    return this.#instanceName ?? this.typeName;
+  }
+  // The category (tab) the widget is listed under. null: never listed.
+  get category(): WidgetCategory | null {
+    return "everyday";
+  }
+  // The name shown to users, in Dutch.
+  get displayName(): string {
+    return this.typeName;
+  }
+  // One short Dutch sentence, shown in the command bar.
+  get description(): string {
+    return "";
+  }
+  // Extra search terms, Dutch and English.
+  get keywords(): string[] {
+    return [];
+  }
+  // An SVG from fixes-utils/svgs.ts in the shared widget icon style.
+  get icon(): string {
+    return widgetGenericIcon;
+  }
+  // How the tray fits the preview in its tile: "crop" shows the top at the
+  // shared scale and fades out the rest, "contain" scales it down to fit
+  // entirely. Use "contain" for widgets that make no sense cropped.
+  get previewFit(): "crop" | "contain" {
+    return "crop";
+  }
+  // Classes for the widget's frame (the .smpp-widget element), e.g.
+  // "smpp-widget-transparent". Also applied to the preview's frame.
+  get frameClasses(): string[] {
+    return [];
   }
   // Returns the default settings. (will be filled in so that you always get a valid settings object inside onSettingsChange )
   defaultSettings() {
@@ -360,10 +416,17 @@ export class WidgetBase {
   async createContent(): Promise<any> {
     return;
   }
-  // Gets called when the preview element needs to be created (return html
-  // element) NOTE: preview and content never exist at the same time
-  async createPreview() {
-    return await this.createContent();
+  // Returns the preview shown in the widget tray and the command bar: the
+  // widget's real layout with fixed sample data. Build it with the same render
+  // methods as createContent(), so it follows the widget when that changes.
+  // It must have no side effects: no network requests, no storage writes, no
+  // timers and no document-level listeners. It is called on the registered
+  // template, so don't touch `this.element` or instance state either.
+  createPreview(): HTMLElement | Promise<HTMLElement> {
+    const placeholder = document.createElement("div");
+    placeholder.classList.add("smpp-widget-preview-placeholder");
+    placeholder.textContent = this.displayName;
+    return placeholder;
   }
   // Gets called when the settings of the widget change.
   // Use this to update the widget content based on the new settings. (settings object is always valid based on the value returned by defaultSettings())
@@ -404,7 +467,7 @@ class SmartschoolWidget extends WidgetBase {
     this.smContent.classList.add("smpp-widget-smartschool");
   }
 
-  override get category() {
+  override get category(): WidgetCategory {
     return "smartschool";
   }
 
@@ -412,72 +475,614 @@ class SmartschoolWidget extends WidgetBase {
     return this.constructor.name + "-" + this.smContent.id;
   }
 
+  // The block's own heading, e.g. "Nieuws".
+  get #heading(): string {
+    const heading = this.smContent.querySelector(
+      ".homepage__block__top__title, h2, h3"
+    );
+    return heading?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+  }
+
+  override get displayName() {
+    const heading = this.#heading;
+    if (heading) return heading;
+    // "homepage__block--student-support" -> "Student support"
+    const readable = this.smContent.id
+      .replace(/^homepage__block--/, "")
+      .replace(/[-_]+/g, " ")
+      .trim();
+    return readable
+      ? readable.charAt(0).toUpperCase() + readable.slice(1)
+      : "Smartschool-blok";
+  }
+
+  override get description() {
+    return "Een blok van de Smartschool-startpagina.";
+  }
+
+  override get keywords() {
+    return ["smartschool", "blok", "block", this.#heading];
+  }
+
+  override get icon() {
+    return widgetSmartschoolIcon;
+  }
+
   override async createContent() {
     return this.smContent;
   }
+
+  // The block exists once, so the preview is a copy without ids or scripts.
+  override createPreview() {
+    const copy = this.smContent.cloneNode(true) as HTMLElement;
+    for (const element of [copy, ...copy.querySelectorAll("*")]) {
+      element.removeAttribute("id");
+      for (const attribute of [...element.attributes]) {
+        if (attribute.name.startsWith("on")) {
+          element.removeAttribute(attribute.name);
+        }
+      }
+    }
+    copy.querySelectorAll("script, iframe").forEach((node) => node.remove());
+    return copy;
+  }
 }
 
-function targetInsertionPoint(target: Element | null) {
-  if (!curDragInfo) {
+// ---------------------------------------------------------------------------
+// Dragging
+
+type Drag = {
+  /** "move": a placed widget. "new": a widget from the tray or command bar,
+   * which only becomes a widget instance when it's dropped on a panel. */
+  kind: "move" | "new";
+  /** The element following the cursor: the widget, or a preview of it. */
+  element: HTMLElement;
+  widget: WidgetBase | null;
+  entry: WidgetCatalogEntry | null;
+  offset: Offset;
+  sourceInsertionPoint: Element | null;
+  targetInsertionPoint: Element | null;
+  overRemoveZone: boolean;
+};
+
+let curDrag: Drag | null = null;
+
+export function isDraggingWidget(): boolean {
+  return curDrag !== null;
+}
+
+// The drop gap's size, see the drop indicator in core/widgets.css. Not
+// rounded: a fraction of a pixel off makes the widgets below jump on drop.
+function setDropGapSize(height: number) {
+  document.body.style.setProperty("--smpp-drop-gap", `${height}px`);
+  // All panels are equally wide; a new one will be too.
+  const pannel = widgetsContainer?.querySelector(".smpp-widget-pannel");
+  if (pannel) {
+    document.body.style.setProperty(
+      "--smpp-drop-pannel",
+      `${pannel.getBoundingClientRect().width}px`
+    );
+  }
+  // Without panels it keeps the width a removed one had (startMoveDrag).
+}
+
+/** Runs `change` with transitions off for `element`, for a size change
+ * that must not animate. */
+function withoutTransition(element: Element | null, change: () => void) {
+  if (!(element instanceof HTMLElement)) {
+    change();
     return;
   }
-  if (target !== curDragInfo.targetInsertionPoint) {
-    curDragInfo.targetInsertionPoint?.classList.remove(
+  element.style.transition = "none";
+  change();
+  void element.offsetHeight;
+  element.style.removeProperty("transition");
+}
+
+function beginDrag(
+  drag: Drag,
+  left: number,
+  top: number,
+  width: number,
+  height?: number
+) {
+  curDrag = drag;
+  const el = drag.element;
+  document.body.classList.add("smpp-widget-dragging-something");
+  el.style.width = width + "px";
+  el.style.left = left + "px";
+  el.style.top = top + "px";
+  el.style.setProperty(
+    "transform-origin",
+    `${drag.offset.x}px ${drag.offset.y}px`
+  );
+  el.classList.add("smpp-widget-dragging");
+  document.body.appendChild(el);
+  setDropGapSize(height ?? el.getBoundingClientRect().height);
+  // A picked-up widget leaves exactly its own space behind: no animation.
+  withoutTransition(drag.sourceInsertionPoint, () =>
+    targetInsertionPoint(drag.sourceInsertionPoint)
+  );
+  uiHooks.dragStarted?.(drag.kind);
+}
+
+function startMoveDrag(widget: WidgetBase, grabX: number, grabY: number) {
+  if (!widgetEditMode || curDrag || !isPlaced(widget)) {
+    return;
+  }
+  const el = widget.element;
+  const rect = el.getBoundingClientRect();
+  // The insertion point below the widget goes, the one above stays as the
+  // place it came from.
+  let sourceIp = el.previousElementSibling;
+  el.nextElementSibling?.remove();
+
+  // The only widget of its panel: the panel goes right away, and the place
+  // it came from is the spot between the panels, shown as a new-panel gap of
+  // the same width. Otherwise the empty panel would stay while a new panel
+  // is offered next to it, two gaps for one spot. Dropping or cancelling
+  // there makes the panel again.
+  const pannel = el.parentElement;
+  const before = pannel?.previousElementSibling;
+  if (
+    pannel?.classList.contains("smpp-widget-pannel") &&
+    pannel.querySelectorAll(":scope > .smpp-widget").length === 1 &&
+    before?.classList.contains("smpp-widget-insertion-point-pannel")
+  ) {
+    document.body.style.setProperty(
+      "--smpp-drop-pannel",
+      `${pannel.getBoundingClientRect().width}px`
+    );
+    // Its insertion point after it goes with it, like removePannelIfEmpty.
+    pannel.nextElementSibling?.remove();
+    pannel.remove();
+    sourceIp = before;
+  }
+
+  beginDrag(
+    {
+      kind: "move",
+      element: el,
+      widget,
+      entry: null,
+      offset: { x: grabX - rect.left, y: grabY - rect.top },
+      sourceInsertionPoint: sourceIp,
+      targetInsertionPoint: null,
+      overRemoveZone: false,
+    },
+    rect.left,
+    rect.top,
+    rect.width,
+    // Measured in the panel, before it moves to <body>.
+    rect.height
+  );
+}
+
+/**
+ * Starts dragging a new widget from the tray or command bar. `ghost` is a
+ * preview frame of it at real size (createPreviewFrame); one is made when it's
+ * left out. Needs edit mode.
+ */
+export async function startNewWidgetDrag(
+  entry: WidgetCatalogEntry,
+  grabX: number,
+  grabY: number,
+  ghost?: HTMLElement
+) {
+  if (!widgetEditMode || curDrag || isCatalogEntryPlaced(entry)) {
+    return;
+  }
+  const element = ghost ?? (await createPreviewFrame(entry.template));
+  if (curDrag || !widgetEditMode) return;
+  const width = widgetFrameWidth();
+  const offset: Offset = { x: Math.min(width / 2, 120), y: 24 };
+  beginDrag(
+    {
+      kind: "new",
+      element,
+      widget: null,
+      entry,
+      offset,
+      sourceInsertionPoint: null,
+      targetInsertionPoint: null,
+      overRemoveZone: false,
+    },
+    grabX - offset.x,
+    grabY - offset.y,
+    width
+  );
+  // The move that started this drag already passed the panels' hover
+  // handlers (before there was a drag): replay it so a quick drop that
+  // follows right away still has a target.
+  document.elementFromPoint(grabX, grabY)?.dispatchEvent(
+    new MouseEvent("mousemove", {
+      clientX: grabX,
+      clientY: grabY,
+      bubbles: true,
+    })
+  );
+}
+
+/** The width of a widget on a panel, which is also the preview width. */
+export function widgetFrameWidth(): number {
+  const value = getComputedStyle(document.documentElement).getPropertyValue(
+    "--smpp-widget-width"
+  );
+  return parseFloat(value) || 300;
+}
+
+function setRemoveHover(on: boolean) {
+  if (!curDrag || curDrag.overRemoveZone === on) return;
+  curDrag.overRemoveZone = on;
+  curDrag.element.classList.toggle("smpp-widget-delete", on);
+  if (on) targetInsertionPoint(null);
+  uiHooks.removeHoverChanged?.(on);
+}
+
+function onDragMove(e: MouseEvent) {
+  const drag = curDrag;
+  if (!drag) return;
+  drag.element.style.left = e.clientX - drag.offset.x + "px";
+  drag.element.style.top = e.clientY - drag.offset.y + "px";
+
+  const zone = uiHooks.removeZone?.();
+  const zoneRect = zone?.getBoundingClientRect();
+  const overZone =
+    !!zoneRect &&
+    e.clientX >= zoneRect.left &&
+    e.clientX <= zoneRect.right &&
+    e.clientY >= zoneRect.top &&
+    e.clientY <= zoneRect.bottom;
+  // Only a placed widget can be removed; a new one just isn't added.
+  setRemoveHover(overZone && drag.kind === "move");
+  if (overZone) {
+    targetInsertionPoint(null);
+    return;
+  }
+
+  // Outside the panels: no target. A new widget is then cancelled, a placed
+  // one goes back where it came from.
+  const bounds = widgetsContainer?.getBoundingClientRect();
+  if (
+    !bounds ||
+    e.clientX < bounds.left ||
+    e.clientX > bounds.right ||
+    e.clientY < bounds.top ||
+    e.clientY > bounds.bottom
+  ) {
+    targetInsertionPoint(null);
+  }
+}
+
+async function finishDrag(cancel: boolean) {
+  const drag = curDrag;
+  if (!drag) {
+    return;
+  }
+  curDrag = null;
+
+  const el = drag.element;
+  el.classList.remove("smpp-widget-dragging", "smpp-widget-delete");
+  el.style.cssText = "";
+  const targetIp = drag.targetInsertionPoint;
+  // The open gap stays exactly as it is until the widget is in its place,
+  // then goes at once: otherwise it closes (animated) while the widget opens
+  // the same space again, and everything below moves twice.
+  const releaseGap = holdGap(targetIp);
+  targetIp?.classList.remove("smpp-widget-insertion-point-targeted");
+  document.body.classList.remove("smpp-widget-dragging-something");
+  const sourcePannel = drag.sourceInsertionPoint?.parentElement ?? null;
+
+  if (drag.kind === "move" && drag.widget) {
+    if (!cancel && drag.overRemoveZone) {
+      releaseGap();
+      uiHooks.dragEnded?.();
+      await removeWidget(drag.widget, sourcePannel);
+      return;
+    }
+    // Cancelled or dropped outside the panels: back to where it came from.
+    const target = !cancel && targetIp ? targetIp : drag.sourceInsertionPoint;
+    if (target) {
+      await placeAt(target, drag.widget);
+    }
+    releaseGap();
+    if (sourcePannel) removePannelIfEmpty(sourcePannel);
+    uiHooks.dragEnded?.();
+    await saveWidgets();
+    uiHooks.layoutChanged?.();
+    return;
+  }
+
+  // A new widget: only now does it become an instance. Cancelling creates
+  // nothing, so no stored data is touched.
+  el.remove();
+  uiHooks.dragEnded?.();
+  if (cancel || drag.overRemoveZone || !targetIp || !drag.entry) {
+    releaseGap();
+    return;
+  }
+  const widget = instantiate(drag.entry);
+  if (!widget) {
+    releaseGap();
+    return;
+  }
+  await placeAt(targetIp, widget);
+  releaseGap();
+  await saveWidgets();
+  widgetAdded(widget);
+}
+
+const HELD_GAP_PROPERTIES = [
+  "min-height",
+  "max-height",
+  "min-width",
+  "max-width",
+  "margin",
+] as const;
+
+/** Freezes a targeted insertion point at its current size (its CSS only
+ * applies during a drag). The returned function removes the gap instantly. */
+function holdGap(ip: Element | null): () => void {
+  if (!(ip instanceof HTMLElement)) return () => {};
+  const style = getComputedStyle(ip);
+  const values = HELD_GAP_PROPERTIES.map((name) =>
+    style.getPropertyValue(name)
+  );
+  ip.style.transition = "none";
+  HELD_GAP_PROPERTIES.forEach((name, i) =>
+    ip.style.setProperty(name, values[i] ?? "")
+  );
+  return () => {
+    ip.style.transition = "none";
+    HELD_GAP_PROPERTIES.forEach((name) => ip.style.removeProperty(name));
+    void ip.offsetHeight; // apply without a transition
+    ip.style.removeProperty("transition");
+  };
+}
+
+/** Puts `widget` right after insertion point `ip`. An insertion point
+ * between panels gets a new panel. */
+async function placeAt(ip: Element, widget: WidgetBase) {
+  let target: Element | null = ip;
+  if (ip.classList.contains("smpp-widget-insertion-point-pannel")) {
+    const pannelContainer = ip.parentElement;
+    const pannel = await createPannelHTML({ widgets: [] });
+    if (pannelContainer) {
+      pannelContainer.insertBefore(
+        createInsertionPointHTML(true),
+        ip.nextElementSibling
+      );
+      pannelContainer.insertBefore(pannel, ip.nextElementSibling);
+    }
+    target = pannel.firstElementChild;
+  }
+
+  const targetPannel = target?.parentElement;
+  if (!target || !targetPannel) return;
+  targetPannel.style.display = "block";
+  targetPannel.insertBefore(
+    createInsertionPointHTML(),
+    target.nextElementSibling
+  );
+  targetPannel.insertBefore(widget.element, target.nextElementSibling);
+  await widget.mount();
+}
+
+function removePannelIfEmpty(pannel: Element) {
+  if (!pannel.classList.contains("smpp-widget-pannel")) return;
+  if (pannel.querySelector(":scope > .smpp-widget")) return;
+  // The insertion point after the panel goes with it.
+  pannel.nextElementSibling?.remove();
+  pannel.remove();
+}
+
+/**
+ * Removes a placed widget. Used by the remove button and by dropping a widget
+ * on the tray. A Smartschool block goes back to the tray; every other widget
+ * loses its stored data.
+ */
+export async function removeWidget(
+  widget: WidgetBase,
+  pannel: Element | null = widget.element.parentElement
+) {
+  if (widget.element.parentElement?.classList.contains("smpp-widget-pannel")) {
+    // Its insertion point goes with it.
+    widget.element.nextElementSibling?.remove();
+  }
+  widget.element.remove();
+  await widget.onRemove();
+  widget.isActive = false;
+  if (!widget.returnsToTray) {
+    removeActiveWidget(widget);
+    await browser.runtime.sendMessage({
+      action: "deleteWidgetData",
+      widget: widget.name,
+    });
+  }
+  if (pannel) removePannelIfEmpty(pannel);
+  await saveWidgets();
+  uiHooks.layoutChanged?.();
+}
+
+function widgetAdded(widget: WidgetBase) {
+  uiHooks.layoutChanged?.();
+  document.dispatchEvent(
+    new CustomEvent("smpp-widget-added", { detail: { name: widget.name } })
+  );
+}
+
+function animationsEnabled(): boolean {
+  return (
+    document.body.classList.contains("enableAnimations") &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+/** Scrolls a placed widget into view and highlights it for a moment. */
+export function revealWidget(widget: WidgetBase) {
+  const el = widget.element;
+  el.scrollIntoView({
+    block: "nearest",
+    behavior: animationsEnabled() ? "smooth" : "auto",
+  });
+  el.classList.remove("smpp-widget-highlight");
+  // Restart the highlight when it's already showing.
+  void el.offsetWidth;
+  el.classList.add("smpp-widget-highlight");
+  setTimeout(() => el.classList.remove("smpp-widget-highlight"), HIGHLIGHT_MS);
+}
+
+function getPannels(): HTMLElement[] {
+  if (!widgetsContainer) return [];
+  return [
+    ...widgetsContainer.querySelectorAll<HTMLElement>(
+      ":scope > .smpp-widget-pannel"
+    ),
+  ];
+}
+
+// The panel whose widgets are the shortest together (not the panel's own
+// height, which is the full scroll area). The first one wins a tie. Without
+// panels, a new one is made right of the news.
+async function getShortestPannel(): Promise<HTMLElement | null> {
+  let best: HTMLElement | null = null;
+  let bestHeight = Infinity;
+  for (const pannel of getPannels()) {
+    let height = 0;
+    for (const child of pannel.querySelectorAll<HTMLElement>(
+      ":scope > .smpp-widget"
+    )) {
+      height += child.offsetHeight;
+    }
+    if (height < bestHeight) {
+      best = pannel;
+      bestHeight = height;
+    }
+  }
+  if (best || !widgetsContainer) return best;
+
+  const news = widgetsContainer.querySelector(":scope > .smpp-news-container");
+  const ip = news?.nextElementSibling;
+  if (!ip) return null;
+  const pannel = await createPannelHTML({ widgets: [] });
+  widgetsContainer.insertBefore(createInsertionPointHTML(true), ip.nextSibling);
+  widgetsContainer.insertBefore(pannel, ip.nextSibling);
+  return pannel;
+}
+
+/**
+ * Adds a widget without dragging: at the bottom of the shortest panel, then
+ * scrolls to it and highlights it. A Smartschool block that is already placed
+ * is only revealed. Works in and outside edit mode.
+ */
+export async function addWidgetFromCatalog(entry: WidgetCatalogEntry) {
+  if (isCatalogEntryPlaced(entry)) {
+    revealWidget(entry.template);
+    return;
+  }
+  const pannel = await getShortestPannel();
+  if (!pannel) return;
+  const widget = instantiate(entry);
+  if (!widget) return;
+  pannel.style.display = "block";
+  await widget.addToPannel(pannel);
+  await saveWidgets();
+  widgetAdded(widget);
+  revealWidget(widget);
+}
+
+// ---------------------------------------------------------------------------
+// Drop targets
+
+function targetInsertionPoint(target: Element | null) {
+  if (!curDrag) {
+    return;
+  }
+  if (target !== curDrag.targetInsertionPoint) {
+    curDrag.targetInsertionPoint?.classList.remove(
       "smpp-widget-insertion-point-targeted"
     );
-    curDragInfo.targetInsertionPoint = target;
-    curDragInfo.targetInsertionPoint?.classList.add(
+    curDrag.targetInsertionPoint = target;
+    curDrag.targetInsertionPoint?.classList.add(
       "smpp-widget-insertion-point-targeted"
     );
   }
 }
 
 function onPannelHover(pannel: HTMLElement, e: MouseEvent) {
-  if (!widgetEditMode || curDragInfo == null || hoveringBag) {
+  if (!widgetEditMode || !curDrag || curDrag.overRemoveZone) {
     return;
   }
 
-  const hovered = e.target as Element | null;
-  if (!hovered) {
-    return;
-  }
-
-  const bounds = hovered.getBoundingClientRect();
-
+  const bounds = pannel.getBoundingClientRect();
   if (e.clientX < bounds.left + PANNELIP_MARGIN_PX) {
-    targetInsertionPoint(hovered.previousElementSibling);
+    targetInsertionPoint(pannel.previousElementSibling);
     return;
   }
-
   if (e.clientX > bounds.right - PANNELIP_MARGIN_PX) {
-    targetInsertionPoint(hovered.nextElementSibling);
+    targetInsertionPoint(pannel.nextElementSibling);
     return;
   }
 
-  let target: Element | null = pannel.firstElementChild;
-  for (let child of pannel.children) {
-    if (!child.classList.contains("smpp-widget")) {
+  // Work in the "rest" layout: where every widget would be with all gaps
+  // closed. Each insertion point above the cursor that is open (or still
+  // opening or closing) is taken out with its live height, so this stays
+  // right while the gaps animate. A cursor inside an open gap counts as
+  // being on that gap.
+  const current = curDrag.targetInsertionPoint;
+  let y = e.clientY;
+  let shift = 0; // how much the open gaps above push the next child down
+  let currentIndex: number | null = null;
+  const widgets: { center: number; height: number; next: Element | null }[] =
+    [];
+  for (const child of pannel.children) {
+    const rect = child.getBoundingClientRect();
+    if (child.classList.contains("smpp-widget-insertion-point")) {
+      const extra = Math.max(0, rect.height - INSERTION_POINT_PX);
+      if (child === current) currentIndex = widgets.length;
+      if (e.clientY >= rect.bottom) {
+        y -= extra;
+      } else if (e.clientY > rect.top && extra > 0) {
+        // Inside this gap: right where it is in the rest layout.
+        y = rect.top - shift + INSERTION_POINT_PX / 2;
+      }
+      shift += extra;
       continue;
     }
-    const childBounds = child.getBoundingClientRect();
-    let centerY =
-      childBounds.top + (childBounds.bottom - childBounds.top) * 0.5;
-    if (e.clientY > centerY) {
-      target = child.nextElementSibling;
-    }
+    if (!child.classList.contains("smpp-widget")) continue;
+    widgets.push({
+      center: rect.top - shift + rect.height / 2,
+      height: rect.height,
+      next: child.nextElementSibling,
+    });
   }
+
+  // Leaving the current spot takes passing a widget's centre by a margin, so
+  // there's no single line where the target flips back and forth.
+  let count = 0;
+  widgets.forEach((widget, index) => {
+    const buffer =
+      currentIndex === null ? 0 : Math.min(DROP_BUFFER_PX, widget.height / 4);
+    const threshold =
+      currentIndex !== null && index < currentIndex
+        ? widget.center - buffer
+        : widget.center + buffer;
+    if (y > threshold) count = index + 1;
+  });
+  const target =
+    count === 0 ? pannel.firstElementChild : (widgets[count - 1]?.next ?? null);
   targetInsertionPoint(target);
 }
 
 function onPannelInsertionPointHover(e: MouseEvent) {
-  if (!widgetEditMode || curDragInfo == null || hoveringBag) {
+  if (!widgetEditMode || !curDrag || curDrag.overRemoveZone) {
     return;
   }
-  targetInsertionPoint(e.target as Element | null);
+  targetInsertionPoint(e.currentTarget as Element | null);
 }
 
 function onCenterHover(div: HTMLElement, e: MouseEvent) {
-  if (!widgetEditMode || curDragInfo == null || hoveringBag) {
+  if (!widgetEditMode || !curDrag || curDrag.overRemoveZone) {
     return;
   }
   const bounds = div.getBoundingClientRect();
@@ -507,9 +1112,15 @@ async function createPannelHTML(pannel: PannelData): Promise<HTMLElement> {
   for (let widgetName of pannel.widgets) {
     let widget = getWidgetByName(widgetName);
     if (!widget) {
-      console.error("Widget " + widgetName + " doesn't exist.");
-      widget = new ErrorWidget(widgetName);
-      registerWidget(widget);
+      const definition = getDefinitionForName(widgetName);
+      if (definition) {
+        widget = createWidgetInstance(definition, widgetName);
+      } else {
+        console.error("Widget " + widgetName + " doesn't exist.");
+        widget = new ErrorWidget(widgetName);
+        widgets.push(widget);
+        usedWidgetNames.add(widget.name);
+      }
     }
     await widget.addToPannel(pannelDiv);
   }
@@ -589,7 +1200,10 @@ function initNewsEditMode() {
   const div = document.createElement("div");
   div.classList.add("smpp-news-editor");
 
-  const button = createButtonWithLabel("smpp-widget-news-toggle", "Show News");
+  const button = createButtonWithLabel(
+    "smpp-widget-news-toggle",
+    "Nieuws tonen"
+  );
   button.addEventListener("change", async (e) => {
     const input = e.target as HTMLInputElement | null;
     if (!input) {
@@ -615,6 +1229,7 @@ export async function widgetSystemNotifyThemeChange() {
   for (let widget of widgets) {
     await widget.onThemeChange();
   }
+  uiHooks.themeChanged?.();
 }
 
 export async function createWidgetSystem() {
@@ -647,7 +1262,7 @@ export async function createWidgetSystem() {
     "#rightcontainer .homepage__block"
   )) {
     let wName = "SmartschoolWidget-" + smWidget.id;
-    registerWidget(new SmartschoolWidget(smWidget));
+    registerWidget(new SmartschoolWidget(smWidget), { unique: true });
     if (setDefaults) {
       widgetData.rightPannels[0]?.widgets.push(wName);
     }
@@ -656,7 +1271,7 @@ export async function createWidgetSystem() {
     "#leftcontainer .homepage__block"
   )) {
     let wName = "SmartschoolWidget-" + smWidget.id;
-    registerWidget(new SmartschoolWidget(smWidget));
+    registerWidget(new SmartschoolWidget(smWidget), { unique: true });
     if (setDefaults) {
       widgetData.leftPannels[0]?.widgets.push(wName);
     }
@@ -716,168 +1331,6 @@ async function saveWidgets() {
   });
 }
 
-function bagHoverEnter() {
-  if (!widgetBag) {
-    return;
-  }
-  hoveringBag = true;
-  if (curDragInfo) {
-    targetInsertionPoint(null);
-    widgetBag.classList.add("smpp-widget-bag-delete");
-    curDragInfo.widget.aboutToDel(true);
-  }
-}
-
-function bagHoverExit() {
-  if (!widgetBag) {
-    return;
-  }
-  hoveringBag = false;
-  if (curDragInfo) {
-    widgetBag.classList.remove("smpp-widget-bag-delete");
-    curDragInfo.widget.aboutToDel(false);
-  }
-}
-
-async function createGroup(
-  bag: HTMLElement,
-  name: string,
-  displayName: string
-) {
-  let group = document.createElement("div");
-  group.classList.add("smpp-widget-bag-group");
-  for (let widget of widgets) {
-    if (widget.category == name) {
-      let pl = document.createElement("div");
-      pl.classList.add("smpp-widget-bag-placeholder");
-      await widget.setBagPlaceHolder(group, pl);
-      group.appendChild(pl);
-    }
-  }
-  let groupTitle = document.createElement("h2");
-  groupTitle.classList.add("smpp-widget-bag-group-title");
-  groupTitle.innerText = displayName;
-  bag.appendChild(groupTitle);
-  bag.appendChild(group);
-}
-
-async function createWidgetBag(): Promise<HTMLElement> {
-  let bag = document.createElement("div");
-  bag.classList.add("smpp-widget-bag");
-
-  let content = document.createElement("div");
-  content.classList.add("smpp-widget-bag-content");
-
-  let innerContent = document.createElement("div");
-  innerContent.classList.add("smpp-widget-bag-inner-content");
-
-  await createGroup(innerContent, "other", "Widgets");
-  if (!liteMode) await createGroup(innerContent, "games", "Games");
-  await createGroup(innerContent, "smartschool", "Smartschool Widgets");
-  content.appendChild(innerContent);
-  bag.appendChild(content);
-
-  let handle = document.createElement("div");
-  handle.classList.add("smpp-widget-bag-handle");
-  handle.addEventListener("click", () => {
-    toggleBag();
-  });
-  handle.innerHTML = `
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-<svg class="smpp-widget-bag-handle-icon" version="1.1" viewBox="0 0 448 448" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-.898 -124.01)"><path d="m26.458 288.48 198.44 119.06 198.44-119.06" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.511"/></g></svg>
-`;
-  bag.appendChild(handle);
-
-  for (let widget of widgets) {
-    await widget.createIfNotExist();
-  }
-
-  document.body.appendChild(bag);
-  return bag;
-}
-
-function isBagOpen(): boolean {
-  if (!widgetBag) {
-    return false;
-  }
-  return widgetBag.classList.contains("smpp-widget-bag-open");
-}
-
-function closeBag() {
-  if (widgetBag) {
-    widgetBag.classList.remove("smpp-widget-bag-open");
-  }
-  if (doneButton) {
-    changeDoneButtonState("noBag");
-    doneButton.classList.remove("smpp-widget-bag-open");
-  }
-  bagHoverExit();
-}
-function openBag() {
-  if (widgetBag) {
-    widgetBag.classList.add("smpp-widget-bag-open");
-  }
-  if (doneButton) {
-    changeDoneButtonState("inBag");
-    doneButton.classList.add("smpp-widget-bag-open");
-  }
-  if (curDragInfo) {
-    bagHoverEnter();
-  }
-}
-export function toggleBag() {
-  if (isBagOpen()) {
-    closeBag();
-  } else {
-    if (!curDragInfo) {
-      openBag();
-    }
-  }
-}
-
-const setEditModeFalse = () => setEditMode(false);
-
-function createWidgetsDoneButton() {
-  const btn = document.createElement("button");
-  btn.innerHTML = `Done ${doneSvg}`;
-  btn.classList.add("widgets-done-button");
-  btn.classList.add("hidden");
-  btn.addEventListener("click", setEditModeFalse);
-  document.body.appendChild(btn);
-  doneButton = btn;
-}
-
-function changeDoneButtonState(state: "noBag" | "inBag") {
-  const btn = doneButton;
-  if (!btn) {
-    return;
-  }
-  btn.removeEventListener("click", setEditModeFalse);
-  btn.removeEventListener("click", toggleBag);
-  switch (state) {
-    case "noBag":
-      btn.addEventListener("click", setEditModeFalse);
-      break;
-    case "inBag":
-      btn.addEventListener("click", toggleBag);
-      break;
-  }
-}
-
-function updateDoneButtonState(value: boolean) {
-  const btn = doneButton;
-  if (!btn) {
-    return;
-  }
-  requestAnimationFrame(() => {
-    if (value) {
-      btn.classList.remove("hidden");
-    } else {
-      btn.classList.add("hidden");
-    }
-  });
-}
-
 function splitWidgetNameAndSettingPath(path: string): [string, string] {
   const index = path.indexOf(".");
   const widgetName = path.slice(0, index);
@@ -885,7 +1338,7 @@ function splitWidgetNameAndSettingPath(path: string): [string, string] {
   return [widgetName, settingPath];
 }
 
-// Gets a widget by its name.
+// Gets a widget by its unique name.
 // Use shorthands: setWidgetSetting/getWidgetSetting to set and get settings of a widget
 function getWidgetByName(name: string): WidgetBase | null {
   for (let widget of widgets) {
@@ -895,10 +1348,71 @@ function getWidgetByName(name: string): WidgetBase | null {
   }
   return null;
 }
+
+async function getTypeWidgetSetting(
+  definition: WidgetDefinition,
+  settingPath: string
+) {
+  const instances = widgets.filter(
+    (widget) => widget.typeName === definition.typeName
+  );
+  const primary =
+    instances.find((widget) => widget.name === definition.typeName) ??
+    instances[0];
+  if (primary) {
+    return await primary.getSetting(settingPath);
+  }
+
+  const stored = await browser.runtime.sendMessage({
+    action: "getWidgetData",
+    widget: definition.typeName,
+  });
+  const settings = fillObjectWithDefaults(
+    stored,
+    definition.template.defaultSettings()
+  );
+  return getByPath(settings, settingPath);
+}
+
+async function setTypeWidgetSetting(
+  definition: WidgetDefinition,
+  settingPath: string,
+  value: any
+) {
+  const instances = widgets.filter(
+    (widget) => widget.typeName === definition.typeName
+  );
+  for (const widget of instances) {
+    await widget.setSetting(settingPath, value);
+  }
+
+  if (!instances.some((widget) => widget.name === definition.typeName)) {
+    const stored = await browser.runtime.sendMessage({
+      action: "getWidgetData",
+      widget: definition.typeName,
+    });
+    const settings = fillObjectWithDefaults(
+      stored,
+      definition.template.defaultSettings()
+    );
+    setByPath(settings, settingPath, value);
+    await browser.runtime.sendMessage({
+      action: "setWidgetData",
+      widget: definition.typeName,
+      data: settings,
+    });
+  }
+}
+
 // Get the value of a widget setting.
-// path is: WidgetName.SettingsPath
+// path is: WidgetName.SettingsPath. The widget name can be a type name (for
+// all copies) or the unique name of one placed widget.
 export async function getWidgetSetting(path: string) {
   const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
+  const definition = getDefinitionByType(widgetName);
+  if (definition) {
+    return await getTypeWidgetSetting(definition, settingPath);
+  }
   const widget = getWidgetByName(widgetName);
   if (!widget) {
     console.error(`Widget "${widgetName}" doesn't exist.`);
@@ -908,9 +1422,15 @@ export async function getWidgetSetting(path: string) {
 }
 
 // Set the value of a widget setting.
-// path is: WidgetName.SettingsPath
+// path is: WidgetName.SettingsPath. The widget name can be a type name (for
+// all copies) or the unique name of one placed widget.
 export async function setWidgetSetting(path: string, value: any) {
   const [widgetName, settingPath] = splitWidgetNameAndSettingPath(path);
+  const definition = getDefinitionByType(widgetName);
+  if (definition) {
+    await setTypeWidgetSetting(definition, settingPath, value);
+    return;
+  }
 
   const widget = getWidgetByName(widgetName);
   if (!widget) {
@@ -926,29 +1446,17 @@ export async function setEditMode(value: boolean) {
       "Widget edit mode has not been initalized. setEditMode(true) has been called. (call initWidgetEditMode first) (This is a bug)"
     );
   }
-
-  if (!doneButton) {
-    createWidgetsDoneButton();
+  if (value === widgetEditMode) {
+    return;
   }
 
-  setNewsEditMode(value);
-  if (value) {
-    document.body.classList.add("smpp-widget-edit-mode");
-    if (!widgetBag) {
-      widgetBag = await createWidgetBag();
-      widgetBagHandle = widgetBag.querySelector<HTMLElement>(
-        ".smpp-widget-bag-handle"
-      );
-    }
-  } else {
-    if (curDragInfo) {
-      await curDragInfo.widget.drop(true);
-    }
-    closeBag();
-    document.body.classList.remove("smpp-widget-edit-mode");
+  if (!value && curDrag) {
+    await finishDrag(true);
   }
-  updateDoneButtonState(value);
   widgetEditMode = value;
+  setNewsEditMode(value);
+  document.body.classList.toggle("smpp-widget-edit-mode", value);
+  uiHooks.editModeChanged?.(value);
 }
 
 export function initWidgetEditMode() {
@@ -966,32 +1474,13 @@ export function initWidgetEditMode() {
 
   initNewsEditMode();
 
-  document.addEventListener("mouseup", async (e) => {
-    if (curDragInfo) {
-      await curDragInfo.widget.drop(false);
+  document.addEventListener("mouseup", async () => {
+    if (curDrag) {
+      await finishDrag(false);
     }
   });
 
-  document.addEventListener("mousemove", (e) => {
-    if (!curDragInfo) {
-      return;
-    }
-    curDragInfo.widget.dragMove(e.clientX, e.clientY);
-
-    if (!widgetBagHandle) {
-      return;
-    }
-    let handleBounds = widgetBagHandle.getBoundingClientRect();
-    if (
-      e.clientY < handleBounds.bottom &&
-      e.clientX > handleBounds.left &&
-      e.clientX < handleBounds.right
-    ) {
-      bagHoverEnter();
-    } else if (hoveringBag) {
-      bagHoverExit();
-    }
-  });
+  document.addEventListener("mousemove", onDragMove);
 }
 
 export function createWidgetEditModeButton() {

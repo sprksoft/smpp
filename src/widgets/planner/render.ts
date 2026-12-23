@@ -1,5 +1,6 @@
 // Builds the DOM for one day of the planner widget from a DayLayout.
 
+import { appearOnce } from "../../main-features/appearance/appear-once.js";
 import { type PlannedElement, startOfDay } from "../../common/planner-api.js";
 import { setPlannerColorVars } from "../../common/planner-colors.js";
 import {
@@ -454,5 +455,26 @@ export function renderDay(
     body.appendChild(empty);
   }
   updateClock(body, layout, options.day, options.now);
+  staggerAppear(body);
   return body;
+}
+
+// A quick version of the NMBS / De Lijn cards dropping in, fast enough that
+// the planner is usable right away. Each item plays it once (appearOnce), so
+// dragging the widget doesn't replay it.
+const ITEM_APPEAR_STAGGER_MS = 50;
+const ITEM_APPEAR_MAX_DELAY_MS = 200;
+
+function staggerAppear(body: HTMLElement) {
+  appearOnce(body);
+  body
+    .querySelectorAll<HTMLElement>(".planner-banner, .planner-card")
+    .forEach((item, index) => {
+      const delay = Math.min(
+        index * ITEM_APPEAR_STAGGER_MS,
+        ITEM_APPEAR_MAX_DELAY_MS
+      );
+      item.style.animationDelay = `${delay}ms`;
+      appearOnce(item);
+    });
 }

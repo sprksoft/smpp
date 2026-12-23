@@ -11,6 +11,8 @@
 @import "./core/clock.css";
 @import "./core/calendar.css";
 @import "./core/widgets.css";
+@import "./core/widget-tray.css";
+@import "./core/widget-command-bar.css";
 @import "./core/tutorial-widget.css";
 @import "./core/settings.css";
 @import "./core/eyedropper.css";
@@ -20,6 +22,8 @@
 @import "./core/notes.css";
 @import "./core/volgende-vak.css";
 @import "./core/countdown.css";
+@import "./core/quicks.css";
+@import "./core/photo-widget.css";
 @import "./core/tokens.css";
 @import "./core/icons.css";
 @import "./core/general.css";

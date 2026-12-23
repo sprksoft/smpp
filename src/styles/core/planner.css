@@ -108,13 +108,47 @@
   position: relative;
 }
 
-.enableAnimations .planner-day {
+/* Only the empty day fades in as a whole; a day with items lets each item
+   drop in by itself (a fade on top of theirs makes it look muddy). */
+.enableAnimations .planner-day:not(:has(.planner-banner, .planner-card)) {
   animation: planner-day-in 0.2s ease-out;
 }
 
 @keyframes planner-day-in {
   from {
     opacity: 0;
+  }
+}
+
+/* Each banner and lesson drops in with the same motion as the NMBS and De
+   Lijn cards (nmbsCardAppear), a bit quicker. The stagger delay is set by
+   render.ts. */
+.enableAnimations .planner-day .planner-banner,
+.enableAnimations .planner-day .planner-card {
+  animation: planner-item-in 0.24s ease-in-out backwards;
+}
+
+@keyframes planner-item-in {
+  0% {
+    transform: translateY(-50%);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateY(10%);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enableAnimations .planner-day,
+  .enableAnimations .planner-day .planner-banner,
+  .enableAnimations .planner-day .planner-card {
+    animation: none;
   }
 }
 
@@ -602,31 +636,6 @@
   to {
     opacity: 0.45;
   }
-}
-
-/* Widget bag preview */
-.planner-preview-title {
-  text-align: center;
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
-.assignments-icon-160-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.assignments-icon-160 {
-  height: 160px;
-}
-
-.assignments-preview-title {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  text-align: center;
 }
 
 .js-splitdetail-timegrid-container .personal-profile-picture {

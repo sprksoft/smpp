@@ -7,14 +7,24 @@ import {
   widgetEditMode,
   widgetEditModeInit,
   setEditMode,
-  toggleBag,
 } from "../widgets/widgets.js";
+import { toggleTray } from "../widgets/widget-tray.js";
+import {
+  consumeEscapeKeyup,
+  isCommandBarOpen,
+  openCommandBar,
+} from "../widgets/widget-command-bar.js";
 
 export type Keybind = Uppercase<string> | symbol | "None" | "Space";
 
 document.addEventListener("keyup", async (e) => {
+  // The command bar closed on this Escape's keydown: that was the top layer,
+  // don't also leave edit mode.
+  if (e.key === "Escape" && consumeEscapeKeyup()) return;
+  if (isCommandBarOpen()) return;
   if (e.target?.tagName === "INPUT") return;
   if (e.target?.tagName === "TEXTAREA") return;
+  if (e.target?.isContentEditable) return;
   if (document.getElementById("tinymce")) return;
 
   const key =
@@ -31,6 +41,7 @@ document.addEventListener("keyup", async (e) => {
   }
 
   // General
+  let handled = true;
   switch (key) {
     case keybinds.dmenu:
       do_qm(keybinds.dmenu);
@@ -41,22 +52,32 @@ document.addEventListener("keyup", async (e) => {
     case keybinds.gc:
       openGlobalChat(e);
       break;
+    default:
+      handled = false;
   }
 
-  // Widget
+  // Widget keys: only on the homepage, never with a modifier.
   if (!widgetEditModeInit) return;
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
 
   if (key === "Escape" && widgetEditMode) {
     await setEditMode(false);
     return;
   }
+  // A key that is also bound above keeps doing only that.
+  if (handled) return;
 
   switch (key) {
     case keybinds.widgetEditMode:
       await setEditMode(true);
       break;
     case keybinds.widgetBag:
-      if (widgetEditMode) toggleBag();
+      // Space on a focused button presses that button instead.
+      if (key === "Space" && e.target?.closest?.("button")) break;
+      if (widgetEditMode) toggleTray();
+      break;
+    case keybinds.widgetSearch:
+      openCommandBar();
       break;
   }
 });

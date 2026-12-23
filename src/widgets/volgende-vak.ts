@@ -1,3 +1,4 @@
+import { widgetNextLessonIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import {
   addDays,
@@ -10,6 +11,7 @@ import { getUserId } from "../fixes-utils/utils.js";
 import { animateHeight } from "../main-features/appearance/height-animation.js";
 import { type Entry, layoutDay } from "./planner/layout.js";
 import { createBadges, formatTime } from "./planner/render.js";
+import { samplePlannerDay } from "./planner/sample.js";
 
 const UPDATE_INTERVAL_MS = 30_000;
 // How far ahead to look for the next lesson (holidays end within this).
@@ -94,14 +96,30 @@ async function findSchedule(host: string, user: string): Promise<Schedule> {
 }
 
 class VolgendeVakWidget extends WidgetBase {
+  override get displayName() {
+    return "Volgend vak";
+  }
+
+  override get category() {
+    return "school" as const;
+  }
+
+  override get description() {
+    return "Welke les er nu en straks is, en in welk lokaal.";
+  }
+
+  override get keywords() {
+    return ["les", "lokaal", "vak", "next class", "next lesson", "room"];
+  }
+
+  override get icon() {
+    return widgetNextLessonIcon;
+  }
+
   #interval: ReturnType<typeof setInterval> | undefined;
   #container: HTMLDivElement | null = null;
   #body: HTMLDivElement | null = null;
   #signature = "";
-
-  override get name() {
-    return "VolgendeVakWidget";
-  }
 
   #message(text: string) {
     const message = el("div", "volgende-vak-message");
@@ -230,11 +248,20 @@ class VolgendeVakWidget extends WidgetBase {
     this.#signature = signature;
   }
 
+  #createFrame() {
+    const container = el("div", "volgende-vak-widget");
+    container.appendChild(
+      el("h3", "volgende-vak-title smpp-widget-title", this.displayName)
+    );
+    const body = el("div", "volgende-vak-body");
+    container.appendChild(body);
+    return { container, body };
+  }
+
   override async createContent() {
-    this.#container = el("div", "volgende-vak-widget");
-    this.#container.appendChild(el("h3", "volgende-vak-title", "Volgend vak"));
-    this.#body = el("div", "volgende-vak-body");
-    this.#container.appendChild(this.#body);
+    const { container, body } = this.#createFrame();
+    this.#container = container;
+    this.#body = body;
     this.#signature = "";
 
     await this.#update();
@@ -244,13 +271,23 @@ class VolgendeVakWidget extends WidgetBase {
     return this.#container;
   }
 
-  override async createPreview() {
-    const container = el("div", "volgende-vak-widget volgende-vak-preview");
-    container.appendChild(el("h3", "volgende-vak-title", "Volgend vak"));
-    const card = el("div", "volgende-vak-card");
-    card.appendChild(el("span", "volgende-vak-countdown", "over 5 min"));
-    card.appendChild(el("h3", "volgende-vak-subject", "Wiskunde • B12"));
-    container.appendChild(card);
+  // A sample morning: a lesson going on, the next one and the one after.
+  override createPreview() {
+    const today = startOfDay(new Date());
+    const now = new Date(today);
+    now.setHours(9, 40, 0, 0);
+    const lessons = layoutDay(samplePlannerDay(today), today)
+      .cards.map((card) => card.entry)
+      .sort((a, b) => a.from.getTime() - b.from.getTime());
+    const current = lessons.find(
+      (entry) => entry.from <= now && now < entry.to
+    );
+    const [next, after] = lessons.filter((entry) => entry.from > now);
+
+    const { container, body } = this.#createFrame();
+    if (current) body.appendChild(this.#current(current, now));
+    if (next) body.appendChild(this.#card(next, now));
+    if (after) body.appendChild(this.#after(after));
     return container;
   }
 

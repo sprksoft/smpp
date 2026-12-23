@@ -5,6 +5,9 @@ import "./modules/windows.ts";
 import "./modules/images.ts";
 import "./profile.ts";
 import "../main-features/keybinds.ts";
+// The widget tray and command bar register themselves with the widget system.
+import "../widgets/widget-tray.ts";
+import "../widgets/widget-command-bar.ts";
 import "./appearance/background-image.ts";
 import "./appearance/weather-effects.ts";
 // Games
@@ -30,6 +33,8 @@ import "../widgets/punten.ts";
 import "../widgets/notes.ts";
 import "../widgets/volgende-vak.ts";
 import "../widgets/countdown.ts";
+import "../widgets/quicks.ts";
+import "../widgets/photo-widget.ts";
 import { initPomodoroBlock } from "../widgets/pomodoro.js";
 import { initSmarterSmartschoolWarning } from "./smarter-smartschool.js";
 
@@ -607,6 +612,7 @@ function createProfileSettingButton() {
 
   button.classList.add("topnav__menuitem");
   button.classList.add("topnav__menuitem--img");
+  button.classList.add("smpp-profile-menu-item");
 
   let textContent = document.createElement("span");
   textContent.textContent = "Smartschool++ Profile";
