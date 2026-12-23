@@ -301,6 +301,38 @@
   var dmenuConfigIcon = widgetIcon(
     `<path d="M21 4H14"/><path d="M10 4H3"/><path d="M21 12H12"/><path d="M8 12H3"/><path d="M21 20H16"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>`
   );
+  var dmenuFileOutline = `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>`;
+  var dmenuFolderIcon = widgetIcon(
+    `<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>`
+  );
+  var dmenuFileIcon = widgetIcon(dmenuFileOutline);
+  var dmenuPdfIcon = widgetIcon(
+    dmenuFileOutline + `<path d="M10 19v-6h2a1.5 1.5 0 0 1 0 3h-2"/>`
+  );
+  var dmenuWordIcon = widgetIcon(
+    dmenuFileOutline + `<path d="m8 13 1.5 5 2.5-3.5 2.5 3.5 1.5-5"/>`
+  );
+  var dmenuSheetIcon = widgetIcon(
+    dmenuFileOutline + `<path d="M8 12h8v6H8zM12 12v6M8 15h8"/>`
+  );
+  var dmenuSlidesIcon = widgetIcon(
+    dmenuFileOutline + `<rect x="8" y="12" width="8" height="5" rx="1"/>`
+  );
+  var dmenuVideoIcon = widgetIcon(
+    `<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/>`
+  );
+  var dmenuWebIcon = widgetIcon(
+    `<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>`
+  );
+  var dmenuModuleIcon = widgetIcon(
+    `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>`
+  );
+  var dmenuExerciseIcon = widgetIcon(
+    `<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>`
+  );
+  var dmenuOpenIcon = widgetIcon(
+    `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`
+  );
 
   // src/fixes-utils/login.ts
   function updateLoginPanel() {
@@ -3123,7 +3155,7 @@ Is it scaring you off?`,
     }
     const existingImgs = Array.from(document.getElementsByTagName("img"));
     existingImgs.forEach(processImg);
-    const observer3 = new MutationObserver((mutations) => {
+    const observer2 = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         for (const htmlNode of mutation.addedNodes) {
           if (htmlNode.nodeType !== Node.ELEMENT_NODE) continue;
@@ -3145,13 +3177,13 @@ Is it scaring you off?`,
         }
       }
     });
-    observer3.observe(document.body, {
+    observer2.observe(document.body, {
       childList: true,
       subtree: true,
       attributes: true,
       attributeFilter: ["src"]
     });
-    return observer3;
+    return observer2;
   }
   async function applyUsername(customName) {
     if (customName) {
@@ -3213,15 +3245,56 @@ Is it scaring you off?`,
     link: widgetLinkIcon,
     goto: dmenuGotoIcon,
     cmd: dmenuCommandIcon,
-    config: dmenuConfigIcon
+    config: dmenuConfigIcon,
+    module: dmenuModuleIcon,
+    folder: dmenuFolderIcon,
+    file: dmenuFileIcon,
+    item: dmenuFileIcon,
+    pdf: dmenuPdfIcon,
+    word: dmenuWordIcon,
+    sheet: dmenuSheetIcon,
+    slides: dmenuSlidesIcon,
+    image: widgetImageIcon,
+    video: dmenuVideoIcon,
+    web: dmenuWebIcon,
+    weblink: widgetLinkIcon,
+    task: widgetTasksIcon,
+    exercise: dmenuExerciseIcon,
+    open: dmenuOpenIcon
   };
-  function dmenuIconFor(item) {
+  var dmenuKindLabels = {
+    quick: "Quick",
+    vak: "Vak",
+    link: "Link",
+    goto: "Ga naar",
+    cmd: "Commando",
+    config: "Instelling",
+    item: "Pagina",
+    module: "Onderdeel",
+    folder: "Map",
+    file: "Bestand",
+    pdf: "PDF",
+    word: "Tekstdocument",
+    sheet: "Rekenblad",
+    slides: "Presentatie",
+    image: "Afbeelding",
+    video: "Video",
+    web: "Webpagina",
+    weblink: "Weblink",
+    task: "Taak",
+    exercise: "Oefening",
+    open: "Openen"
+  };
+  function dmenuKindFor(item) {
     let kind = "";
     if (item != null && typeof item == "object") {
       kind = item.kind || "";
       if (!kind && item.meta) kind = String(item.meta).split(" ")[0];
     }
-    return dmenuKindIcons[String(kind).toLowerCase()] || widgetGenericIcon;
+    return String(kind).toLowerCase();
+  }
+  function dmenuIconFor(kind) {
+    return dmenuKindIcons[kind] || widgetGenericIcon;
   }
   var dmenuPlaceholder = "Zoek quicks, vakken, links of commando's\u2026";
   function escapeHtml(text) {
@@ -3275,6 +3348,7 @@ Is it scaring you off?`,
     #titleEl;
     #emptyEl;
     #countEl;
+    #pathEl;
     #userText;
     #selectedIndex;
     #title = "";
@@ -3340,9 +3414,6 @@ Is it scaring you off?`,
         if (selected2 != void 0) {
           row2 = selected2;
         }
-      }
-      if (row2?.dataset?.header == "true") {
-        return;
       }
       const item = row2 != void 0 ? this.#rowItems.get(row2) : void 0;
       if (item?.loadChildren && !item.onAccept && row2 != void 0) {
@@ -3420,7 +3491,7 @@ Is it scaring you off?`,
         let match = null;
         let rest = "";
         for (const item of this.#currentItems()) {
-          if (!item || item.header == true || typeof item.loadChildren !== "function") {
+          if (!item || typeof item.loadChildren !== "function") {
             continue;
           }
           const value = this.#norm(item.value);
@@ -3438,21 +3509,22 @@ Is it scaring you off?`,
           break;
         }
         let children = match.__children;
+        let failed = false;
         if (!children) {
-          if (this.#countEl) {
-            this.#countEl.innerText = this.#title ? this.#title + " laden\u2026" : "Laden\u2026";
-          }
+          this.#setLoading(match);
           try {
-            children = await match.loadChildren();
+            const loaded = await match.loadChildren();
+            children = Array.isArray(loaded) ? loaded : [];
+            match.__children = children;
           } catch {
             children = [];
+            failed = true;
           }
-          if (token !== this.#refreshToken) {
+          if (token !== this.#refreshToken || !this.isOpen()) {
             return;
           }
-          match.__children = children;
         }
-        this.#scope.push({ item: match, items: children });
+        this.#scope.push({ item: match, items: children, failed });
         this.#inputEl.value = this.#scopePrefix() + rest;
       }
       const scopeKey = this.#scope.map((entry) => String(entry.item.value)).join("\0");
@@ -3460,7 +3532,64 @@ Is it scaring you off?`,
         this.#renderedScopeKey = scopeKey;
         this.#renderItems(this.#currentItems());
       }
+      this.#setLoading(null);
       this.#sort();
+    }
+    #mkCrumb(item, pending = false) {
+      const crumb = document.createElement("span");
+      crumb.classList.add("dmenu-crumb");
+      if (pending) {
+        crumb.classList.add("dmenu-crumb-pending");
+      }
+      const icon = document.createElement("span");
+      icon.classList.add("dmenu-crumb-icon");
+      icon.innerHTML = dmenuIconFor(dmenuKindFor(item));
+      const label = document.createElement("span");
+      label.classList.add("dmenu-crumb-label");
+      label.innerText = String(item.value);
+      crumb.append(icon, label);
+      return crumb;
+    }
+    #renderPath(pendingItem = null) {
+      if (!this.#pathEl) {
+        return;
+      }
+      const entries = this.#scope.map((entry) => entry.item);
+      if (pendingItem) {
+        entries.push(pendingItem);
+      }
+      this.#pathEl.replaceChildren();
+      this.#pathEl.hidden = entries.length == 0;
+      entries.forEach((item, i5) => {
+        if (i5 > 0) {
+          const sep = document.createElement("span");
+          sep.classList.add("dmenu-crumb-sep");
+          sep.innerHTML = uiChevronRightIcon;
+          this.#pathEl.appendChild(sep);
+        }
+        const crumb = this.#mkCrumb(
+          item,
+          pendingItem != null && i5 == entries.length - 1
+        );
+        crumb.classList.toggle("dmenu-crumb-current", i5 == entries.length - 1);
+        this.#pathEl.appendChild(crumb);
+      });
+      if (pendingItem) {
+        const status = document.createElement("span");
+        status.classList.add("dmenu-path-status");
+        status.innerText = "laden\u2026";
+        this.#pathEl.appendChild(status);
+      }
+    }
+    #setLoading(item) {
+      if (!this.menuEl) {
+        return;
+      }
+      this.menuEl.classList.toggle("dmenu-loading", item != null);
+      this.#renderPath(item);
+      if (item && this.#countEl) {
+        this.#countEl.innerText = "Laden\u2026";
+      }
     }
     #selNext() {
       this.#select(this.selectedIndex + 1);
@@ -3475,10 +3604,6 @@ Is it scaring you off?`,
       return !this.#itemListEl.childNodes[index].classList.contains("hidden");
     }
     #select(index) {
-      const step2 = index >= this.selectedIndex ? 1 : -1;
-      while (this.#validIndex(index) && this.#itemListEl.childNodes[index].dataset.header == "true") {
-        index += step2;
-      }
       if (!this.#validIndex(index)) {
         return;
       }
@@ -3493,25 +3618,10 @@ Is it scaring you off?`,
       this.selectedIndex = 0;
       let searchq = this.#remaining().trim();
       let items = [];
-      let itemIndex = 0;
       let totalRows = 0;
       let visibleRows = 0;
       for (let node of this.#itemListEl.childNodes) {
-        const isHeader = node.dataset.header == "true";
         const isFavorite = node.dataset.favorite == "true";
-        const group = Number(node.dataset.group) || 0;
-        if (isHeader) {
-          items.push({
-            score: Number.MAX_SAFE_INTEGER,
-            htmlNode: node,
-            header: true,
-            favorite: true,
-            group,
-            index: itemIndex
-          });
-          itemIndex += 1;
-          continue;
-        }
         let match = this.#matchInfo(node.dataset.content, searchq);
         let score = match.score;
         totalRows += 1;
@@ -3526,40 +3636,20 @@ Is it scaring you off?`,
           score,
           htmlNode: node,
           favorite: isFavorite,
-          group,
-          index: itemIndex
+          index: Number(node.dataset.index)
         });
-        itemIndex += 1;
         if (dmenuConfig.itemScore) {
           node.getElementsByClassName("dmenu-score")[0].innerText = score;
         }
       }
       let sortedItems = items.sort(function(a5, b3) {
-        if (a5.group != b3.group) return a5.group - b3.group;
-        if (a5.header != b3.header) return a5.header ? -1 : 1;
         if (a5.favorite != b3.favorite) return a5.favorite ? -1 : 1;
         if (a5.score < b3.score) return 1;
         if (a5.score > b3.score) return -1;
-        if (a5.index < b3.index) return -1;
-        if (a5.index > b3.index) return 1;
-        return 0;
+        return a5.index - b3.index;
       });
-      for (let i5 = 0; i5 < sortedItems.length; i5++) {
-        let header = sortedItems[i5];
-        if (!header.header) continue;
-        let hasResults = false;
-        for (let j2 = i5 + 1; j2 < sortedItems.length; j2++) {
-          let entry = sortedItems[j2];
-          if (entry.group != header.group) break;
-          if (!entry.htmlNode.classList.contains("hidden")) {
-            hasResults = true;
-            break;
-          }
-        }
-        header.htmlNode.classList.toggle("hidden", !hasResults);
-      }
       const firstSelectable = sortedItems.findIndex(
-        (entry) => !entry.header && !entry.htmlNode.classList.contains("hidden")
+        (entry) => !entry.htmlNode.classList.contains("hidden")
       );
       for (let i5 = 0; i5 < sortedItems.length; i5++) {
         let item = sortedItems[i5];
@@ -3568,11 +3658,22 @@ Is it scaring you off?`,
       }
       this.selectedIndex = firstSelectable == -1 ? 0 : firstSelectable;
       const canFilter = totalRows > 0;
+      const scopeEntry = this.#scope[this.#scope.length - 1];
+      let contentRows = 0;
+      for (const entry of sortedItems) {
+        if (entry.htmlNode.dataset.kind != "open") contentRows += 1;
+      }
       if (this.#emptyEl) {
-        this.#emptyEl.hidden = !canFilter || visibleRows > 0;
-        if (!this.#emptyEl.hidden) {
-          this.#emptyEl.innerText = searchq ? 'Geen resultaten voor "' + searchq + '"' : "Geen resultaten";
+        let emptyText = "";
+        if (scopeEntry?.failed) {
+          emptyText = "Laden mislukt. Ga terug en probeer opnieuw.";
+        } else if (scopeEntry && contentRows == 0) {
+          emptyText = "Hier staat niets in";
+        } else if (canFilter && visibleRows == 0) {
+          emptyText = searchq ? 'Geen resultaten voor "' + searchq + '"' : "Geen resultaten";
         }
+        this.#emptyEl.hidden = emptyText == "";
+        this.#emptyEl.innerText = emptyText;
       }
       if (this.#countEl) {
         this.#countEl.innerText = canFilter && searchq ? visibleRows + (visibleRows == 1 ? " resultaat" : " resultaten") : "";
@@ -3628,7 +3729,7 @@ Is it scaring you off?`,
       html += escapeHtml(content.slice(last));
       contentEl.innerHTML = html;
     }
-    #mkRow(item, parent, group) {
+    #mkRow(item, parent, index) {
       let cmd;
       let meta = void 0;
       if (typeof item == "string") {
@@ -3637,27 +3738,36 @@ Is it scaring you off?`,
         cmd = item.value;
         meta = item.meta;
       }
-      const isHeader = item != null && item.header == true;
+      const kind = dmenuKindFor(item);
+      const kindLabel = dmenuKindLabels[kind];
       let row2 = document.createElement("div");
       row2.classList.add("dmenu-row");
-      if (isHeader) {
-        row2.innerHTML = '<div class="dmenu-row-main"><div class="dmenu-content"></div></div>';
-      } else {
-        row2.innerHTML = '<div class="dmenu-row-icon"></div><div class="dmenu-row-main"><div class="dmenu-content"></div><div class="dmenu-meta"></div></div><div class="dmenu-score"></div><div class="dmenu-favorite"></div>';
-      }
+      row2.innerHTML = '<div class="dmenu-row-icon"></div><div class="dmenu-row-main"><div class="dmenu-content"></div><div class="dmenu-meta"></div></div><div class="dmenu-row-enter"></div><div class="dmenu-badge"></div><div class="dmenu-score"></div><div class="dmenu-favorite"></div>';
       row2.getElementsByClassName("dmenu-content")[0].innerText = cmd;
-      if (isHeader) {
-        row2.classList.add("dmenu-category");
-        row2.dataset.header = "true";
-      } else {
-        row2.getElementsByClassName("dmenu-row-icon")[0].innerHTML = dmenuIconFor(item);
-        if (meta != void 0 && String(meta) != "") {
-          row2.getElementsByClassName("dmenu-meta")[0].innerText = meta;
-        }
+      const iconEl = row2.getElementsByClassName("dmenu-row-icon")[0];
+      iconEl.innerHTML = dmenuIconFor(kind);
+      if (kindLabel) {
+        iconEl.title = kindLabel;
+        iconEl.setAttribute("aria-label", kindLabel);
+      }
+      if (kind) {
+        row2.dataset.kind = kind;
+      }
+      if (meta != void 0 && String(meta) != "" && String(meta).toLowerCase() != kind) {
+        row2.getElementsByClassName("dmenu-meta")[0].innerText = meta;
+      }
+      if (item != null && item.badge) {
+        row2.getElementsByClassName("dmenu-badge")[0].innerText = String(
+          item.badge
+        );
+      }
+      if (item != null && typeof item.loadChildren == "function" && !item.onAccept) {
+        row2.classList.add("dmenu-row-container");
+        row2.getElementsByClassName("dmenu-row-enter")[0].innerHTML = uiChevronRightIcon;
       }
       row2.dataset.content = cmd;
       row2.dataset.favorite = item != null && item.favorite == true ? "true" : "false";
-      row2.dataset.group = String(group);
+      row2.dataset.index = String(index);
       const favoriteContainer = row2.getElementsByClassName("dmenu-favorite")[0];
       if (item != null && typeof item.onFavoriteToggle == "function") {
         const favoriteButton = document.createElement("button");
@@ -3674,31 +3784,26 @@ Is it scaring you off?`,
         });
         favoriteContainer.appendChild(favoriteButton);
       }
-      if (dmenuConfig.itemScore && !isHeader) {
+      if (dmenuConfig.itemScore) {
         row2.getElementsByClassName("dmenu-score")[0].innerText = "0";
       }
       this.#rowItems.set(row2, item);
       let klass = this;
-      if (isHeader) {
-        row2.addEventListener("click", function() {
-          return;
-        });
-      } else {
-        row2.addEventListener("click", function(e5) {
-          klass.#accept(row2);
-        });
-      }
+      row2.addEventListener("click", function(e5) {
+        klass.#accept(row2);
+      });
       parent.appendChild(row2);
       return row2;
     }
     #renderItems(items) {
       this.#itemListEl.replaceChildren();
-      let group = -1;
+      let index = 0;
       for (let item of items) {
-        if (item != null && item.header == true) {
-          group += 1;
+        if (item == null || item.header == true) {
+          continue;
         }
-        this.#mkRow(item, this.#itemListEl, Math.max(group, 0));
+        this.#mkRow(item, this.#itemListEl, index);
+        index += 1;
       }
       this.#sort();
     }
@@ -3730,13 +3835,21 @@ Is it scaring you off?`,
       this.#inputEl.autocomplete = "off";
       let klass = this;
       this.#inputEl.addEventListener("keydown", (e5) => {
+        klass.menuEl.classList.remove("dmenu-pointer");
         klass.#onKeydown(e5);
+      });
+      this.menuEl.addEventListener("mousemove", () => {
+        klass.menuEl.classList.add("dmenu-pointer");
       });
       this.#inputEl.addEventListener("input", (e5) => {
         klass.#oninput();
       });
       top.appendChild(this.#inputEl);
       this.menuEl.appendChild(top);
+      this.#pathEl = document.createElement("div");
+      this.#pathEl.classList.add("dmenu-path");
+      this.#pathEl.hidden = true;
+      this.menuEl.appendChild(this.#pathEl);
       this.#itemListEl = document.createElement("div");
       this.#itemListEl.classList.add("dmenu-itemlist");
       this.menuEl.appendChild(this.#itemListEl);
@@ -5516,6 +5629,8 @@ Is it scaring you off?`,
   var MIN_WIDTH = 30;
   var MIN_HEIGHT = 26;
   var MAX_CARDS = 4;
+  var FADE_IN_SECONDS = 1.2;
+  var FADE_OUT_SECONDS = 0.6;
   var CANVAS_CLASS = "smpp-snow-cap";
   function makeNoise(lengths) {
     const total = lengths.length;
@@ -5525,10 +5640,10 @@ Is it scaring you off?`,
       amount: 1 / (i5 + 1.5) / total
     }));
   }
-  function noiseAt(noise2, x3) {
+  function noiseAt(noise, x3) {
     let value = 0;
     let max = 0;
-    for (const wave of noise2) {
+    for (const wave of noise) {
       value += Math.sin(x3 / wave.length * Math.PI * 2 + wave.phase) * wave.amount;
       max += wave.amount;
     }
@@ -5543,10 +5658,10 @@ Is it scaring you off?`,
   }
   function makeDunes(from, to, length) {
     const dunes = [];
-    for (let start2 = from - Math.random() * length; start2 < to; ) {
+    for (let start = from - Math.random() * length; start < to; ) {
       const size = length * (0.7 + Math.random() * 0.6);
-      dunes.push({ start: start2, length: size, height: 0.55 + Math.random() * 0.45 });
-      start2 += size;
+      dunes.push({ start, length: size, height: 0.55 + Math.random() * 0.45 });
+      start += size;
     }
     const crest = 0.62;
     return (x3) => {
@@ -5557,13 +5672,14 @@ Is it scaring you off?`,
       return shape * dune.height;
     };
   }
-  function makeCap(width, height, radius, room, ground2 = false) {
+  function makeCap(width, height, radius, room, ground2 = false, like = null) {
     const scale = ground2 ? 1 : Math.max(0.4, Math.min(1, height / 110, width / 260));
     radius = Math.min(radius, width / 2, height / 2);
     const from = ground2 ? -20 : CAP_STYLE === "dune" ? radius > 6 ? radius * (1 - Math.sin(40 * Math.PI / 180)) - 2 : -(1.5 + 3 * scale) : radius ? radius * (1 - Math.cos(50 * Math.PI / 180)) : -2 * scale;
     const to = width - from;
     const columns = Math.max(2, Math.ceil((to - from) * RESOLUTION) + 1);
-    const capacity = CAP_STYLE === "dune" || ground2 ? duneCapacity(from, to, columns, scale, ground2) : waveCapacity(from, to, columns, scale);
+    const drift = like?.drift ?? makeNoise([220, 130]);
+    const capacity = CAP_STYLE === "dune" || ground2 ? duneCapacity(from, to, columns, scale, ground2) : waveCapacity(from, to, columns, scale, drift);
     return {
       width,
       height,
@@ -5576,12 +5692,15 @@ Is it scaring you off?`,
       pile: new Float32Array(columns),
       capacity,
       capacityTotal: capacity.reduce((sum, value) => sum + value, 0),
-      droops: makeNoise([95, 48]),
+      droops: like?.droops ?? makeNoise([95, 48]),
+      drift,
       maxHang: ground2 ? 0 : Math.max(
         2,
         Math.min(3 + 7 * scale, height * 0.2, Math.max(0, room - 2))
       ),
-      owed: 0
+      owed: 0,
+      alpha: like?.alpha ?? 0,
+      lastFrame: like?.lastFrame ?? -1
     };
   }
   function duneCapacity(from, to, columns, scale, ground2) {
@@ -5605,11 +5724,10 @@ Is it scaring you off?`,
     }
     return capacity;
   }
-  function waveCapacity(from, to, columns, scale) {
+  function waveCapacity(from, to, columns, scale, drift) {
     const maxPile = 2 + 7 * scale;
     const span = to - from;
     const waveLength = span / Math.max(1, Math.round(span / (40 + 25 * scale)));
-    const drift = makeNoise([220, 130]);
     const taper = Math.min((to - from) / 2, 10 + 30 * scale);
     const capacity = new Float32Array(columns);
     for (let i5 = 0; i5 < columns; i5++) {
@@ -5706,7 +5824,7 @@ Is it scaring you off?`,
   }
   function resized(cap, width, height, radius, room) {
     const fill = fillOf(cap);
-    const next = makeCap(width, height, radius, room, cap.ground);
+    const next = makeCap(width, height, radius, room, cap.ground, cap);
     for (let i5 = 0; i5 < next.pile.length; i5++)
       next.pile[i5] = (next.capacity[i5] ?? 0) * fill;
     return next;
@@ -5757,7 +5875,7 @@ Is it scaring you off?`,
     }
     const sharpness = 3 - 1.8 * smoothstep(0.05, 0.7, fill);
     const depth = cap.maxHang * smoothstep(0.02, 0.55, fill);
-    const layer = (1.5 + 2 * cap.scale) * smoothstep(0, 0.12, fill);
+    const layer2 = (1.5 + 2 * cap.scale) * smoothstep(0, 0.12, fill);
     const taper = Math.min((cap.to - cap.from) / 2, 6 + 18 * cap.scale);
     const hang = new Float32Array(columns);
     for (let i5 = 0; i5 < columns; i5++) {
@@ -5776,10 +5894,10 @@ Is it scaring you off?`,
         const roll = 1 - Math.min(1, fromEnd / (peakOf(cap) * 1.6 || 1));
         hang[i5] = Math.min(
           cap.maxHang,
-          layer * 0.7 + (0.1 + 0.3 * roll * roll) * (pile[i5] ?? 0)
+          layer2 * 0.7 + (0.1 + 0.3 * roll * roll) * (pile[i5] ?? 0)
         ) * Math.min(1, fed * 2);
       } else {
-        hang[i5] = end * (layer * Math.min(1, fed * 2) + depth * droop * fed);
+        hang[i5] = end * (layer2 * Math.min(1, fed * 2) + depth * droop * fed);
       }
     }
     const softHang = blur(hang, 5 * RESOLUTION);
@@ -5943,8 +6061,11 @@ Is it scaring you off?`,
   }
   var boards = /* @__PURE__ */ new Map();
   var caps = /* @__PURE__ */ new WeakMap();
+  var signatures = /* @__PURE__ */ new WeakMap();
   var frame = null;
   var lastPile = 0;
+  var lastFrameTime = 0;
+  var tick = 0;
   var snowfall = 0;
   var arrivedSnowing = false;
   function alphaOf(color) {
@@ -5964,9 +6085,9 @@ Is it scaring you off?`,
     return image !== "none" && !image.includes("url(");
   }
   var SKIPPED_TAGS = /* @__PURE__ */ new Set(["IMG", "SVG", "CANVAS", "VIDEO", "IFRAME"]);
-  function findCards(widget) {
+  function findCards(widget, known) {
     const found = [];
-    const visit = (parent) => {
+    const visit = (parent, onlyKnown) => {
       for (const child of parent.children) {
         if (!(child instanceof HTMLElement)) continue;
         if (SKIPPED_TAGS.has(child.tagName.toUpperCase())) continue;
@@ -5974,14 +6095,18 @@ Is it scaring you off?`,
         const style = getComputedStyle(child);
         if (style.display === "none" || style.visibility === "hidden") continue;
         if (hasSurface(style)) {
+          if (!known(child) && (onlyKnown || child.matches(":hover"))) {
+            visit(child, true);
+            continue;
+          }
           if (isCard(style) && child.offsetWidth >= MIN_WIDTH && child.offsetHeight >= MIN_HEIGHT)
             found.push(child);
           continue;
         }
-        visit(child);
+        visit(child, onlyKnown);
       }
     };
-    visit(widget);
+    visit(widget, false);
     const tops = found.map((card) => card.getBoundingClientRect().top);
     const byTop = found.map((card, i5) => ({ card, top: tops[i5] ?? 0 })).sort((a5, b3) => a5.top - b3.top);
     const seen = /* @__PURE__ */ new Set();
@@ -5998,9 +6123,41 @@ Is it scaring you off?`,
   function isTransparent(widget) {
     return widget.classList.contains("smpp-widget-transparent") || !hasSurface(getComputedStyle(widget));
   }
+  function signatureOf(surface) {
+    const kind = surface.classList[0] ?? surface.tagName;
+    const identity = surface.dataset["key"] ?? (surface.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 160);
+    return `${kind}|${identity}`;
+  }
   function scan(board) {
     board.lastScan = performance.now();
-    board.surfaces = isTransparent(board.widget) ? findCards(board.widget) : [board.widget];
+    const previous = board.surfaces;
+    const gone = /* @__PURE__ */ new Map();
+    for (const surface of previous) {
+      if (surface.isConnected) continue;
+      const cap = caps.get(surface);
+      const signature = signatures.get(surface);
+      if (cap && signature !== void 0) gone.set(signature, cap);
+    }
+    const known = (card) => previous.includes(card) || board.fading.has(card) || gone.has(signatureOf(card));
+    const next = isTransparent(board.widget) ? findCards(board.widget, known) : [board.widget];
+    for (const surface of next) {
+      const signature = signatureOf(surface);
+      signatures.set(surface, signature);
+      board.fading.delete(surface);
+      if (caps.has(surface)) continue;
+      const inherited = gone.get(signature);
+      if (!inherited) continue;
+      caps.set(surface, inherited);
+      gone.delete(signature);
+    }
+    for (const surface of previous) {
+      if (surface.isConnected && !next.includes(surface) && caps.has(surface))
+        board.fading.add(surface);
+    }
+    for (const surface of board.fading) {
+      if (!surface.isConnected) board.fading.delete(surface);
+    }
+    board.surfaces = next;
   }
   function roomAbove(surface) {
     let room = Infinity;
@@ -6052,15 +6209,32 @@ Is it scaring you off?`,
       canvas,
       context,
       surfaces: [],
+      fading: /* @__PURE__ */ new Set(),
       lastScan: 0,
       drawnKey: ""
     };
     scan(board);
     return board;
   }
-  function placeCard(widget, widgetRect, card) {
+  function layoutWidth(element, style) {
+    const width = parseFloat(style.width);
+    if (!Number.isFinite(width) || width <= 0) return element.offsetWidth;
+    if (style.boxSizing === "border-box") return width;
+    return width + (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0) + (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.borderRightWidth) || 0);
+  }
+  function layoutHeight(element, style) {
+    const height = parseFloat(style.height);
+    if (!Number.isFinite(height) || height <= 0) return element.offsetHeight;
+    if (style.boxSizing === "border-box") return height;
+    return height + (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0) + (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+  }
+  function placeCard(widget, frame2, card) {
     const rect = card.getBoundingClientRect();
     if (rect.width === 0) return null;
+    const style = getComputedStyle(card);
+    const width = layoutWidth(card, style);
+    const height = layoutHeight(card, style);
+    if (width <= 0 || height <= 0) return null;
     let clip = null;
     for (let parent = card.parentElement; parent && parent !== widget; parent = parent.parentElement) {
       if (getComputedStyle(parent).overflowY === "visible") continue;
@@ -6068,41 +6242,70 @@ Is it scaring you off?`,
       if (rect.top < box.top - 1 || rect.top > box.bottom) return null;
       clip = box;
     }
+    const toX = (x3) => (x3 - frame2.left) / frame2.scaleX;
+    const toY = (y3) => (y3 - frame2.top) / frame2.scaleY;
     return {
-      x: rect.left - widgetRect.left,
-      y: rect.top - widgetRect.top,
-      // The snow on top may stick out above the list.
+      x: toX(rect.left),
+      y: toY(rect.top),
+      scaleX: rect.width / frame2.scaleX / width,
+      scaleY: rect.height / frame2.scaleY / height,
       clip: clip ? new DOMRect(
-        clip.left - widgetRect.left,
-        clip.top - widgetRect.top - ROOM_ABOVE,
-        clip.width,
-        clip.height + ROOM_ABOVE
+        toX(clip.left),
+        toY(clip.top) - ROOM_ABOVE,
+        clip.width / frame2.scaleX,
+        clip.height / frame2.scaleY + ROOM_ABOVE
       ) : null
     };
   }
-  function render(board) {
+  function fade(cap, seconds, visible) {
+    if (cap.lastFrame < tick - 1) cap.alpha = 0;
+    cap.lastFrame = tick;
+    cap.alpha = visible ? Math.min(1, cap.alpha + seconds / FADE_IN_SECONDS) : Math.max(0, cap.alpha - seconds / FADE_OUT_SECONDS);
+  }
+  function keepAlive(board) {
+    for (const surface of [...board.surfaces, ...board.fading]) {
+      const cap = caps.get(surface);
+      if (cap && cap.lastFrame >= tick - 1) cap.lastFrame = tick;
+    }
+  }
+  function render(board, seconds) {
     const { widget, canvas, context } = board;
-    if (widget.classList.contains("smpp-widget-dragging")) return;
+    if (widget.classList.contains("smpp-widget-dragging")) {
+      keepAlive(board);
+      return;
+    }
     const style = getComputedStyle(widget);
     const borderLeft = parseFloat(style.borderLeftWidth) || 0;
     const borderTop = parseFloat(style.borderTopWidth) || 0;
     const width = widget.offsetWidth + 2 * ROOM_SIDE;
     const height = widget.offsetHeight + ROOM_ABOVE;
     const widgetRect = widget.getBoundingClientRect();
+    const widgetWidth = layoutWidth(widget, style);
+    const widgetHeight = layoutHeight(widget, style);
+    const frame2 = {
+      left: widgetRect.left,
+      top: widgetRect.top,
+      scaleX: widgetWidth > 0 ? widgetRect.width / widgetWidth || 1 : 1,
+      scaleY: widgetHeight > 0 ? widgetRect.height / widgetHeight || 1 : 1
+    };
     const placed = [];
-    for (const surface of board.surfaces) {
-      if (!surface.isConnected) continue;
-      const cap = capFor(surface);
-      if (!cap) continue;
-      if (surface === widget) {
-        placed.push([cap, 0, 0, null]);
-      } else {
-        const place = placeCard(widget, widgetRect, surface);
-        if (place) placed.push([cap, place.x, place.y, place.clip]);
+    const place = (surface, visible) => {
+      if (!surface.isConnected) return;
+      const cap = visible ? capFor(surface) : caps.get(surface) ?? null;
+      if (!cap) return;
+      const placement = surface === widget ? { x: 0, y: 0, scaleX: 1, scaleY: 1, clip: null } : placeCard(widget, frame2, surface);
+      if (!placement) return;
+      fade(cap, seconds, visible);
+      if (!visible && cap.alpha <= 0) {
+        board.fading.delete(surface);
+        return;
       }
-    }
+      placed.push([cap, placement]);
+    };
+    for (const surface of board.surfaces) place(surface, true);
+    for (const surface of [...board.fading]) place(surface, false);
     const key = `${width}x${height}|` + placed.map(
-      ([cap, x3, y3]) => `${x3.toFixed(1)},${y3.toFixed(1)},${cap.width},${fillOf(cap).toFixed(4)}`
+      ([cap, { x: x3, y: y3, scaleX, scaleY }]) => `${x3.toFixed(2)},${y3.toFixed(2)},${scaleX.toFixed(4)},${scaleY.toFixed(4)},${cap.width},${fillOf(cap).toFixed(4)},${cap.alpha.toFixed(3)}`
     ).join("|");
     if (key === board.drawnKey) return;
     board.drawnKey = key;
@@ -6121,7 +6324,8 @@ Is it scaring you off?`,
     });
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     context.clearRect(0, 0, width, height);
-    for (const [cap, x3, y3, clip] of placed) {
+    for (const [cap, { x: x3, y: y3, scaleX, scaleY, clip }] of placed) {
+      if (cap.alpha <= 0) continue;
       context.save();
       if (clip) {
         context.beginPath();
@@ -6133,7 +6337,10 @@ Is it scaring you off?`,
         );
         context.clip();
       }
-      drawCap(context, cap, x3 + ROOM_SIDE, y3 + ROOM_ABOVE);
+      context.globalAlpha = cap.alpha;
+      context.translate(x3 + ROOM_SIDE, y3 + ROOM_ABOVE);
+      context.scale(scaleX, scaleY);
+      drawCap(context, cap, 0, 0);
       context.restore();
     }
   }
@@ -6146,6 +6353,9 @@ Is it scaring you off?`,
   }
   function step(now) {
     frame = requestAnimationFrame(step);
+    tick++;
+    const frameSeconds = Math.min(0.1, Math.max(0, (now - lastFrameTime) / 1e3));
+    lastFrameTime = now;
     const pileNow = now - lastPile >= PILE_MS;
     const seconds = Math.min(0.5, (now - lastPile) / 1e3);
     if (pileNow) lastPile = now;
@@ -6166,7 +6376,7 @@ Is it scaring you off?`,
         if (!created) continue;
         board = created;
         boards.set(widget, board);
-      } else if (now - board.lastScan > SCAN_MS) {
+      } else if (now - board.lastScan > SCAN_MS || board.surfaces.some((surface) => !surface.isConnected)) {
         scan(board);
       }
       if (board.canvas.parentElement !== widget) widget.appendChild(board.canvas);
@@ -6180,17 +6390,18 @@ Is it scaring you off?`,
           if (pileNow ? melt(cap, seconds) : fillOf(cap) > 4e-3) snowLeft = true;
         } else {
           snowLeft = true;
-          if (pileNow) pileUp(cap, seconds);
+          if (pileNow && cap.lastFrame >= tick - 1) pileUp(cap, seconds);
         }
       }
-      render(board);
+      render(board, frameSeconds);
     }
-    if (GROUND_SNOW && stepGround(pileNow, seconds, melting)) snowLeft = true;
+    if (GROUND_SNOW && stepGround(pileNow, seconds, melting, frameSeconds))
+      snowLeft = true;
     if (melting && !snowLeft) stopSnowAccumulation();
   }
   var GROUND_HEIGHT = 24;
   var ground = null;
-  function stepGround(pileNow, seconds, melting) {
+  function stepGround(pileNow, seconds, melting, frameSeconds) {
     if (!ground) {
       if (melting) return false;
       const canvas2 = document.createElement("canvas");
@@ -6227,7 +6438,8 @@ Is it scaring you off?`,
     } else if (pileNow) {
       pileUp(cap, seconds);
     }
-    const key = `${width}|${fillOf(cap).toFixed(4)}`;
+    cap.alpha = Math.min(1, cap.alpha + frameSeconds / FADE_IN_SECONDS);
+    const key = `${width}|${fillOf(cap).toFixed(4)}|${cap.alpha.toFixed(3)}`;
     if (key !== ground.drawnKey) {
       ground.drawnKey = key;
       const dpr = window.devicePixelRatio || 1;
@@ -6241,7 +6453,9 @@ Is it scaring you off?`,
       canvas.style.height = `${GROUND_HEIGHT}px`;
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       context.clearRect(0, 0, width, GROUND_HEIGHT);
+      context.globalAlpha = cap.alpha;
       drawCap(context, cap, 0, GROUND_HEIGHT + 2);
+      context.globalAlpha = 1;
     }
     return left;
   }
@@ -6251,6 +6465,7 @@ Is it scaring you off?`,
     if (snowfall > 0 && onArrival) arrivedSnowing = true;
     if (snowfall > 0 && frame === null) {
       lastPile = performance.now();
+      lastFrameTime = lastPile;
       frame = requestAnimationFrame(step);
     }
   }
@@ -11221,14 +11436,14 @@ Is it scaring you off?`,
       });
       return tile;
     }
-    async renderTiles(tiles2) {
+    async renderTiles(tiles) {
       function getTileDelay(number) {
         return 200 / number;
       }
-      this.content.style.height = this.calculateContentHeight(tiles2.length) + "px";
-      const delayAmount = getTileDelay(tiles2.length);
-      for (let i5 = 1; i5 <= tiles2.length; i5++) {
-        const tile = tiles2[i5 - 1];
+      this.content.style.height = this.calculateContentHeight(tiles.length) + "px";
+      const delayAmount = getTileDelay(tiles.length);
+      for (let i5 = 1; i5 <= tiles.length; i5++) {
+        const tile = tiles[i5 - 1];
         if (!tile) break;
         await tile.render();
         this.content.appendChild(tile.element);
@@ -11258,16 +11473,16 @@ Is it scaring you off?`,
         action: "getThemeCategories",
         includeHidden: false
       });
-      let tiles2 = Object.keys(categories).map((category) => {
+      let tiles = Object.keys(categories).map((category) => {
         let tile = new ThemeFolder(category);
         tile.onClick = async () => {
           this.changeCategory(category);
         };
         return tile;
       });
-      tiles2.push(this.createImportTile());
-      this.currentTiles = tiles2;
-      await this.renderTiles(tiles2);
+      tiles.push(this.createImportTile());
+      this.currentTiles = tiles;
+      await this.renderTiles(tiles);
     }
     updateContentHeight() {
       this.content.style.height = String(this.calculateContentHeight(this.currentTiles.length)) + "px";
@@ -11312,7 +11527,7 @@ Is it scaring you off?`,
       let data = await browser.runtime.sendMessage({
         action: "getSettingsData"
       });
-      let tiles2 = await Promise.all(
+      let tiles = await Promise.all(
         Object.keys(themes).map(async (name) => {
           let isFavorite = data.appearance.quickSettingsThemes.includes(name);
           let isCustom = Object.keys(customThemes).includes(name);
@@ -11322,9 +11537,9 @@ Is it scaring you off?`,
         })
       );
       if (this.currentCategory == "custom") {
-        tiles2.push(new AddCustomTheme());
+        tiles.push(new AddCustomTheme());
       }
-      this.currentTiles = tiles2;
+      this.currentTiles = tiles;
       if (Object.keys(themes).length == 0 && this.currentCategory != "custom") {
         this.currentTiles.push(new noThemes());
       }
@@ -12932,84 +13147,391 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     };
   }
 
+  // src/common/popup.ts
+  var activePopupClose = null;
+  function showPopup(options) {
+    return new Promise((resolve) => {
+      activePopupClose?.(false);
+      const overlay = document.createElement("div");
+      overlay.className = "smpp-popup";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      const card = document.createElement("div");
+      card.className = "smpp-popup-card";
+      const title = document.createElement("h3");
+      title.className = "smpp-popup-title";
+      title.textContent = options.title;
+      const message = document.createElement("p");
+      message.className = "smpp-popup-message";
+      message.textContent = options.message;
+      card.append(title, message);
+      let checkbox = null;
+      if (options.checkboxLabel) {
+        const label = document.createElement("label");
+        label.className = "smpp-popup-check";
+        checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        const checkText = document.createElement("span");
+        checkText.textContent = options.checkboxLabel;
+        label.append(checkbox, checkText);
+        card.appendChild(label);
+      }
+      const buttons = document.createElement("div");
+      buttons.className = "smpp-popup-buttons";
+      const cancelButton = document.createElement("button");
+      cancelButton.type = "button";
+      cancelButton.className = "smpp-popup-btn smpp-popup-cancel";
+      cancelButton.textContent = options.cancelText || "Cancel";
+      const confirmButton = document.createElement("button");
+      confirmButton.type = "button";
+      confirmButton.className = "smpp-popup-btn smpp-popup-confirm";
+      confirmButton.textContent = options.confirmText;
+      if (!options.hideCancel) buttons.appendChild(cancelButton);
+      buttons.appendChild(confirmButton);
+      card.appendChild(buttons);
+      overlay.appendChild(card);
+      document.body.appendChild(overlay);
+      let settled = false;
+      const close2 = (confirmed) => {
+        if (settled) return;
+        settled = true;
+        if (activePopupClose === close2) activePopupClose = null;
+        document.removeEventListener("keydown", onKeydown, true);
+        overlay.remove();
+        resolve({
+          confirmed,
+          dontShowAgain: confirmed && !!checkbox?.checked
+        });
+      };
+      activePopupClose = close2;
+      const onKeydown = (event) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        close2(false);
+      };
+      cancelButton.addEventListener("click", () => close2(false));
+      confirmButton.addEventListener("click", () => close2(true));
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) close2(false);
+      });
+      document.addEventListener("keydown", onKeydown, true);
+      confirmButton.focus();
+    });
+  }
+
   // src/main-features/quick-menu/course-options.ts
   var MODULES = [
     { key: "news", label: "vaknieuws" },
-    { key: "documents", label: "documenten" },
+    { key: "documents", label: "documenten", loader: loadFolder },
     { key: "uploadzone", label: "uploadzone" },
-    { key: "exercises", label: "oefeningen" },
-    { key: "tasks", label: "taken" },
+    { key: "exercises", label: "oefeningen", loader: loadFolder },
+    { key: "tasks", label: "taken", loader: loadTasks },
     { key: "lpaths", label: "leerpaden" },
-    { key: "weblinks", label: "weblinks" },
+    { key: "weblinks", label: "weblinks", loader: loadFolder },
     { key: "cooperate", label: "samenwerken" },
     { key: "classmates", label: "studiegenoten" },
     { key: "forum", label: "forum" },
     { key: "survey", label: "enqu\xEAtes" },
     { key: "wiki", label: "wiki" }
   ];
+  var MAX_ITEMS = 300;
   var cache = /* @__PURE__ */ new Map();
   function cached(key, load) {
     const existing = cache.get(key);
     if (existing) {
       return existing;
     }
-    const promise = load().catch(() => []);
+    const promise = load();
     cache.set(key, promise);
+    promise.catch(() => {
+      if (cache.get(key) === promise) {
+        cache.delete(key);
+      }
+    });
     return promise;
   }
   function absoluteUrl(href, base) {
     if (!href) {
       return null;
     }
-    const lower = href.toLowerCase();
+    const lower = href.trim().toLowerCase();
     if (lower.startsWith("#") || lower.startsWith("javascript:") || lower.startsWith("mailto:")) {
       return null;
     }
     try {
-      return new URL(href, new URL(base, location.href)).href;
+      const url = new URL(href, new URL(base, location.href));
+      if (url.protocol !== "https:" && url.protocol !== "http:") {
+        return null;
+      }
+      return url.href;
     } catch {
       return null;
+    }
+  }
+  function sameOrigin(url) {
+    try {
+      return new URL(url, location.href).origin === location.origin;
+    } catch {
+      return false;
     }
   }
   async function fetchDocument(url) {
-    try {
-      const response = await fetch(url, { credentials: "same-origin" });
-      if (!response.ok) {
-        return null;
-      }
-      const contentType = response.headers.get("content-type") ?? "";
-      if (!contentType.includes("html")) {
-        return null;
-      }
-      const html = await response.text();
-      return new DOMParser().parseFromString(html, "text/html");
-    } catch {
-      return null;
+    if (!sameOrigin(url)) {
+      throw new Error("cross-origin");
     }
+    const response = await fetch(url, { credentials: "same-origin" });
+    if (!response.ok) {
+      throw new Error("http " + response.status);
+    }
+    const contentType = response.headers.get("content-type") ?? "";
+    if (!contentType.includes("html")) {
+      throw new Error("not html");
+    }
+    const html = await response.text();
+    return new DOMParser().parseFromString(html, "text/html");
   }
   function cleanText(text) {
-    return (text ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+    return (text ?? "").replace(/\s+/g, " ").trim();
+  }
+  function openOption(value, url) {
+    return {
+      value,
+      kind: "open",
+      url,
+      onAccept: () => openURL2(url)
+    };
+  }
+  function fileTypeFor(mime, name) {
+    const extMatch = name.match(/\.([a-z0-9]{1,5})$/i);
+    const mimeExt = mime.split("_").pop() ?? "";
+    const badge = (extMatch?.[1] ?? mimeExt).toUpperCase();
+    const group = mime.split("_")[0] ?? "";
+    if (mime === "pdf" || badge === "PDF") {
+      return { kind: "pdf", badge: "PDF" };
+    }
+    if (group === "text") {
+      return { kind: "word", badge };
+    }
+    if (group === "calc") {
+      return { kind: "sheet", badge };
+    }
+    if (group === "pres") {
+      return { kind: "slides", badge };
+    }
+    if (group === "img") {
+      return { kind: "image", badge };
+    }
+    if (group === "video" || group === "audio") {
+      return { kind: "video", badge };
+    }
+    if (group === "web") {
+      return { kind: "web", badge };
+    }
+    return { kind: "file", badge: mime && mime !== "ascii" ? badge : "" };
+  }
+  function mimeOf(el4) {
+    if (!el4) {
+      return "";
+    }
+    const source = (el4.getAttribute("style") ?? "") + " " + (el4.getAttribute("src") ?? "");
+    const match = source.match(/mime_([a-z0-9_]+?)_(?:16|32|64)x(?:16|32|64)/i);
+    if (match?.[1]) {
+      return match[1].toLowerCase();
+    }
+    const loose = source.match(/\/mime_([a-z0-9_]+)\//i);
+    return loose?.[1]?.toLowerCase() ?? "";
+  }
+  function linkFromOnclick(onclick, base) {
+    const decoded = onclick.replace(/&quot;/g, '"');
+    const match = decoded.match(/["'](\/[A-Za-z][^"']*)["']/);
+    if (!match?.[1]) {
+      return null;
+    }
+    const url = absoluteUrl(match[1], base);
+    return url && sameOrigin(url) ? url : null;
+  }
+  function cmRows(doc) {
+    const body = doc.querySelector(".smsc_cm_body");
+    const scope = body ?? doc;
+    return Array.from(scope.querySelectorAll(".smsc_cm_body_row"));
+  }
+  function isFolderRow(block, href) {
+    if (block?.classList.contains("folder")) {
+      return true;
+    }
+    if (mimeOf(block) === "folder") {
+      return true;
+    }
+    return /(?:\/parentID\/|[?&]parentID=)\d+/i.test(href) && !/(?:\/docID\/|[?&]docID=)/i.test(href);
+  }
+  function folderOption(name, url, meta) {
+    const option = {
+      value: name,
+      kind: "folder",
+      url,
+      loadChildren: () => loadFolder(url, "deze map")
+    };
+    if (meta) {
+      option.meta = meta;
+    }
+    return option;
+  }
+  async function loadFolder(pageUrl, label) {
+    return cached("folder:" + pageUrl, async () => {
+      const doc = await fetchDocument(pageUrl);
+      const options = [openOption("open " + label, pageUrl)];
+      const seen = /* @__PURE__ */ new Set();
+      const isWeblinks = /\/weblinks\//i.test(
+        new URL(pageUrl, location.href).pathname
+      );
+      const isExercises = /module=exercises/i.test(pageUrl);
+      for (const row2 of cmRows(doc)) {
+        if (options.length > MAX_ITEMS) {
+          break;
+        }
+        const block = row2.querySelector(".smsc_cm_body_row_block");
+        const anchor = row2.querySelector(".name a.smsc_cm_link") ?? row2.querySelector(".name a") ?? row2.querySelector("a[href]");
+        if (!anchor) {
+          continue;
+        }
+        const name = cleanText(
+          anchor.getAttribute("title") && !isWeblinks ? anchor.getAttribute("title") : anchor.textContent
+        );
+        if (!name) {
+          continue;
+        }
+        const rawHref = anchor.getAttribute("href") ?? "";
+        let url = absoluteUrl(rawHref, pageUrl);
+        if (!url) {
+          url = linkFromOnclick(anchor.getAttribute("onclick") ?? "", pageUrl);
+        }
+        const key = (url ?? "") + "|" + name;
+        if (seen.has(key)) {
+          continue;
+        }
+        seen.add(key);
+        const desc = cleanText(
+          row2.querySelector(".smsc_cm_body_row_block_desc")?.textContent
+        );
+        if (url && isFolderRow(block, url)) {
+          if (sameOrigin(url) && url !== pageUrl) {
+            options.push(folderOption(name, url, desc || void 0));
+          }
+          continue;
+        }
+        const target = url ?? pageUrl;
+        const option = { value: name, url: target };
+        if (isWeblinks || block?.classList.contains("weblink")) {
+          option.kind = "weblink";
+          const real = anchor.getAttribute("title");
+          option.meta = cleanText(real) || desc;
+          option.onAccept = () => openURL2(target, true);
+        } else if (isExercises && !mimeOf(block)) {
+          option.kind = "exercise";
+          if (desc) {
+            option.meta = desc;
+          }
+          option.onAccept = () => openURL2(target);
+        } else {
+          const type = fileTypeFor(mimeOf(block), name);
+          option.kind = type.kind;
+          if (type.badge) {
+            option.badge = type.badge;
+          }
+          const info = cleanText(
+            row2.querySelector(".smsc_cm_body_row_block_mime")?.textContent
+          );
+          const meta = info || desc;
+          if (meta) {
+            option.meta = meta;
+          }
+          option.onAccept = url ? () => openURL2(target, true) : () => openURL2(pageUrl);
+        }
+        options.push(option);
+      }
+      return options;
+    });
+  }
+  async function loadTasks(pageUrl, label) {
+    return cached("tasks:" + pageUrl, async () => {
+      const doc = await fetchDocument(pageUrl);
+      const options = [openOption("open " + label, pageUrl)];
+      for (const row2 of cmRows(doc)) {
+        if (options.length > MAX_ITEMS) {
+          break;
+        }
+        const name = cleanText(row2.querySelector(".name")?.textContent);
+        if (!name) {
+          continue;
+        }
+        const due = cleanText(
+          row2.querySelector(".smsc_cm_body_row_block_indien")?.textContent
+        );
+        const attachments = [];
+        for (const line of Array.from(
+          row2.querySelectorAll(".smsc_cm_task_attachment_line, .smsc-download")
+        )) {
+          const anchor = line.querySelector("a.smsc-download__link") ?? line.querySelector("a[href]");
+          const url = absoluteUrl(anchor?.getAttribute("href") ?? "", pageUrl);
+          if (!anchor || !url || attachments.some((a5) => a5.url === url)) {
+            continue;
+          }
+          const text = cleanText(anchor.textContent);
+          const fileName = cleanText(text.replace(/\s*\([^)]*\)\s*$/, ""));
+          const size = text.match(/\(([^)]*)\)\s*$/)?.[1];
+          const type = fileTypeFor(mimeOf(line.querySelector("img")), fileName);
+          const option2 = {
+            value: fileName || text,
+            kind: type.kind,
+            url,
+            onAccept: () => openURL2(url, true)
+          };
+          if (type.badge) {
+            option2.badge = type.badge;
+          }
+          if (size) {
+            option2.meta = size;
+          }
+          attachments.push(option2);
+        }
+        const option = { value: name, kind: "task", url: pageUrl };
+        if (due && !/:\s*-?$/.test(due)) {
+          option.meta = due;
+        }
+        if (attachments.length > 0) {
+          const children = [openOption("open " + label, pageUrl), ...attachments];
+          option.loadChildren = async () => children;
+        } else {
+          option.onAccept = () => openURL2(pageUrl);
+        }
+        options.push(option);
+      }
+      return options;
+    });
   }
   async function loadModules(courseUrl) {
     return cached("modules:" + courseUrl, async () => {
       const doc = await fetchDocument(courseUrl);
-      if (!doc) {
-        return [];
-      }
+      const courseId = courseUrl.match(/courseID[=/](\d+)/i)?.[1];
       const found = /* @__PURE__ */ new Map();
       for (const anchor of Array.from(doc.querySelectorAll("a[href]"))) {
         const raw = anchor.getAttribute("href");
         const url = raw ? absoluteUrl(raw, courseUrl) : null;
-        if (!url) {
+        if (!url || !sameOrigin(url)) {
           continue;
         }
         const href = url.toLowerCase();
-        const text = cleanText(anchor.textContent);
+        if (courseId && !new RegExp(`courseid[=/]${courseId}(?!\\d)`).test(href)) {
+          continue;
+        }
+        const text = cleanText(anchor.textContent).toLowerCase();
         for (const mod of MODULES) {
           if (found.has(mod.key)) {
             continue;
           }
-          const matchesHref = href.includes(`/${mod.key}`) || href.includes(`module=${mod.key}`) || href.includes(`module/${mod.key}`);
+          const matchesHref = href.includes(`/${mod.key}/`) || href.includes(`module=${mod.key}`);
           const matchesText = text === mod.label || text === mod.key || text === mod.key + "s";
           if (matchesHref || matchesText) {
             found.set(mod.key, url);
@@ -13022,89 +13544,21 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         if (!url) {
           continue;
         }
-        options.push({
-          value: mod.label,
-          meta: "vak",
-          url,
-          onAccept: () => openURL2(url),
-          loadChildren: () => loadModuleItems(url)
-        });
-      }
-      return options;
-    });
-  }
-  async function loadModuleItems(pageUrl) {
-    return cached("items:" + pageUrl, async () => {
-      const doc = await fetchDocument(pageUrl);
-      if (!doc) {
-        return [];
-      }
-      for (const selector of [
-        "nav",
-        "header",
-        "footer",
-        ".topnav",
-        ".js-shortcuts-container",
-        "script",
-        "style"
-      ]) {
-        for (const el4 of Array.from(doc.querySelectorAll(selector))) {
-          el4.remove();
+        const option = { value: mod.label, kind: "module", url };
+        const loader = mod.loader;
+        if (loader) {
+          option.loadChildren = () => loader(url, mod.label);
+        } else {
+          option.onAccept = () => openURL2(url);
         }
-      }
-      const root = doc.querySelector("main, #content, .content, #container") ?? doc.body;
-      if (!root) {
-        return [];
-      }
-      const seen = /* @__PURE__ */ new Set([pageUrl]);
-      const options = [];
-      for (const anchor of Array.from(root.querySelectorAll("a[href]"))) {
-        const raw = anchor.getAttribute("href");
-        const url = raw ? absoluteUrl(raw, pageUrl) : null;
-        if (!url || seen.has(url)) {
-          continue;
-        }
-        let parsed;
-        try {
-          parsed = new URL(url);
-        } catch {
-          continue;
-        }
-        if (parsed.origin !== location.origin) {
-          continue;
-        }
-        if (parsed.pathname === "/") {
-          continue;
-        }
-        const text = cleanText(anchor.textContent);
-        if (!text) {
-          continue;
-        }
-        seen.add(url);
-        options.push({
-          value: text,
-          meta: "item",
-          url,
-          onAccept: () => openURL2(url)
-        });
-        if (options.length >= 200) {
-          break;
-        }
+        options.push(option);
       }
       return options;
     });
   }
   async function getCourseOptions(courseUrl) {
     const modules = await loadModules(courseUrl);
-    return [
-      {
-        value: "open vak",
-        meta: "vak",
-        url: courseUrl,
-        onAccept: () => openURL2(courseUrl)
-      },
-      ...modules
-    ];
+    return [openOption("open vak", courseUrl), ...modules];
   }
 
   // src/main-features/quick-menu/quick.ts
@@ -13396,66 +13850,41 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   }
   async function do_qm(opener = "") {
     await Promise.all([loadFavoriteKeys(), ensureQuickData()]);
-    const groups = [
-      ["quicks", quick_cmd_list()],
-      [
-        "vakken",
-        vakken.map(
-          (item) => createQuickMenuItem("vak", item.value, item.meta, {
-            url: item.url,
-            loadChildren: () => getCourseOptions(item.url)
-          })
-        )
-      ],
-      [
-        "links",
-        links.map(
-          (item) => createQuickMenuItem("link", item.value, item.meta, { url: item.url })
-        )
-      ],
-      [
-        "go to",
-        goto_items.map(
-          (item) => createQuickMenuItem("goto", item.value, item.meta, { url: item.url })
-        )
-      ],
-      [
-        "commando's",
-        [
-          createQuickMenuItem("cmd", "home", "Ga naar de startpagina"),
-          createQuickMenuItem("cmd", "quick add", "Voeg een quick toe"),
-          createQuickMenuItem("cmd", "quick remove", "Verwijder een quick"),
-          createQuickMenuItem("cmd", "unbloat", "Wis de hele pagina"),
-          createQuickMenuItem("cmd", "config", "Bewerk de instellingen"),
-          createQuickMenuItem("cmd", "clearsettings", "Wis alle SMPP-data"),
-          createQuickMenuItem("cmd", "discord", "Open de SMPP-Discord"),
-          createQuickMenuItem("cmd", "dizzy", "Laat alles draaien"),
-          createQuickMenuItem("cmd", "breakdmenu", "Zet de match-scores uit"),
-          createQuickMenuItem("cmd", "glass", "Zet glas-modus aan"),
-          createQuickMenuItem("cmd", "ridge", "Zet ridge-modus aan"),
-          createQuickMenuItem("cmd", "reset plant", "Herstart de plant"),
-          createQuickMenuItem(
-            "cmd",
-            "remove current theme",
-            "Verwijder het huidige thema"
-          ),
-          createQuickMenuItem("cmd", "posh text", "Chique lettertype aanzetten"),
-          createQuickMenuItem(
-            "cmd",
-            "funny text",
-            "Grappig lettertype aanzetten"
-          )
-        ]
-      ]
+    let cmd_list = [
+      ...quick_cmd_list(),
+      ...goto_items.map(
+        (item) => createQuickMenuItem("goto", item.value, item.meta, { url: item.url })
+      ),
+      ...vakken.map(
+        (item) => createQuickMenuItem("vak", item.value, item.meta, {
+          url: item.url,
+          loadChildren: () => getCourseOptions(item.url)
+        })
+      ),
+      ...links.map(
+        (item) => createQuickMenuItem("link", item.value, item.meta, { url: item.url })
+      ),
+      createQuickMenuItem("cmd", "home", "Ga naar de startpagina"),
+      createQuickMenuItem("cmd", "quick add", "Voeg een quick toe"),
+      createQuickMenuItem("cmd", "quick remove", "Verwijder een quick"),
+      createQuickMenuItem("cmd", "unbloat", "Wis de hele pagina"),
+      createQuickMenuItem("cmd", "config", "Bewerk de instellingen"),
+      createQuickMenuItem("cmd", "clearsettings", "Wis alle SMPP-data"),
+      createQuickMenuItem("cmd", "discord", "Open de SMPP-Discord"),
+      createQuickMenuItem("cmd", "dizzy", "Laat alles draaien"),
+      createQuickMenuItem("cmd", "breakdmenu", "Zet de match-scores uit"),
+      createQuickMenuItem("cmd", "glass", "Zet glas-modus aan"),
+      createQuickMenuItem("cmd", "ridge", "Zet ridge-modus aan"),
+      createQuickMenuItem("cmd", "reset plant", "Herstart de plant"),
+      createQuickMenuItem(
+        "cmd",
+        "remove current theme",
+        "Verwijder het huidige thema"
+      ),
+      createQuickMenuItem("cmd", "posh text", "Chique lettertype aanzetten"),
+      createQuickMenuItem("cmd", "funny text", "Grappig lettertype aanzetten")
     ];
-    let cmd_list = [];
-    for (const [label, items] of groups) {
-      if (items.length == 0) continue;
-      cmd_list.push({ header: true, value: label });
-      cmd_list = cmd_list.concat(items);
-    }
     if (dmenuConfig.toplevelConfig) {
-      cmd_list.push({ header: true, value: "config" });
       cmd_list = cmd_list.concat(await getDMenuOptionsForSettings(true));
     }
     dmenu(
@@ -13500,7 +13929,14 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
             openURL2("/");
             return;
           case "clearsettings":
-            clearAllData();
+            showPopup({
+              title: "Alle SMPP-data wissen?",
+              message: "Al je instellingen, thema's, widgets, quicks en andere Smartschool++-gegevens worden verwijderd. Dit kan je niet ongedaan maken.",
+              confirmText: "Alles wissen",
+              cancelText: "Annuleren"
+            }).then((result) => {
+              if (result.confirmed) clearAllData();
+            });
             return;
           case "ridge":
             document.body.classList.add("ridge");
@@ -15434,8 +15870,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     const colors = Object.fromEntries(
       PIECE_TYPES.map((type, index) => {
         const hue = (accentHsl.h + index * 360 / PIECE_TYPES.length) % 360;
-        const lightness2 = baseLightness + (index % 3 - 1) * 5;
-        return [type, w({ h: hue, s: saturation, l: lightness2 }).toHex()];
+        const lightness = baseLightness + (index % 3 - 1) * 5;
+        return [type, w({ h: hue, s: saturation, l: lightness }).toHex()];
       })
     );
     pieceColorCache = { key, colors };
@@ -19191,7 +19627,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     const cards = [];
     let cluster = [];
     let clusterEnd = -Infinity;
-    const flush2 = () => {
+    const flush = () => {
       const columnEnds = [];
       for (const item of cluster) {
         let column = columnEnds.findIndex(
@@ -19220,7 +19656,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     };
     for (const entry of timeline) {
       const end = visualEnd(entry, trimmedEnd);
-      if (entry.startMinute >= clusterEnd) flush2();
+      if (entry.startMinute >= clusterEnd) flush();
       const top = clampedY(entry.startMinute);
       cluster.push({
         card: {
@@ -19235,7 +19671,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       });
       clusterEnd = Math.max(clusterEnd, end);
     }
-    flush2();
+    flush();
     const rails = [];
     if (timeline.length) {
       banners.filter((banner) => banner.span === "time").forEach((banner, index) => {
@@ -21678,80 +22114,6 @@ ${code}`;
   };
   registerWidget(new PhotoWidget());
 
-  // src/common/popup.ts
-  var activePopupClose = null;
-  function showPopup(options) {
-    return new Promise((resolve) => {
-      activePopupClose?.(false);
-      const overlay = document.createElement("div");
-      overlay.className = "smpp-popup";
-      overlay.setAttribute("role", "dialog");
-      overlay.setAttribute("aria-modal", "true");
-      const card = document.createElement("div");
-      card.className = "smpp-popup-card";
-      const title = document.createElement("h3");
-      title.className = "smpp-popup-title";
-      title.textContent = options.title;
-      const message = document.createElement("p");
-      message.className = "smpp-popup-message";
-      message.textContent = options.message;
-      card.append(title, message);
-      let checkbox = null;
-      if (options.checkboxLabel) {
-        const label = document.createElement("label");
-        label.className = "smpp-popup-check";
-        checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        const checkText = document.createElement("span");
-        checkText.textContent = options.checkboxLabel;
-        label.append(checkbox, checkText);
-        card.appendChild(label);
-      }
-      const buttons = document.createElement("div");
-      buttons.className = "smpp-popup-buttons";
-      const cancelButton = document.createElement("button");
-      cancelButton.type = "button";
-      cancelButton.className = "smpp-popup-btn smpp-popup-cancel";
-      cancelButton.textContent = options.cancelText || "Cancel";
-      const confirmButton = document.createElement("button");
-      confirmButton.type = "button";
-      confirmButton.className = "smpp-popup-btn smpp-popup-confirm";
-      confirmButton.textContent = options.confirmText;
-      if (!options.hideCancel) buttons.appendChild(cancelButton);
-      buttons.appendChild(confirmButton);
-      card.appendChild(buttons);
-      overlay.appendChild(card);
-      document.body.appendChild(overlay);
-      let settled = false;
-      const close2 = (confirmed) => {
-        if (settled) return;
-        settled = true;
-        if (activePopupClose === close2) activePopupClose = null;
-        document.removeEventListener("keydown", onKeydown, true);
-        overlay.remove();
-        resolve({
-          confirmed,
-          dontShowAgain: confirmed && !!checkbox?.checked
-        });
-      };
-      activePopupClose = close2;
-      const onKeydown = (event) => {
-        if (event.key !== "Escape") return;
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation();
-        close2(false);
-      };
-      cancelButton.addEventListener("click", () => close2(false));
-      confirmButton.addEventListener("click", () => close2(true));
-      overlay.addEventListener("click", (event) => {
-        if (event.target === overlay) close2(false);
-      });
-      document.addEventListener("keydown", onKeydown, true);
-      confirmButton.focus();
-    });
-  }
-
   // src/widgets/pomodoro.ts
   var blockEndTimer;
   var keyboardBlockInstalled = false;
@@ -22145,14 +22507,14 @@ ${code}`;
     }
   }
   function tryShowWhenPossible() {
-    const start2 = Date.now();
+    const start = Date.now();
     const tryShow = () => {
       if (warned || dismissed || !themeSeen) return;
       if (canShowPopup()) {
         void showWarning();
         return;
       }
-      if (Date.now() - start2 < SHOW_RETRY_MAX_MS) {
+      if (Date.now() - start < SHOW_RETRY_MAX_MS) {
         window.setTimeout(tryShow, SHOW_RETRY_INTERVAL_MS);
       }
     };
@@ -22163,31 +22525,31 @@ ${code}`;
       markThemeSeen();
       return;
     }
-    const observer3 = new MutationObserver(() => {
+    const observer2 = new MutationObserver(() => {
       if (ssThemeActive()) {
-        observer3.disconnect();
+        observer2.disconnect();
         markThemeSeen();
       }
     });
-    observer3.observe(document.documentElement || document, {
+    observer2.observe(document.documentElement || document, {
       childList: true,
       subtree: true
     });
-    const start2 = Date.now();
+    const start = Date.now();
     const poll = () => {
       if (themeSeen || dismissed || warned) {
-        observer3.disconnect();
+        observer2.disconnect();
         return;
       }
       if (ssThemeActive()) {
-        observer3.disconnect();
+        observer2.disconnect();
         markThemeSeen();
         return;
       }
-      if (Date.now() - start2 < POLL_MAX_MS) {
+      if (Date.now() - start < POLL_MAX_MS) {
         window.setTimeout(poll, POLL_INTERVAL_MS);
       } else {
-        observer3.disconnect();
+        observer2.disconnect();
       }
     };
     window.setTimeout(poll, POLL_INTERVAL_MS);
@@ -22392,477 +22754,75 @@ ${code}`;
   }
 
   // src/main-features/appearance/grain.ts
-  var GRAINY = "smpp-grainy";
-  var BANDS = 10;
-  var BAND_CLASSES = Array.from(
-    { length: BANDS },
-    (_, band) => `smpp-grain-b${band}`
-  );
-  var observer2 = null;
-  var flushTimer = null;
   var TILE_SIZE = 155;
-  var MAX_SPREAD = 5;
-  var tileStyle = null;
-  var spread = 0;
-  var generation = 0;
-  var tiles = /* @__PURE__ */ new Map();
-  var making = /* @__PURE__ */ new Map();
-  var toLinear = (v3) => v3 <= 0.04045 ? v3 / 12.92 : ((v3 + 0.055) / 1.055) ** 2.4;
-  var fromLinear = (y3) => y3 <= 31308e-7 ? y3 * 12.92 : 1.055 * y3 ** (1 / 2.4) - 0.055;
-  var lightness = (y3) => y3 > 216 / 24389 ? 116 * Math.cbrt(y3) - 16 : y3 * 24389 / 27;
-  var fromLightness = (l4) => l4 > 8 ? ((l4 + 16) / 116) ** 3 : l4 * 27 / 24389;
-  var noise = null;
-  function getNoise(size) {
-    if (noise?.length === size * size) return noise;
-    noise = new Float32Array(size * size);
-    for (let i5 = 0; i5 < noise.length; i5++) {
-      noise[i5] = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
-    }
-    return noise;
-  }
-  function measure(gray, specks, sample) {
-    let sum = 0;
-    let sumL = 0;
-    let sumL2 = 0;
-    for (const n4 of sample) {
-      const alpha = Math.min(1, n4 > 0 ? specks.white * n4 : -specks.black * n4);
-      const y3 = toLinear(gray * (1 - alpha) + (n4 > 0 ? alpha : 0));
-      const l4 = lightness(y3);
-      sum += y3;
-      sumL += l4;
-      sumL2 += l4 * l4;
-    }
-    const count = sample.length;
-    const meanL = sumL / count;
-    return {
-      mean: sum / count,
-      spread: Math.sqrt(Math.max(0, sumL2 / count - meanL * meanL))
-    };
-  }
-  function bisect(low, high, tooLow) {
-    for (let i5 = 0; i5 < 14; i5++) {
-      const middle = (low + high) / 2;
-      if (tooLow(middle)) low = middle;
-      else high = middle;
-    }
-    return (low + high) / 2;
-  }
-  function solveSpecks(band, sample) {
-    const y3 = fromLightness((band + 0.5) * 100 / BANDS);
-    const gray = fromLinear(y3);
-    const balanced = (white2) => ({
-      white: white2,
-      black: bisect(
-        0,
-        8,
-        (black) => measure(gray, { white: white2, black }, sample).mean > y3
-      )
-    });
-    const white = bisect(
-      0,
-      8,
-      (white2) => measure(gray, balanced(white2), sample).spread < spread
-    );
-    return balanced(white);
-  }
-  function drawTile(band) {
-    const size = Math.round(TILE_SIZE * (window.devicePixelRatio || 1));
-    const values = getNoise(size);
-    const specks = solveSpecks(band, values.subarray(0, 1024));
+  var WHITE_STRENGTH = 0.075;
+  var BLACK_STRENGTH = 0.1;
+  var layer = null;
+  var tileRatio = 0;
+  var resolutionQuery = null;
+  function drawTile(ratio) {
+    const size = Math.round(TILE_SIZE * ratio);
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = size;
     const context = canvas.getContext("2d");
     if (!context) return null;
     const image = context.createImageData(size, size);
     const data = image.data;
-    for (let i5 = 0; i5 < values.length; i5++) {
-      const n4 = values[i5] ?? 0;
-      const alpha = Math.min(1, n4 > 0 ? specks.white * n4 : -specks.black * n4);
+    for (let i5 = 0; i5 < size * size; i5++) {
+      const n4 = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
+      const alpha = Math.min(1, n4 > 0 ? n4 * WHITE_STRENGTH : -n4 * BLACK_STRENGTH);
       const value = n4 > 0 ? 255 : 0;
       data[i5 * 4] = data[i5 * 4 + 1] = data[i5 * 4 + 2] = value;
       data[i5 * 4 + 3] = Math.round(alpha * 255);
     }
     context.putImageData(image, 0, 0);
-    return canvas;
+    return canvas.toDataURL("image/png");
   }
-  function encodeTile(canvas) {
-    const dataUrl = canvas.toDataURL("image/png");
-    if (isFirefox)
-      return { css: `url("${dataUrl}")`, blobUrl: null, src: dataUrl };
-    const binary = atob(dataUrl.slice(dataUrl.indexOf(",") + 1));
-    const bytes = new Uint8Array(binary.length);
-    for (let i5 = 0; i5 < binary.length; i5++) bytes[i5] = binary.charCodeAt(i5);
-    const blobUrl = URL.createObjectURL(new Blob([bytes], { type: "image/png" }));
-    return { css: `url("${blobUrl}")`, blobUrl, src: blobUrl };
-  }
-  function writeStyle() {
-    if (!tileStyle) {
-      tileStyle = document.createElement("style");
-      tileStyle.id = "smpp-grain-tiles";
-      (document.head ?? document.documentElement).appendChild(tileStyle);
-    }
-    let css = `:root { --smpp-grain-size: ${TILE_SIZE}px; }`;
-    for (const [band, tile] of tiles) {
-      css += `
-:root .${GRAINY}.${BAND_CLASSES[band]}:not(#\\#) { background-image: ${tile.css} !important; }`;
-    }
-    tileStyle.textContent = css;
-  }
-  function revokeLater(tile) {
-    if (tile?.blobUrl) {
-      const url = tile.blobUrl;
-      setTimeout(() => URL.revokeObjectURL(url), 1e3);
-    }
-  }
-  function makeTile(band) {
-    if (making.get(band) === generation) return;
-    const forGeneration = generation;
-    making.set(band, forGeneration);
-    const canvas = drawTile(band);
-    if (!canvas) {
-      making.delete(band);
-      return;
-    }
-    const tile = encodeTile(canvas);
+  function paintTile() {
+    const ratio = window.devicePixelRatio || 1;
+    watchResolution(ratio);
+    if (!layer || ratio === tileRatio) return;
+    const url = drawTile(ratio);
+    if (!url) return;
+    tileRatio = ratio;
+    const target = layer;
     const image = new Image();
-    image.src = tile.src;
+    image.src = url;
     image.decode().catch(() => {
     }).then(() => {
-      if (forGeneration !== generation || !observer2) {
-        if (tile.blobUrl) URL.revokeObjectURL(tile.blobUrl);
-        return;
-      }
-      making.delete(band);
-      revokeLater(tiles.get(band));
-      tiles.set(band, { css: tile.css, blobUrl: tile.blobUrl });
-      writeStyle();
+      if (layer === target && tileRatio === ratio)
+        target.style.backgroundImage = `url("${url}")`;
     });
   }
-  var SKIPPED_TAGS2 = /* @__PURE__ */ new Set([
-    "IMG",
-    "CANVAS",
-    "VIDEO",
-    "IFRAME",
-    "OPTION",
-    "SCRIPT",
-    "STYLE"
-  ]);
-  var colorCache = /* @__PURE__ */ new Map();
-  var colorContext;
-  function readColor(color) {
-    const cached2 = colorCache.get(color);
-    if (cached2 !== void 0) return cached2;
-    let result = null;
-    const parts = color.match(/^rgba?\((.*)\)$/)?.[1]?.split(",").map(parseFloat);
-    if (parts && parts.length >= 3 && !parts.some(isNaN)) {
-      const [r5 = 0, g2 = 0, b3 = 0, alpha = 1] = parts;
-      result = [r5, g2, b3, alpha];
-    } else {
-      if (colorContext === void 0) {
-        const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = 1;
-        colorContext = canvas.getContext("2d", { willReadFrequently: true });
-      }
-      if (colorContext) {
-        colorContext.clearRect(0, 0, 1, 1);
-        colorContext.fillStyle = color;
-        colorContext.fillRect(0, 0, 1, 1);
-        const [r5 = 0, g2 = 0, b3 = 0, a5 = 0] = colorContext.getImageData(
-          0,
-          0,
-          1,
-          1
-        ).data;
-        result = a5 ? [r5, g2, b3, a5 / 255] : null;
-      }
-    }
-    if (colorCache.size > 500) colorCache.clear();
-    colorCache.set(color, result);
-    return result;
-  }
-  function lightnessOfRgb(r5, g2, b3) {
-    return lightness(
-      0.2126 * toLinear(r5 / 255) + 0.7152 * toLinear(g2 / 255) + 0.0722 * toLinear(b3 / 255)
-    );
-  }
-  var STICKY_BANDS = 1;
-  function bandFor(l4, previous) {
-    const width = 100 / BANDS;
-    if (previous !== null && l4 >= (previous - STICKY_BANDS) * width && l4 < (previous + 1 + STICKY_BANDS) * width)
-      return previous;
-    return Math.max(0, Math.min(BANDS - 1, Math.floor(l4 / width)));
-  }
-  function currentBand(element) {
-    if (!element.classList.contains(GRAINY)) return null;
-    const band = BAND_CLASSES.findIndex(
-      (name) => element.classList.contains(name)
-    );
-    return band < 0 ? null : band;
-  }
-  var IMAGE_LIKE = /image|img|picture|photo|preview|thumb|avatar|pfp|icon|logo/i;
-  function isImageLike(element) {
-    return IMAGE_LIKE.test(element.id) || IMAGE_LIKE.test(element.getAttribute("class") ?? "");
-  }
-  function collect(root, into) {
-    if (!(root instanceof HTMLElement) || SKIPPED_TAGS2.has(root.tagName)) return;
-    into.push(root);
-    for (const element of root.getElementsByTagName("*")) {
-      if (element instanceof HTMLElement && !SKIPPED_TAGS2.has(element.tagName))
-        into.push(element);
-    }
-  }
-  var TINT_ALPHA = 0.5;
-  var OPAQUE_ALPHA = 0.98;
-  var Pass = class {
-    constructor(batch) {
-      this.batch = batch;
-    }
-    batch;
-    infos = /* @__PURE__ */ new Map();
-    // Info for an element outside the batch: its classes stay as they are.
-    info(element) {
-      let info = this.infos.get(element);
-      if (info) return info;
-      const style = getComputedStyle(element);
-      const grainy = element.classList.contains(GRAINY);
-      info = {
-        color: this.readBackground(style.backgroundColor),
-        // A grainy element's image is our grain.
-        picture: !grainy && style.backgroundImage !== "none",
-        grainy
-      };
-      this.infos.set(element, info);
-      return info;
-    }
-    readBackground(color) {
-      if (color === "transparent") return null;
-      const rgba = readColor(color);
-      return rgba && rgba[3] > 0 ? rgba : null;
-    }
-    // Decides an element of the batch: the lightness its grain is tuned to,
-    // or null for no grain. Its ancestors in the batch must have been decided
-    // already (the batch is in document order).
-    decide(element) {
-      const full = this.batch.get(element) ?? true;
-      const style = getComputedStyle(element);
-      const wasGrainy = element.classList.contains(GRAINY);
-      const picture = (full || !wasGrainy) && style.backgroundImage !== "none";
-      const color = this.readBackground(style.backgroundColor);
-      const info = { color, picture, grainy: false };
-      this.infos.set(element, info);
-      if (!element.isConnected || picture || !color || isImageLike(element))
-        return null;
-      const l4 = this.visibleLightness(element, color);
-      info.grainy = l4 !== null;
-      return l4;
-    }
-    // The lightness the background shows on screen, or null if it is a faint
-    // tint over grain.
-    visibleLightness(element, color) {
-      if (color[3] >= OPAQUE_ALPHA)
-        return lightnessOfRgb(color[0], color[1], color[2]);
-      const layers = [color];
-      let overGrain = false;
-      for (let parent = element.parentElement; parent; ) {
-        const info = this.info(parent);
-        if (info.grainy) overGrain = true;
-        if (info.picture) break;
-        if (info.color) {
-          layers.push(info.color);
-          if (info.color[3] >= OPAQUE_ALPHA) break;
-        }
-        parent = parent.parentElement;
-      }
-      if (overGrain && color[3] < TINT_ALPHA) return null;
-      const bottom = layers[layers.length - 1] ?? color;
-      let [r5, g2, b3] = bottom;
-      for (let i5 = layers.length - 2; i5 >= 0; i5--) {
-        const layer = layers[i5];
-        if (!layer) continue;
-        const a5 = layer[3];
-        r5 = layer[0] * a5 + r5 * (1 - a5);
-        g2 = layer[1] * a5 + g2 * (1 - a5);
-        b3 = layer[2] * a5 + b3 * (1 - a5);
-      }
-      return lightnessOfRgb(r5, g2, b3);
-    }
-  };
-  var pending = /* @__PURE__ */ new Map();
-  function byDocumentOrder(a5, b3) {
-    if (a5 === b3) return 0;
-    return a5.compareDocumentPosition(b3) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
-  }
-  function classify(batch) {
-    const previous = /* @__PURE__ */ new Map();
-    for (const [element, full] of batch) {
-      previous.set(element, currentBand(element));
-      if (full) element.classList.remove(GRAINY, ...BAND_CLASSES);
-    }
-    const pass = new Pass(batch);
-    const decisions = [];
-    for (const element of batch.keys()) {
-      const l4 = pass.decide(element);
-      decisions.push([
-        element,
-        l4 === null ? null : bandFor(l4, previous.get(element) ?? null)
-      ]);
-    }
-    for (const [element, band] of decisions) {
-      const bandClass = band === null ? null : BAND_CLASSES[band];
-      for (const other of BAND_CLASSES) {
-        if (other !== bandClass && element.classList.contains(other))
-          element.classList.remove(other);
-      }
-      if (bandClass) {
-        if (!element.classList.contains(GRAINY)) element.classList.add(GRAINY);
-        if (!element.classList.contains(bandClass))
-          element.classList.add(bandClass);
-        if (band !== null && !tiles.has(band)) makeTile(band);
-      } else if (element.classList.contains(GRAINY)) {
-        element.classList.remove(GRAINY);
-      }
-    }
-    observer2?.takeRecords();
-  }
-  function backgroundsInTransition() {
-    const settling = /* @__PURE__ */ new Set();
-    if (typeof document.getAnimations !== "function") return settling;
-    for (const animation of document.getAnimations()) {
-      if (animation instanceof CSSTransition && animation.playState === "running" && animation.transitionProperty.startsWith("background") && animation.effect instanceof KeyframeEffect && animation.effect.target)
-        settling.add(animation.effect.target);
-    }
-    return settling;
-  }
-  function flush() {
-    flushTimer = null;
-    const settling = backgroundsInTransition();
-    const waiting = /* @__PURE__ */ new Map();
-    const elements = [];
-    for (const [element, full] of pending) {
-      if (!element.isConnected) continue;
-      if (settling.has(element)) waiting.set(element, full);
-      else elements.push(element);
-    }
-    elements.sort(byDocumentOrder);
-    const batch = /* @__PURE__ */ new Map();
-    for (const element of elements)
-      batch.set(element, pending.get(element) ?? true);
-    pending = waiting;
-    classify(batch);
-  }
-  function queue(element, full) {
-    if (!(element instanceof HTMLElement) || SKIPPED_TAGS2.has(element.tagName))
-      return;
-    pending.set(element, full || (pending.get(element) ?? false));
-    flushTimer ??= window.setTimeout(flush, 100);
-  }
-  function queueTree(root, full) {
-    const elements = [];
-    collect(root, elements);
-    for (const element of elements) queue(element, full);
-  }
-  function queueAncestors(element) {
-    for (let parent = element.parentElement; parent && parent !== document.documentElement; parent = parent.parentElement)
-      queue(parent, false);
-  }
-  function backgroundDeclarations(style) {
-    if (!style) return "";
-    return style.split(";").map((declaration) => declaration.trim()).filter((declaration) => /^(--|background)/.test(declaration)).join(";");
-  }
-  function onMutations(mutations) {
-    for (const mutation of mutations) {
-      const target = mutation.target;
-      if (mutation.type === "attributes") {
-        if (!(target instanceof Element)) continue;
-        if (mutation.attributeName === "style") {
-          if (backgroundDeclarations(mutation.oldValue) === backgroundDeclarations(target.getAttribute("style")))
-            continue;
-        }
-        queueTree(target, true);
-        continue;
-      }
-      for (const node of mutation.addedNodes) {
-        if (node instanceof Element) queueTree(node, true);
-      }
-    }
-  }
-  var MAX_STATE_TREE = 300;
-  function onStateChange(event) {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    if (target.getElementsByTagName("*").length <= MAX_STATE_TREE)
-      queueTree(target, false);
-    else queue(target, false);
-    queueAncestors(target);
-  }
-  function onSettled(event) {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    if (event instanceof TransitionEvent && !/^(background|all)/.test(event.propertyName))
-      return;
-    queueTree(target, false);
-  }
-  var STATE_EVENTS = ["mouseover", "mouseout", "focusin", "focusout"];
-  var SETTLE_EVENTS = ["transitionend", "transitioncancel", "animationend"];
-  var LISTENER_OPTIONS = { capture: true, passive: true };
-  function start() {
-    const elements = [];
-    collect(document.documentElement, elements);
-    observer2 = new MutationObserver(onMutations);
-    classify(new Map(elements.map((element) => [element, true])));
-    observer2.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["class", "style"],
-      attributeOldValue: true
-    });
-    for (const type of STATE_EVENTS)
-      document.addEventListener(type, onStateChange, LISTENER_OPTIONS);
-    for (const type of SETTLE_EVENTS)
-      document.addEventListener(type, onSettled, LISTENER_OPTIONS);
-    for (let band = 0; band < BANDS; band++) {
-      if (!tiles.has(band)) makeTile(band);
-    }
+  function watchResolution(ratio) {
+    resolutionQuery?.removeEventListener("change", paintTile);
+    resolutionQuery = window.matchMedia(`(resolution: ${ratio}dppx)`);
+    resolutionQuery.addEventListener("change", paintTile);
   }
   function stop() {
-    observer2?.disconnect();
-    observer2 = null;
-    for (const type of STATE_EVENTS)
-      document.removeEventListener(type, onStateChange, LISTENER_OPTIONS);
-    for (const type of SETTLE_EVENTS)
-      document.removeEventListener(type, onSettled, LISTENER_OPTIONS);
-    if (flushTimer !== null) clearTimeout(flushTimer);
-    flushTimer = null;
-    pending.clear();
-    for (const element of [...document.getElementsByClassName(GRAINY)]) {
-      element.classList.remove(GRAINY, ...BAND_CLASSES);
-    }
-    tileStyle?.remove();
-    tileStyle = null;
-    for (const tile of tiles.values()) {
-      if (tile.blobUrl) URL.revokeObjectURL(tile.blobUrl);
-    }
-    tiles.clear();
-    making.clear();
-    spread = 0;
-    generation++;
+    resolutionQuery?.removeEventListener("change", paintTile);
+    resolutionQuery = null;
+    layer?.remove();
+    layer = null;
+    tileRatio = 0;
   }
   function applyGrain(grain2) {
+    if (window !== window.top) return;
     if (!(grain2 > 0)) {
       stop();
       return;
     }
-    const newSpread = Math.min(grain2, 100) / 100 * MAX_SPREAD;
-    if (newSpread === spread) return;
-    spread = newSpread;
-    generation++;
-    if (!observer2) {
-      start();
-      return;
+    if (!layer) {
+      layer = document.createElement("div");
+      layer.className = "smpp-grain";
+      layer.setAttribute("aria-hidden", "true");
+      document.documentElement.appendChild(layer);
+      paintTile();
     }
-    const bands = /* @__PURE__ */ new Set([...tiles.keys(), ...making.keys()]);
-    for (const band of bands) makeTile(band);
+    layer.style.setProperty(
+      "--smpp-grain-opacity",
+      String(Math.min(grain2, 100) / 100)
+    );
   }
 
   // src/main-features/main.ts

@@ -57,6 +57,8 @@ const MIN_WIDTH = 30;
 const MIN_HEIGHT = 26;
 // The most cards with snow in one transparent widget.
 const MAX_CARDS = 4;
+const FADE_IN_SECONDS = 1.2;
+const FADE_OUT_SECONDS = 0.6;
 
 const CANVAS_CLASS = "smpp-snow-cap";
 
@@ -104,8 +106,11 @@ type Cap = {
   capacityTotal: number;
   // Where it droops over the edge, and how far at most.
   droops: Noise;
+  drift: Noise;
   maxHang: number;
   owed: number;
+  alpha: number;
+  lastFrame: number;
 };
 
 // How far below the surface's top its top edge is at x, on the rounded
@@ -149,7 +154,8 @@ function makeCap(
   height: number,
   radius: number,
   room: number,
-  ground = false
+  ground = false,
+  like: Cap | null = null
 ): Cap {
   // A full-size widget is about 300 x 150; small cards get less snow.
   const scale = ground
@@ -174,10 +180,11 @@ function makeCap(
         : -2 * scale;
   const to = width - from;
   const columns = Math.max(2, Math.ceil((to - from) * RESOLUTION) + 1);
+  const drift = like?.drift ?? makeNoise([220, 130]);
   const capacity =
     CAP_STYLE === "dune" || ground
       ? duneCapacity(from, to, columns, scale, ground)
-      : waveCapacity(from, to, columns, scale);
+      : waveCapacity(from, to, columns, scale, drift);
 
   return {
     width,
@@ -191,7 +198,8 @@ function makeCap(
     pile: new Float32Array(columns),
     capacity,
     capacityTotal: capacity.reduce((sum, value) => sum + value, 0),
-    droops: makeNoise([95, 48]),
+    droops: like?.droops ?? makeNoise([95, 48]),
+    drift,
     maxHang: ground
       ? 0
       : Math.max(
@@ -199,6 +207,8 @@ function makeCap(
           Math.min(3 + 7 * scale, height * 0.2, Math.max(0, room - 2))
         ),
     owed: 0,
+    alpha: like?.alpha ?? 0,
+    lastFrame: like?.lastFrame ?? -1,
   };
 }
 
@@ -241,7 +251,8 @@ function waveCapacity(
   from: number,
   to: number,
   columns: number,
-  scale: number
+  scale: number,
+  drift: Noise
 ): Float32Array {
   // How high the snow may pile up: soft, even waves (a whole number of them
   // across the surface, so they look regular), a slow drift on top, and
@@ -249,7 +260,6 @@ function waveCapacity(
   const maxPile = 2 + 7 * scale;
   const span = to - from;
   const waveLength = span / Math.max(1, Math.round(span / (40 + 25 * scale)));
-  const drift = makeNoise([220, 130]);
   const taper = Math.min((to - from) / 2, 10 + 30 * scale);
   const capacity = new Float32Array(columns);
   for (let i = 0; i < columns; i++) {
@@ -378,7 +388,7 @@ function resized(
   room: number
 ) {
   const fill = fillOf(cap);
-  const next = makeCap(width, height, radius, room, cap.ground);
+  const next = makeCap(width, height, radius, room, cap.ground, cap);
   for (let i = 0; i < next.pile.length; i++)
     next.pile[i] = (next.capacity[i] ?? 0) * fill;
   return next;
@@ -708,6 +718,7 @@ type Board = {
   context: CanvasRenderingContext2D;
   // The surfaces that get snow: the widget, or cards inside it.
   surfaces: HTMLElement[];
+  fading: Set<HTMLElement>;
   lastScan: number;
   // What was drawn last, to only redraw when something moved or grew.
   drawnKey: string;
@@ -715,8 +726,11 @@ type Board = {
 
 const boards = new Map<HTMLElement, Board>();
 let caps = new WeakMap<HTMLElement, Cap>();
+const signatures = new WeakMap<HTMLElement, string>();
 let frame: number | null = null;
 let lastPile = 0;
+let lastFrameTime = 0;
+let tick = 0;
 let snowfall = 0;
 let arrivedSnowing = false;
 
@@ -751,9 +765,12 @@ const SKIPPED_TAGS = new Set(["IMG", "SVG", "CANVAS", "VIDEO", "IFRAME"]);
 // big enough to hold snow: its cards, search bars and buttons. Of cards
 // that look alike (the same first class) only the top one gets snow: a
 // stack of lessons with snow on every one looks silly.
-function findCards(widget: HTMLElement): HTMLElement[] {
+function findCards(
+  widget: HTMLElement,
+  known: (card: HTMLElement) => boolean
+): HTMLElement[] {
   const found: HTMLElement[] = [];
-  const visit = (parent: Element) => {
+  const visit = (parent: Element, onlyKnown: boolean) => {
     for (const child of parent.children) {
       if (!(child instanceof HTMLElement)) continue;
       if (SKIPPED_TAGS.has(child.tagName.toUpperCase())) continue;
@@ -761,6 +778,10 @@ function findCards(widget: HTMLElement): HTMLElement[] {
       const style = getComputedStyle(child);
       if (style.display === "none" || style.visibility === "hidden") continue;
       if (hasSurface(style)) {
+        if (!known(child) && (onlyKnown || child.matches(":hover"))) {
+          visit(child, true);
+          continue;
+        }
         if (
           isCard(style) &&
           child.offsetWidth >= MIN_WIDTH &&
@@ -770,10 +791,10 @@ function findCards(widget: HTMLElement): HTMLElement[] {
         // Whatever is inside a card is part of it.
         continue;
       }
-      visit(child);
+      visit(child, onlyKnown);
     }
   };
-  visit(widget);
+  visit(widget, false);
 
   const tops = found.map((card) => card.getBoundingClientRect().top);
   const byTop = found
@@ -798,11 +819,49 @@ function isTransparent(widget: HTMLElement): boolean {
   );
 }
 
+function signatureOf(surface: HTMLElement): string {
+  const kind = surface.classList[0] ?? surface.tagName;
+  const identity =
+    surface.dataset["key"] ??
+    (surface.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 160);
+  return `${kind}|${identity}`;
+}
+
 function scan(board: Board) {
   board.lastScan = performance.now();
-  board.surfaces = isTransparent(board.widget)
-    ? findCards(board.widget)
+  const previous = board.surfaces;
+  const gone = new Map<string, Cap>();
+  for (const surface of previous) {
+    if (surface.isConnected) continue;
+    const cap = caps.get(surface);
+    const signature = signatures.get(surface);
+    if (cap && signature !== undefined) gone.set(signature, cap);
+  }
+  const known = (card: HTMLElement) =>
+    previous.includes(card) ||
+    board.fading.has(card) ||
+    gone.has(signatureOf(card));
+  const next = isTransparent(board.widget)
+    ? findCards(board.widget, known)
     : [board.widget];
+  for (const surface of next) {
+    const signature = signatureOf(surface);
+    signatures.set(surface, signature);
+    board.fading.delete(surface);
+    if (caps.has(surface)) continue;
+    const inherited = gone.get(signature);
+    if (!inherited) continue;
+    caps.set(surface, inherited);
+    gone.delete(signature);
+  }
+  for (const surface of previous) {
+    if (surface.isConnected && !next.includes(surface) && caps.has(surface))
+      board.fading.add(surface);
+  }
+  for (const surface of board.fading) {
+    if (!surface.isConnected) board.fading.delete(surface);
+  }
+  board.surfaces = next;
 }
 
 // How far below a surface's top its text starts: the snow hangs no further
@@ -865,6 +924,7 @@ function createBoard(widget: HTMLElement): Board | null {
     canvas,
     context,
     surfaces: [],
+    fading: new Set(),
     lastScan: 0,
     drawnKey: "",
   };
@@ -872,16 +932,53 @@ function createBoard(widget: HTMLElement): Board | null {
   return board;
 }
 
-// Where a card is within its widget, and the part of the widget its snow may
-// show in (cards in a scrolled list are cut off by the list). Null if its
-// snow would show cut off at the top.
+function layoutWidth(element: HTMLElement, style: CSSStyleDeclaration) {
+  const width = parseFloat(style.width);
+  if (!Number.isFinite(width) || width <= 0) return element.offsetWidth;
+  if (style.boxSizing === "border-box") return width;
+  return (
+    width +
+    (parseFloat(style.paddingLeft) || 0) +
+    (parseFloat(style.paddingRight) || 0) +
+    (parseFloat(style.borderLeftWidth) || 0) +
+    (parseFloat(style.borderRightWidth) || 0)
+  );
+}
+
+function layoutHeight(element: HTMLElement, style: CSSStyleDeclaration) {
+  const height = parseFloat(style.height);
+  if (!Number.isFinite(height) || height <= 0) return element.offsetHeight;
+  if (style.boxSizing === "border-box") return height;
+  return (
+    height +
+    (parseFloat(style.paddingTop) || 0) +
+    (parseFloat(style.paddingBottom) || 0) +
+    (parseFloat(style.borderTopWidth) || 0) +
+    (parseFloat(style.borderBottomWidth) || 0)
+  );
+}
+
+type Frame = { left: number; top: number; scaleX: number; scaleY: number };
+
+type Placement = {
+  x: number;
+  y: number;
+  scaleX: number;
+  scaleY: number;
+  clip: DOMRect | null;
+};
+
 function placeCard(
   widget: HTMLElement,
-  widgetRect: DOMRect,
+  frame: Frame,
   card: HTMLElement
-): { x: number; y: number; clip: DOMRect | null } | null {
+): Placement | null {
   const rect = card.getBoundingClientRect();
   if (rect.width === 0) return null;
+  const style = getComputedStyle(card);
+  const width = layoutWidth(card, style);
+  const height = layoutHeight(card, style);
+  if (width <= 0 || height <= 0) return null;
   let clip: DOMRect | null = null;
   for (
     let parent = card.parentElement;
@@ -890,58 +987,89 @@ function placeCard(
   ) {
     if (getComputedStyle(parent).overflowY === "visible") continue;
     const box = parent.getBoundingClientRect();
-    // Scrolled partly out of view at the top, or out of view below.
     if (rect.top < box.top - 1 || rect.top > box.bottom) return null;
     clip = box;
   }
+  const toX = (x: number) => (x - frame.left) / frame.scaleX;
+  const toY = (y: number) => (y - frame.top) / frame.scaleY;
   return {
-    x: rect.left - widgetRect.left,
-    y: rect.top - widgetRect.top,
-    // The snow on top may stick out above the list.
+    x: toX(rect.left),
+    y: toY(rect.top),
+    scaleX: rect.width / frame.scaleX / width,
+    scaleY: rect.height / frame.scaleY / height,
     clip: clip
       ? new DOMRect(
-          clip.left - widgetRect.left,
-          clip.top - widgetRect.top - ROOM_ABOVE,
-          clip.width,
-          clip.height + ROOM_ABOVE
+          toX(clip.left),
+          toY(clip.top) - ROOM_ABOVE,
+          clip.width / frame.scaleX,
+          clip.height / frame.scaleY + ROOM_ABOVE
         )
       : null,
   };
 }
 
-function render(board: Board) {
+function fade(cap: Cap, seconds: number, visible: boolean) {
+  if (cap.lastFrame < tick - 1) cap.alpha = 0;
+  cap.lastFrame = tick;
+  cap.alpha = visible
+    ? Math.min(1, cap.alpha + seconds / FADE_IN_SECONDS)
+    : Math.max(0, cap.alpha - seconds / FADE_OUT_SECONDS);
+}
+
+function keepAlive(board: Board) {
+  for (const surface of [...board.surfaces, ...board.fading]) {
+    const cap = caps.get(surface);
+    if (cap && cap.lastFrame >= tick - 1) cap.lastFrame = tick;
+  }
+}
+
+function render(board: Board, seconds: number) {
   const { widget, canvas, context } = board;
-  // While a widget is dragged it may be rotated: keep the last picture,
-  // which moves along with it.
-  if (widget.classList.contains("smpp-widget-dragging")) return;
+  if (widget.classList.contains("smpp-widget-dragging")) {
+    keepAlive(board);
+    return;
+  }
   const style = getComputedStyle(widget);
   const borderLeft = parseFloat(style.borderLeftWidth) || 0;
   const borderTop = parseFloat(style.borderTopWidth) || 0;
   const width = widget.offsetWidth + 2 * ROOM_SIDE;
   const height = widget.offsetHeight + ROOM_ABOVE;
-  // Positions are measured from the widget's border box.
   const widgetRect = widget.getBoundingClientRect();
+  const widgetWidth = layoutWidth(widget, style);
+  const widgetHeight = layoutHeight(widget, style);
+  const frame: Frame = {
+    left: widgetRect.left,
+    top: widgetRect.top,
+    scaleX: widgetWidth > 0 ? widgetRect.width / widgetWidth || 1 : 1,
+    scaleY: widgetHeight > 0 ? widgetRect.height / widgetHeight || 1 : 1,
+  };
 
-  const placed: [Cap, number, number, DOMRect | null][] = [];
-  for (const surface of board.surfaces) {
-    if (!surface.isConnected) continue;
-    const cap = capFor(surface);
-    if (!cap) continue;
-    if (surface === widget) {
-      placed.push([cap, 0, 0, null]);
-    } else {
-      const place = placeCard(widget, widgetRect, surface);
-      if (place) placed.push([cap, place.x, place.y, place.clip]);
+  const placed: [Cap, Placement][] = [];
+  const place = (surface: HTMLElement, visible: boolean) => {
+    if (!surface.isConnected) return;
+    const cap = visible ? capFor(surface) : (caps.get(surface) ?? null);
+    if (!cap) return;
+    const placement =
+      surface === widget
+        ? { x: 0, y: 0, scaleX: 1, scaleY: 1, clip: null }
+        : placeCard(widget, frame, surface);
+    if (!placement) return;
+    fade(cap, seconds, visible);
+    if (!visible && cap.alpha <= 0) {
+      board.fading.delete(surface);
+      return;
     }
-  }
+    placed.push([cap, placement]);
+  };
+  for (const surface of board.surfaces) place(surface, true);
+  for (const surface of [...board.fading]) place(surface, false);
 
-  // Only redraw when something moved, grew or was resized.
   const key =
     `${width}x${height}|` +
     placed
       .map(
-        ([cap, x, y]) =>
-          `${x.toFixed(1)},${y.toFixed(1)},${cap.width},${fillOf(cap).toFixed(4)}`
+        ([cap, { x, y, scaleX, scaleY }]) =>
+          `${x.toFixed(2)},${y.toFixed(2)},${scaleX.toFixed(4)},${scaleY.toFixed(4)},${cap.width},${fillOf(cap).toFixed(4)},${cap.alpha.toFixed(3)}`
       )
       .join("|");
   if (key === board.drawnKey) return;
@@ -954,7 +1082,6 @@ function render(board: Board) {
     canvas.width = pixelWidth;
     canvas.height = pixelHeight;
   }
-  // Absolute positions start at the padding edge, inside the border.
   Object.assign(canvas.style, {
     width: `${width}px`,
     height: `${height}px`,
@@ -963,7 +1090,8 @@ function render(board: Board) {
   });
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
   context.clearRect(0, 0, width, height);
-  for (const [cap, x, y, clip] of placed) {
+  for (const [cap, { x, y, scaleX, scaleY, clip }] of placed) {
+    if (cap.alpha <= 0) continue;
     context.save();
     if (clip) {
       context.beginPath();
@@ -975,7 +1103,10 @@ function render(board: Board) {
       );
       context.clip();
     }
-    drawCap(context, cap, x + ROOM_SIDE, y + ROOM_ABOVE);
+    context.globalAlpha = cap.alpha;
+    context.translate(x + ROOM_SIDE, y + ROOM_ABOVE);
+    context.scale(scaleX, scaleY);
+    drawCap(context, cap, 0, 0);
     context.restore();
   }
 }
@@ -996,6 +1127,9 @@ function findWidgets(): HTMLElement[] {
 // tab.)
 function step(now: number) {
   frame = requestAnimationFrame(step);
+  tick++;
+  const frameSeconds = Math.min(0.1, Math.max(0, (now - lastFrameTime) / 1000));
+  lastFrameTime = now;
   const pileNow = now - lastPile >= PILE_MS;
   // After a hidden tab, go on where it was instead of catching up.
   const seconds = Math.min(0.5, (now - lastPile) / 1000);
@@ -1019,7 +1153,10 @@ function step(now: number) {
       if (!created) continue;
       board = created;
       boards.set(widget, board);
-    } else if (now - board.lastScan > SCAN_MS) {
+    } else if (
+      now - board.lastScan > SCAN_MS ||
+      board.surfaces.some((surface) => !surface.isConnected)
+    ) {
       scan(board);
     }
     // The widget's content is rebuilt with innerHTML now and then.
@@ -1034,12 +1171,13 @@ function step(now: number) {
         if (pileNow ? melt(cap, seconds) : fillOf(cap) > 0.004) snowLeft = true;
       } else {
         snowLeft = true;
-        if (pileNow) pileUp(cap, seconds);
+        if (pileNow && cap.lastFrame >= tick - 1) pileUp(cap, seconds);
       }
     }
-    render(board);
+    render(board, frameSeconds);
   }
-  if (GROUND_SNOW && stepGround(pileNow, seconds, melting)) snowLeft = true;
+  if (GROUND_SNOW && stepGround(pileNow, seconds, melting, frameSeconds))
+    snowLeft = true;
   // All melted away.
   if (melting && !snowLeft) stopSnowAccumulation();
 }
@@ -1061,7 +1199,8 @@ let ground: Ground | null = null;
 function stepGround(
   pileNow: boolean,
   seconds: number,
-  melting: boolean
+  melting: boolean,
+  frameSeconds: number
 ): boolean {
   if (!ground) {
     if (melting) return false;
@@ -1101,7 +1240,8 @@ function stepGround(
     pileUp(cap, seconds);
   }
 
-  const key = `${width}|${fillOf(cap).toFixed(4)}`;
+  cap.alpha = Math.min(1, cap.alpha + frameSeconds / FADE_IN_SECONDS);
+  const key = `${width}|${fillOf(cap).toFixed(4)}|${cap.alpha.toFixed(3)}`;
   if (key !== ground.drawnKey) {
     ground.drawnKey = key;
     const dpr = window.devicePixelRatio || 1;
@@ -1117,7 +1257,9 @@ function stepGround(
     context.clearRect(0, 0, width, GROUND_HEIGHT);
     // The ground's surface is the bottom edge of the screen, a little
     // below it so the drifts sit on it rather than on a line.
+    context.globalAlpha = cap.alpha;
     drawCap(context, cap, 0, GROUND_HEIGHT + 2);
+    context.globalAlpha = 1;
   }
   return left;
 }
@@ -1132,6 +1274,7 @@ export function setSnowfall(amount: number, onArrival = false) {
   if (snowfall > 0 && onArrival) arrivedSnowing = true;
   if (snowfall > 0 && frame === null) {
     lastPile = performance.now();
+    lastFrameTime = lastPile;
     frame = requestAnimationFrame(step);
   }
 }

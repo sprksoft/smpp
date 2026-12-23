@@ -322,3 +322,35 @@ export const dmenuCommandIcon = widgetIcon(
 export const dmenuConfigIcon = widgetIcon(
   `<path d="M21 4H14"/><path d="M10 4H3"/><path d="M21 12H12"/><path d="M8 12H3"/><path d="M21 20H16"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>`
 );
+const dmenuFileOutline = `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>`;
+export const dmenuFolderIcon = widgetIcon(
+  `<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>`
+);
+export const dmenuFileIcon = widgetIcon(dmenuFileOutline);
+export const dmenuPdfIcon = widgetIcon(
+  dmenuFileOutline + `<path d="M10 19v-6h2a1.5 1.5 0 0 1 0 3h-2"/>`
+);
+export const dmenuWordIcon = widgetIcon(
+  dmenuFileOutline + `<path d="m8 13 1.5 5 2.5-3.5 2.5 3.5 1.5-5"/>`
+);
+export const dmenuSheetIcon = widgetIcon(
+  dmenuFileOutline + `<path d="M8 12h8v6H8zM12 12v6M8 15h8"/>`
+);
+export const dmenuSlidesIcon = widgetIcon(
+  dmenuFileOutline + `<rect x="8" y="12" width="8" height="5" rx="1"/>`
+);
+export const dmenuVideoIcon = widgetIcon(
+  `<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/>`
+);
+export const dmenuWebIcon = widgetIcon(
+  `<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>`
+);
+export const dmenuModuleIcon = widgetIcon(
+  `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>`
+);
+export const dmenuExerciseIcon = widgetIcon(
+  `<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>`
+);
+export const dmenuOpenIcon = widgetIcon(
+  `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`
+);

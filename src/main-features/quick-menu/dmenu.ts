@@ -6,13 +6,27 @@ import {
   uiSearchIcon,
   uiChevronUpIcon,
   uiChevronDownIcon,
+  uiChevronRightIcon,
   widgetGenericIcon,
   widgetLinkIcon,
+  widgetImageIcon,
+  widgetTasksIcon,
   dmenuQuickIcon,
   dmenuCourseIcon,
   dmenuGotoIcon,
   dmenuCommandIcon,
   dmenuConfigIcon,
+  dmenuFolderIcon,
+  dmenuFileIcon,
+  dmenuPdfIcon,
+  dmenuWordIcon,
+  dmenuSheetIcon,
+  dmenuSlidesIcon,
+  dmenuVideoIcon,
+  dmenuWebIcon,
+  dmenuModuleIcon,
+  dmenuExerciseIcon,
+  dmenuOpenIcon,
 } from "../../fixes-utils/svgs.js";
 import { do_qm } from "./quick.js";
 
@@ -23,15 +37,58 @@ const dmenuKindIcons = {
   goto: dmenuGotoIcon,
   cmd: dmenuCommandIcon,
   config: dmenuConfigIcon,
+  module: dmenuModuleIcon,
+  folder: dmenuFolderIcon,
+  file: dmenuFileIcon,
+  item: dmenuFileIcon,
+  pdf: dmenuPdfIcon,
+  word: dmenuWordIcon,
+  sheet: dmenuSheetIcon,
+  slides: dmenuSlidesIcon,
+  image: widgetImageIcon,
+  video: dmenuVideoIcon,
+  web: dmenuWebIcon,
+  weblink: widgetLinkIcon,
+  task: widgetTasksIcon,
+  exercise: dmenuExerciseIcon,
+  open: dmenuOpenIcon,
 };
 
-function dmenuIconFor(item) {
+const dmenuKindLabels = {
+  quick: "Quick",
+  vak: "Vak",
+  link: "Link",
+  goto: "Ga naar",
+  cmd: "Commando",
+  config: "Instelling",
+  item: "Pagina",
+  module: "Onderdeel",
+  folder: "Map",
+  file: "Bestand",
+  pdf: "PDF",
+  word: "Tekstdocument",
+  sheet: "Rekenblad",
+  slides: "Presentatie",
+  image: "Afbeelding",
+  video: "Video",
+  web: "Webpagina",
+  weblink: "Weblink",
+  task: "Taak",
+  exercise: "Oefening",
+  open: "Openen",
+};
+
+function dmenuKindFor(item) {
   let kind = "";
   if (item != null && typeof item == "object") {
     kind = item.kind || "";
     if (!kind && item.meta) kind = String(item.meta).split(" ")[0];
   }
-  return dmenuKindIcons[String(kind).toLowerCase()] || widgetGenericIcon;
+  return String(kind).toLowerCase();
+}
+
+function dmenuIconFor(kind) {
+  return dmenuKindIcons[kind] || widgetGenericIcon;
 }
 
 const dmenuPlaceholder = "Zoek quicks, vakken, links of commando's…";
@@ -98,6 +155,7 @@ class DMenu {
   #titleEl;
   #emptyEl;
   #countEl;
+  #pathEl;
   #userText;
   #selectedIndex;
   #title = "";
@@ -180,10 +238,6 @@ class DMenu {
         row = selected;
       }
     }
-    if (row?.dataset?.header == "true") {
-      return;
-    }
-
     const item = row != undefined ? this.#rowItems.get(row) : undefined;
     if (item?.loadChildren && !item.onAccept && row != undefined) {
       const prefix = this.#scopePrefix();
@@ -270,11 +324,7 @@ class DMenu {
       let match = null;
       let rest = "";
       for (const item of this.#currentItems()) {
-        if (
-          !item ||
-          item.header == true ||
-          typeof item.loadChildren !== "function"
-        ) {
+        if (!item || typeof item.loadChildren !== "function") {
           continue;
         }
         const value = this.#norm(item.value);
@@ -292,23 +342,22 @@ class DMenu {
         break;
       }
       let children = match.__children;
+      let failed = false;
       if (!children) {
-        if (this.#countEl) {
-          this.#countEl.innerText = this.#title
-            ? this.#title + " laden…"
-            : "Laden…";
-        }
+        this.#setLoading(match);
         try {
-          children = await match.loadChildren();
+          const loaded = await match.loadChildren();
+          children = Array.isArray(loaded) ? loaded : [];
+          match.__children = children;
         } catch {
           children = [];
+          failed = true;
         }
-        if (token !== this.#refreshToken) {
+        if (token !== this.#refreshToken || !this.isOpen()) {
           return;
         }
-        match.__children = children;
       }
-      this.#scope.push({ item: match, items: children });
+      this.#scope.push({ item: match, items: children, failed });
       this.#inputEl.value = this.#scopePrefix() + rest;
     }
 
@@ -320,7 +369,67 @@ class DMenu {
       this.#renderItems(this.#currentItems());
     }
 
+    this.#setLoading(null);
     this.#sort();
+  }
+
+  #mkCrumb(item, pending = false) {
+    const crumb = document.createElement("span");
+    crumb.classList.add("dmenu-crumb");
+    if (pending) {
+      crumb.classList.add("dmenu-crumb-pending");
+    }
+    const icon = document.createElement("span");
+    icon.classList.add("dmenu-crumb-icon");
+    icon.innerHTML = dmenuIconFor(dmenuKindFor(item));
+    const label = document.createElement("span");
+    label.classList.add("dmenu-crumb-label");
+    label.innerText = String(item.value);
+    crumb.append(icon, label);
+    return crumb;
+  }
+
+  #renderPath(pendingItem = null) {
+    if (!this.#pathEl) {
+      return;
+    }
+    const entries = this.#scope.map((entry) => entry.item);
+    if (pendingItem) {
+      entries.push(pendingItem);
+    }
+    this.#pathEl.replaceChildren();
+    this.#pathEl.hidden = entries.length == 0;
+    entries.forEach((item, i) => {
+      if (i > 0) {
+        const sep = document.createElement("span");
+        sep.classList.add("dmenu-crumb-sep");
+        sep.innerHTML = uiChevronRightIcon;
+        this.#pathEl.appendChild(sep);
+      }
+      const crumb = this.#mkCrumb(
+        item,
+        pendingItem != null && i == entries.length - 1
+      );
+      crumb.classList.toggle("dmenu-crumb-current", i == entries.length - 1);
+      this.#pathEl.appendChild(crumb);
+    });
+    if (pendingItem) {
+      const status = document.createElement("span");
+      status.classList.add("dmenu-path-status");
+      status.innerText = "laden…";
+      this.#pathEl.appendChild(status);
+    }
+  }
+
+  #setLoading(item) {
+    if (!this.menuEl) {
+      return;
+    }
+    this.menuEl.classList.toggle("dmenu-loading", item != null);
+    this.#renderPath(item);
+    if (item && this.#countEl) {
+      this.#countEl.innerText = "Laden…";
+    }
   }
 
   #selNext() {
@@ -339,13 +448,6 @@ class DMenu {
   }
 
   #select(index) {
-    const step = index >= this.selectedIndex ? 1 : -1;
-    while (
-      this.#validIndex(index) &&
-      this.#itemListEl.childNodes[index].dataset.header == "true"
-    ) {
-      index += step;
-    }
     if (!this.#validIndex(index)) {
       return;
     }
@@ -364,26 +466,10 @@ class DMenu {
     let searchq = this.#remaining().trim();
 
     let items = [];
-    let itemIndex = 0;
     let totalRows = 0;
     let visibleRows = 0;
     for (let node of this.#itemListEl.childNodes) {
-      const isHeader = node.dataset.header == "true";
       const isFavorite = node.dataset.favorite == "true";
-      const group = Number(node.dataset.group) || 0;
-      if (isHeader) {
-        items.push({
-          score: Number.MAX_SAFE_INTEGER,
-          htmlNode: node,
-          header: true,
-          favorite: true,
-          group: group,
-          index: itemIndex,
-        });
-        itemIndex += 1;
-        continue;
-      }
-
       let match = this.#matchInfo(node.dataset.content, searchq);
       let score = match.score;
       totalRows += 1;
@@ -399,10 +485,8 @@ class DMenu {
         score: score,
         htmlNode: node,
         favorite: isFavorite,
-        group: group,
-        index: itemIndex,
+        index: Number(node.dataset.index),
       });
-      itemIndex += 1;
 
       if (dmenuConfig.itemScore) {
         node.getElementsByClassName("dmenu-score")[0].innerText = score;
@@ -410,33 +494,14 @@ class DMenu {
     }
 
     let sortedItems = items.sort(function (a, b) {
-      if (a.group != b.group) return a.group - b.group;
-      if (a.header != b.header) return a.header ? -1 : 1;
       if (a.favorite != b.favorite) return a.favorite ? -1 : 1;
       if (a.score < b.score) return 1;
       if (a.score > b.score) return -1;
-      if (a.index < b.index) return -1;
-      if (a.index > b.index) return 1;
-      return 0;
+      return a.index - b.index;
     });
 
-    for (let i = 0; i < sortedItems.length; i++) {
-      let header = sortedItems[i];
-      if (!header.header) continue;
-      let hasResults = false;
-      for (let j = i + 1; j < sortedItems.length; j++) {
-        let entry = sortedItems[j];
-        if (entry.group != header.group) break;
-        if (!entry.htmlNode.classList.contains("hidden")) {
-          hasResults = true;
-          break;
-        }
-      }
-      header.htmlNode.classList.toggle("hidden", !hasResults);
-    }
-
     const firstSelectable = sortedItems.findIndex(
-      (entry) => !entry.header && !entry.htmlNode.classList.contains("hidden")
+      (entry) => !entry.htmlNode.classList.contains("hidden")
     );
 
     for (let i = 0; i < sortedItems.length; i++) {
@@ -448,14 +513,25 @@ class DMenu {
     this.selectedIndex = firstSelectable == -1 ? 0 : firstSelectable;
 
     const canFilter = totalRows > 0;
+    const scopeEntry = this.#scope[this.#scope.length - 1];
+    let contentRows = 0;
+    for (const entry of sortedItems) {
+      if (entry.htmlNode.dataset.kind != "open") contentRows += 1;
+    }
 
     if (this.#emptyEl) {
-      this.#emptyEl.hidden = !canFilter || visibleRows > 0;
-      if (!this.#emptyEl.hidden) {
-        this.#emptyEl.innerText = searchq
+      let emptyText = "";
+      if (scopeEntry?.failed) {
+        emptyText = "Laden mislukt. Ga terug en probeer opnieuw.";
+      } else if (scopeEntry && contentRows == 0) {
+        emptyText = "Hier staat niets in";
+      } else if (canFilter && visibleRows == 0) {
+        emptyText = searchq
           ? 'Geen resultaten voor "' + searchq + '"'
           : "Geen resultaten";
       }
+      this.#emptyEl.hidden = emptyText == "";
+      this.#emptyEl.innerText = emptyText;
     }
 
     if (this.#countEl) {
@@ -524,7 +600,7 @@ class DMenu {
     contentEl.innerHTML = html;
   }
 
-  #mkRow(item, parent, group) {
+  #mkRow(item, parent, index) {
     let cmd;
     let meta = undefined;
     if (typeof item == "string") {
@@ -533,32 +609,48 @@ class DMenu {
       cmd = item.value;
       meta = item.meta;
     }
-    const isHeader = item != null && item.header == true;
+    const kind = dmenuKindFor(item);
+    const kindLabel = dmenuKindLabels[kind];
 
     let row = document.createElement("div");
     row.classList.add("dmenu-row");
-    if (isHeader) {
-      row.innerHTML =
-        '<div class="dmenu-row-main"><div class="dmenu-content"></div></div>';
-    } else {
-      row.innerHTML =
-        '<div class="dmenu-row-icon"></div><div class="dmenu-row-main"><div class="dmenu-content"></div><div class="dmenu-meta"></div></div><div class="dmenu-score"></div><div class="dmenu-favorite"></div>';
-    }
+    row.innerHTML =
+      '<div class="dmenu-row-icon"></div><div class="dmenu-row-main"><div class="dmenu-content"></div><div class="dmenu-meta"></div></div><div class="dmenu-row-enter"></div><div class="dmenu-badge"></div><div class="dmenu-score"></div><div class="dmenu-favorite"></div>';
     row.getElementsByClassName("dmenu-content")[0].innerText = cmd;
-    if (isHeader) {
-      row.classList.add("dmenu-category");
-      row.dataset.header = "true";
-    } else {
-      row.getElementsByClassName("dmenu-row-icon")[0].innerHTML =
-        dmenuIconFor(item);
-      if (meta != undefined && String(meta) != "") {
-        row.getElementsByClassName("dmenu-meta")[0].innerText = meta;
-      }
+    const iconEl = row.getElementsByClassName("dmenu-row-icon")[0];
+    iconEl.innerHTML = dmenuIconFor(kind);
+    if (kindLabel) {
+      iconEl.title = kindLabel;
+      iconEl.setAttribute("aria-label", kindLabel);
+    }
+    if (kind) {
+      row.dataset.kind = kind;
+    }
+    if (
+      meta != undefined &&
+      String(meta) != "" &&
+      String(meta).toLowerCase() != kind
+    ) {
+      row.getElementsByClassName("dmenu-meta")[0].innerText = meta;
+    }
+    if (item != null && item.badge) {
+      row.getElementsByClassName("dmenu-badge")[0].innerText = String(
+        item.badge
+      );
+    }
+    if (
+      item != null &&
+      typeof item.loadChildren == "function" &&
+      !item.onAccept
+    ) {
+      row.classList.add("dmenu-row-container");
+      row.getElementsByClassName("dmenu-row-enter")[0].innerHTML =
+        uiChevronRightIcon;
     }
     row.dataset.content = cmd;
     row.dataset.favorite =
       item != null && item.favorite == true ? "true" : "false";
-    row.dataset.group = String(group);
+    row.dataset.index = String(index);
 
     const favoriteContainer = row.getElementsByClassName("dmenu-favorite")[0];
     if (item != null && typeof item.onFavoriteToggle == "function") {
@@ -578,34 +670,29 @@ class DMenu {
       favoriteContainer.appendChild(favoriteButton);
     }
 
-    if (dmenuConfig.itemScore && !isHeader) {
+    if (dmenuConfig.itemScore) {
       row.getElementsByClassName("dmenu-score")[0].innerText = "0";
     }
 
     this.#rowItems.set(row, item);
 
     let klass = this;
-    if (isHeader) {
-      row.addEventListener("click", function () {
-        return;
-      });
-    } else {
-      row.addEventListener("click", function (e) {
-        klass.#accept(row);
-      });
-    }
+    row.addEventListener("click", function (e) {
+      klass.#accept(row);
+    });
     parent.appendChild(row);
     return row;
   }
 
   #renderItems(items) {
     this.#itemListEl.replaceChildren();
-    let group = -1;
+    let index = 0;
     for (let item of items) {
-      if (item != null && item.header == true) {
-        group += 1;
+      if (item == null || item.header == true) {
+        continue;
       }
-      this.#mkRow(item, this.#itemListEl, Math.max(group, 0));
+      this.#mkRow(item, this.#itemListEl, index);
+      index += 1;
     }
     this.#sort();
   }
@@ -642,7 +729,11 @@ class DMenu {
     this.#inputEl.autocomplete = "off";
     let klass = this;
     this.#inputEl.addEventListener("keydown", (e) => {
+      klass.menuEl.classList.remove("dmenu-pointer");
       klass.#onKeydown(e);
+    });
+    this.menuEl.addEventListener("mousemove", () => {
+      klass.menuEl.classList.add("dmenu-pointer");
     });
     this.#inputEl.addEventListener("input", (e) => {
       klass.#oninput();
@@ -650,6 +741,11 @@ class DMenu {
     top.appendChild(this.#inputEl);
 
     this.menuEl.appendChild(top);
+
+    this.#pathEl = document.createElement("div");
+    this.#pathEl.classList.add("dmenu-path");
+    this.#pathEl.hidden = true;
+    this.menuEl.appendChild(this.#pathEl);
 
     this.#itemListEl = document.createElement("div");
     this.#itemListEl.classList.add("dmenu-itemlist");

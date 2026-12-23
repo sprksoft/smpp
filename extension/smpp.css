@@ -2,7 +2,7 @@
 html {
   --dmenu-margin: 1px;
   --dmenu-padding: 3px;
-  --dmenu-font-size: 1.5rem;
+  --dmenu-font-size: 1.75rem;
 }
 .dmenu-centered {
   left: 10%;
@@ -120,16 +120,16 @@ html {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
   flex: 0 0 auto;
-  padding: 0.85rem 1.25rem;
+  padding: 1.1rem 1.5rem;
   border-bottom: var(--border-size) solid var(--color-base03);
 }
 .dmenu-search-icon {
   display: flex;
   flex: 0 0 auto;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.85rem;
+  height: 1.85rem;
   color: var(--color-text);
   opacity: 0.55;
 }
@@ -144,9 +144,9 @@ html {
   color: var(--color-accent);
   border: none;
   border-radius: 999px;
-  padding: 0.3rem 0.85rem !important;
+  padding: 0.4rem 1rem !important;
   margin-left: 0 !important;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
@@ -175,10 +175,87 @@ html {
   color: var(--color-text) !important;
   opacity: 0.6 !important;
 }
+.dmenu-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  flex: 0 0 auto;
+  padding: 0.75rem 1.75rem;
+  border-bottom: var(--border-size) solid var(--color-base03);
+  color: var(--color-text);
+  font-size: 1.2rem;
+}
+.dmenu-path[hidden] {
+  display: none;
+}
+.dmenu-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  max-width: 22rem;
+  opacity: 0.7;
+}
+.dmenu-crumb-current {
+  opacity: 1;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+.dmenu-crumb-pending {
+  opacity: 0.6 !important;
+}
+.dmenu-crumb-icon,
+.dmenu-crumb-sep {
+  display: flex;
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.dmenu-crumb-sep {
+  opacity: 0.4;
+}
+.dmenu-crumb-icon svg,
+.dmenu-crumb-sep svg {
+  width: 100%;
+  height: 100%;
+}
+.dmenu-crumb-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dmenu-path-status {
+  opacity: 0.6;
+  font-style: italic;
+}
+.enableAnimations .dmenu-path-status {
+  animation: dmenu-pulse 1s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .enableAnimations .dmenu-path-status {
+    animation: none;
+  }
+}
+@keyframes dmenu-pulse {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+.dmenu-loading .dmenu-itemlist {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.enableAnimations .dmenu-itemlist {
+  transition: opacity 0.15s ease;
+}
 .dmenu-itemlist {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 0.5rem 0.75rem;
+  padding: 0.6rem 0.9rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -204,29 +281,30 @@ html {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 0.75rem;
-  margin: 0.15rem 0;
-  padding: 0.55rem 0.75rem;
+  gap: 1rem;
+  min-height: 3.5rem;
+  margin: 0.2rem 0;
+  padding: 0.7rem 1rem;
   background: transparent;
   color: var(--color-text) !important;
   border: none;
-  border-radius: 1rem;
+  border-radius: 1.25rem;
 }
 .enableAnimations .dmenu-row {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.dmenu-row:hover {
+.dmenu-pointer .dmenu-row:hover {
   background: var(--color-base02);
   cursor: pointer;
 }
-.dmenu-row:hover .dmenu-favorite {
+.dmenu-pointer .dmenu-row:hover .dmenu-favorite {
   opacity: 1;
 }
 .dmenu-row-icon {
   display: flex;
   flex: 0 0 auto;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.85rem;
+  height: 1.85rem;
   opacity: 0.7;
 }
 .dmenu-row-icon svg {
@@ -236,19 +314,19 @@ html {
 .dmenu-row-main {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.15rem;
   flex: 1 1 auto;
   min-width: 0;
 }
 .dmenu-content {
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .dmenu-meta {
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   opacity: 0.6;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -261,37 +339,97 @@ html {
   color: var(--color-accent);
   font-weight: 700;
 }
-.dmenu-category {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  margin-top: 1rem;
-  padding: 0.6rem 0.75rem 0.3rem;
-  border-radius: 0.75rem;
-  background: var(--color-base00) !important;
-  color: var(--color-accent) !important;
-  font-size: 0.95rem;
+.dmenu-badge {
+  flex: 0 0 auto;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-base02);
+  color: var(--color-text);
+  font-size: 1rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  cursor: default !important;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
 }
-.dmenu-category:hover {
-  background: var(--color-base00) !important;
+.dmenu-badge:empty {
+  display: none;
 }
-.glass .dmenu-category,
-.glass .dmenu-category:hover {
-  background: var(--darken-background) !important;
-  backdrop-filter: var(--surface-blur) !important;
+.dmenu-row-enter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-base01);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
-.dmenu-category .dmenu-content {
-  font-size: inherit;
+.dmenu-row-enter:empty {
+  display: none;
+}
+.dmenu-row-enter svg {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 2.8;
+}
+.dmenu-row-container .dmenu-row-main {
+  flex: 0 1 auto;
+}
+.dmenu-row-container .dmenu-favorite {
+  margin-left: auto;
+}
+.dmenu-row-container {
+  background:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent 60%);
+}
+.dmenu-pointer .dmenu-row-container:hover {
+  background:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-accent) 32%, var(--color-base02)),
+      var(--color-base02) 60%);
+}
+.dmenu-row-container .dmenu-content {
+  font-weight: 700;
+}
+.enableAnimations .dmenu-row-enter {
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.dmenu-pointer .dmenu-row-container:hover .dmenu-row-enter {
+  transform: translateX(3px);
+}
+.dmenu-row[data-kind=folder] .dmenu-row-icon,
+.dmenu-row[data-kind=open] .dmenu-row-icon {
+  color: var(--color-accent);
+  opacity: 1;
+}
+.dmenu-selected .dmenu-badge {
+  background: var(--color-base01);
+  color: var(--color-accent);
+  opacity: 1;
+}
+.dmenu-selected .dmenu-row-enter {
+  background: var(--color-base01);
+  color: var(--color-accent);
+  box-shadow: none;
+  transform: translateX(3px);
+}
+.dmenu-selected[data-kind=folder] .dmenu-row-icon,
+.dmenu-selected[data-kind=open] .dmenu-row-icon {
+  color: inherit;
 }
 .dmenu-score {
   flex: 0 0 auto;
   margin-right: 0.5rem;
   color: var(--color-accent);
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }
 .dmenu-score:empty {
@@ -303,7 +441,7 @@ html {
   align-items: center;
   justify-content: center;
   margin-left: auto;
-  min-width: 1.75rem;
+  min-width: 2rem;
   flex: 0 0 auto;
 }
 .dmenu-favorite-button {
@@ -316,8 +454,8 @@ html {
   font-size: 1.2em;
   line-height: 1;
   padding: 0;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2rem;
+  height: 2rem;
   cursor: pointer;
 }
 .dmenu-favorite-button svg {
@@ -366,11 +504,11 @@ html {
 }
 .dmenu-empty {
   display: none;
-  padding: 2.5rem 1.5rem;
+  padding: 3rem 1.75rem;
   text-align: center;
   color: var(--color-text);
   opacity: 0.6;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-weight: 600;
 }
 .dmenu-empty:not([hidden]) {
@@ -382,10 +520,10 @@ html {
   align-items: center;
   gap: 1rem;
   flex: 0 0 auto;
-  padding: 0.65rem 1.25rem;
+  padding: 0.85rem 1.5rem;
   border-top: var(--border-size) solid var(--color-base03);
   color: var(--color-text);
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   opacity: 0.8;
 }
 .dmenu-hints {
@@ -413,7 +551,7 @@ html {
   background: var(--color-base02);
   color: var(--color-text);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   line-height: 1;
 }
 .dmenu-key svg {
@@ -1658,11 +1796,12 @@ html body .smpp-widget-preview .weather-location-input.inactive {
   text-align: center;
   font-weight: 600;
   background-color: var(--color-base01);
-  width: 70%;
+  width: auto;
+  min-width: 40%;
   border: 2px solid var(--color-base02);
   border-radius: 20px !important;
-  padding: 5px !important;
-  font-size: 18px !important;
+  padding: 3px 20px !important;
+  font-size: 15px !important;
 }
 .showMoreStationsButton:hover {
   background-color: var(--color-base02);
@@ -1686,11 +1825,12 @@ html body .smpp-widget-preview .weather-location-input.inactive {
   text-align: center;
   font-weight: 600;
   background-color: var(--color-base01);
-  width: 70%;
+  width: auto;
+  min-width: 40%;
   border: 2px solid var(--color-base02);
   border-radius: 20px !important;
-  padding: 5px !important;
-  font-size: 18px !important;
+  padding: 3px 20px !important;
+  font-size: 15px !important;
 }
 .showMoreTrainsButton:hover {
   background-color: var(--color-base02);
@@ -1714,11 +1854,12 @@ html body .smpp-widget-preview .weather-location-input.inactive {
   text-align: center;
   font-weight: 600;
   background-color: var(--color-base01);
-  width: 70%;
+  width: auto;
+  min-width: 40%;
   border: 2px solid var(--color-base02);
   border-radius: 20px !important;
-  padding: 5px !important;
-  font-size: 18px !important;
+  padding: 3px 20px !important;
+  font-size: 15px !important;
 }
 .showLessTrainsButton:hover {
   background-color: var(--color-base02);
@@ -7943,10 +8084,22 @@ span.empty-state__label.js-empty-state-label {
 }
 
 /* src/styles/smpp/grain.css */
-:root .smpp-grainy:not(#\#) {
-  background-size: var(--smpp-grain-size) var(--smpp-grain-size) !important;
-  background-repeat: repeat !important;
-  background-attachment: local !important;
+:root > .smpp-grain:not(#\#) {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  background-size: 155px 155px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  opacity: var(--smpp-grain-opacity, 0);
+  transition: opacity 0.2s ease;
+  contain: strict;
+}
+@media print {
+  :root > .smpp-grain:not(#\#) {
+    display: none !important;
+  }
 }
 
 /* src/styles/core/icons.css */

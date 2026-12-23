@@ -5,6 +5,7 @@ import { clearAllData } from "../../fixes-utils/utils.js";
 import { openGlobalChat } from "../globalchat.js";
 import { resetPlant } from "../../widgets/plant.js";
 import { openURL, browser } from "../../common/utils.ts";
+import { showPopup } from "../../common/popup.ts";
 import { getCourseOptions } from "./course-options.js";
 
 function loadGoogleFont(family: string) {
@@ -335,68 +336,42 @@ export function unbloat() {
 export async function do_qm(opener = "") {
   await Promise.all([loadFavoriteKeys(), ensureQuickData()]);
 
-  const groups = [
-    ["quicks", quick_cmd_list()],
-    [
-      "vakken",
-      vakken.map((item) =>
-        createQuickMenuItem("vak", item.value, item.meta, {
-          url: item.url,
-          loadChildren: () => getCourseOptions(item.url),
-        })
-      ),
-    ],
-    [
-      "links",
-      links.map((item) =>
-        createQuickMenuItem("link", item.value, item.meta, { url: item.url })
-      ),
-    ],
-    [
-      "go to",
-      goto_items.map((item) =>
-        createQuickMenuItem("goto", item.value, item.meta, { url: item.url })
-      ),
-    ],
-    [
-      "commando's",
-      [
-        createQuickMenuItem("cmd", "home", "Ga naar de startpagina"),
-        createQuickMenuItem("cmd", "quick add", "Voeg een quick toe"),
-        createQuickMenuItem("cmd", "quick remove", "Verwijder een quick"),
-        createQuickMenuItem("cmd", "unbloat", "Wis de hele pagina"),
-        createQuickMenuItem("cmd", "config", "Bewerk de instellingen"),
-        createQuickMenuItem("cmd", "clearsettings", "Wis alle SMPP-data"),
-        createQuickMenuItem("cmd", "discord", "Open de SMPP-Discord"),
-        createQuickMenuItem("cmd", "dizzy", "Laat alles draaien"),
-        createQuickMenuItem("cmd", "breakdmenu", "Zet de match-scores uit"),
-        createQuickMenuItem("cmd", "glass", "Zet glas-modus aan"),
-        createQuickMenuItem("cmd", "ridge", "Zet ridge-modus aan"),
-        createQuickMenuItem("cmd", "reset plant", "Herstart de plant"),
-        createQuickMenuItem(
-          "cmd",
-          "remove current theme",
-          "Verwijder het huidige thema"
-        ),
-        createQuickMenuItem("cmd", "posh text", "Chique lettertype aanzetten"),
-        createQuickMenuItem(
-          "cmd",
-          "funny text",
-          "Grappig lettertype aanzetten"
-        ),
-      ],
-    ],
+  let cmd_list = [
+    ...quick_cmd_list(),
+    ...goto_items.map((item) =>
+      createQuickMenuItem("goto", item.value, item.meta, { url: item.url })
+    ),
+    ...vakken.map((item) =>
+      createQuickMenuItem("vak", item.value, item.meta, {
+        url: item.url,
+        loadChildren: () => getCourseOptions(item.url),
+      })
+    ),
+    ...links.map((item) =>
+      createQuickMenuItem("link", item.value, item.meta, { url: item.url })
+    ),
+    createQuickMenuItem("cmd", "home", "Ga naar de startpagina"),
+    createQuickMenuItem("cmd", "quick add", "Voeg een quick toe"),
+    createQuickMenuItem("cmd", "quick remove", "Verwijder een quick"),
+    createQuickMenuItem("cmd", "unbloat", "Wis de hele pagina"),
+    createQuickMenuItem("cmd", "config", "Bewerk de instellingen"),
+    createQuickMenuItem("cmd", "clearsettings", "Wis alle SMPP-data"),
+    createQuickMenuItem("cmd", "discord", "Open de SMPP-Discord"),
+    createQuickMenuItem("cmd", "dizzy", "Laat alles draaien"),
+    createQuickMenuItem("cmd", "breakdmenu", "Zet de match-scores uit"),
+    createQuickMenuItem("cmd", "glass", "Zet glas-modus aan"),
+    createQuickMenuItem("cmd", "ridge", "Zet ridge-modus aan"),
+    createQuickMenuItem("cmd", "reset plant", "Herstart de plant"),
+    createQuickMenuItem(
+      "cmd",
+      "remove current theme",
+      "Verwijder het huidige thema"
+    ),
+    createQuickMenuItem("cmd", "posh text", "Chique lettertype aanzetten"),
+    createQuickMenuItem("cmd", "funny text", "Grappig lettertype aanzetten"),
   ];
 
-  let cmd_list = [];
-  for (const [label, items] of groups) {
-    if (items.length == 0) continue;
-    cmd_list.push({ header: true, value: label });
-    cmd_list = cmd_list.concat(items);
-  }
-
   if (dmenuConfig.toplevelConfig) {
-    cmd_list.push({ header: true, value: "config" });
     cmd_list = cmd_list.concat(await getDMenuOptionsForSettings(true));
   }
 
@@ -442,7 +417,15 @@ export async function do_qm(opener = "") {
           openURL("/");
           return;
         case "clearsettings":
-          clearAllData();
+          showPopup({
+            title: "Alle SMPP-data wissen?",
+            message:
+              "Al je instellingen, thema's, widgets, quicks en andere Smartschool++-gegevens worden verwijderd. Dit kan je niet ongedaan maken.",
+            confirmText: "Alles wissen",
+            cancelText: "Annuleren",
+          }).then((result) => {
+            if (result.confirmed) clearAllData();
+          });
           return;
         case "ridge":
           document.body.classList.add("ridge");

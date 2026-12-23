@@ -71,10 +71,6 @@ div:not(.smpp-news-container)
   border-radius: 6px !important;
 }
 
-.dmenu-category {
-  border-radius: 0.5rem !important;
-}
-
 .smpp-popup-card {
   background: var(--color-base00);
   border: 1px solid var(--color-base03);

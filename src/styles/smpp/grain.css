@@ -1,15 +1,18 @@
-/* Grain: fine noise painted as an extra background layer on every surface,
-   so it scrolls with the UI instead of sitting still on top of the screen.
-   appearance/grain.ts marks the surfaces with .smpp-grainy plus the class of
-   their lightness band, and writes one rule per band with that band's tile
-   (white and black specks tuned to look equally strong on every color and
-   to keep its brightness). `local` makes it scroll along with the content of
-   a scroll container.
-   The :not(#\#) adds an id's worth of specificity so this wins over the
-   `background: ... !important` shorthands (glass, Smartschool restyles) that
-   would otherwise reset the image. */
-:root .smpp-grainy:not(#\#) {
-  background-size: var(--smpp-grain-size) var(--smpp-grain-size) !important;
-  background-repeat: repeat !important;
-  background-attachment: local !important;
+:root > .smpp-grain:not(#\#) {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  background-size: 155px 155px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  opacity: var(--smpp-grain-opacity, 0);
+  transition: opacity 0.2s ease;
+  contain: strict;
+}
+
+@media print {
+  :root > .smpp-grain:not(#\#) {
+    display: none !important;
+  }
 }

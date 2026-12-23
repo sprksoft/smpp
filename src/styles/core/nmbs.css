@@ -483,11 +483,12 @@
   text-align: center;
   font-weight: 600;
   background-color: var(--color-base01);
-  width: 70%;
+  width: auto;
+  min-width: 40%;
   border: 2px solid var(--color-base02);
   border-radius: 20px !important;
-  padding: 5px !important;
-  font-size: 18px !important;
+  padding: 3px 20px !important;
+  font-size: 15px !important;
 }
 
 .showMoreStationsButton:hover {
@@ -510,11 +511,12 @@
   text-align: center;
   font-weight: 600;
   background-color: var(--color-base01);
-  width: 70%;
+  width: auto;
+  min-width: 40%;
   border: 2px solid var(--color-base02);
   border-radius: 20px !important;
-  padding: 5px !important;
-  font-size: 18px !important;
+  padding: 3px 20px !important;
+  font-size: 15px !important;
 }
 
 .showMoreTrainsButton:hover {
@@ -537,11 +539,12 @@
   text-align: center;
   font-weight: 600;
   background-color: var(--color-base01);
-  width: 70%;
+  width: auto;
+  min-width: 40%;
   border: 2px solid var(--color-base02);
   border-radius: 20px !important;
-  padding: 5px !important;
-  font-size: 18px !important;
+  padding: 3px 20px !important;
+  font-size: 15px !important;
 }
 
 .showLessTrainsButton:hover {
