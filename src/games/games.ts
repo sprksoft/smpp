@@ -60,6 +60,20 @@ export function drawRoundedRect(
 }
 
 export class GameBase extends WidgetBase {
+  static #focusedGame: GameBase | null = null;
+
+  #focusGame() {
+    GameBase.#focusedGame?.element.classList.remove("smpp-game-focused");
+    GameBase.#focusedGame = this;
+    this.element.classList.add("smpp-game-focused");
+  }
+
+  #unfocusGame() {
+    if (GameBase.#focusedGame !== this) return;
+
+    GameBase.#focusedGame = null;
+    this.element.classList.remove("smpp-game-focused");
+  }
   // canvas and menu are created in createContent(), before a game can start
   canvas!: HTMLCanvasElement;
   menu!: HTMLDivElement;
@@ -82,21 +96,40 @@ export class GameBase extends WidgetBase {
 
   constructor() {
     super();
+    this.element.addEventListener("pointerdown", () => {
+      if (
+        document.body.classList.contains("smpp-widget-edit-mode") ||
+        this.element.classList.contains("smpp-widget-preview") ||
+        this.element.classList.contains("smpp-widget-dragging")
+      ) {
+        return;
+      }
+
+      this.#focusGame();
+    });
+
+    document.addEventListener("pointerdown", (e) => {
+      if (
+        GameBase.#focusedGame === this &&
+        !this.element.contains(e.target as Node)
+      ) {
+        this.#unfocusGame();
+      }
+    });
     this.element.classList.add("smpp-game-widget");
     document.addEventListener("keydown", async (e) => {
-      if (e.repeat) {
+      if (GameBase.#focusedGame !== this || e.repeat) {
         return;
       }
       if (this.playing) {
         await this.onKeyDown(e);
-      } else if (this.hasPlayedAtLeastOnce) {
-        if (e.code === "Space") {
-          await this.#startGame();
-        }
+      } else if (this.hasPlayedAtLeastOnce && e.code === "Space") {
+        await this.#startGame();
       }
     });
+
     document.addEventListener("keyup", async (e) => {
-      if (this.playing) {
+      if (GameBase.#focusedGame === this && this.playing) {
         await this.onKeyUp(e);
       }
     });
@@ -174,6 +207,7 @@ export class GameBase extends WidgetBase {
   }
 
   async #startGame() {
+    this.#focusGame();
     this.canvas.style.display = "block";
     this.menu.style.display = "none";
     this.#requestStopGame = false;

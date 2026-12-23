@@ -11604,7 +11604,18 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     ctx.quadraticCurveTo(x3, y3, x3 + radius, y3);
     ctx.closePath();
   }
-  var GameBase = class extends WidgetBase {
+  var GameBase = class _GameBase extends WidgetBase {
+    static #focusedGame = null;
+    #focusGame() {
+      _GameBase.#focusedGame?.element.classList.remove("smpp-game-focused");
+      _GameBase.#focusedGame = this;
+      this.element.classList.add("smpp-game-focused");
+    }
+    #unfocusGame() {
+      if (_GameBase.#focusedGame !== this) return;
+      _GameBase.#focusedGame = null;
+      this.element.classList.remove("smpp-game-focused");
+    }
     // canvas and menu are created in createContent(), before a game can start
     canvas;
     menu;
@@ -11624,21 +11635,30 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     }
     constructor() {
       super();
+      this.element.addEventListener("pointerdown", () => {
+        if (document.body.classList.contains("smpp-widget-edit-mode") || this.element.classList.contains("smpp-widget-preview") || this.element.classList.contains("smpp-widget-dragging")) {
+          return;
+        }
+        this.#focusGame();
+      });
+      document.addEventListener("pointerdown", (e5) => {
+        if (_GameBase.#focusedGame === this && !this.element.contains(e5.target)) {
+          this.#unfocusGame();
+        }
+      });
       this.element.classList.add("smpp-game-widget");
       document.addEventListener("keydown", async (e5) => {
-        if (e5.repeat) {
+        if (_GameBase.#focusedGame !== this || e5.repeat) {
           return;
         }
         if (this.playing) {
           await this.onKeyDown(e5);
-        } else if (this.hasPlayedAtLeastOnce) {
-          if (e5.code === "Space") {
-            await this.#startGame();
-          }
+        } else if (this.hasPlayedAtLeastOnce && e5.code === "Space") {
+          await this.#startGame();
         }
       });
       document.addEventListener("keyup", async (e5) => {
-        if (this.playing) {
+        if (_GameBase.#focusedGame === this && this.playing) {
           await this.onKeyUp(e5);
         }
       });
@@ -11702,6 +11722,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
     }
     async #startGame() {
+      this.#focusGame();
       this.canvas.style.display = "block";
       this.menu.style.display = "none";
       this.#requestStopGame = false;
