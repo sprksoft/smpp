@@ -77,3 +77,13 @@
   ) !important;
   border-color: var(--color-accent) !important;
 }
+
+.tutorial-key {
+  padding: 0.05rem 0.4rem;
+  border: 2px solid var(--color-base03);
+  border-radius: 0.5rem;
+  background-color: var(--color-base02);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.9em;
+}

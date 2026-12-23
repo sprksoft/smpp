@@ -65,34 +65,3 @@
   color: var(--color-text);
   opacity: 0.5;
 }
-
-/* Preview in the widget bag */
-
-.notes-widget-preview {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.notes-preview-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-}
-
-.notes-preview-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 70%;
-}
-
-.notes-preview-line {
-  height: 0.6rem;
-  border-radius: 0.3rem;
-  background-color: var(--darken-background);
-}
-
-.notes-preview-line:last-child {
-  width: 60%;
-}

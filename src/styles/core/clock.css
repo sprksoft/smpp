@@ -1,5 +1,4 @@
-.clock-widget,
-.clock-widget-preview {
+.clock-widget {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -17,21 +16,14 @@
   border-radius: 100000px;
 }
 
-.clock-preview-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-}
-
-.clock-container,
-.clock-widget-preview .clock-container {
+.clock-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
 }
 
-.clock-face,
-.clock-widget-preview .clock-face {
+.clock-face {
   border-radius: 50%;
   aspect-ratio: 1;
   background-color: transparent;
@@ -39,20 +31,17 @@
   margin: 0 auto;
 }
 
-.clock-widget-preview .clock-hand,
 .clock-hand {
   background-color: var(--color-text);
   /* No transition: the hands are animated, see clock-hand-turn. */
   transition: none;
 }
 
-.clock-widget-preview .second-hand,
 .second-hand {
   background-color: var(--color-accent);
 }
 
-.clock-bottom,
-.clock-widget-preview .clock-bottom {
+.clock-bottom {
   display: flex;
   flex-direction: column;
   text-align: center;
@@ -60,15 +49,13 @@
   margin-top: 5px;
 }
 
-.digital-time,
-.clock-widget-preview .digital-time {
+.digital-time {
   font-weight: 800;
   text-align: center;
 }
 
 /* Widget-specific differences */
 
-.clock-widget-preview .clock-face,
 .clock-face {
   width: 50%;
   margin: 0px 25%;
@@ -137,20 +124,6 @@
   width: 0.5rem; /* thinner */
   transform-origin: 50% 100%; /* still bottom center */
   z-index: -1;
-}
-
-.smpp-widget-preview .hour-hand {
-  width: 0.9rem;
-}
-.smpp-widget-preview .minute-hand {
-  width: 0.7rem;
-}
-.smpp-widget-preview .second-hand {
-  width: 0.5rem;
-}
-
-.clock-widget-preview .clock-face {
-  width: 70%;
 }
 
 /* rotate in JS by setting style.transform = `translate(-50%, -100%) rotate(${deg}deg)` */

@@ -17,7 +17,8 @@ input.weather-location-input:focus {
   color: var(--color-text) !important;
   border-color: var(--color-accent) !important;
 }
-#container.homepage .smpp-widget-pannel .weather-location-input.inactive {
+#container.homepage .smpp-widget-pannel .weather-location-input.inactive,
+html body .smpp-widget-preview .weather-location-input.inactive {
   background: transparent !important;
 }
 
@@ -151,14 +152,6 @@ input.weather-location-input:focus {
   width: 50%;
 }
 
-.preview.compact.weather-div:not(:has(.not-initialized)) {
-  flex-direction: column;
-}
-
-.preview.compact .weather-widget-content {
-  flex-direction: row;
-}
-
 .compact .bottom-weather-content-container {
   width: 37%;
 }
@@ -179,32 +172,6 @@ input.weather-location-input:focus {
 }
 .compact .no-location-icon {
   height: 10rem;
-}
-
-.preview.compact .conditions-container {
-  width: 20%;
-}
-.preview.compact .weather-widget-content {
-  gap: 0 !important;
-}
-.weather-preview-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-}
-
-.compact .weather-preview-title {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-}
-
-.preview.compact .wind-icon,
-.preview.compact .humidity-icon {
-  width: 4rem;
-  height: 100%;
-}
-.preview.compact .temperature-icon {
-  width: 1.75rem;
-  height: 100%;
 }
 
 .light-blue-weather-fill {

@@ -148,34 +148,3 @@
 .quicks-save-button:hover {
   background-color: var(--color-base02);
 }
-
-/* Preview in the widget bag */
-
-.quicks-preview {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-}
-
-.quicks-preview-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-}
-
-.quicks-preview-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 70%;
-}
-
-.quicks-preview-row {
-  background-color: var(--darken-background);
-  color: var(--color-text);
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 0.95rem;
-  font-weight: 600;
-}

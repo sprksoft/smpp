@@ -1,3 +1,4 @@
+import { widgetPlannerIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import {
   type PlannedElement,
@@ -15,6 +16,7 @@ import { chevronLeftSvg } from "../fixes-utils/svgs.js";
 import { animateHeight } from "../main-features/appearance/height-animation.js";
 import { type DayLayout, layoutDay } from "./planner/layout.js";
 import { renderDay, updateClock } from "./planner/render.js";
+import { samplePlannerDay } from "./planner/sample.js";
 
 const CLOCK_INTERVAL_MS = 30_000;
 
@@ -49,7 +51,44 @@ function daySubtitle(day: Date, today: Date): string {
   });
 }
 
+function setHeaderText(
+  title: HTMLElement,
+  subtitle: HTMLElement,
+  day: Date,
+  today: Date
+) {
+  title.textContent = dayTitle(day, today);
+  subtitle.textContent = daySubtitle(day, today);
+}
+
 class PlannerWidget extends WidgetBase {
+  override get displayName() {
+    return "Planner";
+  }
+
+  override get category() {
+    return "school" as const;
+  }
+
+  override get description() {
+    return "Je lessen en activiteiten van de dag.";
+  }
+
+  override get keywords() {
+    return [
+      "agenda",
+      "lessenrooster",
+      "rooster",
+      "lessen",
+      "schedule",
+      "timetable",
+    ];
+  }
+
+  override get icon() {
+    return widgetPlannerIcon;
+  }
+
   #host = "";
   #user = "";
   #day = startOfDay(new Date());
@@ -65,7 +104,12 @@ class PlannerWidget extends WidgetBase {
     if (document.visibilityState === "visible") this.#tick();
   };
 
-  #createHeader(): HTMLElement {
+  // The widget's frame: header and an empty body. Shared by the widget and
+  // its preview.
+  #createRoot(interactive: boolean) {
+    const root = document.createElement("div");
+    root.className = "planner-widget";
+
     const header = document.createElement("div");
     header.className = "planner-header";
 
@@ -73,32 +117,38 @@ class PlannerWidget extends WidgetBase {
     previous.className = "planner-nav planner-nav--previous";
     previous.title = "Vorige dag";
     previous.innerHTML = chevronLeftSvg;
-    previous.addEventListener("click", () => this.#step(-1));
 
-    const title = document.createElement("button");
-    title.className = "planner-header-title";
-    title.title = "Naar vandaag";
-    title.addEventListener("click", () => this.#showToday());
-    this.#title = document.createElement("h3");
-    this.#subtitle = document.createElement("span");
-    this.#subtitle.className = "planner-header-date";
-    title.append(this.#title, this.#subtitle);
+    const titleButton = document.createElement("button");
+    titleButton.className = "planner-header-title";
+    titleButton.title = "Naar vandaag";
+    const title = document.createElement("h3");
+    const subtitle = document.createElement("span");
+    subtitle.className = "planner-header-date";
+    titleButton.append(title, subtitle);
 
     const next = document.createElement("button");
     next.className = "planner-nav planner-nav--next";
     next.title = "Volgende dag";
     next.innerHTML = chevronLeftSvg;
-    next.addEventListener("click", () => this.#step(1));
 
-    header.append(previous, title, next);
-    return header;
+    if (interactive) {
+      previous.addEventListener("click", () => this.#step(-1));
+      titleButton.addEventListener("click", () => this.#showToday());
+      next.addEventListener("click", () => this.#step(1));
+    }
+
+    header.append(previous, titleButton, next);
+    root.appendChild(header);
+
+    const body = document.createElement("div");
+    body.className = "planner-body";
+    root.appendChild(body);
+    return { root, title, subtitle, body };
   }
 
   #updateHeader() {
-    const today = new Date();
-    if (this.#title) this.#title.textContent = dayTitle(this.#day, today);
-    if (this.#subtitle) {
-      this.#subtitle.textContent = daySubtitle(this.#day, today);
+    if (this.#title && this.#subtitle) {
+      setHeaderText(this.#title, this.#subtitle, this.#day, new Date());
     }
   }
 
@@ -259,18 +309,19 @@ class PlannerWidget extends WidgetBase {
     );
   }
 
+  override get frameClasses() {
+    return ["smpp-widget-transparent"];
+  }
+
   override async createContent() {
-    this.element.classList.add("smpp-widget-transparent");
     this.#applyMonochrome();
     this.#host = window.location.host;
     this.#user = getUserId() ?? "";
 
-    const root = document.createElement("div");
-    root.className = "planner-widget";
-    root.appendChild(this.#createHeader());
-    this.#body = document.createElement("div");
-    this.#body.className = "planner-body";
-    root.appendChild(this.#body);
+    const { root, title, subtitle, body } = this.#createRoot(true);
+    this.#title = title;
+    this.#subtitle = subtitle;
+    this.#body = body;
 
     if (!this.#user) {
       this.#updateHeader();
@@ -303,21 +354,22 @@ class PlannerWidget extends WidgetBase {
     return root;
   }
 
-  override async createPreview() {
-    const previewElement = document.createElement("div");
-
-    const previewElementTitle = document.createElement("div");
-    previewElementTitle.classList.add("planner-preview-title");
-    previewElementTitle.innerText = "Planner";
-
-    const previewElementIcon = document.createElement("div");
-    previewElementIcon.classList.add("planner-icon-128");
-    previewElementIcon.style.marginBottom = "1rem";
-
-    previewElement.appendChild(previewElementTitle);
-    previewElement.appendChild(previewElementIcon);
-
-    return previewElement;
+  // Today's header and a morning of sample lessons, through the same
+  // layout and render code as the real widget.
+  override createPreview() {
+    const today = startOfDay(new Date());
+    const { root, title, subtitle, body } = this.#createRoot(false);
+    setHeaderText(title, subtitle, today, today);
+    const now = new Date(today);
+    now.setHours(9, 40, 0, 0);
+    body.appendChild(
+      renderDay(layoutDay(samplePlannerDay(today), today), {
+        now,
+        day: today,
+        linkFor: () => null,
+      })
+    );
+    return root;
   }
 
   override async onRemove() {

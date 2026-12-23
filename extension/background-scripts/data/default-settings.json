@@ -63,6 +63,7 @@
     "dmenu": ":",
     "widgetEditMode": "E",
     "widgetBag": "Space",
+    "widgetSearch": "W",
     "settings": ",",
     "gc": "G"
   }

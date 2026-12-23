@@ -124,66 +124,6 @@
   var noLocationSvg = `<svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="0 0 24 24" stroke="var(--color-red)" fill="var(--color-base01)">
 <path d="M10 8L14 12M14 8L10 12M19 10.2C19 14.1764 15.5 17.4 12 21C8.5 17.4 5 14.1764 5 10.2C5 6.22355 8.13401 3 12 3C15.866 3 19 6.22355 19 10.2Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
-  var lijnIconSvg = `<svg id="Laag_2" data-name="Laag 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 379.84 373.13">
-  <defs>
-<style>
-  .base-gray {
-    fill: #627881; /* likely for base UI surfaces or background */
-  }
-
-  .light-blue {
-    fill: #d0e0e7; /* possibly main body or screen area */
-  }
-
-  .accent-yellow {
-    fill: #e1bf00; /* accent or highlight */
-  }
-
-  .pure-white {
-    fill: #ffffff; /* buttons or indicators */
-  }
-
-  .dark-surface {
-    fill: #3a444f; /* dark screen or panel */
-  }
-
-  .dark-gray {
-    fill: #1c1c1c; /* likely used for a base bar or footer */
-  }
-
-  .black-fill {
-    fill: #0b0b0b; /* possibly button bases */
-  }
-</style>
-
-  </defs>
-  <g id="Laag_1-2" data-name="Laag 1">
-    <path class="accent-yellow" d="M39.83,83v17.9c-4.05-.28-7.87-.03-9.15,4.59-1.23,16.73,1.53,35.46.02,51.93-.51,5.56-2.85,7.79-8.51,8.46-7.96.95-20.59,1.86-21.55-8.44-.98-10.42-1.15-47.59,1.78-56.25,3.05-9.03,14.08-18.19,23.74-18.19h13.67Z"/>
-    <path class="accent-yellow" d="M340.01,83.25v17.9c4.05-.28,7.87-.03,9.15,4.59,1.23,16.73-1.53,35.46-.02,51.93.51,5.56,2.85,7.79,8.51,8.46,7.96.95,20.59,1.86,21.55-8.44.98-10.42,1.15-47.59-1.78-56.25-3.05-9.03-14.08-18.19-23.74-18.19h-13.67Z"/>
-    <path class="base-gray" d="M339.92,295.1v34.75c0,11.04-8.95,20-20,20H59.92c-11.04,0-20-8.96-20-20v-34.75h300Z"/>
-    <path class="light-blue" d="M339.92,40v255.25H39.92V40C39.92,17.91,57.83,0,79.92,0h220c22.09,0,40,17.91,40,40Z"/>
-    <rect class="dark-surface" x="59.92" y="66" width="260" height="175" rx="20" ry="20"/>
-    <rect class="dark-surface" x="59.92" y="20" width="260" height="33" rx="16.5" ry="16.5"/>
-    <path class="black-fill" d="M94.54,350v12.55c0,5.84-4.74,10.58-10.58,10.58h-11.83c-5.85,0-10.59-4.74-10.59-10.58v-12.55h33Z"/>
-    <path class="black-fill" d="M318.82,350v12.48c0,5.84-4.74,10.58-10.58,10.58h-11.83c-5.85,0-10.59-4.74-10.59-10.58v-12.48h33Z"/>
-    <polygon class="accent-yellow" points="254.49 349.85 285.33 240.89 228.85 240.89 198.01 349.85 254.49 349.85"/>
-    <rect class="dark-gray" x="39.92" y="281.58" width="300" height="26"/>
-    <rect class="pure-white" x="61.31" y="286.08" width="55" height="17" rx="5" ry="5"/>
-    <rect class="pure-white" x="264.31" y="286.08" width="55" height="17" rx="5" ry="5"/>
-  </g>
-</svg>`;
-  var assignmentsSvg = `<svg class="assignments-icon-160" viewBox="0 0 500 500" style=" mix-blend-mode: normal !important;" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="500" fill="#1E1E1E"/>
-<rect width="500" height="500" rx="54" fill="#ddddea"/>
-<rect x="31" y="265" width="436" height="200" rx="37" fill="#B2B2BE"/>
-<rect x="58" y="297" width="136" height="136" rx="30" fill="#1a96f1"/>
-<rect x="210" y="321" width="230" height="39" rx="19.5" fill="#7C7C87"/>
-<rect x="210" y="380" width="171" height="30" rx="15" fill="#7C7C87"/>
-<rect x="31" y="33" width="436" height="200" rx="37" fill="#B2B2BE"/>
-<rect x="58" y="65" width="136" height="136" rx="30" fill="#ff520e"/>
-<rect x="210" y="89" width="230" height="39" rx="19.5" fill="#7C7C87"/>
-<rect x="210" y="148" width="171" height="30" rx="15" fill="#7C7C87"/>
-</svg>`;
   var doneSvg = `<svg xmlns="http://www.w3.org/2000/svg" class="done-icon" viewBox="0 0 193 180" fill="none">
 <rect xmlns="http://www.w3.org/2000/svg" x="108.281" y="146.148" width="45" height="116.069" rx="22.5" transform="rotate(131 108.281 146.148)"/>
 <rect xmlns="http://www.w3.org/2000/svg" x="159.568" y="-8" width="45" height="198" rx="22.5" transform="rotate(35 159.568 -8)"/>
@@ -278,6 +218,74 @@
   var exportThemeSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>`;
   var importThemeSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   var pipetteSvg = `<svg class="pipette-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>`;
+  var widgetIcon = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  var widgetGenericIcon = widgetIcon(
+    `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>`
+  );
+  var widgetTasksIcon = widgetIcon(
+    `<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>`
+  );
+  var widgetResultsIcon = widgetIcon(
+    `<path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-7"/>`
+  );
+  var widgetPlannerIcon = widgetIcon(
+    `<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M7 14h5M7 18h9"/>`
+  );
+  var widgetNextLessonIcon = widgetIcon(
+    `<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>`
+  );
+  var widgetCalendarIcon = widgetIcon(
+    `<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>`
+  );
+  var widgetNotesIcon = widgetIcon(
+    `<path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5z"/><path d="M15 3v6h6"/><path d="M7 13h6M7 17h10"/>`
+  );
+  var widgetTimerIcon = widgetIcon(
+    `<path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/>`
+  );
+  var widgetBusIcon = widgetIcon(
+    `<path d="M8 6v6M16 6v6M2 12h20"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>`
+  );
+  var widgetTrainIcon = widgetIcon(
+    `<rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8"/><path d="m8 19-2 3M16 19l2 3"/><path d="M8 15h.01M16 15h.01"/>`
+  );
+  var widgetWeatherIcon = widgetIcon(
+    `<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 12.65a4 4 0 0 0-5.93-4.13"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>`
+  );
+  var widgetCloudIcon = widgetIcon(
+    `<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>`
+  );
+  var widgetClockIcon = widgetIcon(
+    `<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>`
+  );
+  var widgetHourglassIcon = widgetIcon(
+    `<path d="M5 22h14M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>`
+  );
+  var widgetLinkIcon = widgetIcon(
+    `<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>`
+  );
+  var widgetImageIcon = widgetIcon(
+    `<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>`
+  );
+  var widgetPlantIcon = widgetIcon(
+    `<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>`
+  );
+  var widgetGameIcon = widgetIcon(
+    `<path d="M6 12h4M8 10v4"/><path d="M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/>`
+  );
+  var widgetSmartschoolIcon = widgetIcon(
+    `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M7 13h10M7 17h6"/>`
+  );
+  var uiSearchIcon = widgetIcon(
+    `<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>`
+  );
+  var uiChevronLeftIcon = widgetIcon(`<path d="m15 18-6-6 6-6"/>`);
+  var uiChevronRightIcon = widgetIcon(`<path d="m9 18 6-6-6-6"/>`);
+  var uiChevronDownIcon = widgetIcon(`<path d="m6 9 6 6 6-6"/>`);
+  var uiChevronUpIcon = widgetIcon(`<path d="m18 15-6-6-6 6"/>`);
+  var uiPlusIcon = widgetIcon(`<path d="M12 5v14M5 12h14"/>`);
+  var uiGripIcon = widgetIcon(`<path d="M5 9h14M5 15h14"/>`);
+  var uiCheckIcon = widgetIcon(`<path d="M20 6 9 17l-5-5"/>`);
 
   // src/fixes-utils/login.ts
   function updateLoginPanel() {
@@ -2540,10 +2548,10 @@ Is it scaring you off?`,
       }).catch((error) => console.error("Error fetching:", error));
     }, 1e3);
   }
-  document.querySelectorAll('.details-cell[class*="-combo--100"]').forEach((el3) => {
-    el3.classList.forEach((cls) => {
+  document.querySelectorAll('.details-cell[class*="-combo--100"]').forEach((el4) => {
+    el4.classList.forEach((cls) => {
       if (cls.endsWith("-combo--100")) {
-        el3.classList.replace(cls, cls.replace("-combo--100", "-combo--300"));
+        el4.classList.replace(cls, cls.replace("-combo--100", "-combo--300"));
       }
     });
   });
@@ -2721,16 +2729,16 @@ Is it scaring you off?`,
     container.dataset["for"] = id;
     let label = document.createElement("span");
     label.innerText = text;
-    let button = createButton(id);
+    let button2 = createButton(id);
     container.addEventListener("keydown", (e5) => {
       if (e5.key === " " || e5.key === "Enter") {
         e5.preventDefault();
-        button.click();
+        button2.click();
         container.focus();
       }
     });
     container.appendChild(label);
-    container.appendChild(button);
+    container.appendChild(button2);
     return container;
   }
   function createTextInput(id = "", placeholder = "") {
@@ -3100,7 +3108,7 @@ Is it scaring you off?`,
     }
     const existingImgs = Array.from(document.getElementsByTagName("img"));
     existingImgs.forEach(processImg);
-    const observer2 = new MutationObserver((mutations) => {
+    const observer3 = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         for (const htmlNode of mutation.addedNodes) {
           if (htmlNode.nodeType !== Node.ELEMENT_NODE) continue;
@@ -3122,13 +3130,13 @@ Is it scaring you off?`,
         }
       }
     });
-    observer2.observe(document.body, {
+    observer3.observe(document.body, {
       childList: true,
       subtree: true,
       attributes: true,
       attributeFilter: ["src"]
     });
-    return observer2;
+    return observer3;
   }
   async function applyUsername(customName) {
     if (customName) {
@@ -3252,32 +3260,32 @@ Is it scaring you off?`,
       return this.#scope[this.#scope.length - 1].items;
     }
     #selectedRow() {
-      const row = this.#itemListEl.childNodes[this.selectedIndex];
-      if (row == void 0 || row.classList.contains("hidden")) {
+      const row2 = this.#itemListEl.childNodes[this.selectedIndex];
+      if (row2 == void 0 || row2.classList.contains("hidden")) {
         return void 0;
       }
-      return row;
+      return row2;
     }
-    #accept(row = void 0) {
-      if (row == void 0) {
-        const selected = this.#selectedRow();
-        if (selected != void 0) {
-          row = selected;
+    #accept(row2 = void 0) {
+      if (row2 == void 0) {
+        const selected2 = this.#selectedRow();
+        if (selected2 != void 0) {
+          row2 = selected2;
         }
       }
-      if (row?.dataset?.header == "true") {
+      if (row2?.dataset?.header == "true") {
         return;
       }
-      const item = row != void 0 ? this.#rowItems.get(row) : void 0;
-      if (item?.loadChildren && !item.onAccept && row != void 0) {
+      const item = row2 != void 0 ? this.#rowItems.get(row2) : void 0;
+      if (item?.loadChildren && !item.onAccept && row2 != void 0) {
         const prefix = this.#scopePrefix();
         this.#inputEl.value = prefix + this.#norm(item.value) + " ";
         void this.#refresh();
         return;
       }
       let content = this.#inputEl.value;
-      if (row != void 0 && !row.classList.contains("hidden")) {
-        content = row.dataset.content;
+      if (row2 != void 0 && !row2.classList.contains("hidden")) {
+        content = row2.dataset.content;
       }
       if (item?.onAccept) {
         item.onAccept();
@@ -3290,12 +3298,12 @@ Is it scaring you off?`,
       this.close();
     }
     #complete() {
-      const row = this.#selectedRow();
-      if (!row) {
+      const row2 = this.#selectedRow();
+      if (!row2) {
         return false;
       }
-      const item = this.#rowItems.get(row);
-      const value = item ? String(item.value) : row.dataset.content;
+      const item = this.#rowItems.get(row2);
+      const value = item ? String(item.value) : row2.dataset.content;
       const prefix = this.#scopePrefix();
       const remaining = this.#remaining().trim();
       const isContainer = typeof item?.loadChildren === "function";
@@ -3414,8 +3422,8 @@ Is it scaring you off?`,
       if (!this.#validIndex(index)) {
         return;
       }
-      let row = this.#itemListEl.childNodes[this.selectedIndex];
-      row?.classList.remove("dmenu-selected");
+      let row2 = this.#itemListEl.childNodes[this.selectedIndex];
+      row2?.classList.remove("dmenu-selected");
       this.selectedIndex = index;
       let newrow = this.#itemListEl.childNodes[this.selectedIndex];
       newrow.classList.add("dmenu-selected");
@@ -3492,19 +3500,19 @@ Is it scaring you off?`,
       let score = 0;
       let mi = 0;
       let i5 = 0;
-      let streak = 0;
+      let streak2 = 0;
       let streakStartI = 0;
       while (true) {
         if (i5 >= str.length || mi >= match.length) {
           break;
         }
         if (str[i5] == match[mi]) {
-          score += (streak + 1) * (streak + 1) * ((str.length - streakStartI) / str.length);
+          score += (streak2 + 1) * (streak2 + 1) * ((str.length - streakStartI) / str.length);
           mi += 1;
-          streak += 1;
+          streak2 += 1;
         } else {
           streakStartI = i5;
-          streak = 0;
+          streak2 = 0;
         }
         i5++;
       }
@@ -3525,20 +3533,20 @@ Is it scaring you off?`,
         cmd = item.value;
         meta = item.meta;
       }
-      let row = document.createElement("div");
-      row.classList.add("dmenu-row");
-      row.innerHTML = '<div class="dmenu-content"></div><div class="dmenu-meta"></div><div class="dmenu-score"></div><div class="dmenu-favorite"></div>';
-      row.getElementsByClassName("dmenu-content")[0].innerText = cmd;
+      let row2 = document.createElement("div");
+      row2.classList.add("dmenu-row");
+      row2.innerHTML = '<div class="dmenu-content"></div><div class="dmenu-meta"></div><div class="dmenu-score"></div><div class="dmenu-favorite"></div>';
+      row2.getElementsByClassName("dmenu-content")[0].innerText = cmd;
       if (item.header) {
-        row.classList.add("dmenu-category");
-        row.dataset.header = "true";
+        row2.classList.add("dmenu-category");
+        row2.dataset.header = "true";
       }
-      row.dataset.content = cmd;
-      row.dataset.favorite = item.favorite == true ? "true" : "false";
+      row2.dataset.content = cmd;
+      row2.dataset.favorite = item.favorite == true ? "true" : "false";
       if (meta != void 0) {
-        row.getElementsByClassName("dmenu-meta")[0].innerText = meta;
+        row2.getElementsByClassName("dmenu-meta")[0].innerText = meta;
       }
-      const favoriteContainer = row.getElementsByClassName("dmenu-favorite")[0];
+      const favoriteContainer = row2.getElementsByClassName("dmenu-favorite")[0];
       if (typeof item.onFavoriteToggle == "function") {
         const favoriteButton = document.createElement("button");
         favoriteButton.type = "button";
@@ -3547,29 +3555,29 @@ Is it scaring you off?`,
         favoriteButton.addEventListener("click", (event) => {
           event.preventDefault();
           event.stopPropagation();
-          const nextFavorite = row.dataset.favorite != "true";
-          row.dataset.favorite = nextFavorite ? "true" : "false";
+          const nextFavorite = row2.dataset.favorite != "true";
+          row2.dataset.favorite = nextFavorite ? "true" : "false";
           favoriteButton.innerHTML = nextFavorite ? filledStarSvg : starSvg;
           item.onFavoriteToggle(nextFavorite);
         });
         favoriteContainer.appendChild(favoriteButton);
       }
       if (dmenuConfig.itemScore) {
-        row.getElementsByClassName("dmenu-score")[0].innerText = "0";
+        row2.getElementsByClassName("dmenu-score")[0].innerText = "0";
       }
-      this.#rowItems.set(row, item);
+      this.#rowItems.set(row2, item);
       let klass = this;
       if (item.header) {
-        row.addEventListener("click", function() {
+        row2.addEventListener("click", function() {
           return;
         });
       } else {
-        row.addEventListener("click", function(e5) {
-          klass.#accept(row);
+        row2.addEventListener("click", function(e5) {
+          klass.#accept(row2);
         });
       }
-      parent.appendChild(row);
-      return row;
+      parent.appendChild(row2);
+      return row2;
     }
     #renderItems(items) {
       this.#itemListEl.replaceChildren();
@@ -5348,108 +5356,1142 @@ Is it scaring you off?`,
     return true;
   }
 
-  // src/main-features/appearance/weather-effects.ts
-  function createParticles(kind, amount) {
-    const particles = [];
-    for (let i5 = 0; i5 < amount; i5++) {
-      if (kind === "snow") {
-        particles.push({
-          x: Math.random(),
-          size: Math.random() * 20 + 10,
-          duration: Math.random() * 7 + 10,
-          offset: Math.random() * 40,
-          sway: Math.random() * 60 + 20,
-          swayPhase: Math.random() * Math.PI * 2,
-          rotateFrom: Math.random() * 60,
-          rotateTo: Math.random() * 60 + 150
-        });
-      } else {
-        particles.push({
-          x: Math.random(),
-          size: Math.random() * 7.5 + 7.5,
-          duration: Math.random() * 2 + 2,
-          offset: Math.random() * 5,
-          sway: 0,
-          swayPhase: 0,
-          rotateFrom: 0,
-          rotateTo: 0
-        });
+  // src/main-features/appearance/snow-accumulation.ts
+  var CAP_STYLE = "lodge";
+  var GROUND_SNOW = true;
+  var FILL_SECONDS = 120;
+  var REFERENCE_AMOUNT = 150;
+  var MIN_FILL_SECONDS = 70;
+  var MAX_FILL_SECONDS = 420;
+  var MELT_SECONDS = 25;
+  var ARRIVAL_MS = 8e3;
+  var ARRIVAL_FILL = 0.25;
+  var ROOM_ABOVE = CAP_STYLE === "dune" ? 26 : 16;
+  var ROOM_SIDE = 10;
+  var RESOLUTION = 2;
+  var PILE_MS = 100;
+  var SCAN_MS = 1e3;
+  var MIN_WIDTH = 30;
+  var MIN_HEIGHT = 26;
+  var MAX_CARDS = 4;
+  var CANVAS_CLASS = "smpp-snow-cap";
+  function makeNoise(lengths) {
+    const total = lengths.length;
+    return lengths.map((length, i5) => ({
+      length: length * (0.8 + Math.random() * 0.4),
+      phase: Math.random() * Math.PI * 2,
+      amount: 1 / (i5 + 1.5) / total
+    }));
+  }
+  function noiseAt(noise2, x3) {
+    let value = 0;
+    let max = 0;
+    for (const wave of noise2) {
+      value += Math.sin(x3 / wave.length * Math.PI * 2 + wave.phase) * wave.amount;
+      max += wave.amount;
+    }
+    return 0.5 + 0.5 * value / (max || 1);
+  }
+  function edgeAt(x3, width, radius) {
+    const fromSide = Math.min(x3, width - x3);
+    if (fromSide >= radius) return 0;
+    if (fromSide <= 0) return radius;
+    const d3 = radius - fromSide;
+    return radius - Math.sqrt(Math.max(0, radius * radius - d3 * d3));
+  }
+  function makeDunes(from, to, length) {
+    const dunes = [];
+    for (let start2 = from - Math.random() * length; start2 < to; ) {
+      const size = length * (0.7 + Math.random() * 0.6);
+      dunes.push({ start: start2, length: size, height: 0.55 + Math.random() * 0.45 });
+      start2 += size;
+    }
+    const crest = 0.62;
+    return (x3) => {
+      const dune = dunes.find((d3) => x3 < d3.start + d3.length) ?? dunes.at(-1);
+      if (!dune) return 0;
+      const t5 = Math.max(0, Math.min(1, (x3 - dune.start) / dune.length));
+      const shape = t5 < crest ? 0.5 - 0.5 * Math.cos(Math.PI * t5 / crest) : 0.5 + 0.5 * Math.cos(Math.PI * (t5 - crest) / (1 - crest));
+      return shape * dune.height;
+    };
+  }
+  function makeCap(width, height, radius, room, ground2 = false) {
+    const scale = ground2 ? 1 : Math.max(0.4, Math.min(1, height / 110, width / 260));
+    radius = Math.min(radius, width / 2, height / 2);
+    const from = ground2 ? -20 : CAP_STYLE === "dune" ? radius > 6 ? radius * (1 - Math.sin(40 * Math.PI / 180)) - 2 : -(1.5 + 3 * scale) : radius ? radius * (1 - Math.cos(50 * Math.PI / 180)) : -2 * scale;
+    const to = width - from;
+    const columns = Math.max(2, Math.ceil((to - from) * RESOLUTION) + 1);
+    const capacity = CAP_STYLE === "dune" || ground2 ? duneCapacity(from, to, columns, scale, ground2) : waveCapacity(from, to, columns, scale);
+    return {
+      width,
+      height,
+      radius,
+      room,
+      scale,
+      ground: ground2,
+      from,
+      to,
+      pile: new Float32Array(columns),
+      capacity,
+      capacityTotal: capacity.reduce((sum, value) => sum + value, 0),
+      droops: makeNoise([95, 48]),
+      maxHang: ground2 ? 0 : Math.max(
+        2,
+        Math.min(3 + 7 * scale, height * 0.2, Math.max(0, room - 2))
+      ),
+      owed: 0
+    };
+  }
+  function duneCapacity(from, to, columns, scale, ground2) {
+    const maxPile = ground2 ? 16 : 3 + 15 * scale;
+    const span = to - from;
+    const dunes = makeDunes(
+      from,
+      to,
+      ground2 ? 320 : Math.max(60, span / (2 + Math.random()))
+    );
+    const endLength = Math.min(span / 2, maxPile * 1.6);
+    const capacity = new Float32Array(columns);
+    for (let i5 = 0; i5 < columns; i5++) {
+      const x3 = from + i5 / RESOLUTION;
+      const fromEnd = Math.max(0, Math.min(x3 - from, to - x3));
+      const t5 = 1 - Math.min(1, fromEnd / endLength);
+      const end = ground2 ? 1 : Math.sqrt(Math.max(0, 1 - t5 * t5));
+      const full = ground2 ? 0 : 1 - smoothstep(endLength, endLength * 4, fromEnd);
+      const shape = Math.max(dunes(x3), 0.7 * full);
+      capacity[i5] = maxPile * (0.45 + 0.55 * shape) * end;
+    }
+    return capacity;
+  }
+  function waveCapacity(from, to, columns, scale) {
+    const maxPile = 2 + 7 * scale;
+    const span = to - from;
+    const waveLength = span / Math.max(1, Math.round(span / (40 + 25 * scale)));
+    const drift = makeNoise([220, 130]);
+    const taper = Math.min((to - from) / 2, 10 + 30 * scale);
+    const capacity = new Float32Array(columns);
+    for (let i5 = 0; i5 < columns; i5++) {
+      const x3 = from + i5 / RESOLUTION;
+      const fromEnd = Math.max(0, Math.min(x3 - from, to - x3));
+      const end = Math.sin(Math.min(1, fromEnd / taper) * Math.PI / 2);
+      const wave = 0.5 - 0.5 * Math.cos((x3 - from) / waveLength * Math.PI * 2);
+      capacity[i5] = maxPile * (0.6 + 0.4 * wave) * (0.88 + 0.24 * noiseAt(drift, x3)) * end ** 0.7;
+    }
+    return capacity;
+  }
+  function peakOf(cap) {
+    let peak = 0;
+    for (const value of cap.capacity) peak = Math.max(peak, value);
+    return peak;
+  }
+  function fillOf(cap) {
+    if (cap.capacityTotal <= 0) return 0;
+    let total = 0;
+    for (const value of cap.pile) total += value;
+    return Math.min(1, total / cap.capacityTotal);
+  }
+  var BUMP_SIGMA = 4 * RESOLUTION;
+  var BUMP_AMOUNT = 0.3;
+  var BUMP_AREA = BUMP_AMOUNT * BUMP_SIGMA * Math.sqrt(2 * Math.PI);
+  function deposit(cap) {
+    const center = Math.random() * cap.pile.length;
+    const reach = Math.ceil(BUMP_SIGMA * 2.5);
+    const from = Math.max(0, Math.floor(center - reach));
+    const to = Math.min(cap.pile.length - 1, Math.ceil(center + reach));
+    for (let i5 = from; i5 <= to; i5++) {
+      const d3 = (i5 - center) / BUMP_SIGMA;
+      const value = (cap.pile[i5] ?? 0) + BUMP_AMOUNT * Math.exp(-0.5 * d3 * d3);
+      cap.pile[i5] = Math.min(cap.capacity[i5] ?? 0, value);
+    }
+  }
+  function settle(cap) {
+    const h4 = cap.pile;
+    const next = new Float32Array(h4.length);
+    for (let i5 = 0; i5 < h4.length; i5++) {
+      const self2 = h4[i5] ?? 0;
+      const left = h4[i5 - 1] ?? self2;
+      const right = h4[i5 + 1] ?? self2;
+      next[i5] = Math.min(
+        cap.capacity[i5] ?? 0,
+        self2 + 0.2 * (left + right - 2 * self2)
+      );
+    }
+    cap.pile = next;
+  }
+  function fillSeconds() {
+    if (snowfall <= 0) return Infinity;
+    return Math.max(
+      MIN_FILL_SECONDS,
+      Math.min(
+        MAX_FILL_SECONDS,
+        FILL_SECONDS * Math.sqrt(REFERENCE_AMOUNT / snowfall)
+      )
+    );
+  }
+  function pileUp(cap, seconds) {
+    if (fillOf(cap) >= 0.995) return false;
+    cap.owed += cap.capacityTotal / BUMP_AREA * 1.5 * seconds / fillSeconds();
+    const count = Math.floor(cap.owed);
+    cap.owed -= count;
+    for (let i5 = 0; i5 < count; i5++) deposit(cap);
+    if (count > 0) settle(cap);
+    return count > 0;
+  }
+  function prefill(cap, fill) {
+    const perStep = Math.max(
+      1,
+      Math.round(
+        cap.capacityTotal / BUMP_AREA * 1.5 * PILE_MS / 1e3 / FILL_SECONDS
+      )
+    );
+    for (let round = 0; round < 3e3 && fillOf(cap) < fill; round++) {
+      for (let i5 = 0; i5 < perStep; i5++) deposit(cap);
+      settle(cap);
+    }
+  }
+  function melt(cap, seconds) {
+    let left = false;
+    const columns = cap.pile.length;
+    for (let i5 = 0; i5 < columns; i5++) {
+      const x3 = cap.from + i5 / RESOLUTION;
+      const pace = 0.7 + 0.6 * noiseAt(cap.droops, x3 * 1.7);
+      const value = (cap.pile[i5] ?? 0) - (cap.capacity[i5] ?? 0) * pace * seconds / MELT_SECONDS;
+      cap.pile[i5] = Math.max(0, value);
+      if (value > 0) left = true;
+    }
+    cap.owed = 0;
+    return left && fillOf(cap) > 4e-3;
+  }
+  function resized(cap, width, height, radius, room) {
+    const fill = fillOf(cap);
+    const next = makeCap(width, height, radius, room, cap.ground);
+    for (let i5 = 0; i5 < next.pile.length; i5++)
+      next.pile[i5] = (next.capacity[i5] ?? 0) * fill;
+    return next;
+  }
+  var smoothstep = (from, to, x3) => {
+    const t5 = Math.max(0, Math.min(1, (x3 - from) / (to - from)));
+    return t5 * t5 * (3 - 2 * t5);
+  };
+  function blur(values, radius) {
+    let current = values;
+    for (let pass = 0; pass < 3; pass++) {
+      const next = new Float32Array(current.length);
+      let sum = 0;
+      let count = 0;
+      for (let i5 = -radius; i5 < current.length + radius; i5++) {
+        const add = i5 + radius;
+        if (add < current.length) {
+          sum += current[add] ?? 0;
+          count++;
+        }
+        const drop = i5 - radius - 1;
+        if (drop >= 0) {
+          sum -= current[drop] ?? 0;
+          count--;
+        }
+        if (i5 >= 0 && i5 < current.length) next[i5] = count ? sum / count : 0;
+      }
+      current = next;
+    }
+    return current;
+  }
+  function outline(cap) {
+    const fill = fillOf(cap);
+    if (fill <= 5e-3) return null;
+    const columns = cap.pile.length;
+    const pile = blur(
+      cap.pile,
+      (CAP_STYLE === "dune" || cap.ground ? 7 : 5) * RESOLUTION
+    );
+    if (CAP_STYLE === "dune" && !cap.ground) {
+      for (let i5 = 0; i5 < columns; i5++) {
+        const fill2 = (cap.pile[i5] ?? 0) / (cap.capacity[i5] || 1);
+        pile[i5] = Math.min(
+          pile[i5] ?? 0,
+          (cap.capacity[i5] ?? 0) * Math.max(fill2, 0.98)
+        );
       }
     }
-    return particles;
+    const sharpness = 3 - 1.8 * smoothstep(0.05, 0.7, fill);
+    const depth = cap.maxHang * smoothstep(0.02, 0.55, fill);
+    const layer = (1.5 + 2 * cap.scale) * smoothstep(0, 0.12, fill);
+    const taper = Math.min((cap.to - cap.from) / 2, 6 + 18 * cap.scale);
+    const hang = new Float32Array(columns);
+    for (let i5 = 0; i5 < columns; i5++) {
+      const x3 = cap.from + i5 / RESOLUTION;
+      const fromEnd = Math.max(0, Math.min(x3 - cap.from, cap.to - x3));
+      const end = Math.sin(Math.min(1, fromEnd / taper) * Math.PI / 2);
+      const wave = Math.max(
+        0,
+        Math.min(1, (noiseAt(cap.droops, x3) - 0.15) / 0.7)
+      );
+      const droop = 0.2 + 0.8 * wave ** sharpness;
+      const fed = Math.min(1, (pile[i5] ?? 0) / (cap.capacity[i5] || 1) / 0.5);
+      if (cap.ground) {
+        hang[i5] = 0;
+      } else if (CAP_STYLE === "dune") {
+        const roll = 1 - Math.min(1, fromEnd / (peakOf(cap) * 1.6 || 1));
+        hang[i5] = Math.min(
+          cap.maxHang,
+          layer * 0.7 + (0.1 + 0.3 * roll * roll) * (pile[i5] ?? 0)
+        ) * Math.min(1, fed * 2);
+      } else {
+        hang[i5] = end * (layer * Math.min(1, fed * 2) + depth * droop * fed);
+      }
+    }
+    const softHang = blur(hang, 5 * RESOLUTION);
+    const top = [];
+    const bottom = [];
+    for (let i5 = 0; i5 < columns; i5++) {
+      const x3 = cap.from + i5 / RESOLUTION;
+      const edge = edgeAt(
+        Math.max(0, Math.min(cap.width, x3)),
+        cap.width,
+        cap.radius
+      );
+      const thickness = (pile[i5] ?? 0) + (softHang[i5] ?? 0);
+      const round = Math.sqrt(Math.min(1, thickness / 2));
+      top.push([x3, edge - (pile[i5] ?? 0) * round]);
+      bottom.push([x3, edge + (softHang[i5] ?? 0) * round]);
+    }
+    return [...top, ...bottom.reverse()];
   }
-  function startWeatherCanvas(id, kind, amount, opacity, imageName) {
-    document.getElementById(id)?.remove();
-    amount = Math.min(amount, 3e3);
-    if (amount <= 0) return;
-    const canvas = document.createElement("canvas");
-    canvas.id = id;
-    canvas.classList.add("smpp-weather-canvas");
-    canvas.style.opacity = String(opacity);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const image = new Image();
-    image.src = getExtensionImage(`icons/weather-overlay/${imageName}`);
-    const particles = createParticles(kind, amount);
-    let width = 0;
-    let height = 0;
-    const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function tracePath(context, points, dx, dy) {
+    context.beginPath();
+    points.forEach(([x3, y3], i5) => {
+      if (i5 === 0) context.moveTo(x3 + dx, y3 + dy);
+      else context.lineTo(x3 + dx, y3 + dy);
+    });
+    context.closePath();
+  }
+  var grain = null;
+  function grainTile() {
+    if (grain) return grain;
+    const size = 96;
+    grain = document.createElement("canvas");
+    grain.width = grain.height = size;
+    const context = grain.getContext("2d");
+    if (!context) return grain;
+    const image = context.createImageData(size, size);
+    for (let i5 = 0; i5 < size * size; i5++) {
+      const roll = Math.random();
+      const o5 = i5 * 4;
+      if (roll < 0.24) {
+        image.data[o5] = 160;
+        image.data[o5 + 1] = 178;
+        image.data[o5 + 2] = 212;
+        image.data[o5 + 3] = 18 + Math.random() * 42;
+      } else if (roll < 0.4) {
+        image.data[o5] = image.data[o5 + 1] = image.data[o5 + 2] = 255;
+        image.data[o5 + 3] = 90 + Math.random() * 140;
+      }
+    }
+    context.putImageData(image, 0, 0);
+    return grain;
+  }
+  function drawCap(context, cap, x3, y3) {
+    const points = outline(cap);
+    if (!points) return;
+    if (CAP_STYLE === "dune" || cap.ground) {
+      drawDuneCap(context, cap, points, x3, y3);
+      return;
+    }
+    const gradient = context.createLinearGradient(
+      0,
+      y3 - 4,
+      0,
+      y3 + Math.max(4, cap.maxHang)
+    );
+    gradient.addColorStop(0, "rgb(253, 254, 255)");
+    gradient.addColorStop(0.45, "rgb(243, 247, 253)");
+    gradient.addColorStop(1, "rgb(206, 219, 236)");
+    context.save();
+    tracePath(context, points, x3, y3);
+    context.shadowColor = "rgba(10, 20, 45, 0.25)";
+    context.shadowBlur = 4;
+    context.shadowOffsetY = 1.5;
+    context.fillStyle = gradient;
+    context.fill();
+    context.restore();
+  }
+  var SHADE = [200, 214, 238];
+  function drawDuneCap(context, cap, points, x3, y3) {
+    let peak = 0;
+    for (const value of cap.capacity) peak = Math.max(peak, value);
+    const bottom = y3 + Math.max(2, cap.maxHang) + cap.radius;
+    const top = y3 - peak - 2;
+    const body = context.createLinearGradient(0, top, 0, bottom);
+    body.addColorStop(0, "rgb(253, 254, 255)");
+    body.addColorStop(0.6, "rgb(244, 247, 253)");
+    body.addColorStop(1, "rgb(228, 235, 247)");
+    context.save();
+    tracePath(context, points, x3, y3);
+    context.shadowColor = cap.ground ? "rgba(10, 20, 45, 0.12)" : "rgba(10, 20, 45, 0.14)";
+    context.shadowBlur = 6;
+    context.shadowOffsetY = cap.ground ? 0 : 2;
+    context.fillStyle = body;
+    context.fill();
+    context.shadowColor = "rgba(255, 255, 255, 0.55)";
+    context.shadowBlur = 2;
+    context.shadowOffsetY = 0;
+    context.fill();
+    context.shadowColor = "transparent";
+    context.clip();
+    const lighting = slopeLighting(cap, points);
+    if (lighting) {
+      const height = bottom - top;
+      const lean = 0.9;
+      context.save();
+      context.translate(x3 + cap.from, top);
+      context.transform(1, 0, -lean, 1, 0, 0);
+      context.imageSmoothingEnabled = true;
+      context.drawImage(lighting, 0, 0, lighting.width / RESOLUTION, height);
+      context.restore();
+    }
+    const pattern = context.createPattern(grainTile(), "repeat");
+    if (pattern) {
+      const speck = 1 / Math.max(1, window.devicePixelRatio || 1);
+      pattern.setTransform(new DOMMatrix([speck, 0, 0, speck, x3, y3]));
+      context.fillStyle = pattern;
+      context.fillRect(
+        x3 + cap.from - 1,
+        top,
+        cap.to - cap.from + 2,
+        bottom - top + 2
+      );
+    }
+    context.restore();
+  }
+  var lightingCanvas = null;
+  function slopeLighting(cap, points) {
+    const columns = cap.pile.length;
+    const extra = Math.ceil((cap.maxHang + 40) * RESOLUTION);
+    const width = columns + extra;
+    const slopes = new Float32Array(width);
+    for (let i5 = 0; i5 < columns; i5++) {
+      const before = points[Math.max(0, i5 - 2)]?.[1] ?? 0;
+      const after = points[Math.min(columns - 1, i5 + 2)]?.[1] ?? 0;
+      const run = (Math.min(columns - 1, i5 + 2) - Math.max(0, i5 - 2)) / RESOLUTION;
+      slopes[i5] = run ? (before - after) / run : 0;
+    }
+    const soft = blur(slopes, 6 * RESOLUTION);
+    lightingCanvas ??= document.createElement("canvas");
+    const canvas = lightingCanvas;
+    canvas.width = width;
+    canvas.height = 1;
+    const context = canvas.getContext("2d");
+    if (!context) return null;
+    const row2 = context.createImageData(width, 1);
+    for (let i5 = 0; i5 < width; i5++) {
+      const slope = (soft[i5] ?? 0) * 4.5;
+      const o5 = i5 * 4;
+      if (slope < 0) {
+        row2.data[o5] = SHADE[0];
+        row2.data[o5 + 1] = SHADE[1];
+        row2.data[o5 + 2] = SHADE[2];
+        row2.data[o5 + 3] = Math.min(1, -slope) * 190;
+      } else {
+        row2.data[o5] = row2.data[o5 + 1] = row2.data[o5 + 2] = 255;
+        row2.data[o5 + 3] = Math.min(1, slope) * 150;
+      }
+    }
+    context.putImageData(row2, 0, 0);
+    return canvas;
+  }
+  var boards = /* @__PURE__ */ new Map();
+  var caps = /* @__PURE__ */ new WeakMap();
+  var frame = null;
+  var lastPile = 0;
+  var snowfall = 0;
+  var arrivedSnowing = false;
+  function alphaOf(color) {
+    if (color === "transparent") return 0;
+    const match = color.match(/rgba?\(([^)]*)\)/);
+    if (!match) return 1;
+    const parts = (match[1] ?? "").split(/[\s,/]+/).filter(Boolean);
+    return parts.length >= 4 ? parseFloat(parts[3] ?? "1") : 1;
+  }
+  function hasSurface(style) {
+    return alphaOf(style.backgroundColor) >= 0.1 || style.backgroundImage !== "none";
+  }
+  function isCard(style) {
+    if (style.maskImage && style.maskImage !== "none") return false;
+    if (alphaOf(style.backgroundColor) >= 0.1) return true;
+    const image = style.backgroundImage;
+    return image !== "none" && !image.includes("url(");
+  }
+  var SKIPPED_TAGS = /* @__PURE__ */ new Set(["IMG", "SVG", "CANVAS", "VIDEO", "IFRAME"]);
+  function findCards(widget) {
+    const found = [];
+    const visit = (parent) => {
+      for (const child of parent.children) {
+        if (!(child instanceof HTMLElement)) continue;
+        if (SKIPPED_TAGS.has(child.tagName.toUpperCase())) continue;
+        if (child.classList.contains(CANVAS_CLASS)) continue;
+        const style = getComputedStyle(child);
+        if (style.display === "none" || style.visibility === "hidden") continue;
+        if (hasSurface(style)) {
+          if (isCard(style) && child.offsetWidth >= MIN_WIDTH && child.offsetHeight >= MIN_HEIGHT)
+            found.push(child);
+          continue;
+        }
+        visit(child);
+      }
     };
-    resize();
-    window.addEventListener("resize", resize);
-    const draw = (now) => {
-      if (!canvas.isConnected) {
-        window.removeEventListener("resize", resize);
+    visit(widget);
+    const tops = found.map((card) => card.getBoundingClientRect().top);
+    const byTop = found.map((card, i5) => ({ card, top: tops[i5] ?? 0 })).sort((a5, b3) => a5.top - b3.top);
+    const seen = /* @__PURE__ */ new Set();
+    const cards = [];
+    for (const { card } of byTop) {
+      const kind = card.classList[0] ?? `<${card.tagName}>`;
+      if (seen.has(kind)) continue;
+      seen.add(kind);
+      cards.push(card);
+      if (cards.length >= MAX_CARDS) break;
+    }
+    return cards;
+  }
+  function isTransparent(widget) {
+    return widget.classList.contains("smpp-widget-transparent") || !hasSurface(getComputedStyle(widget));
+  }
+  function scan(board) {
+    board.lastScan = performance.now();
+    board.surfaces = isTransparent(board.widget) ? findCards(board.widget) : [board.widget];
+  }
+  function roomAbove(surface) {
+    let room = Infinity;
+    const top = surface.getBoundingClientRect().top;
+    for (const node of surface.childNodes) {
+      let rect = null;
+      if (node instanceof HTMLElement) {
+        if (node.classList.contains(CANVAS_CLASS)) continue;
+        if (!node.textContent?.trim()) continue;
+        if (node.offsetWidth === 0 && node.offsetHeight === 0) continue;
+        rect = node.getBoundingClientRect();
+      } else if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        rect = range.getBoundingClientRect();
+      }
+      if (rect && rect.height > 0) room = Math.min(room, rect.top - top);
+    }
+    return Math.max(0, room);
+  }
+  function capFor(surface) {
+    const width = surface.offsetWidth;
+    const height = surface.offsetHeight;
+    if (width < MIN_WIDTH || height < MIN_HEIGHT) return null;
+    let cap = caps.get(surface);
+    if (cap && cap.width === width && cap.height === height) return cap;
+    if (!cap && snowfall <= 0) return null;
+    const style = getComputedStyle(surface);
+    const radius = parseFloat(style.borderTopLeftRadius) || 0;
+    const room = roomAbove(surface);
+    if (cap) {
+      cap = resized(cap, width, height, radius, room);
+    } else {
+      cap = makeCap(width, height, radius, room);
+      if (arrivedSnowing && performance.now() < ARRIVAL_MS)
+        prefill(cap, ARRIVAL_FILL);
+    }
+    caps.set(surface, cap);
+    return cap;
+  }
+  function createBoard(widget) {
+    const canvas = document.createElement("canvas");
+    canvas.className = CANVAS_CLASS;
+    canvas.setAttribute("aria-hidden", "true");
+    const context = canvas.getContext("2d");
+    if (!context) return null;
+    const board = {
+      widget,
+      canvas,
+      context,
+      surfaces: [],
+      lastScan: 0,
+      drawnKey: ""
+    };
+    scan(board);
+    return board;
+  }
+  function placeCard(widget, widgetRect, card) {
+    const rect = card.getBoundingClientRect();
+    if (rect.width === 0) return null;
+    let clip = null;
+    for (let parent = card.parentElement; parent && parent !== widget; parent = parent.parentElement) {
+      if (getComputedStyle(parent).overflowY === "visible") continue;
+      const box = parent.getBoundingClientRect();
+      if (rect.top < box.top - 1 || rect.top > box.bottom) return null;
+      clip = box;
+    }
+    return {
+      x: rect.left - widgetRect.left,
+      y: rect.top - widgetRect.top,
+      // The snow on top may stick out above the list.
+      clip: clip ? new DOMRect(
+        clip.left - widgetRect.left,
+        clip.top - widgetRect.top - ROOM_ABOVE,
+        clip.width,
+        clip.height + ROOM_ABOVE
+      ) : null
+    };
+  }
+  function render(board) {
+    const { widget, canvas, context } = board;
+    if (widget.classList.contains("smpp-widget-dragging")) return;
+    const style = getComputedStyle(widget);
+    const borderLeft = parseFloat(style.borderLeftWidth) || 0;
+    const borderTop = parseFloat(style.borderTopWidth) || 0;
+    const width = widget.offsetWidth + 2 * ROOM_SIDE;
+    const height = widget.offsetHeight + ROOM_ABOVE;
+    const widgetRect = widget.getBoundingClientRect();
+    const placed = [];
+    for (const surface of board.surfaces) {
+      if (!surface.isConnected) continue;
+      const cap = capFor(surface);
+      if (!cap) continue;
+      if (surface === widget) {
+        placed.push([cap, 0, 0, null]);
+      } else {
+        const place = placeCard(widget, widgetRect, surface);
+        if (place) placed.push([cap, place.x, place.y, place.clip]);
+      }
+    }
+    const key = `${width}x${height}|` + placed.map(
+      ([cap, x3, y3]) => `${x3.toFixed(1)},${y3.toFixed(1)},${cap.width},${fillOf(cap).toFixed(4)}`
+    ).join("|");
+    if (key === board.drawnKey) return;
+    board.drawnKey = key;
+    const dpr = window.devicePixelRatio || 1;
+    const pixelWidth = Math.round(width * dpr);
+    const pixelHeight = Math.round(height * dpr);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+    }
+    Object.assign(canvas.style, {
+      width: `${width}px`,
+      height: `${height}px`,
+      left: `${-borderLeft - ROOM_SIDE}px`,
+      top: `${-borderTop - ROOM_ABOVE}px`
+    });
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.clearRect(0, 0, width, height);
+    for (const [cap, x3, y3, clip] of placed) {
+      context.save();
+      if (clip) {
+        context.beginPath();
+        context.rect(
+          clip.x + ROOM_SIDE,
+          clip.y + ROOM_ABOVE,
+          clip.width,
+          clip.height
+        );
+        context.clip();
+      }
+      drawCap(context, cap, x3 + ROOM_SIDE, y3 + ROOM_ABOVE);
+      context.restore();
+    }
+  }
+  function findWidgets() {
+    return [
+      ...document.querySelectorAll(
+        ".smpp-widget:not(.smpp-widget-preview)"
+      )
+    ];
+  }
+  function step(now) {
+    frame = requestAnimationFrame(step);
+    const pileNow = now - lastPile >= PILE_MS;
+    const seconds = Math.min(0.5, (now - lastPile) / 1e3);
+    if (pileNow) lastPile = now;
+    const melting = snowfall <= 0;
+    let snowLeft = false;
+    const widgets3 = new Set(findWidgets());
+    for (const [widget, board] of boards) {
+      if (!widgets3.has(widget) || !widget.isConnected) {
+        board.canvas.remove();
+        boards.delete(widget);
+      }
+    }
+    for (const widget of widgets3) {
+      let board = boards.get(widget);
+      if (!board) {
+        if (melting) continue;
+        const created = createBoard(widget);
+        if (!created) continue;
+        board = created;
+        boards.set(widget, board);
+      } else if (now - board.lastScan > SCAN_MS) {
+        scan(board);
+      }
+      if (board.canvas.parentElement !== widget) widget.appendChild(board.canvas);
+      for (const surface of board.surfaces) {
+        const cap = caps.get(surface);
+        if (!cap) {
+          if (!melting) snowLeft = true;
+          continue;
+        }
+        if (melting) {
+          if (pileNow ? melt(cap, seconds) : fillOf(cap) > 4e-3) snowLeft = true;
+        } else {
+          snowLeft = true;
+          if (pileNow) pileUp(cap, seconds);
+        }
+      }
+      render(board);
+    }
+    if (GROUND_SNOW && stepGround(pileNow, seconds, melting)) snowLeft = true;
+    if (melting && !snowLeft) stopSnowAccumulation();
+  }
+  var GROUND_HEIGHT = 24;
+  var ground = null;
+  function stepGround(pileNow, seconds, melting) {
+    if (!ground) {
+      if (melting) return false;
+      const canvas2 = document.createElement("canvas");
+      canvas2.className = "smpp-snow-ground";
+      canvas2.setAttribute("aria-hidden", "true");
+      Object.assign(canvas2.style, {
+        position: "fixed",
+        left: "0",
+        bottom: "0",
+        zIndex: "999998",
+        pointerEvents: "none"
+      });
+      const context2 = canvas2.getContext("2d");
+      if (!context2) return false;
+      ground = { canvas: canvas2, context: context2, cap: null, drawnKey: "" };
+    }
+    const { canvas, context } = ground;
+    if (!canvas.isConnected) document.documentElement.appendChild(canvas);
+    const width = document.documentElement.clientWidth || window.innerWidth;
+    let cap = ground.cap;
+    if (!cap || cap.width !== width) {
+      if (cap) {
+        cap = resized(cap, width, GROUND_HEIGHT, 0, 0);
+      } else {
+        cap = makeCap(width, GROUND_HEIGHT, 0, 0, true);
+        if (arrivedSnowing && performance.now() < ARRIVAL_MS)
+          prefill(cap, ARRIVAL_FILL);
+      }
+      ground.cap = cap;
+    }
+    let left = true;
+    if (melting) {
+      left = pileNow ? melt(cap, seconds) : fillOf(cap) > 4e-3;
+    } else if (pileNow) {
+      pileUp(cap, seconds);
+    }
+    const key = `${width}|${fillOf(cap).toFixed(4)}`;
+    if (key !== ground.drawnKey) {
+      ground.drawnKey = key;
+      const dpr = window.devicePixelRatio || 1;
+      const pixelWidth = Math.round(width * dpr);
+      const pixelHeight = Math.round(GROUND_HEIGHT * dpr);
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+      }
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${GROUND_HEIGHT}px`;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      context.clearRect(0, 0, width, GROUND_HEIGHT);
+      drawCap(context, cap, 0, GROUND_HEIGHT + 2);
+    }
+    return left;
+  }
+  function setSnowfall(amount, onArrival = false) {
+    if (window !== window.top) return;
+    snowfall = Math.max(0, amount);
+    if (snowfall > 0 && onArrival) arrivedSnowing = true;
+    if (snowfall > 0 && frame === null) {
+      lastPile = performance.now();
+      frame = requestAnimationFrame(step);
+    }
+  }
+  function stopSnowAccumulation() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    for (const board of boards.values()) board.canvas.remove();
+    boards.clear();
+    ground?.canvas.remove();
+    ground = null;
+    caps = /* @__PURE__ */ new WeakMap();
+  }
+
+  // src/main-features/appearance/weather-effects.ts
+  var MAX_PARTICLES = 3e3;
+  var MARGIN = 0.1;
+  var SNOW_LOOK = "snow";
+  var STREAKS_LOOK = "rain";
+  var RAIN_LOOK = STREAKS_LOOK;
+  var RAIN_MOOD = true;
+  var MOOD_STRENGTH = 1;
+  var RAIN_SLANT = 9;
+  function isReady(sprite) {
+    return sprite instanceof HTMLCanvasElement || sprite.complete && sprite.naturalWidth > 0;
+  }
+  function aspectOf(sprite) {
+    return sprite instanceof HTMLCanvasElement ? sprite.height / sprite.width : sprite.naturalHeight / sprite.naturalWidth;
+  }
+  function imageFor(name) {
+    const image = new Image();
+    image.src = getExtensionImage(`icons/weather-overlay/${name}`);
+    return image;
+  }
+  function drawNugget() {
+    const size = 32;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = size;
+    const context = canvas.getContext("2d");
+    if (!context) return canvas;
+    const center = size / 2;
+    const radius = size * 0.34;
+    const squash = 0.8 + Math.random() * 0.2;
+    const tilt = Math.random() * Math.PI;
+    const count = 7 + Math.floor(Math.random() * 4);
+    const points = [];
+    for (let i5 = 0; i5 < count; i5++) {
+      const angle = i5 / count * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
+      const r5 = radius * (0.72 + Math.random() * 0.28);
+      const x3 = Math.cos(angle) * r5;
+      const y3 = Math.sin(angle) * r5 * squash;
+      points.push([
+        center + x3 * Math.cos(tilt) - y3 * Math.sin(tilt),
+        center + x3 * Math.sin(tilt) + y3 * Math.cos(tilt)
+      ]);
+    }
+    context.beginPath();
+    points.forEach((point, i5) => {
+      const next = points[(i5 + 1) % count] ?? point;
+      const midX = (point[0] + next[0]) / 2;
+      const midY = (point[1] + next[1]) / 2;
+      if (i5 === 0) {
+        const last = points[count - 1] ?? point;
+        context.moveTo((last[0] + point[0]) / 2, (last[1] + point[1]) / 2);
+      }
+      context.quadraticCurveTo(point[0], point[1], midX, midY);
+    });
+    context.closePath();
+    const gradient = context.createRadialGradient(
+      center - radius * 0.25,
+      center - radius * 0.3,
+      0,
+      center,
+      center,
+      radius * 1.05
+    );
+    gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
+    gradient.addColorStop(0.6, "rgba(246, 249, 255, 0.95)");
+    gradient.addColorStop(1, "rgba(220, 230, 245, 0.8)");
+    context.fillStyle = gradient;
+    context.shadowColor = "rgba(255, 255, 255, 0.7)";
+    context.shadowBlur = size * 0.12;
+    context.fill();
+    return canvas;
+  }
+  function drawStreak() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 4;
+    canvas.height = 80;
+    const context = canvas.getContext("2d");
+    if (!context) return canvas;
+    const gradient = context.createLinearGradient(0, 0, 0, 80);
+    gradient.addColorStop(0, "rgba(215, 228, 242, 0)");
+    gradient.addColorStop(0.7, "rgba(215, 228, 242, 0.55)");
+    gradient.addColorStop(1, "rgba(235, 243, 252, 0.95)");
+    context.fillStyle = gradient;
+    context.beginPath();
+    context.roundRect(1, 0, 2, 80, 1);
+    context.fill();
+    return canvas;
+  }
+  var streak = null;
+  function rainStreak() {
+    streak ??= drawStreak();
+    return streak;
+  }
+  var nuggets = null;
+  function snowNuggets() {
+    nuggets ??= Array.from({ length: 16 }, drawNugget);
+    return nuggets;
+  }
+  var WeatherLayer = class {
+    constructor(id, kind) {
+      this.id = id;
+      this.kind = kind;
+    }
+    id;
+    kind;
+    canvas = null;
+    context = null;
+    particles = [];
+    target = 0;
+    image = null;
+    look = "";
+    opacity = 1;
+    frame = null;
+    lastTime = 0;
+    width = 0;
+    height = 0;
+    get falling() {
+      return this.target > 0;
+    }
+    // What the layer aims for. Calling it again with the same values does
+    // nothing.
+    // `look` is SNOW_LOOK for real snow, or an image file name.
+    // `onArrival` is for the page's first call: whatever it adds is already
+    // falling all over the screen, so a new page doesn't start with an empty
+    // sky. Later additions come in from the top.
+    set(amount, opacity, look, onArrival = false) {
+      this.target = Math.max(0, Math.min(MAX_PARTICLES, Math.round(amount)));
+      this.opacity = opacity;
+      if (look !== this.look) {
+        this.look = look;
+        this.image = look === SNOW_LOOK || look === STREAKS_LOOK ? null : imageFor(look);
+      }
+      if (this.target > 0) this.ensureCanvas(!onArrival);
+      if (this.canvas) this.canvas.style.opacity = String(this.opacity);
+      this.balance(onArrival);
+      this.run();
+    }
+    ensureCanvas(fadeIn) {
+      if (this.canvas?.isConnected) return;
+      const canvas = document.createElement("canvas");
+      canvas.id = this.id;
+      canvas.classList.add("smpp-weather-canvas");
+      canvas.style.opacity = fadeIn ? "0" : String(this.opacity);
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      this.canvas = canvas;
+      this.context = context;
+      this.resize();
+      window.addEventListener("resize", this.resize);
+      document.documentElement.appendChild(canvas);
+      requestAnimationFrame(() => {
+        canvas.style.opacity = String(this.opacity);
+      });
+    }
+    resize = () => {
+      if (!this.canvas || !this.context) return;
+      const dpr = window.devicePixelRatio || 1;
+      this.width = window.innerWidth;
+      this.height = window.innerHeight;
+      this.canvas.width = Math.round(this.width * dpr);
+      this.canvas.height = Math.round(this.height * dpr);
+      this.context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    // Brings the number of particles that keep falling to the target: by
+    // keeping leaving ones after all, by adding new ones above the screen, or
+    // by letting some leave.
+    balance(onScreen) {
+      let staying = this.particles.filter((p4) => !p4.leaving).length;
+      for (const p4 of this.particles) {
+        if (staying >= this.target) break;
+        if (p4.leaving) {
+          p4.leaving = false;
+          staying++;
+        }
+      }
+      while (staying < this.target && this.look) {
+        this.particles.push(
+          this.spawn(this.image, onScreen ? "screen" : "above")
+        );
+        staying++;
+      }
+      for (let i5 = this.particles.length - 1; i5 >= 0 && staying > this.target; i5--) {
+        const p4 = this.particles[i5];
+        if (p4 && !p4.leaving) {
+          p4.leaving = true;
+          staying--;
+        }
+      }
+    }
+    // A new particle, with the given image or, without one, as a nugget of
+    // snow. "top" starts just above the screen (a particle going round again);
+    // "above" spreads new ones over one fall's worth of height above it, so
+    // they come in one by one, not as a wall; "screen" puts them anywhere on
+    // their way down, as if they had been falling all along.
+    spawn(image, where) {
+      const height = this.height || window.innerHeight;
+      const y3 = where === "screen" ? -MARGIN * height + Math.random() * (1 + 2 * MARGIN) * height : -MARGIN * height - (where === "above" ? Math.random() * height : 0);
+      const base = {
+        x: Math.random(),
+        y: y3,
+        swayPhase: Math.random() * Math.PI * 2,
+        drift: 0,
+        leaving: false
+      };
+      if (!image && this.kind === "rain") {
+        const depth = Math.random() ** 1.6;
+        const travel = (1 + 2 * MARGIN) * height;
+        const slant = (RAIN_SLANT + (Math.random() - 0.5) * 2) * Math.PI / 180;
+        const drift = -Math.tan(slant) * travel;
+        const width = window.innerWidth || 1;
+        return {
+          ...base,
+          x: Math.random() * (1 - drift / width),
+          drift,
+          // The streak is 20 times as long as wide.
+          size: 0.9 + depth * 1.3,
+          duration: 0.95 - depth * 0.4 + Math.random() * 0.15,
+          sway: 0,
+          rotateFrom: slant * 180 / Math.PI,
+          rotateTo: slant * 180 / Math.PI,
+          alpha: 0.16 + depth * 0.34,
+          image: rainStreak()
+        };
+      }
+      if (!image) {
+        const depth = Math.random() ** 1.8;
+        const spin = (Math.random() - 0.5) * 240;
+        const from = Math.random() * 360;
+        const pool = snowNuggets();
+        return {
+          ...base,
+          size: 3 + depth * 6 + Math.random(),
+          duration: 16 - depth * 7 + Math.random() * 3,
+          sway: 8 + Math.random() * 30,
+          rotateFrom: from,
+          rotateTo: from + spin,
+          alpha: 0.55 + depth * 0.45,
+          image: pool[Math.floor(Math.random() * pool.length)] ?? pool[0]
+        };
+      }
+      if (this.kind === "snow") {
+        return {
+          ...base,
+          size: Math.random() * 20 + 10,
+          duration: Math.random() * 7 + 10,
+          sway: Math.random() * 60 + 20,
+          rotateFrom: Math.random() * 60,
+          rotateTo: Math.random() * 60 + 150,
+          alpha: 1,
+          image
+        };
+      }
+      return {
+        ...base,
+        size: Math.random() * 7.5 + 7.5,
+        duration: Math.random() * 2 + 2,
+        sway: 0,
+        rotateFrom: 0,
+        rotateTo: 0,
+        alpha: 1,
+        image
+      };
+    }
+    run() {
+      if (this.frame !== null || !this.canvas) return;
+      this.lastTime = performance.now();
+      this.frame = requestAnimationFrame(this.draw);
+    }
+    stop() {
+      if (this.frame !== null) cancelAnimationFrame(this.frame);
+      this.frame = null;
+      window.removeEventListener("resize", this.resize);
+      this.canvas?.remove();
+      this.canvas = null;
+      this.context = null;
+      this.particles = [];
+    }
+    draw = (now) => {
+      this.frame = null;
+      const { canvas, context } = this;
+      if (!canvas || !context || !canvas.isConnected) {
+        this.stop();
         return;
       }
-      requestAnimationFrame(draw);
-      if (!image.complete || !image.naturalWidth) return;
-      const aspect = image.naturalHeight / image.naturalWidth;
-      const seconds = now / 1e3;
-      ctx.clearRect(0, 0, width, height);
-      for (const p4 of particles) {
-        const progress = (seconds + p4.offset) % p4.duration / p4.duration;
+      const dt = Math.min(0.1, (now - this.lastTime) / 1e3);
+      this.lastTime = now;
+      const { width, height } = this;
+      const travel = (1 + 2 * MARGIN) * height;
+      const bottom = (1 + MARGIN) * height;
+      const lookReady = !this.image || isReady(this.image);
+      context.clearRect(0, 0, width, height);
+      const kept = [];
+      for (const p4 of this.particles) {
+        if (!isReady(p4.image)) {
+          kept.push(p4);
+          continue;
+        }
+        p4.y += travel / p4.duration * dt;
+        if (p4.y > bottom) {
+          if (p4.leaving) continue;
+          Object.assign(
+            p4,
+            this.spawn(lookReady ? this.image : spriteKind(p4.image), "top")
+          );
+        }
+        kept.push(p4);
+        if (p4.y + p4.size < -1 || p4.y > height + 1) continue;
+        const progress = (p4.y + MARGIN * height) / travel;
+        const aspect = aspectOf(p4.image);
+        context.globalAlpha = p4.alpha;
         const w2 = p4.size;
         const h4 = p4.size * aspect;
-        const y3 = -0.1 * height + progress * (1.2 * height);
-        let x3 = p4.x * width;
+        let x3 = p4.x * width + p4.drift * progress;
         if (p4.sway) {
           x3 += Math.sin(progress * Math.PI * 2 + p4.swayPhase) * p4.sway;
         }
-        if (p4.rotateFrom === p4.rotateTo) {
-          ctx.drawImage(image, x3, y3, w2, h4);
+        if (p4.rotateFrom === 0 && p4.rotateTo === 0) {
+          context.drawImage(p4.image, x3, p4.y, w2, h4);
         } else {
           const angle = (p4.rotateFrom + (p4.rotateTo - p4.rotateFrom) * progress) * Math.PI / 180;
-          ctx.save();
-          ctx.translate(x3 + w2 / 2, y3 + h4 / 2);
-          ctx.rotate(angle);
-          ctx.drawImage(image, -w2 / 2, -h4 / 2, w2, h4);
-          ctx.restore();
+          context.save();
+          context.translate(x3 + w2 / 2, p4.y + h4 / 2);
+          context.rotate(angle);
+          context.drawImage(p4.image, -w2 / 2, -h4 / 2, w2, h4);
+          context.restore();
         }
       }
+      context.globalAlpha = 1;
+      this.particles = kept;
+      if (kept.length === 0 && this.target === 0) {
+        this.stop();
+        return;
+      }
+      this.frame = requestAnimationFrame(this.draw);
     };
-    requestAnimationFrame(draw);
-    document.documentElement.appendChild(canvas);
+  };
+  function spriteKind(sprite) {
+    return sprite instanceof HTMLCanvasElement ? null : sprite;
   }
-  function setSnowLevel(amount, opacity) {
-    startWeatherCanvas(
-      "snowflakes",
-      "snow",
-      amount,
-      opacity,
-      currentThemeName == "pink" ? "blossom.svg" : "snowflake.svg"
-    );
+  var snowLayer = new WeatherLayer("snowflakes", "snow");
+  var rainLayer = new WeatherLayer("raindrops", "rain");
+  function rainLook() {
+    return RAIN_LOOK === STREAKS_LOOK ? STREAKS_LOOK : "raindrop.svg";
   }
-  function setRainLevel(amount, opacity) {
-    startWeatherCanvas("raindrops", "rain", amount, opacity, "raindrop.svg");
+  var mood = null;
+  var moodTarget = 0;
+  var moodPainted = false;
+  function setMood(strength) {
+    moodTarget = Math.max(0, Math.min(1, strength));
+    if (!mood) {
+      if (moodTarget <= 0) return;
+      const element = document.createElement("div");
+      element.className = "smpp-weather-mood";
+      element.setAttribute("aria-hidden", "true");
+      element.style.opacity = "0";
+      document.documentElement.appendChild(element);
+      mood = element;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          moodPainted = true;
+          element.style.opacity = String(moodTarget);
+        });
+      });
+      return;
+    }
+    if (moodPainted) mood.style.opacity = String(moodTarget);
   }
-  async function setOverlayBasedOnConditions(amount, opacity) {
+  function snowLook() {
+    return currentThemeName == "pink" ? "blossom.svg" : SNOW_LOOK;
+  }
+  async function currentConditions() {
     async function getWeatherDescription(widget) {
       const weatherData = await widget.getSetting(
         "cache.weatherData"
@@ -5461,40 +6503,49 @@ Is it scaring you off?`,
     const weatherWidgets = widgets.filter(
       (item) => item.name.toLowerCase().includes("weather") && item.isActive
     );
-    const weathers = (await Promise.all(
+    return (await Promise.all(
       weatherWidgets.map((widget) => getWeatherDescription(widget))
     )).filter(
       (description) => description != null
     );
-    if (weathers.includes("Rain") || weathers.includes("Drizzle")) {
-      setRainLevel(amount, opacity);
-    }
-    if (weathers.includes("Snow")) {
-      setSnowLevel(amount, opacity);
-    }
+  }
+  var ARRIVAL_MS2 = 6e3;
+  var startedHere = false;
+  var applyCount = 0;
+  function setLayers(snow, rain, overlay, onArrival) {
+    const { amount, opacity } = overlay;
+    snowLayer.set(snow ? amount : 0, opacity, snowLook(), onArrival);
+    rainLayer.set(rain ? amount : 0, opacity, rainLook(), onArrival);
+    setMood(rainLayer.falling && RAIN_MOOD ? opacity * MOOD_STRENGTH : 0);
+    if (snowLayer.falling || rainLayer.falling) startedHere = true;
+    setSnowfall(
+      snowLayer.falling && snowLook() === SNOW_LOOK ? amount : 0,
+      onArrival
+    );
   }
   function applyWeatherEffects(weatherOverlay) {
     if (isSmartschoolLook()) return;
     if (window !== window.top) return;
-    const rainDiv = document.getElementById("raindrops");
-    const snowDiv = document.getElementById("snowflakes");
+    const call = ++applyCount;
+    const onArrival = !startedHere && performance.now() < ARRIVAL_MS2;
     const type = weatherOverlay.type;
     switch (type) {
       case "snow":
-        if (rainDiv) rainDiv.remove();
-        setSnowLevel(weatherOverlay.amount, weatherOverlay.opacity);
-        break;
-      case "realtime":
-        if (rainDiv) rainDiv.remove();
-        if (snowDiv) snowDiv.remove();
-        setOverlayBasedOnConditions(
-          weatherOverlay.amount,
-          weatherOverlay.opacity
-        );
+        setLayers(true, false, weatherOverlay, onArrival);
         break;
       case "rain":
-        if (snowDiv) snowDiv.remove();
-        setRainLevel(weatherOverlay.amount, weatherOverlay.opacity);
+        setLayers(false, true, weatherOverlay, onArrival);
+        break;
+      case "realtime":
+        currentConditions().then((weathers) => {
+          if (call !== applyCount) return;
+          setLayers(
+            weathers.includes("Snow"),
+            weathers.includes("Rain") || weathers.includes("Drizzle"),
+            weatherOverlay,
+            onArrival
+          );
+        });
         break;
       default: {
         const unknownType = type;
@@ -6244,8 +7295,8 @@ Is it scaring you off?`,
             );
           }
           if (!liteMode) {
-            document.querySelectorAll(".settings-page-weather-overlay-container input").forEach((input) => {
-              const inputElement = input;
+            document.querySelectorAll(".settings-page-weather-overlay-container input").forEach((input2) => {
+              const inputElement = input2;
               if (inputElement.id) {
                 inputElement.checked = inputElement.id.includes(
                   settings.appearance.weatherOverlay.type
@@ -6445,6 +7496,10 @@ Is it scaring you off?`,
           loadKeybind2(
             "settings-widget-bag-keybinding",
             settings.other.keybinds.widgetBag
+          );
+          loadKeybind2(
+            "settings-widget-search-keybinding",
+            settings.other.keybinds.widgetSearch
           );
           loadKeybind2(
             "settings-page-settings-keybinding",
@@ -6684,6 +7739,9 @@ Is it scaring you off?`,
           settings.other.keybinds.widgetBag = saveKeybind(
             "settings-widget-bag-keybinding"
           );
+          settings.other.keybinds.widgetSearch = saveKeybind(
+            "settings-widget-search-keybinding"
+          );
           settings.other.keybinds.settings = saveKeybind(
             "settings-page-settings-keybinding"
           );
@@ -6728,46 +7786,46 @@ Is it scaring you off?`,
         label.tabIndex = 0;
         label.classList.add("settings-page-button-label");
         label.innerText = text;
-        let button = createButton(id);
-        button.classList.add("settings-page-button");
-        const input = document.createElement("input");
-        input.id = id;
-        input.type = "text";
-        input.readOnly = true;
-        input.spellcheck = false;
-        input.classList.add("settings-page-keybinding-input");
-        input.value = "None";
+        let button2 = createButton(id);
+        button2.classList.add("settings-page-button");
+        const input2 = document.createElement("input");
+        input2.id = id;
+        input2.type = "text";
+        input2.readOnly = true;
+        input2.spellcheck = false;
+        input2.classList.add("settings-page-keybinding-input");
+        input2.value = "None";
         const unbindButton = document.createElement("button");
         unbindButton.classList.add("keybind-unbind-button");
         unbindButton.innerHTML = trashSvg;
         unbindButton.title = "Clear keybind";
         unbindButton.setAttribute("aria-label", "Clear keybind");
         let listening = false;
-        input.addEventListener("click", () => {
+        input2.addEventListener("click", () => {
           if (listening) return;
           listening = true;
-          let oldKeybind = input.value;
-          input.value = "Press any key...";
-          input.classList.add("listening");
+          let oldKeybind = input2.value;
+          input2.value = "Press any key...";
+          input2.classList.add("listening");
           const keyListener = async (e5) => {
             listening = false;
-            input.classList.remove("listening");
+            input2.classList.remove("listening");
             e5.preventDefault();
             e5.stopPropagation();
             let keyName = e5.key.length === 1 ? e5.key.toUpperCase() : e5.key;
             if (keyName === " ") keyName = "Space";
             if (keyName === "Backspace") keyName = "None";
             if (keyName === "Escape") keyName = oldKeybind;
-            input.value = keyName;
+            input2.value = keyName;
             document.removeEventListener("keydown", keyListener);
             await this.storePage();
           };
           const buttonListener = async (e5) => {
             listening = false;
-            input.classList.remove("listening");
+            input2.classList.remove("listening");
             e5.stopPropagation();
             e5.preventDefault();
-            input.value = "None";
+            input2.value = "None";
             document.removeEventListener("keydown", keyListener);
             await this.storePage();
           };
@@ -6776,7 +7834,7 @@ Is it scaring you off?`,
         });
         const inputWrapper = document.createElement("div");
         inputWrapper.classList.add("keybind-input-wrapper");
-        inputWrapper.appendChild(input);
+        inputWrapper.appendChild(input2);
         inputWrapper.appendChild(unbindButton);
         container.appendChild(label);
         container.appendChild(inputWrapper);
@@ -6794,20 +7852,20 @@ Is it scaring you off?`,
         wrapper.tabIndex = 0;
         wrapper.style.width = width;
         wrapper.style.height = height;
-        let input = document.createElement("input");
-        input.type = "radio";
-        input.name = name;
-        if (id) input.id = id;
+        let input2 = document.createElement("input");
+        input2.type = "radio";
+        input2.name = name;
+        if (id) input2.id = id;
         let image = document.createElement("img");
         image.classList.add("settings-page-image");
         image.src = getExtensionImage(src);
         wrapper.addEventListener("keydown", (e5) => {
           if (e5.key === " " || e5.key === "Enter") {
             e5.preventDefault();
-            input.click();
+            input2.click();
           }
         });
-        wrapper.appendChild(input);
+        wrapper.appendChild(input2);
         wrapper.appendChild(image);
         return wrapper;
       }
@@ -6963,14 +8021,14 @@ Is it scaring you off?`,
             optionLabel.classList.add(
               "settings-page-random-background-interval-option"
             );
-            let input = document.createElement("input");
-            input.type = "radio";
-            input.name = "settings-page-random-background-interval";
-            input.value = option.value;
-            input.id = `settings-page-random-background-interval-${option.value}`;
+            let input2 = document.createElement("input");
+            input2.type = "radio";
+            input2.name = "settings-page-random-background-interval";
+            input2.value = option.value;
+            input2.id = `settings-page-random-background-interval-${option.value}`;
             let text = document.createElement("span");
             text.innerText = option.label;
-            optionLabel.appendChild(input);
+            optionLabel.appendChild(input2);
             optionLabel.appendChild(text);
             randomThemeIntervalContainer.appendChild(optionLabel);
           });
@@ -7365,7 +8423,16 @@ Is it scaring you off?`,
             )
           );
           this.settingsPage.appendChild(
-            createKeybindInput("settings-widget-bag-keybinding", "Widget bag")
+            createKeybindInput(
+              "settings-widget-bag-keybinding",
+              "Widget tray (open/close)"
+            )
+          );
+          this.settingsPage.appendChild(
+            createKeybindInput(
+              "settings-widget-search-keybinding",
+              "Widget search"
+            )
           );
           this.settingsPage.appendChild(
             createKeybindInput("settings-page-settings-keybinding", "Settings")
@@ -7400,14 +8467,20 @@ Is it scaring you off?`,
       await window2.create();
       await window2.loadPage();
       window2.hide();
+      await window2.themeSelector.ready;
       settingsWindow = window2;
       return window2;
     })();
+    settingsWindowCreation.catch(() => {
+      settingsWindowCreation = void 0;
+    });
     return settingsWindowCreation;
   }
   async function openSettingsWindow(event) {
     const settingsWindow2 = await createSettingsWindow();
     settingsWindow2.show(event);
+    settingsWindow2.themeSelector.updateSizes();
+    settingsWindow2.themeSelector.updateContentHeight();
     settingsWindow2.themeSelector.updateThemeTiles();
     let updateHeight = () => {
       settingsWindow2.themeSelector.updateSizes();
@@ -7422,8 +8495,58 @@ Is it scaring you off?`,
     settingsWindow2.themeSelector.updateContentHeight();
   }
 
+  // src/widgets/widget-preview.ts
+  async function createPreviewFrame(widget) {
+    const frame2 = document.createElement("div");
+    frame2.classList.add("smpp-widget", "smpp-widget-preview");
+    frame2.classList.add(...widget.frameClasses);
+    frame2.dataset["previewOf"] = widget.typeName;
+    frame2.inert = true;
+    frame2.setAttribute("aria-hidden", "true");
+    let content;
+    try {
+      content = await widget.createPreview();
+    } catch (error) {
+      console.error(`Preview of ${widget.name} failed:`, error);
+      content = document.createElement("div");
+      content.classList.add("smpp-widget-preview-placeholder");
+      content.textContent = widget.displayName;
+    }
+    content.classList.add("smpp-widget-content");
+    frame2.appendChild(content);
+    return frame2;
+  }
+  function fitPreview(area, frame2, scale, fit2) {
+    if (frame2.parentElement !== area) area.replaceChildren(frame2);
+    frame2.style.transform = "";
+    const areaWidth = area.clientWidth;
+    const areaHeight = area.clientHeight;
+    const width = frame2.offsetWidth;
+    const height = frame2.offsetHeight;
+    if (!width || !height || !areaHeight) return;
+    let factor = scale;
+    if (fit2 === "contain") {
+      factor = Math.min(scale, areaHeight / height);
+    }
+    const shownHeight = height * factor;
+    const left = Math.max(0, (areaWidth - width * factor) / 2);
+    const top = Math.max(0, (areaHeight - shownHeight) / 2);
+    frame2.style.transform = `translate(${left}px, ${top}px) scale(${factor})`;
+    area.classList.toggle(
+      "smpp-preview-area--overflowing",
+      shownHeight > areaHeight + 1
+    );
+  }
+
   // src/widgets/widgets.ts
   var PANNELIP_MARGIN_PX = 20;
+  var INSERTION_POINT_PX = 4;
+  var DROP_BUFFER_PX = 24;
+  var HIGHLIGHT_MS = 1e3;
+  var uiHooks = {};
+  function setWidgetUiHooks(hooks) {
+    uiHooks = hooks;
+  }
   var widgetSystemCreated = false;
   var widgetEditModeInit = false;
   var widgetEditMode = false;
@@ -7431,13 +8554,8 @@ Is it scaring you off?`,
   var widgetDefinitions = [];
   var uniqueWidgets = [];
   var usedWidgetNames = /* @__PURE__ */ new Set();
-  var hoveringBag = false;
   var newsState = false;
-  var curDragInfo = null;
   var widgetsContainer = null;
-  var widgetBag = null;
-  var widgetBagHandle = null;
-  var doneButton = null;
   function registerWidget(widget, options) {
     if (options?.unique) {
       widget.markUnique();
@@ -7457,11 +8575,6 @@ Is it scaring you off?`,
   function getDefinitionByType(typeName) {
     return widgetDefinitions.find(
       (definition) => definition.typeName === typeName
-    );
-  }
-  function getDefinitionByTemplate(template) {
-    return widgetDefinitions.find(
-      (definition) => definition.template === template
     );
   }
   function getDefinitionForName(name) {
@@ -7496,36 +8609,45 @@ Is it scaring you off?`,
     }
     usedWidgetNames.delete(widget.name);
   }
-  var WidgetDragInfo = class {
-    offset;
-    widget;
-    sourceInsertionPoint;
-    targetInsertionPoint;
-    constructor(widget, sourceInsertionPoint, offset) {
-      this.widget = widget;
-      this.sourceInsertionPoint = sourceInsertionPoint;
-      this.targetInsertionPoint = null;
-      this.offset = offset;
-    }
-  };
+  function getWidgetCatalog() {
+    return [
+      ...widgetDefinitions.map((definition) => ({
+        id: definition.typeName,
+        template: definition.template,
+        unique: false
+      })),
+      ...uniqueWidgets.map((widget) => ({
+        id: widget.name,
+        template: widget,
+        unique: true
+      }))
+    ].filter((entry) => entry.template.category !== null);
+  }
+  function isPlaced(widget) {
+    return widget.element.closest(".smpp-widget-pannel") !== null;
+  }
+  function isCatalogEntryPlaced(entry) {
+    return entry.unique && isPlaced(entry.template);
+  }
+  function instantiate(entry) {
+    if (entry.unique) return entry.template;
+    const definition = getDefinitionByType(entry.id);
+    return definition ? createWidgetInstance(definition) : null;
+  }
   var WidgetBase = class {
     element;
     isActive;
     #content;
-    #preview;
-    #bagPlaceHolder = null;
-    #bagGroup = null;
-    #aboutToDel;
+    #removeButton;
     #settings = void 0;
     #instanceName = null;
     #isTemplate = false;
-    #movesToBag = false;
+    #returnsToTray = false;
     constructor() {
       this.element = this.#createWidgetDiv();
+      this.#removeButton = this.#createRemoveButton();
       this.isActive = false;
       this.#content = null;
-      this.#preview = false;
-      this.#aboutToDel = false;
     }
     createWidgetErrorContent(name) {
       let p4 = document.createElement("p");
@@ -7549,44 +8671,44 @@ Is it scaring you off?`,
       this.#settings = this.defaultSettings();
       console.log("Clearing", this.name, "'s settings");
       this.#content = null;
-      this.#setPreview(false);
+      await this.mount();
     }
     #createWidgetDiv() {
       let widgetDiv = document.createElement("div");
       widgetDiv.addEventListener("mousedown", (e5) => {
-        this.startDragging(e5.clientX, e5.clientY);
+        if (e5.button !== 0) return;
+        startMoveDrag(this, e5.clientX, e5.clientY);
       });
       widgetDiv.classList.add("smpp-widget");
       return widgetDiv;
     }
-    async #intoBag() {
-      if (this.element.parentElement == this.#bagGroup) {
-        return;
-      }
-      if (this.#bagPlaceHolder && this.#bagGroup) {
-        this.#bagGroup.insertBefore(this.element, this.#bagPlaceHolder);
-        this.#bagPlaceHolder.remove();
-      } else {
-        this.element.remove();
-      }
-      await this.#setPreview(true);
+    // Shown in edit mode on hover and keyboard focus, see core/widgets.css.
+    #createRemoveButton() {
+      const button2 = document.createElement("button");
+      button2.type = "button";
+      button2.classList.add("smpp-widget-remove");
+      button2.setAttribute("aria-label", "Widget verwijderen");
+      button2.title = "Widget verwijderen";
+      button2.innerHTML = trashSvg;
+      button2.addEventListener("mousedown", (e5) => e5.stopPropagation());
+      button2.addEventListener("click", (e5) => {
+        e5.stopPropagation();
+        void removeWidget(this);
+      });
+      return button2;
     }
-    async #setPreview(preview) {
-      if (this.#preview == preview && this.#content !== null) {
+    /** Creates the widget's content if it doesn't have it yet. */
+    async mount() {
+      if (this.#content !== null) {
+        this.isActive = true;
         return;
       }
       let newContent = void 0;
       try {
-        if (preview) {
-          this.element.classList.remove("smpp-widget-transparent");
-          this.element.classList.add("smpp-widget-preview");
-          newContent = await this.createPreview();
-        } else {
-          this.element.classList.remove("smpp-widget-preview");
-          await this.#loadSettings();
-          newContent = await this.createContent();
-          this.isActive = true;
-        }
+        this.element.classList.add(...this.frameClasses);
+        await this.#loadSettings();
+        newContent = await this.createContent();
+        this.isActive = true;
       } catch (e5) {
         console.error("Failed to create widget content");
         console.error(e5);
@@ -7594,165 +8716,33 @@ Is it scaring you off?`,
       }
       if (!newContent) {
         console.error(
-          "createContent and createPreview method's needs to return an html object. in widget impl"
+          "createContent needs to return an html element. in widget impl"
         );
         newContent = this.createWidgetErrorContent(this.name);
       }
-      this.#content?.remove();
       newContent.classList.add("smpp-widget-content");
       this.element.dataset["widgetName"] = this.name;
-      this.element.innerHTML = "";
-      this.element.appendChild(newContent);
+      this.element.replaceChildren(newContent, this.#removeButton);
       this.#content = newContent;
-      this.#preview = preview;
     }
-    async createIfNotExist() {
-      if (!this.#content) {
-        await this.#intoBag();
+    // Swaps the widget's content for `content`. Use this instead of clearing
+    // `this.element`, which also holds the widget's remove button.
+    replaceContent(content) {
+      content.classList.add("smpp-widget-content");
+      if (this.#content && this.#content.parentElement === this.element) {
+        this.#content.replaceWith(content);
+      } else {
+        this.element.prepend(content);
       }
-    }
-    async setBagPlaceHolder(group, placeholder) {
-      this.#bagPlaceHolder = placeholder;
-      this.#bagGroup = group;
+      this.#content = content;
+      if (this.#removeButton.parentElement !== this.element) {
+        this.element.appendChild(this.#removeButton);
+      }
     }
     async addToPannel(pannel) {
-      await this.#setPreview(false);
+      await this.mount();
       pannel.appendChild(this.element);
       pannel.appendChild(createInsertionPointHTML(false));
-    }
-    aboutToDel(value) {
-      this.#aboutToDel = value;
-      if (value) {
-        this.element.classList.add("smpp-widget-delete");
-      } else {
-        this.element.classList.remove("smpp-widget-delete");
-      }
-    }
-    dragMove(x3, y3) {
-      if (!curDragInfo || curDragInfo.widget != this) {
-        return;
-      }
-      let el3 = this.element;
-      let offset = curDragInfo.offset;
-      el3.style.left = x3 - offset.x + "px";
-      el3.style.top = y3 - offset.y + "px";
-    }
-    async drop(cancel = false) {
-      if (!curDragInfo || curDragInfo.widget != this) {
-        return;
-      }
-      let el3 = this.element;
-      el3.classList.remove("smpp-widget-dragging");
-      el3.style.cssText = "";
-      let sourceIp = curDragInfo.sourceInsertionPoint;
-      let targetIp = curDragInfo.targetInsertionPoint;
-      targetIp?.classList.remove("smpp-widget-insertion-point-targeted");
-      if (cancel || !targetIp) {
-        targetIp = sourceIp;
-      }
-      if (!cancel && this.#aboutToDel) {
-        targetIp = null;
-      }
-      bagHoverExit();
-      curDragInfo = null;
-      if (targetIp == null) {
-        await this.onRemove();
-        this.isActive = false;
-        if (this.#movesToBag) {
-          await this.#intoBag();
-        } else {
-          this.element.remove();
-          removeActiveWidget(this);
-          await browser.runtime.sendMessage({
-            action: "deleteWidgetData",
-            widget: this.name
-          });
-        }
-      } else {
-        if (targetIp.classList.contains("smpp-widget-insertion-point-pannel")) {
-          let pannelContainer = targetIp.parentElement;
-          let pannel = await createPannelHTML({ widgets: [] });
-          if (pannelContainer) {
-            pannelContainer.insertBefore(
-              createInsertionPointHTML(true),
-              targetIp.nextElementSibling
-            );
-            pannelContainer.insertBefore(pannel, targetIp.nextElementSibling);
-          }
-          targetIp = pannel.firstElementChild;
-        }
-        let targetPannel = targetIp?.parentElement;
-        if (targetIp && targetPannel) {
-          targetPannel.style.display = "block";
-          targetPannel.insertBefore(
-            createInsertionPointHTML(),
-            targetIp.nextElementSibling
-          );
-          targetPannel.insertBefore(el3, targetIp.nextElementSibling);
-          await this.#setPreview(false);
-        }
-      }
-      let sourcePannel = sourceIp?.parentElement;
-      if (sourcePannel && sourcePannel.childNodes.length == 1) {
-        sourcePannel.nextElementSibling?.remove();
-        sourcePannel.remove();
-      }
-      document.body.classList.remove("smpp-widget-dragging-something");
-      await saveWidgets();
-    }
-    async #dragNewInstanceFromTemplate(grabX, grabY) {
-      const definition = getDefinitionByTemplate(this);
-      if (!definition) {
-        return;
-      }
-      const rect = this.element.getBoundingClientRect();
-      const offset = { x: grabX - rect.left, y: grabY - rect.top };
-      const instance = createWidgetInstance(definition);
-      await instance.#setPreview(true);
-      const el3 = instance.element;
-      curDragInfo = new WidgetDragInfo(instance, null, offset);
-      document.body.classList.add("smpp-widget-dragging-something");
-      el3.style.width = rect.width + "px";
-      el3.style.left = rect.left + "px";
-      el3.style.top = rect.top + "px";
-      el3.style.setProperty("transform-origin", `${offset.x}px ${offset.y}px`);
-      el3.classList.add("smpp-widget-dragging");
-      document.body.appendChild(el3);
-      closeBag();
-    }
-    async startDragging(grabX, grabY) {
-      if (!widgetEditMode || curDragInfo) {
-        return;
-      }
-      if (this.#isTemplate) {
-        await this.#dragNewInstanceFromTemplate(grabX, grabY);
-        return;
-      }
-      const el3 = this.element;
-      let sourceIp = this.element.previousElementSibling;
-      let rect = this.element.getBoundingClientRect();
-      if (this.#bagGroup && el3.parentElement == this.#bagGroup) {
-        sourceIp = null;
-        if (this.#bagPlaceHolder) {
-          this.#bagGroup.insertBefore(this.#bagPlaceHolder, el3);
-        }
-        el3.remove();
-      } else {
-        el3.nextElementSibling?.remove();
-      }
-      const offset = {
-        x: grabX - rect.left,
-        y: grabY - rect.top
-      };
-      curDragInfo = new WidgetDragInfo(this, sourceIp, offset);
-      document.body.classList.add("smpp-widget-dragging-something");
-      el3.style.width = rect.width + "px";
-      el3.style.left = rect.left + "px";
-      el3.style.top = rect.top + "px";
-      el3.style.setProperty("transform-origin", `${offset.x}px ${offset.y}px`);
-      el3.classList.add("smpp-widget-dragging");
-      document.body.appendChild(el3);
-      closeBag();
     }
     /// Loads widget settings if needed.
     async #loadSettings() {
@@ -7794,13 +8784,13 @@ Is it scaring you off?`,
       this.#isTemplate = true;
     }
     markUnique() {
-      this.#movesToBag = true;
+      this.#returnsToTray = true;
     }
     get isTemplate() {
       return this.#isTemplate;
     }
-    get movesToBag() {
-      return this.#movesToBag;
+    get returnsToTray() {
+      return this.#returnsToTray;
     }
     setInstanceName(name) {
       this.#instanceName = name;
@@ -7810,13 +8800,41 @@ Is it scaring you off?`,
       return this.constructor.name;
     }
     // Override us
-    // Name of the widget. Unique for each placed widget.
+    // Name of the widget. Unique for each placed widget. This is a storage key:
+    // never rename a widget class, change displayName instead.
     get name() {
       return this.#instanceName ?? this.typeName;
     }
-    // The category the widget is in
+    // The category (tab) the widget is listed under. null: never listed.
     get category() {
-      return "other";
+      return "everyday";
+    }
+    // The name shown to users, in Dutch.
+    get displayName() {
+      return this.typeName;
+    }
+    // One short Dutch sentence, shown in the command bar.
+    get description() {
+      return "";
+    }
+    // Extra search terms, Dutch and English.
+    get keywords() {
+      return [];
+    }
+    // An SVG from fixes-utils/svgs.ts in the shared widget icon style.
+    get icon() {
+      return widgetGenericIcon;
+    }
+    // How the tray fits the preview in its tile: "crop" shows the top at the
+    // shared scale and fades out the rest, "contain" scales it down to fit
+    // entirely. Use "contain" for widgets that make no sense cropped.
+    get previewFit() {
+      return "crop";
+    }
+    // Classes for the widget's frame (the .smpp-widget element), e.g.
+    // "smpp-widget-transparent". Also applied to the preview's frame.
+    get frameClasses() {
+      return [];
     }
     // Returns the default settings. (will be filled in so that you always get a valid settings object inside onSettingsChange )
     defaultSettings() {
@@ -7827,10 +8845,17 @@ Is it scaring you off?`,
     async createContent() {
       return;
     }
-    // Gets called when the preview element needs to be created (return html
-    // element) NOTE: preview and content never exist at the same time
-    async createPreview() {
-      return await this.createContent();
+    // Returns the preview shown in the widget tray and the command bar: the
+    // widget's real layout with fixed sample data. Build it with the same render
+    // methods as createContent(), so it follows the widget when that changes.
+    // It must have no side effects: no network requests, no storage writes, no
+    // timers and no document-level listeners. It is called on the registered
+    // template, so don't touch `this.element` or instance state either.
+    createPreview() {
+      const placeholder = document.createElement("div");
+      placeholder.classList.add("smpp-widget-preview-placeholder");
+      placeholder.textContent = this.displayName;
+      return placeholder;
     }
     // Gets called when the settings of the widget change.
     // Use this to update the widget content based on the new settings. (settings object is always valid based on the value returned by defaultSettings())
@@ -7870,62 +8895,446 @@ Is it scaring you off?`,
     get name() {
       return this.constructor.name + "-" + this.smContent.id;
     }
+    // The block's own heading, e.g. "Nieuws".
+    get #heading() {
+      const heading = this.smContent.querySelector(
+        ".homepage__block__top__title, h2, h3"
+      );
+      return heading?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+    }
+    get displayName() {
+      const heading = this.#heading;
+      if (heading) return heading;
+      const readable = this.smContent.id.replace(/^homepage__block--/, "").replace(/[-_]+/g, " ").trim();
+      return readable ? readable.charAt(0).toUpperCase() + readable.slice(1) : "Smartschool-blok";
+    }
+    get description() {
+      return "Een blok van de Smartschool-startpagina.";
+    }
+    get keywords() {
+      return ["smartschool", "blok", "block", this.#heading];
+    }
+    get icon() {
+      return widgetSmartschoolIcon;
+    }
     async createContent() {
       return this.smContent;
     }
+    // The block exists once, so the preview is a copy without ids or scripts.
+    createPreview() {
+      const copy = this.smContent.cloneNode(true);
+      for (const element of [copy, ...copy.querySelectorAll("*")]) {
+        element.removeAttribute("id");
+        for (const attribute of [...element.attributes]) {
+          if (attribute.name.startsWith("on")) {
+            element.removeAttribute(attribute.name);
+          }
+        }
+      }
+      copy.querySelectorAll("script, iframe").forEach((node) => node.remove());
+      return copy;
+    }
   };
-  function targetInsertionPoint(target) {
-    if (!curDragInfo) {
+  var curDrag = null;
+  function isDraggingWidget() {
+    return curDrag !== null;
+  }
+  function setDropGapSize(height) {
+    document.body.style.setProperty("--smpp-drop-gap", `${height}px`);
+    const pannel = widgetsContainer?.querySelector(".smpp-widget-pannel");
+    if (pannel) {
+      document.body.style.setProperty(
+        "--smpp-drop-pannel",
+        `${pannel.getBoundingClientRect().width}px`
+      );
+    }
+  }
+  function withoutTransition(element, change) {
+    if (!(element instanceof HTMLElement)) {
+      change();
       return;
     }
-    if (target !== curDragInfo.targetInsertionPoint) {
-      curDragInfo.targetInsertionPoint?.classList.remove(
+    element.style.transition = "none";
+    change();
+    void element.offsetHeight;
+    element.style.removeProperty("transition");
+  }
+  function beginDrag(drag, left, top, width, height) {
+    curDrag = drag;
+    const el4 = drag.element;
+    document.body.classList.add("smpp-widget-dragging-something");
+    el4.style.width = width + "px";
+    el4.style.left = left + "px";
+    el4.style.top = top + "px";
+    el4.style.setProperty(
+      "transform-origin",
+      `${drag.offset.x}px ${drag.offset.y}px`
+    );
+    el4.classList.add("smpp-widget-dragging");
+    document.body.appendChild(el4);
+    setDropGapSize(height ?? el4.getBoundingClientRect().height);
+    withoutTransition(
+      drag.sourceInsertionPoint,
+      () => targetInsertionPoint(drag.sourceInsertionPoint)
+    );
+    uiHooks.dragStarted?.(drag.kind);
+  }
+  function startMoveDrag(widget, grabX, grabY) {
+    if (!widgetEditMode || curDrag || !isPlaced(widget)) {
+      return;
+    }
+    const el4 = widget.element;
+    const rect = el4.getBoundingClientRect();
+    let sourceIp = el4.previousElementSibling;
+    el4.nextElementSibling?.remove();
+    const pannel = el4.parentElement;
+    const before = pannel?.previousElementSibling;
+    if (pannel?.classList.contains("smpp-widget-pannel") && pannel.querySelectorAll(":scope > .smpp-widget").length === 1 && before?.classList.contains("smpp-widget-insertion-point-pannel")) {
+      document.body.style.setProperty(
+        "--smpp-drop-pannel",
+        `${pannel.getBoundingClientRect().width}px`
+      );
+      pannel.nextElementSibling?.remove();
+      pannel.remove();
+      sourceIp = before;
+    }
+    beginDrag(
+      {
+        kind: "move",
+        element: el4,
+        widget,
+        entry: null,
+        offset: { x: grabX - rect.left, y: grabY - rect.top },
+        sourceInsertionPoint: sourceIp,
+        targetInsertionPoint: null,
+        overRemoveZone: false
+      },
+      rect.left,
+      rect.top,
+      rect.width,
+      // Measured in the panel, before it moves to <body>.
+      rect.height
+    );
+  }
+  async function startNewWidgetDrag(entry, grabX, grabY, ghost) {
+    if (!widgetEditMode || curDrag || isCatalogEntryPlaced(entry)) {
+      return;
+    }
+    const element = ghost ?? await createPreviewFrame(entry.template);
+    if (curDrag || !widgetEditMode) return;
+    const width = widgetFrameWidth();
+    const offset = { x: Math.min(width / 2, 120), y: 24 };
+    beginDrag(
+      {
+        kind: "new",
+        element,
+        widget: null,
+        entry,
+        offset,
+        sourceInsertionPoint: null,
+        targetInsertionPoint: null,
+        overRemoveZone: false
+      },
+      grabX - offset.x,
+      grabY - offset.y,
+      width
+    );
+    document.elementFromPoint(grabX, grabY)?.dispatchEvent(
+      new MouseEvent("mousemove", {
+        clientX: grabX,
+        clientY: grabY,
+        bubbles: true
+      })
+    );
+  }
+  function widgetFrameWidth() {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(
+      "--smpp-widget-width"
+    );
+    return parseFloat(value) || 300;
+  }
+  function setRemoveHover(on) {
+    if (!curDrag || curDrag.overRemoveZone === on) return;
+    curDrag.overRemoveZone = on;
+    curDrag.element.classList.toggle("smpp-widget-delete", on);
+    if (on) targetInsertionPoint(null);
+    uiHooks.removeHoverChanged?.(on);
+  }
+  function onDragMove(e5) {
+    const drag = curDrag;
+    if (!drag) return;
+    drag.element.style.left = e5.clientX - drag.offset.x + "px";
+    drag.element.style.top = e5.clientY - drag.offset.y + "px";
+    const zone = uiHooks.removeZone?.();
+    const zoneRect = zone?.getBoundingClientRect();
+    const overZone = !!zoneRect && e5.clientX >= zoneRect.left && e5.clientX <= zoneRect.right && e5.clientY >= zoneRect.top && e5.clientY <= zoneRect.bottom;
+    setRemoveHover(overZone && drag.kind === "move");
+    if (overZone) {
+      targetInsertionPoint(null);
+      return;
+    }
+    const bounds = widgetsContainer?.getBoundingClientRect();
+    if (!bounds || e5.clientX < bounds.left || e5.clientX > bounds.right || e5.clientY < bounds.top || e5.clientY > bounds.bottom) {
+      targetInsertionPoint(null);
+    }
+  }
+  async function finishDrag(cancel) {
+    const drag = curDrag;
+    if (!drag) {
+      return;
+    }
+    curDrag = null;
+    const el4 = drag.element;
+    el4.classList.remove("smpp-widget-dragging", "smpp-widget-delete");
+    el4.style.cssText = "";
+    const targetIp = drag.targetInsertionPoint;
+    const releaseGap = holdGap(targetIp);
+    targetIp?.classList.remove("smpp-widget-insertion-point-targeted");
+    document.body.classList.remove("smpp-widget-dragging-something");
+    const sourcePannel = drag.sourceInsertionPoint?.parentElement ?? null;
+    if (drag.kind === "move" && drag.widget) {
+      if (!cancel && drag.overRemoveZone) {
+        releaseGap();
+        uiHooks.dragEnded?.();
+        await removeWidget(drag.widget, sourcePannel);
+        return;
+      }
+      const target = !cancel && targetIp ? targetIp : drag.sourceInsertionPoint;
+      if (target) {
+        await placeAt(target, drag.widget);
+      }
+      releaseGap();
+      if (sourcePannel) removePannelIfEmpty(sourcePannel);
+      uiHooks.dragEnded?.();
+      await saveWidgets();
+      uiHooks.layoutChanged?.();
+      return;
+    }
+    el4.remove();
+    uiHooks.dragEnded?.();
+    if (cancel || drag.overRemoveZone || !targetIp || !drag.entry) {
+      releaseGap();
+      return;
+    }
+    const widget = instantiate(drag.entry);
+    if (!widget) {
+      releaseGap();
+      return;
+    }
+    await placeAt(targetIp, widget);
+    releaseGap();
+    await saveWidgets();
+    widgetAdded(widget);
+  }
+  var HELD_GAP_PROPERTIES = [
+    "min-height",
+    "max-height",
+    "min-width",
+    "max-width",
+    "margin"
+  ];
+  function holdGap(ip) {
+    if (!(ip instanceof HTMLElement)) return () => {
+    };
+    const style = getComputedStyle(ip);
+    const values = HELD_GAP_PROPERTIES.map(
+      (name) => style.getPropertyValue(name)
+    );
+    ip.style.transition = "none";
+    HELD_GAP_PROPERTIES.forEach(
+      (name, i5) => ip.style.setProperty(name, values[i5] ?? "")
+    );
+    return () => {
+      ip.style.transition = "none";
+      HELD_GAP_PROPERTIES.forEach((name) => ip.style.removeProperty(name));
+      void ip.offsetHeight;
+      ip.style.removeProperty("transition");
+    };
+  }
+  async function placeAt(ip, widget) {
+    let target = ip;
+    if (ip.classList.contains("smpp-widget-insertion-point-pannel")) {
+      const pannelContainer = ip.parentElement;
+      const pannel = await createPannelHTML({ widgets: [] });
+      if (pannelContainer) {
+        pannelContainer.insertBefore(
+          createInsertionPointHTML(true),
+          ip.nextElementSibling
+        );
+        pannelContainer.insertBefore(pannel, ip.nextElementSibling);
+      }
+      target = pannel.firstElementChild;
+    }
+    const targetPannel = target?.parentElement;
+    if (!target || !targetPannel) return;
+    targetPannel.style.display = "block";
+    targetPannel.insertBefore(
+      createInsertionPointHTML(),
+      target.nextElementSibling
+    );
+    targetPannel.insertBefore(widget.element, target.nextElementSibling);
+    await widget.mount();
+  }
+  function removePannelIfEmpty(pannel) {
+    if (!pannel.classList.contains("smpp-widget-pannel")) return;
+    if (pannel.querySelector(":scope > .smpp-widget")) return;
+    pannel.nextElementSibling?.remove();
+    pannel.remove();
+  }
+  async function removeWidget(widget, pannel = widget.element.parentElement) {
+    if (widget.element.parentElement?.classList.contains("smpp-widget-pannel")) {
+      widget.element.nextElementSibling?.remove();
+    }
+    widget.element.remove();
+    await widget.onRemove();
+    widget.isActive = false;
+    if (!widget.returnsToTray) {
+      removeActiveWidget(widget);
+      await browser.runtime.sendMessage({
+        action: "deleteWidgetData",
+        widget: widget.name
+      });
+    }
+    if (pannel) removePannelIfEmpty(pannel);
+    await saveWidgets();
+    uiHooks.layoutChanged?.();
+  }
+  function widgetAdded(widget) {
+    uiHooks.layoutChanged?.();
+    document.dispatchEvent(
+      new CustomEvent("smpp-widget-added", { detail: { name: widget.name } })
+    );
+  }
+  function animationsEnabled() {
+    return document.body.classList.contains("enableAnimations") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function revealWidget(widget) {
+    const el4 = widget.element;
+    el4.scrollIntoView({
+      block: "nearest",
+      behavior: animationsEnabled() ? "smooth" : "auto"
+    });
+    el4.classList.remove("smpp-widget-highlight");
+    void el4.offsetWidth;
+    el4.classList.add("smpp-widget-highlight");
+    setTimeout(() => el4.classList.remove("smpp-widget-highlight"), HIGHLIGHT_MS);
+  }
+  function getPannels() {
+    if (!widgetsContainer) return [];
+    return [
+      ...widgetsContainer.querySelectorAll(
+        ":scope > .smpp-widget-pannel"
+      )
+    ];
+  }
+  async function getShortestPannel() {
+    let best = null;
+    let bestHeight = Infinity;
+    for (const pannel2 of getPannels()) {
+      let height = 0;
+      for (const child of pannel2.querySelectorAll(
+        ":scope > .smpp-widget"
+      )) {
+        height += child.offsetHeight;
+      }
+      if (height < bestHeight) {
+        best = pannel2;
+        bestHeight = height;
+      }
+    }
+    if (best || !widgetsContainer) return best;
+    const news = widgetsContainer.querySelector(":scope > .smpp-news-container");
+    const ip = news?.nextElementSibling;
+    if (!ip) return null;
+    const pannel = await createPannelHTML({ widgets: [] });
+    widgetsContainer.insertBefore(createInsertionPointHTML(true), ip.nextSibling);
+    widgetsContainer.insertBefore(pannel, ip.nextSibling);
+    return pannel;
+  }
+  async function addWidgetFromCatalog(entry) {
+    if (isCatalogEntryPlaced(entry)) {
+      revealWidget(entry.template);
+      return;
+    }
+    const pannel = await getShortestPannel();
+    if (!pannel) return;
+    const widget = instantiate(entry);
+    if (!widget) return;
+    pannel.style.display = "block";
+    await widget.addToPannel(pannel);
+    await saveWidgets();
+    widgetAdded(widget);
+    revealWidget(widget);
+  }
+  function targetInsertionPoint(target) {
+    if (!curDrag) {
+      return;
+    }
+    if (target !== curDrag.targetInsertionPoint) {
+      curDrag.targetInsertionPoint?.classList.remove(
         "smpp-widget-insertion-point-targeted"
       );
-      curDragInfo.targetInsertionPoint = target;
-      curDragInfo.targetInsertionPoint?.classList.add(
+      curDrag.targetInsertionPoint = target;
+      curDrag.targetInsertionPoint?.classList.add(
         "smpp-widget-insertion-point-targeted"
       );
     }
   }
   function onPannelHover(pannel, e5) {
-    if (!widgetEditMode || curDragInfo == null || hoveringBag) {
+    if (!widgetEditMode || !curDrag || curDrag.overRemoveZone) {
       return;
     }
-    const hovered = e5.target;
-    if (!hovered) {
-      return;
-    }
-    const bounds = hovered.getBoundingClientRect();
+    const bounds = pannel.getBoundingClientRect();
     if (e5.clientX < bounds.left + PANNELIP_MARGIN_PX) {
-      targetInsertionPoint(hovered.previousElementSibling);
+      targetInsertionPoint(pannel.previousElementSibling);
       return;
     }
     if (e5.clientX > bounds.right - PANNELIP_MARGIN_PX) {
-      targetInsertionPoint(hovered.nextElementSibling);
+      targetInsertionPoint(pannel.nextElementSibling);
       return;
     }
-    let target = pannel.firstElementChild;
-    for (let child of pannel.children) {
-      if (!child.classList.contains("smpp-widget")) {
+    const current = curDrag.targetInsertionPoint;
+    let y3 = e5.clientY;
+    let shift = 0;
+    let currentIndex = null;
+    const widgets3 = [];
+    for (const child of pannel.children) {
+      const rect = child.getBoundingClientRect();
+      if (child.classList.contains("smpp-widget-insertion-point")) {
+        const extra = Math.max(0, rect.height - INSERTION_POINT_PX);
+        if (child === current) currentIndex = widgets3.length;
+        if (e5.clientY >= rect.bottom) {
+          y3 -= extra;
+        } else if (e5.clientY > rect.top && extra > 0) {
+          y3 = rect.top - shift + INSERTION_POINT_PX / 2;
+        }
+        shift += extra;
         continue;
       }
-      const childBounds = child.getBoundingClientRect();
-      let centerY = childBounds.top + (childBounds.bottom - childBounds.top) * 0.5;
-      if (e5.clientY > centerY) {
-        target = child.nextElementSibling;
-      }
+      if (!child.classList.contains("smpp-widget")) continue;
+      widgets3.push({
+        center: rect.top - shift + rect.height / 2,
+        height: rect.height,
+        next: child.nextElementSibling
+      });
     }
+    let count = 0;
+    widgets3.forEach((widget, index) => {
+      const buffer = currentIndex === null ? 0 : Math.min(DROP_BUFFER_PX, widget.height / 4);
+      const threshold = currentIndex !== null && index < currentIndex ? widget.center - buffer : widget.center + buffer;
+      if (y3 > threshold) count = index + 1;
+    });
+    const target = count === 0 ? pannel.firstElementChild : widgets3[count - 1]?.next ?? null;
     targetInsertionPoint(target);
   }
   function onPannelInsertionPointHover(e5) {
-    if (!widgetEditMode || curDragInfo == null || hoveringBag) {
+    if (!widgetEditMode || !curDrag || curDrag.overRemoveZone) {
       return;
     }
-    targetInsertionPoint(e5.target);
+    targetInsertionPoint(e5.currentTarget);
   }
   function onCenterHover(div, e5) {
-    if (!widgetEditMode || curDragInfo == null || hoveringBag) {
+    if (!widgetEditMode || !curDrag || curDrag.overRemoveZone) {
       return;
     }
     const bounds = div.getBoundingClientRect();
@@ -8007,11 +9416,11 @@ Is it scaring you off?`,
     if (editor) {
       editor.style.display = value ? "" : "none";
     }
-    const button = document.querySelector(
+    const button2 = document.querySelector(
       "#smpp-widget-news-toggle"
     );
-    if (button) {
-      button.checked = newsState;
+    if (button2) {
+      button2.checked = newsState;
     }
     if (value) {
       newsCon?.classList.add("smpp-news-editmode");
@@ -8022,22 +9431,25 @@ Is it scaring you off?`,
   function initNewsEditMode() {
     const div = document.createElement("div");
     div.classList.add("smpp-news-editor");
-    const button = createButtonWithLabel("smpp-widget-news-toggle", "Show News");
-    button.addEventListener("change", async (e5) => {
-      const input = e5.target;
-      if (!input) {
+    const button2 = createButtonWithLabel(
+      "smpp-widget-news-toggle",
+      "Nieuws tonen"
+    );
+    button2.addEventListener("change", async (e5) => {
+      const input2 = e5.target;
+      if (!input2) {
         return;
       }
-      updateNews(input.checked);
+      updateNews(input2.checked);
       await browser.runtime.sendMessage({
         action: "setSetting",
         name: "appearance.news",
-        data: input.checked
+        data: input2.checked
       });
       await settingsWindow?.loadPage();
       await loadQuickSettings();
     });
-    div.appendChild(button);
+    div.appendChild(button2);
     document.querySelector(".smpp-news-container")?.appendChild(div);
     setNewsEditMode(false);
   }
@@ -8045,6 +9457,7 @@ Is it scaring you off?`,
     for (let widget of widgets) {
       await widget.onThemeChange();
     }
+    uiHooks.themeChanged?.();
   }
   async function createWidgetSystem() {
     let container = document.getElementById("container");
@@ -8133,150 +9546,6 @@ Is it scaring you off?`,
     await browser.runtime.sendMessage({
       action: "setWidgetLayout",
       layout: widgetData
-    });
-  }
-  function bagHoverEnter() {
-    if (!widgetBag) {
-      return;
-    }
-    hoveringBag = true;
-    if (curDragInfo) {
-      targetInsertionPoint(null);
-      widgetBag.classList.add("smpp-widget-bag-delete");
-      curDragInfo.widget.aboutToDel(true);
-    }
-  }
-  function bagHoverExit() {
-    if (!widgetBag) {
-      return;
-    }
-    hoveringBag = false;
-    if (curDragInfo) {
-      widgetBag.classList.remove("smpp-widget-bag-delete");
-      curDragInfo.widget.aboutToDel(false);
-    }
-  }
-  async function createGroup(bag, name, displayName) {
-    let group = document.createElement("div");
-    group.classList.add("smpp-widget-bag-group");
-    const bagWidgets = [
-      ...widgetDefinitions.map((definition) => definition.template),
-      ...uniqueWidgets
-    ].filter((widget) => widget.category == name);
-    for (let widget of bagWidgets) {
-      let pl = document.createElement("div");
-      pl.classList.add("smpp-widget-bag-placeholder");
-      await widget.setBagPlaceHolder(group, pl);
-      group.appendChild(pl);
-    }
-    for (let widget of bagWidgets) {
-      await widget.createIfNotExist();
-    }
-    let groupTitle = document.createElement("h2");
-    groupTitle.classList.add("smpp-widget-bag-group-title");
-    groupTitle.innerText = displayName;
-    bag.appendChild(groupTitle);
-    bag.appendChild(group);
-  }
-  async function createWidgetBag() {
-    let bag = document.createElement("div");
-    bag.classList.add("smpp-widget-bag");
-    let content = document.createElement("div");
-    content.classList.add("smpp-widget-bag-content");
-    let innerContent = document.createElement("div");
-    innerContent.classList.add("smpp-widget-bag-inner-content");
-    await createGroup(innerContent, "other", "Widgets");
-    if (!liteMode) await createGroup(innerContent, "games", "Games");
-    await createGroup(innerContent, "smartschool", "Smartschool Widgets");
-    content.appendChild(innerContent);
-    bag.appendChild(content);
-    let handle = document.createElement("div");
-    handle.classList.add("smpp-widget-bag-handle");
-    handle.addEventListener("click", () => {
-      toggleBag();
-    });
-    handle.innerHTML = `
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-<svg class="smpp-widget-bag-handle-icon" version="1.1" viewBox="0 0 448 448" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-.898 -124.01)"><path d="m26.458 288.48 198.44 119.06 198.44-119.06" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="39.511"/></g></svg>
-`;
-    bag.appendChild(handle);
-    document.body.appendChild(bag);
-    return bag;
-  }
-  function isBagOpen() {
-    if (!widgetBag) {
-      return false;
-    }
-    return widgetBag.classList.contains("smpp-widget-bag-open");
-  }
-  function closeBag() {
-    if (widgetBag) {
-      widgetBag.classList.remove("smpp-widget-bag-open");
-    }
-    if (doneButton) {
-      changeDoneButtonState("noBag");
-      doneButton.classList.remove("smpp-widget-bag-open");
-    }
-    bagHoverExit();
-  }
-  function openBag() {
-    if (widgetBag) {
-      widgetBag.classList.add("smpp-widget-bag-open");
-    }
-    if (doneButton) {
-      changeDoneButtonState("inBag");
-      doneButton.classList.add("smpp-widget-bag-open");
-    }
-    if (curDragInfo) {
-      bagHoverEnter();
-    }
-  }
-  function toggleBag() {
-    if (isBagOpen()) {
-      closeBag();
-    } else {
-      if (!curDragInfo) {
-        openBag();
-      }
-    }
-  }
-  var setEditModeFalse = () => setEditMode(false);
-  function createWidgetsDoneButton() {
-    const btn = document.createElement("button");
-    btn.innerHTML = `Done ${doneSvg}`;
-    btn.classList.add("widgets-done-button");
-    btn.classList.add("hidden");
-    btn.addEventListener("click", setEditModeFalse);
-    document.body.appendChild(btn);
-    doneButton = btn;
-  }
-  function changeDoneButtonState(state) {
-    const btn = doneButton;
-    if (!btn) {
-      return;
-    }
-    btn.removeEventListener("click", setEditModeFalse);
-    btn.removeEventListener("click", toggleBag);
-    switch (state) {
-      case "noBag":
-        btn.addEventListener("click", setEditModeFalse);
-        break;
-      case "inBag":
-        btn.addEventListener("click", toggleBag);
-        break;
-    }
-  }
-  function updateDoneButtonState(value) {
-    const btn = doneButton;
-    if (!btn) {
-      return;
-    }
-    requestAnimationFrame(() => {
-      if (value) {
-        btn.classList.remove("hidden");
-      } else {
-        btn.classList.add("hidden");
-      }
     });
   }
   function splitWidgetNameAndSettingPath(path) {
@@ -8368,27 +9637,16 @@ Is it scaring you off?`,
         "Widget edit mode has not been initalized. setEditMode(true) has been called. (call initWidgetEditMode first) (This is a bug)"
       );
     }
-    if (!doneButton) {
-      createWidgetsDoneButton();
+    if (value === widgetEditMode) {
+      return;
     }
-    setNewsEditMode(value);
-    if (value) {
-      document.body.classList.add("smpp-widget-edit-mode");
-      if (!widgetBag) {
-        widgetBag = await createWidgetBag();
-        widgetBagHandle = widgetBag.querySelector(
-          ".smpp-widget-bag-handle"
-        );
-      }
-    } else {
-      if (curDragInfo) {
-        await curDragInfo.widget.drop(true);
-      }
-      closeBag();
-      document.body.classList.remove("smpp-widget-edit-mode");
+    if (!value && curDrag) {
+      await finishDrag(true);
     }
-    updateDoneButtonState(value);
     widgetEditMode = value;
+    setNewsEditMode(value);
+    document.body.classList.toggle("smpp-widget-edit-mode", value);
+    uiHooks.editModeChanged?.(value);
   }
   function initWidgetEditMode() {
     if (widgetEditModeInit) {
@@ -8402,26 +9660,12 @@ Is it scaring you off?`,
     }
     widgetEditModeInit = true;
     initNewsEditMode();
-    document.addEventListener("mouseup", async (e5) => {
-      if (curDragInfo) {
-        await curDragInfo.widget.drop(false);
+    document.addEventListener("mouseup", async () => {
+      if (curDrag) {
+        await finishDrag(false);
       }
     });
-    document.addEventListener("mousemove", (e5) => {
-      if (!curDragInfo) {
-        return;
-      }
-      curDragInfo.widget.dragMove(e5.clientX, e5.clientY);
-      if (!widgetBagHandle) {
-        return;
-      }
-      let handleBounds = widgetBagHandle.getBoundingClientRect();
-      if (e5.clientY < handleBounds.bottom && e5.clientX > handleBounds.left && e5.clientX < handleBounds.right) {
-        bagHoverEnter();
-      } else if (hoveringBag) {
-        bagHoverExit();
-      }
-    });
+    document.addEventListener("mousemove", onDragMove);
   }
   function createWidgetEditModeButton() {
     let btn = document.createElement("button");
@@ -8509,7 +9753,7 @@ Is it scaring you off?`,
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     return { canvas, pixels, blob };
   }
-  function animationsEnabled() {
+  function animationsEnabled2() {
     return document.body.classList.contains("enableAnimations");
   }
   function originKeyframe(image, origin) {
@@ -8580,7 +9824,7 @@ Is it scaring you off?`,
     }
     const loupeCtx = loupeCanvas.getContext("2d");
     if (loupeCtx) loupeCtx.imageSmoothingEnabled = false;
-    const animate = animationsEnabled();
+    const animate = animationsEnabled2();
     const fromFrame = origin ? originKeyframe(image, origin) : { opacity: 0 };
     const toFrame = {
       transform: "translate(0px, 0px) scale(1)",
@@ -8674,7 +9918,7 @@ Is it scaring you off?`,
       function finish(result) {
         if (finished) return;
         finished = true;
-        window.removeEventListener("keydown", onKeyDown, true);
+        window.removeEventListener("keydown", onKeyDown2, true);
         overlay.classList.remove("open", "over-image");
         overlay.classList.add("closing");
         const cleanup = () => {
@@ -8696,7 +9940,7 @@ Is it scaring you off?`,
         }
         resolve(result);
       }
-      function onKeyDown(e5) {
+      function onKeyDown2(e5) {
         if (e5.key !== "Escape") return;
         e5.stopImmediatePropagation();
         e5.preventDefault();
@@ -8714,7 +9958,7 @@ Is it scaring you off?`,
         e5.preventDefault();
         finish(null);
       });
-      window.addEventListener("keydown", onKeyDown, true);
+      window.addEventListener("keydown", onKeyDown2, true);
     });
   }
 
@@ -8909,21 +10153,21 @@ Is it scaring you off?`,
     }
     createBottomContainer() {
       let createCopyButton = () => {
-        let button = document.createElement("button");
-        button.innerHTML = copySvg;
-        button.classList.add("copy-hex-button");
-        button.addEventListener("click", () => {
+        let button2 = document.createElement("button");
+        button2.innerHTML = copySvg;
+        button2.classList.add("copy-hex-button");
+        button2.addEventListener("click", () => {
           this.copyHexToClipBoard();
-          let svg = button.querySelector("svg");
+          let svg = button2.querySelector("svg");
           if (!svg) return;
           svg.style.fill = "var(--color-text)";
-          button.innerHTML = doneSvg;
+          button2.innerHTML = doneSvg;
           setTimeout(() => {
             svg.style.fill = "none";
-            button.innerHTML = copySvg;
+            button2.innerHTML = copySvg;
           }, 1e3);
         });
-        return button;
+        return button2;
       };
       let createHexInput = () => {
         let hexInput = document.createElement("input");
@@ -8941,11 +10185,11 @@ Is it scaring you off?`,
         return colorPreview;
       }
       let createEyedropperButton = (eyedropper) => {
-        let button = document.createElement("button");
-        button.innerHTML = pipetteSvg;
-        button.title = "Pick a color from the background";
-        button.classList.add("copy-hex-button", "eyedropper-button");
-        button.addEventListener("click", async () => {
+        let button2 = document.createElement("button");
+        button2.innerHTML = pipetteSvg;
+        button2.title = "Pick a color from the background";
+        button2.classList.add("copy-hex-button", "eyedropper-button");
+        button2.addEventListener("click", async () => {
           let hex = null;
           try {
             hex = await eyedropper();
@@ -8961,7 +10205,7 @@ Is it scaring you off?`,
           this.updateFields();
           await this.updateColorPicker();
         });
-        return button;
+        return button2;
       };
       let bottomContainer = document.createElement("div");
       bottomContainer.classList.add("smpp-color-picker-bottom-container");
@@ -9624,6 +10868,9 @@ Is it scaring you off?`,
     currentTiles = [];
     contentWidth = 0;
     resizeListenerAdded = false;
+    // The content render that render() starts: the settings window waits for
+    // it before it is first shown, so tiles never pop in during the open.
+    ready = Promise.resolve();
     createTopContainer() {
       this.topContainer = document.createElement("div");
       this.topContainer.classList.add("theme-top-container");
@@ -9641,7 +10888,7 @@ Is it scaring you off?`,
         });
       }
       this.element.appendChild(this.topContainer);
-      this.renderSelectorContent();
+      this.ready = this.renderSelectorContent();
       return this.element;
     }
     async updateImages(forceReload = false) {
@@ -9779,18 +11026,18 @@ Is it scaring you off?`,
     }
     createImportTile() {
       const tile = new Tile();
-      const input = document.createElement("input");
-      input.type = "file";
-      input.accept = ".smpptheme";
-      input.hidden = true;
+      const input2 = document.createElement("input");
+      input2.type = "file";
+      input2.accept = ".smpptheme";
+      input2.hidden = true;
       const importButton = document.createElement("button");
       importButton.type = "button";
       importButton.classList.add("use-default-colors", "theme-import-tile");
       importButton.title = "Import theme";
       importButton.setAttribute("aria-label", "Import theme");
       tile.element = importButton;
-      tile.onClick = async () => input.click();
-      input.addEventListener("click", (event) => event.stopPropagation());
+      tile.onClick = async () => input2.click();
+      input2.addEventListener("click", (event) => event.stopPropagation());
       tile.createContent = async () => {
         const imageContainer = document.createElement("div");
         imageContainer.classList.add("image-container");
@@ -9801,18 +11048,18 @@ Is it scaring you off?`,
         label.classList.add("theme-tile-title");
         label.textContent = "Import";
         bottom.appendChild(label);
-        importButton.append(imageContainer, bottom, input);
+        importButton.append(imageContainer, bottom, input2);
       };
-      input.addEventListener("change", async () => {
-        const selected = input.files?.[0];
-        if (!selected) return;
+      input2.addEventListener("change", async () => {
+        const selected2 = input2.files?.[0];
+        if (!selected2) return;
         importButton.disabled = true;
         try {
-          if (!selected.name.toLowerCase().endsWith(".smpptheme"))
+          if (!selected2.name.toLowerCase().endsWith(".smpptheme"))
             throw new Error("Kies een .smpptheme bestand.");
-          if (selected.size > MAX_THEME_FILE_SIZE)
+          if (selected2.size > MAX_THEME_FILE_SIZE)
             throw new Error("Thema bestand moet kleiner zijn dan 20 MB.");
-          const file = validateThemeFile(JSON.parse(await selected.text()));
+          const file = validateThemeFile(JSON.parse(await selected2.text()));
           if (file.background && !await isValidImage(file.background.imageData)) {
             throw new Error("De achtergrond afbeelding kan niet gelezen worden.");
           }
@@ -9826,7 +11073,7 @@ Is it scaring you off?`,
         } catch (error) {
           new Toast("Kan dit thema niet importeren.", "error").render();
         } finally {
-          input.value = "";
+          input2.value = "";
           importButton.disabled = false;
         }
       });
@@ -9844,7 +11091,7 @@ Is it scaring you off?`,
         await tile.render();
         this.content.appendChild(tile.element);
         tile.updateImage(currentThemeName, true);
-        if (document.body.classList.contains("enableAnimations"))
+        if (document.body.classList.contains("enableAnimations") && this.content.getClientRects().length > 0)
           await delay(delayAmount);
       }
     }
@@ -10009,10 +11256,10 @@ Is it scaring you off?`,
     }
     updateColorPreviews() {
       this.colorPreviews.forEach((preview) => {
-        let previewName = Object.keys(preview)[0];
+        let previewName2 = Object.keys(preview)[0];
         let element = Object.values(preview)[0];
-        if (previewName && element) {
-          let newValue = this.theme.cssProperties[previewName];
+        if (previewName2 && element) {
+          let newValue = this.theme.cssProperties[previewName2];
           if (newValue) element.style.setProperty("--current-color", newValue);
         }
       });
@@ -10127,13 +11374,13 @@ Is it scaring you off?`,
       });
     }
     createRemoveButton() {
-      let button = document.createElement("button");
-      button.classList.add("remove-custom-theme");
-      button.innerHTML = "Remove theme" + trashSvg;
-      button.addEventListener("click", () => {
+      let button2 = document.createElement("button");
+      button2.classList.add("remove-custom-theme");
+      button2.innerHTML = "Remove theme" + trashSvg;
+      button2.addEventListener("click", () => {
         this.onRemoveTheme();
       });
-      return button;
+      return button2;
     }
     createDisplayNameInput() {
       this.displayNameInput = createTextInput("", "Name");
@@ -10144,20 +11391,20 @@ Is it scaring you off?`,
       return this.displayNameInput;
     }
     createMakeThemeButton() {
-      let button = document.createElement("button");
-      button.classList.add("make-theme-button", "generate-theme-control");
-      button.innerHTML = playSvg;
-      button.addEventListener("click", async () => {
+      let button2 = document.createElement("button");
+      button2.classList.add("make-theme-button", "generate-theme-control");
+      button2.innerHTML = playSvg;
+      button2.addEventListener("click", async () => {
         if (await isValidImage(this.backgroundImagePreview.src)) {
-          button.innerHTML = loadingSpinnerSvg;
-          button.classList.add("loading");
+          button2.innerHTML = loadingSpinnerSvg;
+          button2.classList.add("loading");
           await this.generateTheme().then(() => {
-            button.innerHTML = playSvg;
-            button.classList.remove("loading");
+            button2.innerHTML = playSvg;
+            button2.classList.remove("loading");
           });
         }
       });
-      return button;
+      return button2;
     }
     createBackgroundImagePreview() {
       let img = document.createElement("img");
@@ -10296,24 +11543,24 @@ Is it scaring you off?`,
         label;
         constructor(id) {
           this.id = id;
-          const { input, label } = this.createThemeGenerationControl(this.id);
-          this.element = input;
+          const { input: input2, label } = this.createThemeGenerationControl(this.id);
+          this.element = input2;
           this.label = label;
         }
         createThemeGenerationControl(id) {
-          let input = document.createElement("input");
-          input.type = "checkbox";
-          input.id = id;
-          input.classList.add("theme-maker-input");
+          let input2 = document.createElement("input");
+          input2.type = "checkbox";
+          input2.id = id;
+          input2.classList.add("theme-maker-input");
           let label = document.createElement("label");
           label.htmlFor = id;
           label.classList.add("theme-maker-label", "generate-theme-control");
-          input.addEventListener("click", () => {
+          input2.addEventListener("click", () => {
             this.updateLogo(this.label, this.element.checked);
           });
-          return { input, label };
+          return { input: input2, label };
         }
-        updateLogo(element, state) {
+        updateLogo(element, state2) {
         }
         load() {
           this.updateLogo(this.label, this.element.checked);
@@ -10421,14 +11668,14 @@ Is it scaring you off?`,
       }
     }
     createOpenThemeMakerButton() {
-      let button = document.createElement("button");
-      button.classList.add("open-theme-editor-button");
-      button.innerHTML = "Auto";
-      button.addEventListener("click", async () => {
+      let button2 = document.createElement("button");
+      button2.classList.add("open-theme-editor-button");
+      button2.innerHTML = "Auto";
+      button2.addEventListener("click", async () => {
         this.themeGeneratorIsOpen = !this.themeGeneratorIsOpen;
         this.updateThemeGenerator();
       });
-      return button;
+      return button2;
     }
     createImagePreviewContainer() {
       this.imagePreviewContainer.classList.add("preview-image-container");
@@ -10484,30 +11731,50 @@ Is it scaring you off?`,
   // src/widgets/plant.ts
   var plantVersion = 2;
   var PlantWidget = class extends WidgetBase {
+    get displayName() {
+      return "Plant";
+    }
+    get category() {
+      return "everyday";
+    }
+    get description() {
+      return "Een plant die groeit zolang je ze water geeft.";
+    }
+    get keywords() {
+      return ["water", "groeien", "bloem", "grow", "flower"];
+    }
+    get icon() {
+      return widgetPlantIcon;
+    }
+    get previewFit() {
+      return "contain";
+    }
     async createContent() {
       let plantDiv = document.createElement("div");
-      plantDiv.id = "plantWidget";
+      plantDiv.classList.add("plantWidget");
       plantDiv = await createPlantWidget(plantDiv);
       return plantDiv;
     }
+    // A sample plant: nine days old, watered five hours ago. Built with the
+    // same functions as the widget, but nothing is read or saved.
     async createPreview() {
-      let plantPreviewDiv = document.createElement("div");
-      plantPreviewDiv.id = "plantPreviewWidget";
-      let plantData = await browser.runtime.sendMessage({
-        action: "getPlantAppData"
-      });
-      let plantTitle = document.createElement("div");
-      plantTitle.id = "plant-preview-title";
-      plantTitle.innerText = "Plant";
-      plantPreviewDiv.appendChild(plantTitle);
-      let plantPreviewImg = document.createElement("div");
-      if (plantData.age == null || plantData.age == 0) {
-        plantPreviewImg.appendChild(createPlantThePlantVisual());
-      } else {
-        plantPreviewImg.innerHTML = getPlantHTML(plantData);
-      }
-      plantPreviewDiv.appendChild(plantPreviewImg);
-      return plantPreviewDiv;
+      const day = 24 * 60 * 60 * 1e3;
+      const data = {
+        age: 5,
+        isAlive: true,
+        uniqueColor: "#f474d8",
+        plantVersion,
+        birthday: new Date(Date.now() - 8 * day),
+        daysSinceBirthday: 9,
+        lastWaterTime: new Date(Date.now() - 5 * 60 * 60 * 1e3),
+        lastGrowTime: /* @__PURE__ */ new Date()
+      };
+      const plantDiv = document.createElement("div");
+      plantDiv.classList.add("plantWidget", "plant-widget-sample");
+      plantDiv.appendChild(createPlantStreak(data));
+      plantDiv.appendChild(createPlantVisual(data));
+      plantDiv.appendChild(await createPlantBottomUI(data));
+      return plantDiv;
     }
   };
   registerWidget(new PlantWidget());
@@ -10537,7 +11804,7 @@ Is it scaring you off?`,
   }
   function createPlantVisual(data) {
     let plantVisualContainer = document.createElement("div");
-    plantVisualContainer.id = "plant_image_container";
+    plantVisualContainer.classList.add("plant_image_container");
     plantVisualContainer.innerHTML = getPlantHTML(data);
     return plantVisualContainer;
   }
@@ -10546,19 +11813,19 @@ Is it scaring you off?`,
     let lastWaterTime = new Date(data.lastWaterTime);
     let timeSinceLastWater = currentTime - lastWaterTime;
     let bottomUIContainer = document.createElement("div");
-    bottomUIContainer.id = "buttondivforplant";
+    bottomUIContainer.classList.add("buttondivforplant");
     let topUIContainer = document.createElement("div");
-    topUIContainer.id = "top-plant-button-div";
+    topUIContainer.classList.add("top-plant-button-div");
     let UIContainer = document.createElement("div");
-    UIContainer.id = "fullbuttondivforplant";
+    UIContainer.classList.add("fullbuttondivforplant");
     let waterAmountContainer = document.createElement("div");
-    waterAmountContainer.id = "glass-container";
+    waterAmountContainer.classList.add("glass-container");
     let waterAmount = document.createElement("div");
-    waterAmount.id = "glass-fill";
+    waterAmount.classList.add("glass-fill");
     waterAmount.style.height = calculatePercentile(timeSinceLastWater / 1e3) + `%`;
     waterAmountContainer.appendChild(waterAmount);
     let waterButton = document.createElement("button");
-    waterButton.id = "watering_button";
+    waterButton.classList.add("watering_button");
     waterButton.innerHTML = waterPlantSvg;
     if (data.isAlive) {
       waterButton.addEventListener("click", userWateredPlant);
@@ -10566,12 +11833,12 @@ Is it scaring you off?`,
       waterButton.classList.add("disabled");
     }
     let lastWaterTimeContainer = document.createElement("div");
-    lastWaterTimeContainer.id = "time_difference_last_watered";
+    lastWaterTimeContainer.classList.add("time_difference_last_watered");
     let lastWaterTimeTitle = document.createElement("span");
-    lastWaterTimeTitle.id = "water_title";
+    lastWaterTimeTitle.classList.add("water_title");
     lastWaterTimeTitle.innerText = "Watered";
     let lastWaterTimeElement = document.createElement("span");
-    lastWaterTimeElement.id = "water_time";
+    lastWaterTimeElement.classList.add("water_time");
     lastWaterTimeElement.innerText = getTimeInCorrectFormat(timeSinceLastWater);
     lastWaterTimeContainer.appendChild(lastWaterTimeTitle);
     lastWaterTimeContainer.appendChild(lastWaterTimeElement);
@@ -10593,26 +11860,28 @@ Is it scaring you off?`,
     let currentTime = /* @__PURE__ */ new Date();
     let lastWaterTime = new Date(data.lastWaterTime);
     let timeSinceLastWater = currentTime - lastWaterTime;
-    document.querySelectorAll("#plantWidget").forEach((plantDiv) => {
-      const glassFill = plantDiv.querySelector("#glass-fill");
+    document.querySelectorAll(".plantWidget:not(.plant-widget-sample)").forEach((plantDiv) => {
+      const glassFill = plantDiv.querySelector(".glass-fill");
       if (glassFill) {
         glassFill.style.height = calculatePercentile(timeSinceLastWater / 1e3) + `%`;
       }
-      const waterTime = plantDiv.querySelector("#water_time");
+      const waterTime = plantDiv.querySelector(".water_time");
       if (waterTime) {
         waterTime.innerText = getTimeInCorrectFormat(timeSinceLastWater);
       }
     });
   }
   async function refreshPlantWidgets() {
-    const plantWidgets = Array.from(document.querySelectorAll("#plantWidget"));
+    const plantWidgets = Array.from(
+      document.querySelectorAll(".plantWidget:not(.plant-widget-sample)")
+    );
     await Promise.all(
       plantWidgets.map((plantDiv) => createPlantWidget(plantDiv))
     );
   }
   function createPlantStreak(data) {
     let plantStreak = document.createElement("h2");
-    plantStreak.id = "plant_streak";
+    plantStreak.classList.add("plant_streak");
     plantStreak.innerText = `${data.daysSinceBirthday} ${data.daysSinceBirthday == 1 ? "Day" : "Days"}`;
     return plantStreak;
   }
@@ -10621,7 +11890,7 @@ Is it scaring you off?`,
   }
   function createUpdatePrompt(data) {
     let updatePromptContainer = document.createElement("div");
-    updatePromptContainer.id = "update-prompt-container";
+    updatePromptContainer.classList.add("update-prompt-container");
     let updatePromptTitle = document.createElement("h1");
     updatePromptTitle.innerText = `Update Required!`;
     let updatePromptDescription = document.createElement("p");
@@ -10629,7 +11898,7 @@ Is it scaring you off?`,
 Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     let resetButton = document.createElement("button");
     resetButton.innerText = "Reset Plant";
-    resetButton.id = "removeplantButton";
+    resetButton.classList.add("removeplantButton");
     resetButton.addEventListener("click", resetPlant);
     updatePromptContainer.appendChild(updatePromptTitle);
     updatePromptContainer.appendChild(updatePromptDescription);
@@ -10656,16 +11925,16 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   }
   function createRemoveButton(isAlive) {
     let removeButtonDiv = document.createElement("div");
-    removeButtonDiv.id = "remove-button-div";
+    removeButtonDiv.classList.add("remove-button-div");
     let removeButtonBottomDiv = document.createElement("div");
-    removeButtonBottomDiv.id = "remove-button-bottom-div";
+    removeButtonBottomDiv.classList.add("remove-button-bottom-div");
     let removeButtonTopDiv = document.createElement("div");
-    removeButtonTopDiv.id = "remove-button-top-div";
+    removeButtonTopDiv.classList.add("remove-button-top-div");
     let removeButton = document.createElement("button");
-    removeButton.id = "removeplantButton";
+    removeButton.classList.add("removeplantButton");
     removeButton.innerText = "Remove plant";
     let removeInfoButton = document.createElement("div");
-    removeInfoButton.id = "remove_button_info";
+    removeInfoButton.classList.add("remove_button_info");
     removeInfoButton.innerText = "?";
     removeInfoButton.addEventListener("mouseover", function() {
       removeInfo.style.opacity = "1";
@@ -10674,7 +11943,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       removeInfo.style.opacity = "0";
     });
     let removeInfo = document.createElement("div");
-    removeInfo.id = "plant_remove_info_text";
+    removeInfo.classList.add("plant_remove_info_text");
     if (isAlive) {
       removeInfo.innerText = "Your plant is fully grown, remove it to plant a new one (optional)";
       removeButton.addEventListener(
@@ -11637,8 +12906,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         "script",
         "style"
       ]) {
-        for (const el3 of Array.from(doc.querySelectorAll(selector))) {
-          el3.remove();
+        for (const el4 of Array.from(doc.querySelectorAll(selector))) {
+          el4.remove();
         }
       }
       const root = doc.querySelector("main, #content, .content, #container") ?? doc.body;
@@ -12140,16 +13409,813 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     );
   }
 
+  // src/widgets/widget-catalog.ts
+  var CATEGORY_ORDER = [
+    "school",
+    "travel",
+    "everyday",
+    "games",
+    "smartschool"
+  ];
+  var CATEGORY_LABELS = {
+    school: "School",
+    travel: "Onderweg",
+    everyday: "Alledaags",
+    games: "Games",
+    smartschool: "Smartschool"
+  };
+  function getListedWidgets() {
+    const entries = getWidgetCatalog().filter(
+      (entry) => !(liteMode && entry.template.category === "games")
+    );
+    const rank = (entry) => CATEGORY_ORDER.indexOf(entry.template.category ?? "everyday");
+    return entries.sort((a5, b3) => rank(a5) - rank(b3));
+  }
+  function normalizeSearchText(text) {
+    return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+  function fuzzyScore(text, query) {
+    let position = -1;
+    let gaps = 0;
+    for (const char of query) {
+      const next = text.indexOf(char, position + 1);
+      if (next === -1) return 0;
+      if (position !== -1) gaps += next - position - 1;
+      position = next;
+    }
+    if (query.length < 3 || gaps > query.length * 2) return 0;
+    return Math.max(1, 100 - gaps * 5 - (text.indexOf(query[0] ?? "") || 0));
+  }
+  function wordStarts(text, query) {
+    return text.split(/[\s\-()+]+/).some((word) => word.startsWith(query));
+  }
+  function termScore(entry, term) {
+    const widget = entry.template;
+    const name = normalizeSearchText(widget.displayName);
+    if (name === term) return 1100;
+    if (name.startsWith(term)) return 1e3;
+    if (wordStarts(name, term)) return 900;
+    if (name.includes(term)) return 800;
+    const keywords = widget.keywords.map(normalizeSearchText).filter(Boolean);
+    if (keywords.some((keyword) => keyword === term)) return 700;
+    if (keywords.some((keyword) => keyword.startsWith(term))) return 650;
+    if (keywords.some((keyword) => keyword.includes(term))) return 550;
+    if (normalizeSearchText(widget.description).includes(term)) return 400;
+    return fuzzyScore(name, term);
+  }
+  function searchWidgets(entries, query) {
+    const terms = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+    if (!terms.length) return entries;
+    const scored = [];
+    for (const entry of entries) {
+      let score = 0;
+      for (const term of terms) {
+        const termMatch = termScore(entry, term);
+        if (!termMatch) {
+          score = 0;
+          break;
+        }
+        score += termMatch;
+      }
+      if (score > 0) scored.push({ entry, score });
+    }
+    return scored.sort((a5, b3) => b3.score - a5.score).map(({ entry }) => entry);
+  }
+
+  // src/widgets/widget-tray.ts
+  var DRAG_THRESHOLD_PX = 5;
+  var SLIDE_IN = {
+    duration: 400,
+    easing: "cubic-bezier(0,.87,0,1.11)"
+  };
+  var SLIDE_OUT = {
+    duration: 220,
+    easing: "cubic-bezier(.4,0,1,1)"
+  };
+  var SHOWN = "translateX(-50%) translateY(0)";
+  var OFFSCREEN = "translateX(-50%) translateY(100%)";
+  var tray = null;
+  var row = null;
+  var tabList = null;
+  var collapseButton = null;
+  var searchKey = null;
+  var observer = null;
+  var slide = null;
+  var state = "hidden";
+  var stateBeforeDrag = null;
+  var activeTab = "all";
+  var previews = /* @__PURE__ */ new Map();
+  var visibleTiles = /* @__PURE__ */ new Set();
+  var tileEntries = /* @__PURE__ */ new WeakMap();
+  var openSearch = null;
+  function setTraySearchHandler(handler) {
+    openSearch = handler;
+  }
+  function button(className, label, html, onClick) {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.className = className;
+    element.innerHTML = html;
+    element.setAttribute("aria-label", label);
+    element.title = label;
+    element.addEventListener("click", onClick);
+    return element;
+  }
+  function motionAllowed() {
+    return document.body.classList.contains("enableAnimations") && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function slideTray(element, show) {
+    slide?.cancel();
+    slide = null;
+    if (show) element.hidden = false;
+    if (!motionAllowed()) {
+      element.hidden = !show;
+      return;
+    }
+    const animation = element.animate(
+      { transform: show ? [OFFSCREEN, SHOWN] : [SHOWN, OFFSCREEN] },
+      show ? SLIDE_IN : SLIDE_OUT
+    );
+    slide = animation;
+    animation.addEventListener("finish", () => {
+      if (slide !== animation) return;
+      slide = null;
+      if (!show) element.hidden = true;
+    });
+  }
+  function setState(next) {
+    const previous = state;
+    state = next;
+    if (!tray) return;
+    tray.dataset["state"] = next;
+    if (previous === "hidden" && next !== "hidden") slideTray(tray, true);
+    else if (previous !== "hidden" && next === "hidden") slideTray(tray, false);
+    document.body.classList.toggle("smpp-tray-open", next === "open");
+    document.body.classList.toggle("smpp-tray-collapsed", next === "collapsed");
+    if (collapseButton) {
+      const collapsed = next === "collapsed";
+      const label = collapsed ? "Uitklappen" : "Inklappen";
+      collapseButton.innerHTML = collapsed ? uiChevronUpIcon : uiChevronDownIcon;
+      collapseButton.setAttribute("aria-label", label);
+      collapseButton.title = label;
+      collapseButton.setAttribute("aria-expanded", String(!collapsed));
+    }
+    if (next === "open") renderVisiblePreviews();
+  }
+  function toggleTray() {
+    if (state === "open") setState("collapsed");
+    else if (state === "collapsed") setState("open");
+  }
+  function collapseTray() {
+    if (state !== "hidden") setState("collapsed");
+  }
+  function updateSearchKey() {
+    if (!searchKey) return;
+    const key = keybinds?.widgetSearch;
+    searchKey.hidden = !key || key === "None";
+    searchKey.textContent = key === "Space" ? "Spatie" : String(key ?? "");
+  }
+  function build() {
+    tray = document.createElement("section");
+    tray.className = "smpp-tray";
+    tray.setAttribute("aria-label", "Widgets toevoegen");
+    const bar = document.createElement("div");
+    bar.className = "smpp-tray-bar";
+    tabList = document.createElement("div");
+    tabList.className = "smpp-tray-tabs";
+    tabList.setAttribute("role", "tablist");
+    tabList.setAttribute("aria-label", "Categorie\xEBn");
+    const addButton2 = button(
+      "smpp-tray-button smpp-tray-expand",
+      "Widgets toevoegen",
+      `${uiPlusIcon}<span>Widgets toevoegen</span>`,
+      () => setState("open")
+    );
+    const removeHint = document.createElement("div");
+    removeHint.className = "smpp-tray-remove-hint";
+    removeHint.textContent = "Sleep hierheen om te verwijderen";
+    const actions = document.createElement("div");
+    actions.className = "smpp-tray-actions";
+    const search = button(
+      "smpp-tray-button smpp-tray-search",
+      "Widget zoeken",
+      `${uiSearchIcon}<span>Zoeken</span>`,
+      () => openSearch?.()
+    );
+    searchKey = document.createElement("kbd");
+    searchKey.className = "smpp-tray-key";
+    search.appendChild(searchKey);
+    const previous = button(
+      "smpp-tray-icon-button smpp-tray-previous",
+      "Vorige",
+      uiChevronLeftIcon,
+      () => scrollRow(-1)
+    );
+    const next = button(
+      "smpp-tray-icon-button smpp-tray-next",
+      "Volgende",
+      uiChevronRightIcon,
+      () => scrollRow(1)
+    );
+    collapseButton = button(
+      "smpp-tray-icon-button smpp-tray-collapse",
+      "Inklappen",
+      uiChevronDownIcon,
+      toggleTray
+    );
+    const done = button(
+      "smpp-tray-button smpp-tray-done",
+      "Klaar",
+      "Klaar",
+      () => void setEditMode(false)
+    );
+    actions.append(search, previous, next, collapseButton, done);
+    bar.append(tabList, addButton2, removeHint, actions);
+    row = document.createElement("div");
+    row.className = "smpp-tray-row";
+    row.setAttribute("role", "tabpanel");
+    row.addEventListener(
+      "wheel",
+      (e5) => {
+        if (!row || Math.abs(e5.deltaY) <= Math.abs(e5.deltaX)) return;
+        e5.preventDefault();
+        row.scrollLeft += e5.deltaY;
+      },
+      { passive: false }
+    );
+    tray.append(bar, row);
+    document.body.appendChild(tray);
+    observer = new IntersectionObserver(onTilesIntersect, {
+      root: row,
+      rootMargin: "0px 240px"
+    });
+  }
+  function scrollRow(direction) {
+    if (!row) return;
+    const smooth = document.body.classList.contains("enableAnimations");
+    row.scrollBy({
+      left: direction * row.clientWidth * 0.8,
+      behavior: smooth ? "smooth" : "auto"
+    });
+  }
+  function entriesFor(tab, entries) {
+    return tab === "all" ? entries : entries.filter((entry) => entry.template.category === tab);
+  }
+  function renderTabs(entries) {
+    if (!tabList) return;
+    const tabs = [
+      "all",
+      ...CATEGORY_ORDER.filter(
+        (category) => entries.some((entry) => entry.template.category === category)
+      )
+    ];
+    if (!tabs.includes(activeTab)) activeTab = "all";
+    tabList.replaceChildren(
+      ...tabs.map((tab) => {
+        const element = document.createElement("button");
+        element.type = "button";
+        element.className = "smpp-tray-tab";
+        element.setAttribute("role", "tab");
+        element.setAttribute("aria-selected", String(tab === activeTab));
+        element.textContent = tab === "all" ? "Alles" : CATEGORY_LABELS[tab];
+        element.addEventListener("click", () => {
+          activeTab = tab;
+          render2();
+          if (row) row.scrollLeft = 0;
+        });
+        return element;
+      })
+    );
+  }
+  function render2() {
+    if (!row) return;
+    const entries = getListedWidgets();
+    renderTabs(entries);
+    observer?.disconnect();
+    visibleTiles.clear();
+    row.replaceChildren(...entriesFor(activeTab, entries).map(createTile));
+    for (const tile of row.children) observer?.observe(tile);
+    updatePlacedStates();
+  }
+  function createTile(entry) {
+    const widget = entry.template;
+    const tile = document.createElement("div");
+    tile.className = "smpp-tray-tile";
+    tileEntries.set(tile, entry);
+    const header = document.createElement("div");
+    header.className = "smpp-tray-tile-header";
+    const icon = document.createElement("span");
+    icon.className = "smpp-tray-tile-icon";
+    icon.innerHTML = widget.icon;
+    const name = document.createElement("span");
+    name.className = "smpp-tray-tile-name";
+    name.textContent = widget.displayName;
+    const badge = document.createElement("span");
+    badge.className = "smpp-tray-tile-badge";
+    badge.textContent = "Toegevoegd";
+    header.append(icon, name, badge);
+    const area = document.createElement("div");
+    area.className = "smpp-preview-area smpp-tray-tile-preview";
+    const hit = document.createElement("button");
+    hit.type = "button";
+    hit.className = "smpp-tray-tile-hit";
+    hit.setAttribute("aria-label", `${widget.displayName} toevoegen`);
+    setUpTileInput(hit, tile, entry);
+    tile.append(header, area, hit);
+    return tile;
+  }
+  function setUpTileInput(hit, tile, entry) {
+    let dragged = false;
+    hit.addEventListener("mousedown", (down) => {
+      if (down.button !== 0 || isCatalogEntryPlaced(entry)) return;
+      down.preventDefault();
+      hit.focus({ preventScroll: true });
+      dragged = false;
+      const onMove = (move) => {
+        const distance = Math.hypot(
+          move.clientX - down.clientX,
+          move.clientY - down.clientY
+        );
+        if (distance < DRAG_THRESHOLD_PX) return;
+        stop2();
+        dragged = true;
+        tile.classList.add("smpp-tray-tile--dragging");
+        const rendered = previews.get(entry.id);
+        const ghost = rendered ? rendered.cloneNode(true) : void 0;
+        ghost?.style.removeProperty("transform");
+        void startNewWidgetDrag(entry, move.clientX, move.clientY, ghost);
+      };
+      const stop2 = () => {
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", stop2);
+      };
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", stop2);
+    });
+    hit.addEventListener("click", () => {
+      if (dragged) {
+        dragged = false;
+        return;
+      }
+      void addWidgetFromCatalog(entry);
+    });
+  }
+  function onTilesIntersect(records) {
+    for (const record of records) {
+      const tile = record.target;
+      if (record.isIntersecting) {
+        visibleTiles.add(tile);
+        void renderTilePreview(tile);
+      } else {
+        visibleTiles.delete(tile);
+      }
+    }
+  }
+  function renderVisiblePreviews() {
+    for (const tile of visibleTiles) void renderTilePreview(tile);
+  }
+  async function renderTilePreview(tile) {
+    const entry = tileEntries.get(tile);
+    const area = tile.querySelector(".smpp-tray-tile-preview");
+    if (!entry || !area || state !== "open") return;
+    if (area.firstElementChild && previews.get(entry.id) === area.firstElementChild) {
+      return;
+    }
+    let frame2 = previews.get(entry.id);
+    if (!frame2) {
+      frame2 = await createPreviewFrame(entry.template);
+      previews.set(entry.id, frame2);
+      frame2.addEventListener("load", () => fit(area, frame2, entry), true);
+    }
+    if (!tile.isConnected) return;
+    area.replaceChildren(frame2);
+    fit(area, frame2, entry);
+  }
+  function fit(area, frame2, entry) {
+    if (!area.isConnected || frame2.parentElement !== area) return;
+    const scale = area.clientWidth / widgetFrameWidth();
+    fitPreview(area, frame2, scale, entry.template.previewFit);
+  }
+  function updatePlacedStates() {
+    if (!row) return;
+    for (const tile of row.querySelectorAll(".smpp-tray-tile")) {
+      const entry = tileEntries.get(tile);
+      if (!entry) continue;
+      const placed = isCatalogEntryPlaced(entry);
+      tile.classList.toggle("smpp-tray-tile--placed", placed);
+      tile.querySelector(".smpp-tray-tile-hit")?.setAttribute(
+        "aria-label",
+        placed ? `${entry.template.displayName}: toegevoegd, toon op de pagina` : `${entry.template.displayName} toevoegen`
+      );
+    }
+  }
+  setWidgetUiHooks({
+    editModeChanged(on) {
+      if (on) {
+        if (!tray) build();
+        updateSearchKey();
+        render2();
+        setState("open");
+      } else {
+        setState("hidden");
+      }
+    },
+    dragStarted(kind) {
+      if (state === "hidden") return;
+      stateBeforeDrag = state;
+      setState("collapsed");
+      tray?.classList.toggle("smpp-tray--remove", kind === "move");
+    },
+    dragEnded() {
+      tray?.classList.remove("smpp-tray--remove", "smpp-tray--remove-hover");
+      row?.querySelectorAll(".smpp-tray-tile--dragging").forEach((tile) => tile.classList.remove("smpp-tray-tile--dragging"));
+      if (stateBeforeDrag && widgetEditMode) setState(stateBeforeDrag);
+      stateBeforeDrag = null;
+    },
+    layoutChanged() {
+      updatePlacedStates();
+    },
+    themeChanged() {
+      previews.clear();
+      if (state === "open") {
+        for (const tile of visibleTiles) {
+          tile.querySelector(".smpp-tray-tile-preview")?.replaceChildren();
+        }
+        renderVisiblePreviews();
+      }
+    },
+    removeZone() {
+      return tray?.classList.contains("smpp-tray--remove") ? tray : null;
+    },
+    removeHoverChanged(on) {
+      tray?.classList.toggle("smpp-tray--remove-hover", on);
+    }
+  });
+
+  // src/widgets/widget-command-bar.ts
+  var DRAG_THRESHOLD_PX2 = 5;
+  var backdrop = null;
+  var input = null;
+  var list = null;
+  var empty = null;
+  var previewName = null;
+  var previewDescription = null;
+  var previewIcon = null;
+  var previewState = null;
+  var previewBody = null;
+  var addButton = null;
+  var handle = null;
+  var results = [];
+  var selected = 0;
+  var previewToken = 0;
+  var swallowEscapeKeyup = false;
+  var previews2 = /* @__PURE__ */ new Map();
+  function isCommandBarOpen() {
+    return !!backdrop && !backdrop.hidden;
+  }
+  function consumeEscapeKeyup() {
+    const value = swallowEscapeKeyup;
+    swallowEscapeKeyup = false;
+    return value;
+  }
+  function el(tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    if (text !== void 0) element.textContent = text;
+    return element;
+  }
+  function arrowKey(icon) {
+    const key = el("kbd", "smpp-cmdbar-key smpp-cmdbar-key--icon");
+    key.innerHTML = icon;
+    return key;
+  }
+  function kbd(text) {
+    return el("kbd", "smpp-cmdbar-key", text);
+  }
+  function build2() {
+    backdrop = el("div", "smpp-cmdbar-backdrop");
+    backdrop.hidden = true;
+    backdrop.addEventListener("mousedown", (e5) => {
+      if (e5.target === backdrop) {
+        e5.preventDefault();
+        close();
+      }
+    });
+    const dialog = el("div", "smpp-cmdbar");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-labelledby", "smpp-cmdbar-title");
+    dialog.addEventListener("keydown", onKeyDown);
+    dialog.addEventListener("keyup", (e5) => e5.stopPropagation());
+    const title = el("h2", "smpp-visually-hidden", "Widget zoeken");
+    title.id = "smpp-cmdbar-title";
+    const top = el("div", "smpp-cmdbar-top");
+    input = el("input", "smpp-cmdbar-input");
+    input.type = "text";
+    input.placeholder = "Zoek een widget";
+    input.spellcheck = false;
+    input.autocomplete = "off";
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-expanded", "true");
+    input.setAttribute("aria-controls", "smpp-cmdbar-list");
+    input.setAttribute("aria-labelledby", "smpp-cmdbar-title");
+    input.addEventListener("input", () => {
+      selected = 0;
+      renderResults();
+    });
+    top.append(input, kbd("Esc"));
+    const main2 = el("div", "smpp-cmdbar-main");
+    const results2 = el("div", "smpp-cmdbar-results");
+    list = el("div", "smpp-cmdbar-list");
+    list.id = "smpp-cmdbar-list";
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "Widgets");
+    empty = el("div", "smpp-cmdbar-empty");
+    empty.hidden = true;
+    const emptyText = el("p", "smpp-cmdbar-empty-text", "Geen widgets gevonden");
+    const openTray = el("button", "smpp-cmdbar-button", "Alle widgets bekijken");
+    openTray.type = "button";
+    openTray.addEventListener("click", () => {
+      close();
+      void setEditMode(true);
+    });
+    empty.append(emptyText, openTray);
+    results2.append(list, empty);
+    const preview = el("div", "smpp-cmdbar-preview");
+    const previewHeader = el("div", "smpp-cmdbar-preview-header");
+    previewIcon = el("span", "smpp-cmdbar-icon");
+    const previewText = el("div", "smpp-cmdbar-preview-text");
+    previewName = el("div", "smpp-cmdbar-preview-name");
+    previewDescription = el("div", "smpp-cmdbar-preview-description");
+    previewText.append(previewName, previewDescription);
+    previewState = el("span", "smpp-cmdbar-badge", "Toegevoegd");
+    handle = el("button", "smpp-cmdbar-handle");
+    handle.type = "button";
+    handle.innerHTML = uiGripIcon;
+    handle.setAttribute("aria-label", "Sleep om te plaatsen");
+    handle.title = "Sleep om te plaatsen";
+    previewHeader.append(previewIcon, previewText, previewState, handle);
+    previewBody = el("div", "smpp-cmdbar-preview-body");
+    preview.append(previewHeader, previewBody);
+    setUpPreviewDrag(previewBody);
+    setUpPreviewDrag(handle);
+    main2.append(results2, preview);
+    const bottom = el("div", "smpp-cmdbar-bottom");
+    const hints = el("div", "smpp-cmdbar-hints");
+    const move = el("span", "smpp-cmdbar-hint");
+    move.append(
+      arrowKey(uiChevronUpIcon),
+      arrowKey(uiChevronDownIcon),
+      document.createTextNode("Kiezen")
+    );
+    const drag = el("span", "smpp-cmdbar-hint", "Sleep om te plaatsen");
+    hints.append(move, drag);
+    addButton = el("button", "smpp-cmdbar-button smpp-cmdbar-add");
+    addButton.type = "button";
+    addButton.addEventListener("click", () => void confirm());
+    bottom.append(hints, addButton);
+    dialog.append(title, top, main2, bottom);
+    backdrop.appendChild(dialog);
+    document.body.appendChild(backdrop);
+  }
+  function openCommandBar() {
+    if (!widgetEditModeInit || isDraggingWidget() || document.body.classList.contains("smpp-pomodoro-active")) {
+      return;
+    }
+    if (!backdrop) build2();
+    if (!backdrop || !input) return;
+    backdrop.hidden = false;
+    document.body.classList.add("smpp-cmdbar-open");
+    input.value = "";
+    selected = 0;
+    renderResults();
+    input.focus();
+  }
+  function close() {
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    document.body.classList.remove("smpp-cmdbar-open");
+    previews2.clear();
+    previewToken++;
+    previewBody?.replaceChildren();
+    if (document.activeElement && backdrop.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
+  function onKeyDown(e5) {
+    e5.stopPropagation();
+    switch (e5.key) {
+      case "ArrowDown":
+      case "ArrowUp": {
+        e5.preventDefault();
+        if (!results.length) return;
+        const step2 = e5.key === "ArrowDown" ? 1 : -1;
+        select((selected + step2 + results.length) % results.length);
+        return;
+      }
+      case "Enter":
+        if (document.activeElement !== input) return;
+        e5.preventDefault();
+        void confirm();
+        return;
+      case "Escape":
+        e5.preventDefault();
+        swallowEscapeKeyup = true;
+        close();
+        return;
+      case "Tab":
+        trapFocus(e5);
+        return;
+    }
+  }
+  function trapFocus(e5) {
+    const dialog = backdrop?.querySelector(".smpp-cmdbar");
+    if (!dialog) return;
+    const focusable = [
+      ...dialog.querySelectorAll("input, button:not([disabled])")
+    ].filter((element) => element.offsetParent !== null);
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
+    if (e5.shiftKey && document.activeElement === first) {
+      e5.preventDefault();
+      last.focus();
+    } else if (!e5.shiftKey && document.activeElement === last) {
+      e5.preventDefault();
+      first.focus();
+    }
+  }
+  function renderResults() {
+    if (!list || !input || !empty) return;
+    const listed = getListedWidgets();
+    const query = input.value.trim();
+    const groups = [];
+    if (query) {
+      const matches = searchWidgets(listed, query);
+      const [best, ...related] = matches;
+      if (best) groups.push({ label: "Beste resultaat", entries: [best] });
+      if (related.length) groups.push({ label: "Verwant", entries: related });
+    } else {
+      for (const category of CATEGORY_ORDER) {
+        const entries = listed.filter(
+          (entry) => entry.template.category === category
+        );
+        if (entries.length) {
+          groups.push({ label: CATEGORY_LABELS[category], entries });
+        }
+      }
+    }
+    results = groups.flatMap((group) => group.entries);
+    empty.hidden = results.length > 0;
+    list.hidden = results.length === 0;
+    input.setAttribute("aria-expanded", String(results.length > 0));
+    let index = 0;
+    const nodes = [];
+    for (const group of groups) {
+      const groupEl = el("div", "smpp-cmdbar-group");
+      groupEl.setAttribute("role", "group");
+      const heading = el("div", "smpp-cmdbar-group-label", group.label);
+      heading.id = `smpp-cmdbar-group-${nodes.length}`;
+      groupEl.setAttribute("aria-labelledby", heading.id);
+      groupEl.appendChild(heading);
+      for (const entry of group.entries) {
+        groupEl.appendChild(createOption(entry, index++));
+      }
+      nodes.push(groupEl);
+    }
+    list.replaceChildren(...nodes);
+    select(Math.min(selected, Math.max(results.length - 1, 0)));
+  }
+  function createOption(entry, index) {
+    const widget = entry.template;
+    const option = el("div", "smpp-cmdbar-option");
+    option.id = `smpp-cmdbar-option-${index}`;
+    option.setAttribute("role", "option");
+    option.dataset["index"] = String(index);
+    const icon = el("span", "smpp-cmdbar-icon");
+    icon.innerHTML = widget.icon;
+    const text = el("span", "smpp-cmdbar-option-text");
+    text.append(
+      el("span", "smpp-cmdbar-option-name", widget.displayName),
+      el("span", "smpp-cmdbar-option-description", widget.description)
+    );
+    option.append(icon, text);
+    if (isCatalogEntryPlaced(entry)) {
+      option.appendChild(el("span", "smpp-cmdbar-badge", "Toegevoegd"));
+    }
+    option.addEventListener("mousedown", (e5) => e5.preventDefault());
+    option.addEventListener("click", () => select(index));
+    option.addEventListener("dblclick", () => {
+      select(index);
+      void confirm();
+    });
+    return option;
+  }
+  function select(index) {
+    selected = index;
+    if (!list || !input) return;
+    let active = null;
+    for (const option of list.querySelectorAll(
+      ".smpp-cmdbar-option"
+    )) {
+      const isSelected = option.dataset["index"] === String(index);
+      option.setAttribute("aria-selected", String(isSelected));
+      if (isSelected) active = option;
+    }
+    if (active) {
+      input.setAttribute("aria-activedescendant", active.id);
+      active.scrollIntoView({ block: "nearest" });
+    } else {
+      input.removeAttribute("aria-activedescendant");
+    }
+    void showPreview(results[index] ?? null);
+  }
+  async function showPreview(entry) {
+    const token = ++previewToken;
+    if (!previewBody || !previewName || !previewDescription || !previewIcon || !previewState || !addButton || !handle) {
+      return;
+    }
+    const preview = previewBody.parentElement;
+    if (preview) preview.hidden = !entry;
+    addButton.disabled = !entry;
+    if (!entry) {
+      addButton.replaceChildren("Toevoegen");
+      previewBody.replaceChildren();
+      return;
+    }
+    const widget = entry.template;
+    const placed = isCatalogEntryPlaced(entry);
+    previewIcon.innerHTML = widget.icon;
+    previewName.textContent = widget.displayName;
+    previewDescription.textContent = widget.description;
+    previewState.hidden = !placed;
+    handle.hidden = placed;
+    previewBody.classList.toggle("smpp-cmdbar-preview-body--placed", placed);
+    addButton.replaceChildren(placed ? "Tonen" : "Toevoegen", kbd("Enter"));
+    let frame2 = previews2.get(entry.id);
+    if (!frame2) {
+      frame2 = await createPreviewFrame(widget);
+      if (token !== previewToken) return;
+      previews2.set(entry.id, frame2);
+    }
+    previewBody.replaceChildren(frame2);
+  }
+  async function confirm() {
+    const entry = results[selected];
+    if (!entry) return;
+    close();
+    await addWidgetFromCatalog(entry);
+  }
+  function setUpPreviewDrag(target) {
+    target.addEventListener("mousedown", (down) => {
+      const entry = results[selected];
+      if (down.button !== 0 || !entry || isCatalogEntryPlaced(entry)) return;
+      down.preventDefault();
+      const onMove = (move) => {
+        const distance = Math.hypot(
+          move.clientX - down.clientX,
+          move.clientY - down.clientY
+        );
+        if (distance < DRAG_THRESHOLD_PX2) return;
+        stop2();
+        const rendered = previews2.get(entry.id);
+        const ghost = rendered ? rendered.cloneNode(true) : void 0;
+        close();
+        void (async () => {
+          if (!widgetEditMode) await setEditMode(true);
+          collapseTray();
+          await startNewWidgetDrag(entry, move.clientX, move.clientY, ghost);
+        })();
+      };
+      const stop2 = () => {
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", stop2);
+      };
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", stop2);
+    });
+  }
+  setTraySearchHandler(openCommandBar);
+  function commandBarKey() {
+    const key = keybinds?.widgetSearch;
+    return key && key !== "None" ? String(key) : null;
+  }
+
   // src/main-features/keybinds.ts
   document.addEventListener("keyup", async (e5) => {
+    if (e5.key === "Escape" && consumeEscapeKeyup()) return;
+    if (isCommandBarOpen()) return;
     if (e5.target?.tagName === "INPUT") return;
     if (e5.target?.tagName === "TEXTAREA") return;
+    if (e5.target?.isContentEditable) return;
     if (document.getElementById("tinymce")) return;
     const key = e5.key === " " ? "Space" : e5.key.length === 1 ? e5.key.toUpperCase() : e5.key;
     if ((typeof keybinds === "undefined" || !keybinds || Object.keys(keybinds).length === 0) && key === ":") {
       do_qm("dmenu");
       return;
     }
+    let handled = true;
     switch (key) {
       case keybinds.dmenu:
         do_qm(keybinds.dmenu);
@@ -12160,18 +14226,26 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       case keybinds.gc:
         openGlobalChat(e5);
         break;
+      default:
+        handled = false;
     }
     if (!widgetEditModeInit) return;
+    if (e5.ctrlKey || e5.altKey || e5.metaKey) return;
     if (key === "Escape" && widgetEditMode) {
       await setEditMode(false);
       return;
     }
+    if (handled) return;
     switch (key) {
       case keybinds.widgetEditMode:
         await setEditMode(true);
         break;
       case keybinds.widgetBag:
-        if (widgetEditMode) toggleBag();
+        if (key === "Space" && e5.target?.closest?.("button")) break;
+        if (widgetEditMode) toggleTray();
+        break;
+      case keybinds.widgetSearch:
+        openCommandBar();
         break;
     }
   });
@@ -12226,6 +14300,21 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     #buttonEl;
     get category() {
       return "games";
+    }
+    get displayName() {
+      return this.title;
+    }
+    get description() {
+      return `Speel ${this.title} op je startpagina.`;
+    }
+    get keywords() {
+      return ["spel", "spelletje", "game", "games"];
+    }
+    get icon() {
+      return widgetGameIcon;
+    }
+    get previewFit() {
+      return "contain";
     }
     constructor() {
       super();
@@ -12319,6 +14408,12 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         this.#draw(ts);
       });
     }
+    #createTitle() {
+      let title = document.createElement("h2");
+      title.classList.add("game-title");
+      title.innerText = this.title.endsWith("++") ? this.title : this.title + "++";
+      return title;
+    }
     defaultSettings() {
       return { score: 0, options: {} };
     }
@@ -12343,10 +14438,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       menuBottom.classList.add("game-menu-bottom");
       let menu = document.createElement("div");
       menu.classList.add("game-menu");
-      let title = document.createElement("h2");
-      title.classList.add("game-title");
-      title.innerText = this.title.endsWith("++") ? this.title : this.title + "++";
-      menuTop.appendChild(title);
+      menuTop.appendChild(this.#createTitle());
       this.#scoreEl = document.createElement("span");
       this.#scoreEl.classList.add("game-score");
       menuTop.appendChild(this.#scoreEl);
@@ -12426,7 +14518,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       this.#hiScore = this.gameSettings.score;
       this.#updateScore();
     }
-    async createPreview() {
+    // The game's menu: its title and the play button.
+    createPreview() {
       let div = document.createElement("div");
       div.classList.add("game-container");
       let menuTop = document.createElement("div");
@@ -12435,17 +14528,13 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       menuBottom.classList.add("game-menu-bottom");
       let menu = document.createElement("div");
       menu.classList.add("game-menu");
-      let title = document.createElement("h2");
-      title.classList.add("game-title");
-      title.innerText = this.title.endsWith("++") ? this.title : this.title + "++";
-      menuTop.appendChild(title);
+      menuTop.appendChild(this.#createTitle());
       let buttonEl = document.createElement("button");
       buttonEl.classList.add("game-button");
       buttonEl.innerText = "Play";
       menuBottom.appendChild(buttonEl);
       menu.appendChild(menuTop);
       menu.appendChild(menuBottom);
-      this.menu = menu;
       div.appendChild(menu);
       return div;
     }
@@ -12492,6 +14581,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return getThemeVar(varName) ?? "#000";
   }
   var BreakoutWidget = class extends GameBase {
+    get keywords() {
+      return [...super.keywords, ...["blokken", "stenen", "arcade", "bricks"]];
+    }
     ball = { x: 0, y: 0, dx: 0, dy: 0 };
     paddleX = 0;
     leftPressed = false;
@@ -12614,6 +14706,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return getThemeVar(varName) ?? "#000";
   }
   var FlappyWidget = class extends GameBase {
+    get keywords() {
+      return [...super.keywords, ...["vogel", "vliegen", "bird", "fly"]];
+    }
     bgX = 0;
     birdY = 0;
     birdVel = 0;
@@ -12700,8 +14795,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     #resetPipe(pipe) {
       const gap_size = this.#calcGap();
       pipe.x = this.canvas.width + PIPE_W;
-      const MARGIN = gap_size * 0.5 + FLOOR_H + 10;
-      pipe.y = Math.random() * (this.canvas.height - MARGIN * 2) + MARGIN;
+      const MARGIN2 = gap_size * 0.5 + FLOOR_H + 10;
+      pipe.y = Math.random() * (this.canvas.height - MARGIN2 * 2) + MARGIN2;
       pipe.checked = false;
     }
     #drawBird(ctx) {
@@ -12777,6 +14872,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   var CELL_COUNT = 15;
   var FRAME_TIME = 400;
   var SnakeWidget = class extends GameBase {
+    get keywords() {
+      return [...super.keywords, ...["slang", "arcade"]];
+    }
     #targetDir = DIR_DOWN;
     #curDir = DIR_DOWN;
     #counter = 0;
@@ -12953,6 +15051,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return getThemeVar(varName) ?? "#000";
   }
   var PongWidget = class extends GameBase {
+    get keywords() {
+      return [...super.keywords, ...["tennis", "arcade", "paddle"]];
+    }
     ball = { x: 0, y: 0, dx: 0, dy: 0 };
     leftY = 0;
     rightY = 0;
@@ -13127,7 +15228,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     const size = matrix.length;
     return Array.from(
       { length: size },
-      (_, row) => Array.from({ length: size }, (_2, col) => matrix[size - 1 - col]?.[row] ?? 0)
+      (_, row2) => Array.from({ length: size }, (_2, col) => matrix[size - 1 - col]?.[row2] ?? 0)
     );
   }
   function generateRotations(base) {
@@ -13295,6 +15396,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     }
   };
   var TetrisWidget = class extends GameBase {
+    get keywords() {
+      return [...super.keywords, ...["puzzel", "blokken", "puzzle", "blocks"]];
+    }
     #board = [];
     #currentPiece = "I";
     #currentRotation = 0;
@@ -13344,8 +15448,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         for (let px = 0; px < 4; px++) {
           if (shape[py]?.[px]) {
             const bx = this.#pieceX + px;
-            const row = this.#board[this.#pieceY + py];
-            if (row) row[bx] = this.#currentPiece;
+            const row2 = this.#board[this.#pieceY + py];
+            if (row2) row2[bx] = this.#currentPiece;
           }
         }
       }
@@ -13586,6 +15690,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return getThemeVar(varName) ?? "#000";
   }
   var SpaceInvadersWidget = class extends GameBase {
+    get keywords() {
+      return [...super.keywords, ...["ruimte", "aliens", "shooter", "space"]];
+    }
     #playerX = 0;
     #leftPressed = false;
     #rightPressed = false;
@@ -13629,11 +15736,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       const totalWidth = this.#colCount * ENEMY_WIDTH + (this.#colCount - 1) * ENEMY_PADDING_X;
       const startX = (this.canvas.width - totalWidth) / 2;
       const startY = 24;
-      for (let row = 0; row < this.#rowCount; row++) {
+      for (let row2 = 0; row2 < this.#rowCount; row2++) {
         for (let col = 0; col < this.#colCount; col++) {
           this.#enemies.push({
             x: startX + col * (ENEMY_WIDTH + ENEMY_PADDING_X),
-            y: startY + row * (ENEMY_HEIGHT + ENEMY_PADDING_Y),
+            y: startY + row2 * (ENEMY_HEIGHT + ENEMY_PADDING_Y),
             alive: true
           });
         }
@@ -13728,7 +15835,10 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       if (this.#rightPressed) {
         this.#playerX += 0.22 * speedScale * dt;
       }
-      this.#playerX = Math.max(8, Math.min(this.canvas.width - PLAYER_WIDTH - 8, this.#playerX));
+      this.#playerX = Math.max(
+        8,
+        Math.min(this.canvas.width - PLAYER_WIDTH - 8, this.#playerX)
+      );
       this.#shotCooldown = Math.max(0, this.#shotCooldown - dt);
       this.#autoShotTimer += dt;
       this.#autoShotInterval = this.#getAutoShotInterval();
@@ -13757,7 +15867,13 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       const playerY = this.canvas.height - PLAYER_MARGIN_BOTTOM - PLAYER_HEIGHT;
       ctx.fillStyle = themeColor6("--color-text");
       ctx.beginPath();
-      ctx.roundRect(this.#playerX, playerY, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_HEIGHT / 2);
+      ctx.roundRect(
+        this.#playerX,
+        playerY,
+        PLAYER_WIDTH,
+        PLAYER_HEIGHT,
+        PLAYER_HEIGHT / 2
+      );
       ctx.fill();
       ctx.beginPath();
       ctx.roundRect(this.#playerX + PLAYER_WIDTH / 2 - 3, playerY - 5, 6, 6, 3);
@@ -13808,6 +15924,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return getThemeVar(varName) ?? "#000";
   }
   var DinoWidget = class extends GameBase {
+    get keywords() {
+      return [...super.keywords, ...["springen", "runner", "jump", "dinosaurus"]];
+    }
     dinoY = 0;
     dinoVel = 0;
     ducking = false;
@@ -13885,7 +16004,12 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       if (canBird && Math.random() < 0.3) {
         const high = Math.random() < 0.5;
         const y3 = high ? this.#groundY() - DINO_H - 3 : this.#groundY() - BIRD_H;
-        this.obstacles.push({ type: "bird", x: this.canvas.width, y: y3, flap: 0 });
+        this.obstacles.push({
+          type: "bird",
+          x: this.canvas.width,
+          y: y3,
+          flap: 0
+        });
       } else {
         const count = 1 + Math.floor(Math.random() * 3);
         const h4 = 21 + Math.random() * 15;
@@ -14067,8 +16191,18 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         this.boundMoveTutorial = null;
       }
     }
-    bagTutorial() {
+    // Step 3 is done as soon as any widget is added (tray or command bar).
+    addedTutorial() {
+      this.stopAddedTutorial();
       this.displayWidgetTutorial(4);
+    }
+    stopAddedTutorial() {
+      if (!this.boundAddedTutorial) return;
+      document.removeEventListener("smpp-widget-added", this.boundAddedTutorial);
+      this.boundAddedTutorial = null;
+    }
+    onRemove() {
+      this.stopAddedTutorial();
     }
     displayWidgetTutorial(stage) {
       this.container.innerHTML = "";
@@ -14103,31 +16237,319 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
           this.boundMoveTutorial = this.moveTutorial.bind(this);
           this.element.addEventListener("mousedown", this.boundMoveTutorial);
           break;
-        case 3:
-          title.innerHTML = this.lang === "dutch" ? `3. Widgets toevoegen <svg class="smpp-widget-bag-handle-icon" style="pointer-events: none; height: 1em; width: 1.2em; display:inline" version="1.1" viewBox="0 0 448 448" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-.898 -124.01)"><path d="m26.458 288.48 198.44 119.06 198.44-119.06" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="100px"></path></g></svg>` : `3. Add widgets <svg class="smpp-widget-bag-handle-icon" style="pointer-events: none; height: 1em; width: 1.2em; display:inline" version="1.1" viewBox="0 0 448 448" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-.898 -124.01)"><path d="m26.458 288.48 198.44 119.06 198.44-119.06" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="100px"></path></g></svg>`;
-          title.style = "font-size: 1.6rem !important;";
-          description.innerHTML = this.lang === "dutch" ? "Klik bovenaan op de <strong><i>balk met het pijltje</i></strong> om widgets te kiezen en toe te voegen. " : "Click the <strong><i>bar with the arrow</i></strong> at the top to pick and add widgets.";
+        case 3: {
+          const key = commandBarKey();
+          const keyHtml = key ? ` <kbd class="tutorial-key">${key === "Space" ? this.lang === "dutch" ? "Spatie" : "Space" : key}</kbd>` : "";
+          title.textContent = this.lang === "dutch" ? "3. Widgets toevoegen\u2795" : "3. Add widgets\u2795";
+          description.innerHTML = this.lang === "dutch" ? `Onderaan staan alle widgets. Klik op een widget om hem toe te voegen, of sleep hem naar de gewenste plek. Zoeken kan ook: druk op${keyHtml || " de zoekknop"}.` : `All widgets are at the bottom. Click a widget to add it, or drag it to where you want it. You can also search: press${keyHtml || " the search button"}.`;
           this.container.appendChild(title);
           this.container.appendChild(description);
-          const bagHandle = document.querySelector(".smpp-widget-bag-handle");
-          if (bagHandle) {
-            this.boundBagTutorial = this.bagTutorial.bind(this);
-            bagHandle.addEventListener("click", this.boundBagTutorial);
+          if (!this.boundAddedTutorial) {
+            this.boundAddedTutorial = this.addedTutorial.bind(this);
+            document.addEventListener(
+              "smpp-widget-added",
+              this.boundAddedTutorial
+            );
           }
           break;
+        }
         case 4:
           title.textContent = this.lang === "dutch" ? "4. Verwijderen\u274C" : "4. Removing\u274C";
-          description.innerHTML = this.lang === "dutch" ? "Sleep <strong><i>deze widget</i></strong> naar diezelfde balk om hem te verwijderen." : "Drag <strong><i>this widget</i></strong> back to that same bar to remove it.";
+          description.innerHTML = this.lang === "dutch" ? "Sleep een widget naar de <strong><i>balk onderaan</i></strong> om hem te verwijderen, of klik op de rode <strong><i>prullenbak</i></strong> die verschijnt als je over een widget beweegt." : "Drag a widget to the <strong><i>bar at the bottom</i></strong> to remove it, or click the red <strong><i>bin</i></strong> that appears when you hover over a widget.";
           this.container.appendChild(title);
           this.container.appendChild(description);
           break;
       }
     }
     get category() {
-      return void 0;
+      return null;
     }
   };
   registerWidget(new TutorialWidget());
+
+  // src/common/planner-api.ts
+  var FRESH_MS = 5 * 6e4;
+  var STORAGE_KEY = "smpp-planner-cache-v1";
+  var STORED_WEEKS = 3;
+  var weeks = /* @__PURE__ */ new Map();
+  function dateKey(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  }
+  function startOfDay(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+  function addDays(date, days) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+  }
+  function startOfWeek(date) {
+    const day = (date.getDay() + 6) % 7;
+    return addDays(date, -day);
+  }
+  function weekCacheKey(host, user, monday) {
+    return `${host}|${user}|${dateKey(monday)}`;
+  }
+  function slim(element) {
+    const slimmed = {
+      id: element.id,
+      plannedElementType: element.plannedElementType,
+      period: {
+        dateTimeFrom: element.period.dateTimeFrom,
+        dateTimeTo: element.period.dateTimeTo,
+        wholeDay: Boolean(element.period.wholeDay),
+        deadline: Boolean(element.period.deadline)
+      }
+    };
+    if (element.platformId !== void 0) slimmed.platformId = element.platformId;
+    if (element.name) slimmed.name = element.name;
+    if (element.color) slimmed.color = element.color;
+    if (element.courses)
+      slimmed.courses = element.courses.map((course) => ({
+        name: course?.name ?? ""
+      }));
+    if (element.organisers?.users)
+      slimmed.organisers = {
+        users: element.organisers.users.map((user) => ({
+          name: {
+            startingWithFirstName: user?.name?.startingWithFirstName ?? ""
+          }
+        }))
+      };
+    if (element.locations)
+      slimmed.locations = element.locations.map((location2) => ({
+        title: location2?.title || location2?.name || ""
+      }));
+    if (element.assignmentType)
+      slimmed.assignmentType = {
+        abbreviation: element.assignmentType.abbreviation ?? "",
+        name: element.assignmentType.name ?? ""
+      };
+    if (element.resolvedStatus) slimmed.resolvedStatus = element.resolvedStatus;
+    return slimmed;
+  }
+  function isPlannedElement(value) {
+    if (!value || typeof value !== "object") return false;
+    const element = value;
+    return typeof element.id === "string" && typeof element.plannedElementType === "string" && typeof element.period?.dateTimeFrom === "string" && typeof element.period?.dateTimeTo === "string" && !Number.isNaN(Date.parse(element.period.dateTimeFrom)) && !Number.isNaN(Date.parse(element.period.dateTimeTo));
+  }
+  function readStorage() {
+    try {
+      const parsed = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) ?? "{}"
+      );
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+  function writeStorage(key, data) {
+    try {
+      const stored = readStorage();
+      stored[key] = { time: Date.now(), data };
+      const keys = Object.keys(stored).sort((a5, b3) => (stored[b3]?.time ?? 0) - (stored[a5]?.time ?? 0)).slice(0, STORED_WEEKS);
+      const trimmed = {};
+      for (const k2 of keys) {
+        const week = stored[k2];
+        if (week) trimmed[k2] = week;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+    } catch {
+    }
+  }
+  async function requestRange(host, user, from, to) {
+    const url = `https://${host}/planner/api/v1/planned-elements/user/${encodeURIComponent(user)}?from=${from}&to=${to}`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Planner request failed (${response.status})`);
+    }
+    const json = await response.json();
+    if (!Array.isArray(json)) throw new Error("Unexpected planner response");
+    return json.filter(isPlannedElement).map(slim);
+  }
+  function loadWeek(host, user, monday, force = false) {
+    const key = weekCacheKey(host, user, monday);
+    const cached2 = weeks.get(key);
+    if (cached2 && !force) {
+      if (Date.now() - cached2.time < FRESH_MS || !cached2.value) return cached2;
+    }
+    const entry = {
+      time: Date.now(),
+      data: requestRange(
+        host,
+        user,
+        dateKey(monday),
+        dateKey(addDays(monday, 6))
+      )
+    };
+    if (cached2?.value) entry.value = cached2.value;
+    weeks.set(key, entry);
+    entry.data.then(
+      (data) => {
+        entry.value = data;
+        if (dateKey(startOfWeek(/* @__PURE__ */ new Date())) === dateKey(monday)) {
+          writeStorage(key, data);
+        }
+      },
+      () => {
+        if (weeks.get(key) !== entry) return;
+        if (cached2?.value) weeks.set(key, cached2);
+        else weeks.delete(key);
+      }
+    );
+    return entry;
+  }
+  function restoreFromStorage(host, user, monday) {
+    const key = weekCacheKey(host, user, monday);
+    if (weeks.has(key)) return;
+    const stored = readStorage()[key];
+    if (!stored || !Array.isArray(stored.data)) return;
+    const data = stored.data.filter(isPlannedElement);
+    weeks.set(key, { time: 0, data: Promise.resolve(data), value: data });
+  }
+  function peekPlannerWeek(host, user, date) {
+    const monday = startOfWeek(date);
+    restoreFromStorage(host, user, monday);
+    return weeks.get(weekCacheKey(host, user, monday))?.value ?? null;
+  }
+  function isPlannerWeekStale(host, user, date) {
+    const entry = weeks.get(weekCacheKey(host, user, startOfWeek(date)));
+    return !entry || Date.now() - entry.time >= FRESH_MS;
+  }
+  function getPlannerWeek(host, user, date, force = false) {
+    const monday = startOfWeek(date);
+    restoreFromStorage(host, user, monday);
+    return loadWeek(host, user, monday, force).data;
+  }
+  function prefetchPlannerWeeks(host, user, date) {
+    const run = () => {
+      for (const offset of [7, -7]) {
+        getPlannerWeek(host, user, addDays(date, offset)).catch(() => {
+        });
+      }
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(run, { timeout: 3e3 });
+    } else {
+      setTimeout(run, 1e3);
+    }
+  }
+  function elementsOnDay(elements, day) {
+    const dayStart = startOfDay(day).getTime();
+    const dayEnd = addDays(day, 1).getTime();
+    const key = dateKey(day);
+    const seen = /* @__PURE__ */ new Set();
+    return elements.filter((element) => {
+      if (seen.has(element.id)) return false;
+      const from = new Date(element.period.dateTimeFrom);
+      const to = new Date(element.period.dateTimeTo);
+      let onDay;
+      if (element.period.wholeDay) {
+        onDay = dateKey(from) <= key && key <= dateKey(to);
+      } else if (from.getTime() === to.getTime()) {
+        onDay = from.getTime() >= dayStart && from.getTime() < dayEnd;
+      } else {
+        onDay = from.getTime() < dayEnd && to.getTime() > dayStart;
+      }
+      if (onDay) seen.add(element.id);
+      return onDay;
+    });
+  }
+  async function getPlannerDay(host, user, date) {
+    return elementsOnDay(await getPlannerWeek(host, user, date), date);
+  }
+  function plannerElementUrl(host, user, element) {
+    const date = dateKey(new Date(element.period.dateTimeFrom));
+    const base = `https://${host}/planner/main/user/${user}/${date}`;
+    if (element.platformId === void 0) return base;
+    return `${base}/${element.plannedElementType}/${element.platformId}/${element.id}`;
+  }
+
+  // src/widgets/planner/sample.ts
+  function at(day, hours, minutes) {
+    const date = new Date(day);
+    date.setHours(hours, minutes, 0, 0);
+    return date.toISOString();
+  }
+  function lesson(id, day, from, to, course, room, color, topic) {
+    return {
+      id,
+      plannedElementType: "planned-lessons",
+      ...topic ? { name: topic } : {},
+      color,
+      period: {
+        dateTimeFrom: at(day, ...from),
+        dateTimeTo: at(day, ...to)
+      },
+      courses: [{ name: course }],
+      locations: [{ title: room }]
+    };
+  }
+  function samplePlannerDay(day) {
+    return [
+      lesson("s1", day, [8, 25], [9, 15], "Wiskunde", "B12", "aqua-200"),
+      lesson(
+        "s2",
+        day,
+        [9, 15],
+        [10, 5],
+        "Nederlands",
+        "A04",
+        "lavender-200",
+        "Leesverslag bespreken"
+      ),
+      lesson("s3", day, [10, 20], [11, 10], "Geschiedenis", "C21", "lemon-200"),
+      lesson("s4", day, [11, 10], [12, 0], "Fysica", "Labo 2", "grass-200")
+    ];
+  }
+  function sampleAssignments(today) {
+    const inDays = (days, hours, minutes) => {
+      const day = new Date(today);
+      day.setDate(day.getDate() + days);
+      return at(day, hours, minutes);
+    };
+    const assignment = (id, days, time, name, course, abbreviation, color) => ({
+      id,
+      plannedElementType: "planned-assignments",
+      name,
+      color,
+      period: {
+        dateTimeFrom: inDays(days, ...time),
+        dateTimeTo: inDays(days, ...time),
+        deadline: true
+      },
+      courses: [{ name: course }],
+      assignmentType: { abbreviation, name: abbreviation }
+    });
+    return [
+      assignment(
+        "a1",
+        1,
+        [8, 25],
+        "Oefeningen goniometrie",
+        "Wiskunde",
+        "TA",
+        "aqua-200"
+      ),
+      assignment(
+        "a2",
+        1,
+        [10, 20],
+        "Toets hoofdstuk 4",
+        "Geschiedenis",
+        "TO",
+        "lemon-200"
+      ),
+      assignment(
+        "a3",
+        3,
+        [9, 15],
+        "Leesverslag",
+        "Nederlands",
+        "TA",
+        "lavender-200"
+      ),
+      assignment("a4", 6, [13, 5], "Labo-verslag", "Fysica", "TA", "grass-200")
+    ];
+  }
 
   // src/common/planner-colors.ts
   var PALETTE = {
@@ -14490,6 +16912,30 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   // src/widgets/assignments.ts
   var checkmarkSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
   var TakenWidget = class extends WidgetBase {
+    get displayName() {
+      return "Taken";
+    }
+    get category() {
+      return "school";
+    }
+    get description() {
+      return "Je opdrachten en to-do's voor de komende weken.";
+    }
+    get keywords() {
+      return [
+        "opdrachten",
+        "huiswerk",
+        "toets",
+        "taak",
+        "to-do",
+        "assignments",
+        "homework",
+        "tasks"
+      ];
+    }
+    get icon() {
+      return widgetTasksIcon;
+    }
     defaultSettings() {
       return {
         maxAssignments: 5,
@@ -14498,7 +16944,196 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       };
     }
     onSettingsChange() {
-      this.element.appendChild(this.createContent());
+      this.replaceContent(this.createContent());
+    }
+    // The widget's frame: just the title.
+    #buildFrame() {
+      const TasksContainer = document.createElement("div");
+      const TitleScreenDiv = document.createElement("div");
+      const TitleScreenText = document.createElement("h2");
+      TitleScreenText.innerText = this.displayName;
+      TitleScreenText.classList.add("assignments-title", "smpp-widget-title");
+      TitleScreenDiv.append(TitleScreenText);
+      TasksContainer.append(TitleScreenDiv);
+      return TasksContainer;
+    }
+    // Shows the planned elements in `data` below the title. Shared by the widget
+    // and its preview, which passes interactive = false.
+    #fillAssignments(TasksContainer, data, settings, interactive, foresight) {
+      data = data.filter((element) => element.resolvedStatus !== "resolved");
+      if (!Array.isArray(data) || data.length === 0) {
+        let noDataContainer = document.createElement("div");
+        noDataContainer.classList.add("blue-ghost-96");
+        let noDataContainerTextContainer = document.createElement("div");
+        noDataContainerTextContainer.classList.add("no-data-text");
+        noDataContainerTextContainer.innerText = `Er zijn geen opdrachten gepland in de komende ${foresight} dagen.`;
+        noDataContainerTextContainer.style.textAlign = "center";
+        noDataContainerTextContainer.style.padding = "1rem";
+        noDataContainerTextContainer.style.fontSize = "1rem";
+        noDataContainerTextContainer.style.fontWeight = "semibold";
+        TasksContainer.appendChild(noDataContainer);
+        TasksContainer.appendChild(noDataContainerTextContainer);
+      }
+      data.sort(
+        (a5, b3) => new Date(a5.period.dateTimeFrom) - new Date(b3.period.dateTimeFrom)
+      );
+      let lastDate = "";
+      if (data.length > settings.maxAssignments) {
+        data = data.slice(0, settings.maxAssignments);
+      }
+      const today = /* @__PURE__ */ new Date();
+      data.forEach((element) => {
+        const taskDate = new Date(element.period.dateTimeFrom);
+        const tomorrow = new Date(today);
+        tomorrow.setDate(today.getDate() + 1);
+        const dayAfterTomorrow = new Date(today);
+        dayAfterTomorrow.setDate(today.getDate() + 2);
+        let dateText = taskDate.toLocaleDateString("nl-NL", {
+          weekday: "long",
+          month: "long",
+          day: "numeric"
+        });
+        if (settings.showCountdown) {
+        } else if (taskDate.toDateString() === today.toDateString()) {
+          dateText = "Vandaag";
+        } else if (taskDate.toDateString() === tomorrow.toDateString()) {
+          dateText = "Morgen";
+        } else if (taskDate.toDateString() === dayAfterTomorrow.toDateString()) {
+          dateText = "Overmorgen";
+        }
+        if (dateText !== lastDate) {
+          const dateHeader = document.createElement("h3");
+          dateHeader.classList.add("date-header-assignments");
+          const dateLabel = document.createElement("span");
+          dateLabel.textContent = dateText;
+          dateHeader.appendChild(dateLabel);
+          if (settings.showCountdown) {
+            const countdown = getCountdown(taskDate);
+            const countdownSpan = document.createElement("span");
+            countdownSpan.textContent = countdown.text;
+            countdownSpan.classList.add("assignment-countdown");
+            if (!settings.monochrome) {
+              countdownSpan.dataset.urgency = countdown.urgency;
+            }
+            dateHeader.appendChild(countdownSpan);
+          }
+          TasksContainer.appendChild(dateHeader);
+          lastDate = dateText;
+        }
+        const rowDiv = document.createElement("div");
+        rowDiv.classList.add("listview__row", "todo__row", "assignment__item");
+        rowDiv.setAttribute("data-id", element.id);
+        const abbreviationDiv = document.createElement("div");
+        abbreviationDiv.classList.add("listview__cell", "abvr__div");
+        const wrapperDiv = document.createElement("div");
+        wrapperDiv.classList.add(
+          "todo-column__abbreviation-cell__wrapper",
+          "wrapperdiv"
+        );
+        if (settings.monochrome) {
+          wrapperDiv.classList.add("wrapperdiv--monochrome");
+        } else {
+          wrapperDiv.classList.add(
+            `c-${element.color.split("-")[0]}-combo--${element.color.split("-")[1]}`
+            // LET HIM COOK
+          );
+          setPlannerColorVars(wrapperDiv, element.color);
+        }
+        sendDebug("[AS]", "Creating icon for assignment:", element, element.icon);
+        if (element.plannedElementType === "planned-to-dos" && !interactive) {
+        } else if (element.plannedElementType === "planned-to-dos") {
+          fetchIconSvg(
+            `https://${getSchoolName()}.smartschool.be/smsc/svg/${element.icon}/${element.icon}_16x16.svg`
+          ).then((svgText) => {
+            const iconSvg = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "svg"
+            );
+            iconSvg.setAttribute("width", "16px");
+            iconSvg.setAttribute("height", "16px");
+            iconSvg.innerHTML = svgText;
+            wrapperDiv.appendChild(iconSvg);
+          });
+        } else {
+          const abbreviationSpan = document.createElement("span");
+          abbreviationSpan.classList.add(
+            "todo-column__abbreviation-cell__wrapper__abbreviation"
+          );
+          abbreviationSpan.textContent = element.assignmentType.abbreviation || "?";
+          wrapperDiv.appendChild(abbreviationSpan);
+        }
+        abbreviationDiv.appendChild(wrapperDiv);
+        const detailsDiv = document.createElement("div");
+        detailsDiv.classList.add("listview__cell");
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = element.name;
+        titleSpan.classList.add("task-description", "task-title");
+        const formatTime3 = (date) => new Date(date).toLocaleTimeString("nl-NL", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        const isTodo = element.plannedElementType === "planned-to-dos";
+        const time = isTodo ? `${formatTime3(element.period.dateTimeFrom)}-${formatTime3(
+          element.period.dateTimeTo
+        )}` : formatTime3(element.period.dateTimeFrom);
+        const metadataParts = [time];
+        if (!isTodo) {
+          metadataParts.push(
+            element.courses?.[0]?.name,
+            ...(element.locations || []).map(
+              (location2) => location2?.title || location2?.name
+            ),
+            ...(element.organisers?.users || []).map(
+              (user) => user?.name?.startingWithFirstName
+            )
+          );
+        }
+        const metadataSpan = document.createElement("span");
+        metadataSpan.textContent = metadataParts.filter(Boolean).join(" \u2022 ");
+        metadataSpan.classList.add("task-description", "task-metadata");
+        detailsDiv.append(titleSpan, metadataSpan);
+        const checkButton = document.createElement("button");
+        checkButton.type = "button";
+        checkButton.classList.add("assignment__check");
+        checkButton.innerHTML = checkmarkSvg;
+        let resolved = false;
+        let busy = false;
+        const renderResolved = () => {
+          rowDiv.classList.toggle("assignment__item--done", resolved);
+          const label = resolved ? "Markeer als niet afgewerkt" : "Markeer als afgewerkt";
+          checkButton.title = label;
+          checkButton.setAttribute("aria-label", label);
+          checkButton.setAttribute("aria-pressed", String(resolved));
+        };
+        renderResolved();
+        rowDiv.append(abbreviationDiv, detailsDiv, checkButton);
+        TasksContainer.append(rowDiv);
+        if (!interactive) return;
+        checkButton.addEventListener("click", async (e5) => {
+          e5.stopPropagation();
+          if (busy) return;
+          busy = true;
+          resolved = !resolved;
+          renderResolved();
+          if (!await setResolved(element, resolved)) {
+            resolved = !resolved;
+            renderResolved();
+          }
+          busy = false;
+        });
+        const plannerUrl = getPlannerUrl(element);
+        rowDiv.title = "Openen in planner";
+        rowDiv.addEventListener("click", (e5) => {
+          if (e5.ctrlKey || e5.metaKey) {
+            window.open(plannerUrl, "_blank");
+          } else {
+            window.location.href = plannerUrl;
+          }
+        });
+        rowDiv.addEventListener("auxclick", (e5) => {
+          if (e5.button === 1) window.open(plannerUrl, "_blank");
+        });
+      });
     }
     createContent() {
       const foresight = 28;
@@ -14510,7 +17145,6 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         sendDebug("[AS]", "Today's Date:", getCurrentDate());
         sendDebug("[AS]", "Next Date:", getFutureDate(foresight));
       }
-      this.clearContent();
       async function fetchPlannerData() {
         try {
           const schoolName = getSchoolName();
@@ -14535,226 +17169,39 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
           return null;
         }
       }
-      let initTaskList = () => {
-        const TasksContainer = document.createElement("div");
-        const TitleScreenDiv = document.createElement("div");
-        const TitleScreenText = document.createElement("h2");
-        TitleScreenText.innerText = "Assignments";
-        TitleScreenText.classList.add("assignments-title");
-        TitleScreenDiv.append(TitleScreenText);
-        TasksContainer.append(TitleScreenDiv);
-        if (!userId) {
-          return sendDebug("[AS]", "User ID not found.");
-        }
-        fetchPlannerData().then(async (data) => {
-          if (!data) {
-            TasksContainer.innerHTML = "Er is iets ernstig misgegaan :(";
-            return console.error("No planner data, Did something go wrong?");
-          } else if (DEBUG) {
-            sendDebug("[AS]", "Planner data fetched successfully.");
-          }
-          data = data.filter((element) => element.resolvedStatus !== "resolved");
-          if (!Array.isArray(data) || data.length === 0) {
-            let noDataContainer = document.createElement("div");
-            noDataContainer.classList.add("blue-ghost-96");
-            let noDataContainerTextContainer = document.createElement("div");
-            noDataContainerTextContainer.classList.add("no-data-text");
-            noDataContainerTextContainer.innerText = `Er zijn geen opdrachten gepland in de komende ${foresight} dagen.`;
-            noDataContainerTextContainer.style.textAlign = "center";
-            noDataContainerTextContainer.style.padding = "1rem";
-            noDataContainerTextContainer.style.fontSize = "1rem";
-            noDataContainerTextContainer.style.fontWeight = "semibold";
-            TasksContainer.appendChild(noDataContainer);
-            TasksContainer.appendChild(noDataContainerTextContainer);
-          }
-          data.sort(
-            (a5, b3) => new Date(a5.period.dateTimeFrom) - new Date(b3.period.dateTimeFrom)
-          );
-          let lastDate = "";
-          if (data.length > this.settings.maxAssignments) {
-            data = data.slice(0, this.settings.maxAssignments);
-          }
-          const today = /* @__PURE__ */ new Date();
-          data.forEach((element) => {
-            const taskDate = new Date(element.period.dateTimeFrom);
-            const tomorrow = new Date(today);
-            tomorrow.setDate(today.getDate() + 1);
-            const dayAfterTomorrow = new Date(today);
-            dayAfterTomorrow.setDate(today.getDate() + 2);
-            let dateText = taskDate.toLocaleDateString("nl-NL", {
-              weekday: "long",
-              month: "long",
-              day: "numeric"
-            });
-            if (this.settings.showCountdown) {
-            } else if (taskDate.toDateString() === today.toDateString()) {
-              dateText = "Vandaag";
-            } else if (taskDate.toDateString() === tomorrow.toDateString()) {
-              dateText = "Morgen";
-            } else if (taskDate.toDateString() === dayAfterTomorrow.toDateString()) {
-              dateText = "Overmorgen";
-            }
-            if (dateText !== lastDate) {
-              const dateHeader = document.createElement("h3");
-              dateHeader.classList.add("date-header-assignments");
-              const dateLabel = document.createElement("span");
-              dateLabel.textContent = dateText;
-              dateHeader.appendChild(dateLabel);
-              if (this.settings.showCountdown) {
-                const countdown = getCountdown(taskDate);
-                const countdownSpan = document.createElement("span");
-                countdownSpan.textContent = countdown.text;
-                countdownSpan.classList.add("assignment-countdown");
-                if (!this.settings.monochrome) {
-                  countdownSpan.dataset.urgency = countdown.urgency;
-                }
-                dateHeader.appendChild(countdownSpan);
-              }
-              TasksContainer.appendChild(dateHeader);
-              lastDate = dateText;
-            }
-            const rowDiv = document.createElement("div");
-            rowDiv.classList.add(
-              "listview__row",
-              "todo__row",
-              "assignment__item"
-            );
-            rowDiv.setAttribute("data-id", element.id);
-            const abbreviationDiv = document.createElement("div");
-            abbreviationDiv.classList.add("listview__cell", "abvr__div");
-            const wrapperDiv = document.createElement("div");
-            wrapperDiv.classList.add(
-              "todo-column__abbreviation-cell__wrapper",
-              "wrapperdiv"
-            );
-            if (this.settings.monochrome) {
-              wrapperDiv.classList.add("wrapperdiv--monochrome");
-            } else {
-              wrapperDiv.classList.add(
-                `c-${element.color.split("-")[0]}-combo--${element.color.split("-")[1]}`
-                // LET HIM COOK
-              );
-              setPlannerColorVars(wrapperDiv, element.color);
-            }
-            sendDebug(
-              "[AS]",
-              "Creating icon for assignment:",
-              element,
-              element.icon
-            );
-            if (element.plannedElementType === "planned-to-dos") {
-              fetchIconSvg(
-                `https://${getSchoolName()}.smartschool.be/smsc/svg/${element.icon}/${element.icon}_16x16.svg`
-              ).then((svgText) => {
-                const iconSvg = document.createElementNS(
-                  "http://www.w3.org/2000/svg",
-                  "svg"
-                );
-                iconSvg.setAttribute("width", "16px");
-                iconSvg.setAttribute("height", "16px");
-                iconSvg.innerHTML = svgText;
-                wrapperDiv.appendChild(iconSvg);
-              });
-            } else {
-              const abbreviationSpan = document.createElement("span");
-              abbreviationSpan.classList.add(
-                "todo-column__abbreviation-cell__wrapper__abbreviation"
-              );
-              abbreviationSpan.textContent = element.assignmentType.abbreviation || "?";
-              wrapperDiv.appendChild(abbreviationSpan);
-            }
-            abbreviationDiv.appendChild(wrapperDiv);
-            const detailsDiv = document.createElement("div");
-            detailsDiv.classList.add("listview__cell");
-            const titleSpan = document.createElement("span");
-            titleSpan.textContent = element.name;
-            titleSpan.classList.add("task-description", "task-title");
-            const formatTime3 = (date) => new Date(date).toLocaleTimeString("nl-NL", {
-              hour: "2-digit",
-              minute: "2-digit"
-            });
-            const isTodo = element.plannedElementType === "planned-to-dos";
-            const time = isTodo ? `${formatTime3(element.period.dateTimeFrom)}-${formatTime3(
-              element.period.dateTimeTo
-            )}` : formatTime3(element.period.dateTimeFrom);
-            const metadataParts = [time];
-            if (!isTodo) {
-              metadataParts.push(
-                element.courses?.[0]?.name,
-                ...(element.locations || []).map(
-                  (location2) => location2?.title || location2?.name
-                ),
-                ...(element.organisers?.users || []).map(
-                  (user) => user?.name?.startingWithFirstName
-                )
-              );
-            }
-            const metadataSpan = document.createElement("span");
-            metadataSpan.textContent = metadataParts.filter(Boolean).join(" \u2022 ");
-            metadataSpan.classList.add("task-description", "task-metadata");
-            detailsDiv.append(titleSpan, metadataSpan);
-            const checkButton = document.createElement("button");
-            checkButton.type = "button";
-            checkButton.classList.add("assignment__check");
-            checkButton.innerHTML = checkmarkSvg;
-            let resolved = false;
-            let busy = false;
-            const renderResolved = () => {
-              rowDiv.classList.toggle("assignment__item--done", resolved);
-              const label = resolved ? "Markeer als niet afgewerkt" : "Markeer als afgewerkt";
-              checkButton.title = label;
-              checkButton.setAttribute("aria-label", label);
-              checkButton.setAttribute("aria-pressed", String(resolved));
-            };
-            renderResolved();
-            checkButton.addEventListener("click", async (e5) => {
-              e5.stopPropagation();
-              if (busy) return;
-              busy = true;
-              resolved = !resolved;
-              renderResolved();
-              if (!await setResolved(element, resolved)) {
-                resolved = !resolved;
-                renderResolved();
-              }
-              busy = false;
-            });
-            rowDiv.append(abbreviationDiv, detailsDiv, checkButton);
-            const plannerUrl = getPlannerUrl(element);
-            rowDiv.title = "Openen in planner";
-            rowDiv.addEventListener("click", (e5) => {
-              if (e5.ctrlKey || e5.metaKey) {
-                window.open(plannerUrl, "_blank");
-              } else {
-                window.location.href = plannerUrl;
-              }
-            });
-            rowDiv.addEventListener("auxclick", (e5) => {
-              if (e5.button === 1) window.open(plannerUrl, "_blank");
-            });
-            TasksContainer.append(rowDiv);
-          });
-          return sendDebug("[AS]", "UI updated successfully.");
-        });
+      const TasksContainer = this.#buildFrame();
+      if (!userId) {
+        sendDebug("[AS]", "User ID not found.");
         return TasksContainer;
-      };
-      return initTaskList();
+      }
+      fetchPlannerData().then((data) => {
+        if (!data) {
+          TasksContainer.innerHTML = "Er is iets ernstig misgegaan :(";
+          return console.error("No planner data, Did something go wrong?");
+        } else if (DEBUG) {
+          sendDebug("[AS]", "Planner data fetched successfully.");
+        }
+        this.#fillAssignments(
+          TasksContainer,
+          data,
+          this.settings,
+          true,
+          foresight
+        );
+        return sendDebug("[AS]", "UI updated successfully.");
+      });
+      return TasksContainer;
     }
-    async createPreview() {
-      const previewElement = document.createElement("div");
-      const previewElementTitle = document.createElement("div");
-      previewElementTitle.classList.add("assignments-preview-title");
-      previewElementTitle.innerText = "Assignments";
-      const previewElementIcon = document.createElement("div");
-      previewElementIcon.classList.add("assignments-icon-160-container");
-      previewElementIcon.style.marginBottom = "1rem";
-      previewElementIcon.innerHTML = assignmentsSvg;
-      previewElement.appendChild(previewElementTitle);
-      previewElement.appendChild(previewElementIcon);
-      return previewElement;
-    }
-    clearContent() {
-      this.element.innerHTML = "";
+    createPreview() {
+      const TasksContainer = this.#buildFrame();
+      this.#fillAssignments(
+        TasksContainer,
+        sampleAssignments(/* @__PURE__ */ new Date()),
+        this.defaultSettings(),
+        false,
+        28
+      );
+      return TasksContainer;
     }
   };
   function getCountdown(date) {
@@ -14819,13 +17266,23 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   }
   registerWidget(new TakenWidget());
 
+  // src/main-features/appearance/appear-once.ts
+  function appearOnce(element) {
+    const done = (event) => {
+      if (event.target !== element) return;
+      element.removeEventListener("animationend", done);
+      element.style.animation = "none";
+    };
+    element.addEventListener("animationend", done);
+  }
+
   // src/main-features/appearance/height-animation.ts
   var HEIGHT_ANIMATION = {
     duration: 400,
     easing: "cubic-bezier(0,.87,0,1.11)"
   };
   var runningAnimations = /* @__PURE__ */ new WeakMap();
-  function animationsEnabled2() {
+  function animationsEnabled3() {
     return document.body.classList.contains("enableAnimations");
   }
   function stopHeightAnimation(element) {
@@ -14839,7 +17296,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return parseFloat(getComputedStyle(element).height) || 0;
   }
   function animateHeight(element, update) {
-    if (!animationsEnabled2() || !element.isConnected || element.getClientRects().length === 0) {
+    if (!animationsEnabled3() || !element.isConnected || element.getClientRects().length === 0) {
       stopHeightAnimation(element);
       update();
       return;
@@ -14872,6 +17329,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return Math.round((ETA - currentDate) / 1e3 / 60);
   }
   function getHexByCode(code) {
+    if (typeof code === "string" && code.startsWith("#")) return code;
     const color = lijnDataKleuren?.kleuren?.find((color2) => color2.code === code);
     return color ? "#" + color.hex : null;
   }
@@ -14892,6 +17350,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       card.style.animation = "none";
     } else {
       card.style.animationDelay = `${appearIndex * CARD_APPEAR_STAGGER_MS}ms`;
+      appearOnce(card);
     }
   }
   var activeRequests = 0;
@@ -14960,7 +17419,13 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     lijnNumberElement.style.color = getHexByCode(lijnInfo.colors.foreground);
   }
   async function createHalteDoorkomst(doorkomst, monochrome, appearIndex) {
-    const entiteitnummer = doorkomst.entiteitnummer;
+    const lijnInfo = await getLijnInfoOrNull(
+      doorkomst.entiteitnummer,
+      doorkomst.lijnnummer
+    );
+    return renderHalteDoorkomst(doorkomst, lijnInfo, monochrome, appearIndex);
+  }
+  function renderHalteDoorkomst(doorkomst, lijnInfo, monochrome, appearIndex) {
     const lijnnummer = doorkomst.lijnnummer;
     const destination = doorkomst.bestemming;
     const originalETA = new Date(doorkomst.dienstregelingTijdstip);
@@ -15018,7 +17483,6 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     lijnCard.appendChild(lijnCardTop);
     lijnCard.appendChild(arrivalTimeDeviationElement);
     lijnCard.appendChild(lijnCardBottom);
-    const lijnInfo = await getLijnInfoOrNull(entiteitnummer, lijnnummer);
     if (lijnInfo) applyLijnInfo(lijnNumberElement, lijnInfo, monochrome);
     return lijnCard;
   }
@@ -15033,6 +17497,21 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return delijnAttestElement;
   }
   var DelijnWidget = class extends WidgetBase {
+    get displayName() {
+      return "De Lijn";
+    }
+    get category() {
+      return "travel";
+    }
+    get description() {
+      return "Vertrektijden van bussen en trams aan je halte.";
+    }
+    get keywords() {
+      return ["bus", "tram", "halte", "vertrek", "stop", "departures"];
+    }
+    get icon() {
+      return widgetBusIcon;
+    }
     constructor() {
       super();
       this.searchResultLimit = 5;
@@ -15053,11 +17532,12 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         halte: { nummer: null, entiteit: null }
       };
     }
+    get frameClasses() {
+      return ["smpp-widget-transparent"];
+    }
     async createContent() {
-      this.element.classList.add("smpp-widget-transparent");
-      this.container = document.createElement("div");
-      this.initializeData();
       this.initializeHTML();
+      this.initializeData();
       return this.container;
     }
     async onSettingsChange() {
@@ -15066,30 +17546,48 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
       this.initializeData();
     }
+    // The search bar and an empty list, shared by the widget and its preview.
+    buildShell() {
+      const container = document.createElement("div");
+      container.classList.add("delijncontainer");
+      const topContainer = document.createElement("div");
+      topContainer.classList.add("delijnTopContainer");
+      const searchInput = document.createElement("input");
+      searchInput.classList.add("popupinput");
+      searchInput.classList.add("halteInput");
+      searchInput.spellcheck = false;
+      const searchButton = document.createElement("button");
+      searchButton.classList.add("delijnSearchButton");
+      searchButton.innerHTML = searchButtonSvg;
+      const bottomContainer = document.createElement("div");
+      bottomContainer.classList.add("delijnBottomContainer");
+      topContainer.appendChild(searchInput);
+      topContainer.appendChild(searchButton);
+      container.appendChild(topContainer);
+      container.appendChild(bottomContainer);
+      return {
+        container,
+        topContainer,
+        searchInput,
+        searchButton,
+        bottomContainer
+      };
+    }
     initializeHTML() {
-      this.container.id = "delijncontainer";
-      this.elements.topContainer = document.createElement("div");
-      this.elements.topContainer.id = "delijnTopContainer";
-      this.elements.searchInput = document.createElement("input");
-      this.elements.searchInput.classList.add("popupinput");
-      this.elements.searchInput.classList.add("halteInput");
-      this.elements.searchInput.spellcheck = false;
+      const shell = this.buildShell();
+      this.container = shell.container;
+      this.elements.topContainer = shell.topContainer;
+      this.elements.searchInput = shell.searchInput;
+      this.elements.searchButton = shell.searchButton;
+      this.elements.bottomContainer = shell.bottomContainer;
+      this.elements.infoContainer = null;
       this.elements.searchInput.addEventListener("keyup", (event) => {
         if (event.key === "Enter") this.handleHalteSearch();
       });
-      this.elements.searchButton = document.createElement("button");
-      this.elements.searchButton.classList.add("delijnSearchButton");
-      this.elements.searchButton.innerHTML = searchButtonSvg;
       this.elements.searchButton.addEventListener(
         "click",
         () => this.handleHalteSearch()
       );
-      this.elements.bottomContainer = document.createElement("div");
-      this.elements.bottomContainer.id = "delijnBottomContainer";
-      this.elements.topContainer.appendChild(this.elements.searchInput);
-      this.elements.topContainer.appendChild(this.elements.searchButton);
-      this.container.appendChild(this.elements.topContainer);
-      this.container.appendChild(this.elements.bottomContainer);
       this.displayInfo("Loading...");
     }
     async displayLijnenBasedOnHalte() {
@@ -15207,11 +17705,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         halte.halte.omschrijving = delijnHaltesData.haltes[i5].omschrijving;
       });
       const startIndex = this.searchResultLimit - 5;
-      const results = delijnHaltesLijnrichtingenData.halteLijnrichtingen.slice(startIndex);
+      const results2 = delijnHaltesLijnrichtingenData.halteLijnrichtingen.slice(startIndex);
       let cards;
       try {
         cards = await Promise.all(
-          results.map((halte, i5) => this.createHalteOption(halte, i5))
+          results2.map((halte, i5) => this.createHalteOption(halte, i5))
         );
       } catch (error) {
         if (signal.aborted) return;
@@ -15332,18 +17830,69 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         this.displayInfo(message);
       });
     }
-    async createPreview() {
-      const previewElement = document.createElement("div");
-      const previewElementTitle = document.createElement("div");
-      previewElementTitle.classList.add("delijn-preview-title");
-      previewElementTitle.innerText = "De Lijn";
-      const previewElementIcon = document.createElement("div");
-      previewElementIcon.classList.add("delijn-icon-128-container");
-      previewElementIcon.innerHTML = lijnIconSvg;
-      previewElementIcon.style.marginBottom = "1rem";
-      previewElement.appendChild(previewElementTitle);
-      previewElement.appendChild(previewElementIcon);
-      return previewElement;
+    // A stop with three sample departures, rendered like real ones.
+    createPreview() {
+      const { container, searchInput, bottomContainer } = this.buildShell();
+      searchInput.value = "Leuven Station";
+      const inMinutes = (minutes) => new Date(Date.now() + minutes * 6e4).toISOString();
+      const departures = [
+        {
+          lijn: {
+            publicNumber: "2",
+            colors: {
+              background: "#e3007a",
+              border: "#e3007a",
+              foreground: "#ffffff"
+            }
+          },
+          doorkomst: {
+            lijnnummer: "2",
+            bestemming: "Kessel-Lo",
+            dienstregelingTijdstip: inMinutes(3),
+            "real-timeTijdstip": inMinutes(3),
+            predictionStatussen: ["REALTIME"]
+          }
+        },
+        {
+          lijn: {
+            publicNumber: "3",
+            colors: {
+              background: "#ffdd00",
+              border: "#ffdd00",
+              foreground: "#000000"
+            }
+          },
+          doorkomst: {
+            lijnnummer: "3",
+            bestemming: "Gasthuisberg",
+            dienstregelingTijdstip: inMinutes(6),
+            "real-timeTijdstip": inMinutes(8),
+            predictionStatussen: ["REALTIME"]
+          }
+        },
+        {
+          lijn: {
+            publicNumber: "600",
+            colors: {
+              background: "#0074bd",
+              border: "#0074bd",
+              foreground: "#ffffff"
+            }
+          },
+          doorkomst: {
+            lijnnummer: "600",
+            bestemming: "Heverlee Campus",
+            dienstregelingTijdstip: inMinutes(14),
+            predictionStatussen: ["GEENREALTIME"]
+          }
+        }
+      ];
+      bottomContainer.append(
+        ...departures.map(
+          ({ lijn, doorkomst }) => renderHalteDoorkomst(doorkomst, lijn, false, null)
+        )
+      );
+      return container;
     }
   };
   registerWidget(new DelijnWidget());
@@ -15538,6 +18087,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       card.style.animation = "none";
     } else {
       card.style.animationDelay = `${appearIndex * CARD_APPEAR_STAGGER_MS2}ms`;
+      appearOnce(card);
     }
   }
   function createDepartureCard(departure, expandedTracker, originStationName, appearIndex, signal) {
@@ -15692,7 +18242,6 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
       if (!fetchedStops.length) {
         canFetchVehicleStops = false;
-        card.classList.remove("trainCardExpandable");
         if (routePreview.parentElement === card) {
           routePreview.remove();
         }
@@ -15702,22 +18251,39 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       renderStopList(stops);
       routeLoaded = true;
     };
+    let nothingAnimation = null;
+    const showNothingToOpen = () => {
+      if (!document.body.classList.contains("enableAnimations") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+      nothingAnimation?.cancel();
+      nothingAnimation = card.animate(
+        [
+          {},
+          { transform: "scale(1.05)", filter: "brightness(1.25)", offset: 0.4 },
+          {}
+        ],
+        { duration: 350, easing: "ease-out" }
+      );
+    };
     const toggleStops = async () => {
+      if (isLoadingRoute) {
+        return;
+      }
       if (!routeLoaded && canFetchVehicleStops) {
         await loadVehicleStops();
       }
       if (!routeLoaded) {
+        if (!signal?.aborted) showNothingToOpen();
         return;
       }
       setExpanded(!card.classList.contains("expanded"));
     };
-    if (routeLoaded || canFetchVehicleStops) {
-      if (routeLoaded) {
-        renderStopList(stops);
-      }
-      card.classList.add("trainCardExpandable");
-      card.addEventListener("click", () => toggleStops());
+    if (routeLoaded) {
+      renderStopList(stops);
     }
+    card.classList.add("trainCardExpandable");
+    card.addEventListener("click", () => toggleStops());
     card.appendChild(cardTop);
     card.appendChild(statusLabel);
     card.appendChild(cardBottom);
@@ -15728,6 +18294,21 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return card;
   }
   var NmbsWidget = class extends WidgetBase {
+    get displayName() {
+      return "NMBS";
+    }
+    get category() {
+      return "travel";
+    }
+    get description() {
+      return "Vertrekkende treinen in je station.";
+    }
+    get keywords() {
+      return ["trein", "station", "spoor", "train", "sncb", "railway"];
+    }
+    get icon() {
+      return widgetTrainIcon;
+    }
     searchResultLimit;
     currentStationSearchAbortController;
     currentLiveboardAbortController;
@@ -15757,18 +18338,16 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       };
       this.container = null;
     }
-    get category() {
-      return "other";
-    }
     defaultSettings() {
       return {
         maxTrains: 5,
         station: { id: null, standardname: "", name: "" }
       };
     }
+    get frameClasses() {
+      return ["smpp-widget-transparent"];
+    }
     async createContent() {
-      this.element.classList.add("smpp-widget-transparent");
-      this.container = document.createElement("div");
       this.initializeHTML();
       this.initializeData();
       return this.container;
@@ -15779,35 +18358,49 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
       this.initializeData();
     }
+    // The search bar and an empty list, shared by the widget and its preview.
+    buildShell() {
+      const container = document.createElement("div");
+      container.classList.add("nmbsContainer");
+      const topContainer = document.createElement("div");
+      topContainer.classList.add("nmbsTopContainer");
+      const searchInput = document.createElement("input");
+      searchInput.classList.add("popupinput", "stationInput");
+      searchInput.spellcheck = false;
+      const searchButton = document.createElement("button");
+      searchButton.classList.add("nmbsSearchButton");
+      searchButton.innerHTML = searchButtonSvg;
+      const bottomContainer = document.createElement("div");
+      bottomContainer.classList.add("nmbsBottomContainer");
+      topContainer.appendChild(searchInput);
+      topContainer.appendChild(searchButton);
+      container.appendChild(topContainer);
+      container.appendChild(bottomContainer);
+      return {
+        container,
+        topContainer,
+        searchInput,
+        searchButton,
+        bottomContainer
+      };
+    }
     initializeHTML() {
-      this.container.id = "nmbsContainer";
-      this.elements.topContainer = document.createElement("div");
-      this.elements.topContainer.id = "nmbsTopContainer";
-      this.elements.searchInput = document.createElement("input");
-      this.elements.searchInput.classList.add("popupinput", "stationInput");
-      this.elements.searchInput.spellcheck = false;
-      this.elements.searchInput.addEventListener(
-        "keyup",
-        (event) => {
-          if (event.key === "Enter") {
-            this.handleStationSearch();
-          } else {
-          }
+      const shell = this.buildShell();
+      this.container = shell.container;
+      this.elements.topContainer = shell.topContainer;
+      this.elements.searchInput = shell.searchInput;
+      this.elements.searchButton = shell.searchButton;
+      this.elements.bottomContainer = shell.bottomContainer;
+      this.elements.infoContainer = null;
+      shell.searchInput.addEventListener("keyup", (event) => {
+        if (event.key === "Enter") {
+          this.handleStationSearch();
         }
-      );
-      this.elements.searchButton = document.createElement("button");
-      this.elements.searchButton.classList.add("nmbsSearchButton");
-      this.elements.searchButton.innerHTML = searchButtonSvg;
-      this.elements.searchButton.addEventListener(
+      });
+      shell.searchButton.addEventListener(
         "click",
         () => this.handleStationSearch()
       );
-      this.elements.bottomContainer = document.createElement("div");
-      this.elements.bottomContainer.id = "nmbsBottomContainer";
-      this.elements.topContainer.appendChild(this.elements.searchInput);
-      this.elements.topContainer.appendChild(this.elements.searchButton);
-      this.container.appendChild(this.elements.topContainer);
-      this.container.appendChild(this.elements.bottomContainer);
       this.displayInfo("Bezig met laden...");
     }
     async displayDepartures() {
@@ -16021,8 +18614,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         this.showMessage("Geen zoekresultaten");
         return;
       }
-      const results = stations.slice(0, this.searchResultLimit);
-      const content = results.map(
+      const results2 = stations.slice(0, this.searchResultLimit);
+      const content = results2.map(
         (station, i5) => this.createStationOption(
           station,
           i5 < alreadyShownCount ? null : i5 - alreadyShownCount
@@ -16121,217 +18714,48 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         this.displayInfo(message);
       });
     }
-    async createPreview() {
-      const previewElement = document.createElement("div");
-      previewElement.classList.add("nmbs-preview");
-      const previewElementTitle = document.createElement("div");
-      previewElementTitle.classList.add("nmbs-preview-title");
-      previewElementTitle.innerText = "NMBS";
-      const previewImage = document.createElement("img");
-      previewImage.src = getExtensionImage("icons/widgets/train_550x264.png");
-      previewImage.classList.add("nmbs-preview-image");
-      previewElement.appendChild(previewElementTitle);
-      previewElement.appendChild(previewImage);
-      return previewElement;
+    // A station with three sample departures, rendered like real ones. The
+    // samples have no vehicle id, so the cards never fetch their stops.
+    createPreview() {
+      const { container, searchInput, bottomContainer } = this.buildShell();
+      searchInput.value = "Leuven";
+      const inMinutes = (minutes) => Math.round(Date.now() / 1e3 / 60 + minutes) * 60;
+      const departures = [
+        {
+          time: inMinutes(4),
+          delay: 0,
+          platform: "6",
+          direction: { name: "Brussel-Zuid" },
+          vehicleinfo: { type: "IC", shortname: "IC 2013" },
+          occupancy: { name: "low" }
+        },
+        {
+          time: inMinutes(11),
+          delay: 240,
+          platform: "9",
+          direction: { name: "Antwerpen-Centraal" },
+          vehicleinfo: { type: "IC", shortname: "IC 2913" },
+          occupancy: { name: "medium" }
+        },
+        {
+          time: inMinutes(19),
+          delay: 0,
+          platform: "3",
+          direction: { name: "Hasselt" },
+          vehicleinfo: { type: "L", shortname: "L 4569" },
+          occupancy: { name: "low" }
+        }
+      ];
+      const tracker = { card: null };
+      bottomContainer.append(
+        ...departures.map(
+          (departure) => createDepartureCard(departure, tracker, "Leuven", null)
+        )
+      );
+      return container;
     }
   };
   registerWidget(new NmbsWidget());
-
-  // src/common/planner-api.ts
-  var FRESH_MS = 5 * 6e4;
-  var STORAGE_KEY = "smpp-planner-cache-v1";
-  var STORED_WEEKS = 3;
-  var weeks = /* @__PURE__ */ new Map();
-  function dateKey(date) {
-    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
-  }
-  function startOfDay(date) {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  }
-  function addDays(date, days) {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
-  }
-  function startOfWeek(date) {
-    const day = (date.getDay() + 6) % 7;
-    return addDays(date, -day);
-  }
-  function weekCacheKey(host, user, monday) {
-    return `${host}|${user}|${dateKey(monday)}`;
-  }
-  function slim(element) {
-    const slimmed = {
-      id: element.id,
-      plannedElementType: element.plannedElementType,
-      period: {
-        dateTimeFrom: element.period.dateTimeFrom,
-        dateTimeTo: element.period.dateTimeTo,
-        wholeDay: Boolean(element.period.wholeDay),
-        deadline: Boolean(element.period.deadline)
-      }
-    };
-    if (element.platformId !== void 0) slimmed.platformId = element.platformId;
-    if (element.name) slimmed.name = element.name;
-    if (element.color) slimmed.color = element.color;
-    if (element.courses)
-      slimmed.courses = element.courses.map((course) => ({
-        name: course?.name ?? ""
-      }));
-    if (element.organisers?.users)
-      slimmed.organisers = {
-        users: element.organisers.users.map((user) => ({
-          name: {
-            startingWithFirstName: user?.name?.startingWithFirstName ?? ""
-          }
-        }))
-      };
-    if (element.locations)
-      slimmed.locations = element.locations.map((location2) => ({
-        title: location2?.title || location2?.name || ""
-      }));
-    if (element.assignmentType)
-      slimmed.assignmentType = {
-        abbreviation: element.assignmentType.abbreviation ?? "",
-        name: element.assignmentType.name ?? ""
-      };
-    if (element.resolvedStatus) slimmed.resolvedStatus = element.resolvedStatus;
-    return slimmed;
-  }
-  function isPlannedElement(value) {
-    if (!value || typeof value !== "object") return false;
-    const element = value;
-    return typeof element.id === "string" && typeof element.plannedElementType === "string" && typeof element.period?.dateTimeFrom === "string" && typeof element.period?.dateTimeTo === "string" && !Number.isNaN(Date.parse(element.period.dateTimeFrom)) && !Number.isNaN(Date.parse(element.period.dateTimeTo));
-  }
-  function readStorage() {
-    try {
-      const parsed = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) ?? "{}"
-      );
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch {
-      return {};
-    }
-  }
-  function writeStorage(key, data) {
-    try {
-      const stored = readStorage();
-      stored[key] = { time: Date.now(), data };
-      const keys = Object.keys(stored).sort((a5, b3) => (stored[b3]?.time ?? 0) - (stored[a5]?.time ?? 0)).slice(0, STORED_WEEKS);
-      const trimmed = {};
-      for (const k2 of keys) {
-        const week = stored[k2];
-        if (week) trimmed[k2] = week;
-      }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
-    } catch {
-    }
-  }
-  async function requestRange(host, user, from, to) {
-    const url = `https://${host}/planner/api/v1/planned-elements/user/${encodeURIComponent(user)}?from=${from}&to=${to}`;
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Planner request failed (${response.status})`);
-    }
-    const json = await response.json();
-    if (!Array.isArray(json)) throw new Error("Unexpected planner response");
-    return json.filter(isPlannedElement).map(slim);
-  }
-  function loadWeek(host, user, monday, force = false) {
-    const key = weekCacheKey(host, user, monday);
-    const cached2 = weeks.get(key);
-    if (cached2 && !force) {
-      if (Date.now() - cached2.time < FRESH_MS || !cached2.value) return cached2;
-    }
-    const entry = {
-      time: Date.now(),
-      data: requestRange(
-        host,
-        user,
-        dateKey(monday),
-        dateKey(addDays(monday, 6))
-      )
-    };
-    if (cached2?.value) entry.value = cached2.value;
-    weeks.set(key, entry);
-    entry.data.then(
-      (data) => {
-        entry.value = data;
-        if (dateKey(startOfWeek(/* @__PURE__ */ new Date())) === dateKey(monday)) {
-          writeStorage(key, data);
-        }
-      },
-      () => {
-        if (weeks.get(key) !== entry) return;
-        if (cached2?.value) weeks.set(key, cached2);
-        else weeks.delete(key);
-      }
-    );
-    return entry;
-  }
-  function restoreFromStorage(host, user, monday) {
-    const key = weekCacheKey(host, user, monday);
-    if (weeks.has(key)) return;
-    const stored = readStorage()[key];
-    if (!stored || !Array.isArray(stored.data)) return;
-    const data = stored.data.filter(isPlannedElement);
-    weeks.set(key, { time: 0, data: Promise.resolve(data), value: data });
-  }
-  function peekPlannerWeek(host, user, date) {
-    const monday = startOfWeek(date);
-    restoreFromStorage(host, user, monday);
-    return weeks.get(weekCacheKey(host, user, monday))?.value ?? null;
-  }
-  function isPlannerWeekStale(host, user, date) {
-    const entry = weeks.get(weekCacheKey(host, user, startOfWeek(date)));
-    return !entry || Date.now() - entry.time >= FRESH_MS;
-  }
-  function getPlannerWeek(host, user, date, force = false) {
-    const monday = startOfWeek(date);
-    restoreFromStorage(host, user, monday);
-    return loadWeek(host, user, monday, force).data;
-  }
-  function prefetchPlannerWeeks(host, user, date) {
-    const run = () => {
-      for (const offset of [7, -7]) {
-        getPlannerWeek(host, user, addDays(date, offset)).catch(() => {
-        });
-      }
-    };
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(run, { timeout: 3e3 });
-    } else {
-      setTimeout(run, 1e3);
-    }
-  }
-  function elementsOnDay(elements, day) {
-    const dayStart = startOfDay(day).getTime();
-    const dayEnd = addDays(day, 1).getTime();
-    const key = dateKey(day);
-    const seen = /* @__PURE__ */ new Set();
-    return elements.filter((element) => {
-      if (seen.has(element.id)) return false;
-      const from = new Date(element.period.dateTimeFrom);
-      const to = new Date(element.period.dateTimeTo);
-      let onDay;
-      if (element.period.wholeDay) {
-        onDay = dateKey(from) <= key && key <= dateKey(to);
-      } else if (from.getTime() === to.getTime()) {
-        onDay = from.getTime() >= dayStart && from.getTime() < dayEnd;
-      } else {
-        onDay = from.getTime() < dayEnd && to.getTime() > dayStart;
-      }
-      if (onDay) seen.add(element.id);
-      return onDay;
-    });
-  }
-  async function getPlannerDay(host, user, date) {
-    return elementsOnDay(await getPlannerWeek(host, user, date), date);
-  }
-  function plannerElementUrl(host, user, element) {
-    const date = dateKey(new Date(element.period.dateTimeFrom));
-    const base = `https://${host}/planner/main/user/${user}/${date}`;
-    if (element.platformId === void 0) return base;
-    return `${base}/${element.plannedElementType}/${element.platformId}/${element.id}`;
-  }
 
   // src/widgets/planner/layout.ts
   var PX_PER_MINUTE = 1.35;
@@ -16557,13 +18981,13 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     intervals.forEach((interval, index) => {
       const previous = intervals[index - 1];
       if (previous) {
-        const empty = interval.from - previous.to;
-        if (empty > COLLAPSE_GAP_MINUTES) {
+        const empty2 = interval.from - previous.to;
+        if (empty2 > COLLAPSE_GAP_MINUTES) {
           gaps.push({ top: y3, fromMinute: previous.to, toMinute: interval.from });
           y3 += GAP_PX;
         } else {
           segments.push({ from: previous.to, to: interval.from, y: y3 });
-          y3 += empty * PX_PER_MINUTE;
+          y3 += empty2 * PX_PER_MINUTE;
         }
       }
       segments.push({ from: interval.from, to: interval.to, y: y3 });
@@ -16676,7 +19100,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     if (!hours) return `${rest} min`;
     return rest ? `${hours}u${String(rest).padStart(2, "0")}` : `${hours}u`;
   }
-  function el(tag, className, text) {
+  function el2(tag, className, text) {
     const element = document.createElement(tag);
     element.className = className;
     if (text !== void 0) element.textContent = text;
@@ -16685,8 +19109,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   var setColor = setPlannerColorVars;
   function link(className, element, options) {
     const href = options.linkFor(element);
-    if (!href) return el("div", className);
-    const anchor = el("a", className);
+    if (!href) return el2("div", className);
+    const anchor = el2("a", className);
     anchor.href = href;
     return anchor;
   }
@@ -16716,10 +19140,10 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   }
   function createBadges(entry) {
     if (!entry.deadlines.length) return null;
-    const badges = el("span", "planner-badges");
+    const badges = el2("span", "planner-badges");
     for (const deadline of entry.deadlines) {
       const abbreviation = deadlineLabel(deadline);
-      const badge = el("span", "planner-badge", abbreviation);
+      const badge = el2("span", "planner-badge", abbreviation);
       badge.dataset["type"] = abbreviation;
       if (deadline.resolvedStatus === "resolved") {
         badge.classList.add("planner-badge--done");
@@ -16748,24 +19172,24 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     element.style.setProperty("--columns", String(card.columns));
     if (card.columns > 1) element.classList.add("planner-card--split");
     if (card.height < TINY_CARD_PX) element.classList.add("planner-card--tiny");
-    const head = el("div", "planner-card-head");
-    head.appendChild(el("span", "planner-card-title", entry.title));
+    const head = el2("div", "planner-card-head");
+    head.appendChild(el2("span", "planner-card-title", entry.title));
     if (entry.rooms.length) {
-      head.appendChild(el("span", "planner-card-room", entry.rooms.join(", ")));
+      head.appendChild(el2("span", "planner-card-room", entry.rooms.join(", ")));
     }
     const badges = createBadges(entry);
     if (badges) head.appendChild(badges);
     element.appendChild(head);
-    const meta = el("div", "planner-card-meta");
-    const time = el("span", "planner-card-time");
+    const meta = el2("div", "planner-card-meta");
+    const time = el2("span", "planner-card-time");
     time.append(
-      el("span", "planner-card-from", formatTime2(entry.from)),
-      el("span", "planner-card-to", `-${formatTime2(entry.to)}`)
+      el2("span", "planner-card-from", formatTime2(entry.from)),
+      el2("span", "planner-card-to", `-${formatTime2(entry.to)}`)
     );
     meta.appendChild(time);
     if (entry.teachers.length) {
       meta.appendChild(
-        el("span", "planner-card-teacher", entry.teachers.join(", "))
+        el2("span", "planner-card-teacher", entry.teachers.join(", "))
       );
     }
     element.appendChild(meta);
@@ -16773,21 +19197,21 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       const lines = Math.floor(
         (height - CARD_PADDING_PX - TITLE_LINE_PX - META_LINE_PX) / TOPIC_LINE_PX
       );
-      const topic = el("div", "planner-card-topic", entry.topics.join(" \xB7 "));
+      const topic = el2("div", "planner-card-topic", entry.topics.join(" \xB7 "));
       topic.style.setProperty("--lines", String(Math.max(lines, 1)));
       if (lines < 1) topic.classList.add("planner-card-topic--hidden");
       element.appendChild(topic);
     }
     if (entry.deadlines.length && entry.kind !== "deadline") {
-      const list = el("ul", "planner-card-deadlines");
+      const list2 = el2("ul", "planner-card-deadlines");
       for (const deadline of entry.deadlines) {
-        const item = el("li", "", deadlineDescription(deadline));
+        const item = el2("li", "", deadlineDescription(deadline));
         if (deadline.resolvedStatus === "resolved") {
           item.classList.add("planner-card-deadline--done");
         }
-        list.appendChild(item);
+        list2.appendChild(item);
       }
-      element.appendChild(list);
+      element.appendChild(list2);
     }
     return element;
   }
@@ -16899,12 +19323,12 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     const lines = [entry.title, meta];
     if (entry.teachers.length) lines.push(entry.teachers.join(", "));
     element.title = lines.join("\n");
-    element.appendChild(el("span", "planner-banner-title", entry.title));
-    element.appendChild(el("span", "planner-banner-meta", meta));
+    element.appendChild(el2("span", "planner-banner-title", entry.title));
+    element.appendChild(el2("span", "planner-banner-meta", meta));
     return element;
   }
   function createBanners(layout, options) {
-    const container = el("div", "planner-banners");
+    const container = el2("div", "planner-banners");
     const banners = layout.banners.map((banner) => createBanner(banner, options));
     const hidden = banners.length > MAX_VISIBLE_BANNERS ? banners.slice(MAX_VISIBLE_BANNERS - 1) : [];
     for (const banner of banners) {
@@ -16912,7 +19336,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       container.appendChild(banner);
     }
     if (hidden.length) {
-      const more = el("button", "planner-banners-more", `+${hidden.length} meer`);
+      const more = el2("button", "planner-banners-more", `+${hidden.length} meer`);
       more.type = "button";
       more.addEventListener("click", () => {
         container.classList.toggle("planner-banners--open");
@@ -16923,14 +19347,14 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return container;
   }
   function createTimeline(layout, options) {
-    const timeline = el("div", "planner-timeline");
+    const timeline = el2("div", "planner-timeline");
     timeline.style.height = `${layout.height}px`;
     timeline.style.setProperty(
       "--rail-space",
       `${layout.rails.length ? (Math.max(...layout.rails.map((r5) => r5.index)) + 1) * RAIL_SPACE_PX : 0}px`
     );
     for (const rail of layout.rails) {
-      const element = el("div", "planner-rail");
+      const element = el2("div", "planner-rail");
       setColor(element, rail.entry.color);
       element.style.top = `${rail.top}px`;
       element.style.height = `${rail.height}px`;
@@ -16940,10 +19364,10 @@ ${timeRange(rail.entry)}`;
       timeline.appendChild(element);
     }
     for (const gap of layout.gaps) {
-      const element = el("div", "planner-gap");
+      const element = el2("div", "planner-gap");
       element.style.top = `${gap.top}px`;
       element.appendChild(
-        el(
+        el2(
           "span",
           "planner-gap-label",
           `${formatDuration(gap.toMinute - gap.fromMinute)} vrij`
@@ -16956,7 +19380,7 @@ ${timeRange(rail.entry)}`;
       expandOnHover(timeline, element);
       timeline.appendChild(element);
     }
-    const now = el("div", "planner-now");
+    const now = el2("div", "planner-now");
     now.hidden = true;
     timeline.appendChild(now);
     return timeline;
@@ -16982,27 +19406,41 @@ ${timeRange(rail.entry)}`;
     if (y3 !== null) line.style.top = `${y3}px`;
   }
   function renderDay(layout, options) {
-    const body = el("div", "planner-day");
+    const body = el2("div", "planner-day");
     if (layout.banners.length) body.appendChild(createBanners(layout, options));
     if (layout.cards.length) {
       body.appendChild(createTimeline(layout, options));
     } else {
-      const empty = el("div", "planner-empty");
-      const ghost = el("div", "planner-empty-ghost");
-      empty.appendChild(ghost);
+      const empty2 = el2("div", "planner-empty");
+      const ghost = el2("div", "planner-empty-ghost");
+      empty2.appendChild(ghost);
       const weekend = [0, 6].includes(options.day.getDay());
       const free = layout.banners.some((banner) => banner.entry.kind === "free");
-      empty.appendChild(
-        el(
+      empty2.appendChild(
+        el2(
           "p",
           "planner-empty-text",
           free || weekend ? "Geen lessen" : layout.banners.length ? "Geen lessen of activiteiten" : "Niets gepland"
         )
       );
-      body.appendChild(empty);
+      body.appendChild(empty2);
     }
     updateClock(body, layout, options.day, options.now);
+    staggerAppear(body);
     return body;
+  }
+  var ITEM_APPEAR_STAGGER_MS = 50;
+  var ITEM_APPEAR_MAX_DELAY_MS = 200;
+  function staggerAppear(body) {
+    appearOnce(body);
+    body.querySelectorAll(".planner-banner, .planner-card").forEach((item, index) => {
+      const delay2 = Math.min(
+        index * ITEM_APPEAR_STAGGER_MS,
+        ITEM_APPEAR_MAX_DELAY_MS
+      );
+      item.style.animationDelay = `${delay2}ms`;
+      appearOnce(item);
+    });
   }
 
   // src/widgets/planner.ts
@@ -17033,7 +19471,33 @@ ${timeRange(rail.entry)}`;
       ...day.getFullYear() !== today.getFullYear() ? { year: "numeric" } : {}
     });
   }
+  function setHeaderText(title, subtitle, day, today) {
+    title.textContent = dayTitle(day, today);
+    subtitle.textContent = daySubtitle(day, today);
+  }
   var PlannerWidget = class extends WidgetBase {
+    get displayName() {
+      return "Planner";
+    }
+    get category() {
+      return "school";
+    }
+    get description() {
+      return "Je lessen en activiteiten van de dag.";
+    }
+    get keywords() {
+      return [
+        "agenda",
+        "lessenrooster",
+        "rooster",
+        "lessen",
+        "schedule",
+        "timetable"
+      ];
+    }
+    get icon() {
+      return widgetPlannerIcon;
+    }
     #host = "";
     #user = "";
     #day = startOfDay(/* @__PURE__ */ new Date());
@@ -17047,35 +19511,43 @@ ${timeRange(rail.entry)}`;
     #onVisibility = () => {
       if (document.visibilityState === "visible") this.#tick();
     };
-    #createHeader() {
+    // The widget's frame: header and an empty body. Shared by the widget and
+    // its preview.
+    #createRoot(interactive) {
+      const root = document.createElement("div");
+      root.className = "planner-widget";
       const header = document.createElement("div");
       header.className = "planner-header";
       const previous = document.createElement("button");
       previous.className = "planner-nav planner-nav--previous";
       previous.title = "Vorige dag";
       previous.innerHTML = chevronLeftSvg;
-      previous.addEventListener("click", () => this.#step(-1));
-      const title = document.createElement("button");
-      title.className = "planner-header-title";
-      title.title = "Naar vandaag";
-      title.addEventListener("click", () => this.#showToday());
-      this.#title = document.createElement("h3");
-      this.#subtitle = document.createElement("span");
-      this.#subtitle.className = "planner-header-date";
-      title.append(this.#title, this.#subtitle);
+      const titleButton = document.createElement("button");
+      titleButton.className = "planner-header-title";
+      titleButton.title = "Naar vandaag";
+      const title = document.createElement("h3");
+      const subtitle = document.createElement("span");
+      subtitle.className = "planner-header-date";
+      titleButton.append(title, subtitle);
       const next = document.createElement("button");
       next.className = "planner-nav planner-nav--next";
       next.title = "Volgende dag";
       next.innerHTML = chevronLeftSvg;
-      next.addEventListener("click", () => this.#step(1));
-      header.append(previous, title, next);
-      return header;
+      if (interactive) {
+        previous.addEventListener("click", () => this.#step(-1));
+        titleButton.addEventListener("click", () => this.#showToday());
+        next.addEventListener("click", () => this.#step(1));
+      }
+      header.append(previous, titleButton, next);
+      root.appendChild(header);
+      const body = document.createElement("div");
+      body.className = "planner-body";
+      root.appendChild(body);
+      return { root, title, subtitle, body };
     }
     #updateHeader() {
-      const today = /* @__PURE__ */ new Date();
-      if (this.#title) this.#title.textContent = dayTitle(this.#day, today);
-      if (this.#subtitle) {
-        this.#subtitle.textContent = daySubtitle(this.#day, today);
+      if (this.#title && this.#subtitle) {
+        setHeaderText(this.#title, this.#subtitle, this.#day, /* @__PURE__ */ new Date());
       }
     }
     #swap(content) {
@@ -17214,17 +19686,17 @@ ${timeRange(rail.entry)}`;
         Boolean(this.settings.monochrome)
       );
     }
+    get frameClasses() {
+      return ["smpp-widget-transparent"];
+    }
     async createContent() {
-      this.element.classList.add("smpp-widget-transparent");
       this.#applyMonochrome();
       this.#host = window.location.host;
       this.#user = getUserId() ?? "";
-      const root = document.createElement("div");
-      root.className = "planner-widget";
-      root.appendChild(this.#createHeader());
-      this.#body = document.createElement("div");
-      this.#body.className = "planner-body";
-      root.appendChild(this.#body);
+      const { root, title, subtitle, body } = this.#createRoot(true);
+      this.#title = title;
+      this.#subtitle = subtitle;
+      this.#body = body;
       if (!this.#user) {
         this.#updateHeader();
         this.#renderError();
@@ -17251,17 +19723,22 @@ ${timeRange(rail.entry)}`;
       document.addEventListener("visibilitychange", this.#onVisibility);
       return root;
     }
-    async createPreview() {
-      const previewElement = document.createElement("div");
-      const previewElementTitle = document.createElement("div");
-      previewElementTitle.classList.add("planner-preview-title");
-      previewElementTitle.innerText = "Planner";
-      const previewElementIcon = document.createElement("div");
-      previewElementIcon.classList.add("planner-icon-128");
-      previewElementIcon.style.marginBottom = "1rem";
-      previewElement.appendChild(previewElementTitle);
-      previewElement.appendChild(previewElementIcon);
-      return previewElement;
+    // Today's header and a morning of sample lessons, through the same
+    // layout and render code as the real widget.
+    createPreview() {
+      const today = startOfDay(/* @__PURE__ */ new Date());
+      const { root, title, subtitle, body } = this.#createRoot(false);
+      setHeaderText(title, subtitle, today, today);
+      const now = new Date(today);
+      now.setHours(9, 40, 0, 0);
+      body.appendChild(
+        renderDay(layoutDay(samplePlannerDay(today), today), {
+          now,
+          day: today,
+          linkFor: () => null
+        })
+      );
+      return root;
     }
     async onRemove() {
       clearInterval(this.#clock);
@@ -17279,7 +19756,8 @@ ${timeRange(rail.entry)}`;
     isCompact = false;
     async createContent() {
       let newWeatherData = await this.getWeatherData();
-      return this.createHTML(newWeatherData);
+      this.updateWeatherEffect();
+      return this.createHTML(newWeatherData, this.settings.currentLocation);
     }
     async getWeatherData() {
       if (this.settings.cache.weatherData == null) {
@@ -17316,9 +19794,18 @@ ${timeRange(rail.entry)}`;
         }
       };
     }
-    async createPreview() {
-      this.element.innerHTML = "";
-      return createWeatherPreview(this.isCompact);
+    // Fixed sample weather through the same createHTML as the widget.
+    createPreview() {
+      return this.createHTML(
+        {
+          cod: 200,
+          weather: [{ main: "Clouds", description: "broken clouds" }],
+          main: { temp: 7.4, feels_like: 4.6, humidity: 81 },
+          wind: { speed: 4.2 }
+        },
+        "Brussel",
+        false
+      );
     }
     async updateWeatherLocation(event) {
       let newLocation = event.target.value.trim();
@@ -17331,8 +19818,11 @@ ${timeRange(rail.entry)}`;
       await this.updateHTML();
     }
     async updateHTML() {
-      this.element.innerHTML = "";
-      this.element.appendChild(this.createHTML(await this.getWeatherData()));
+      const weatherData = await this.getWeatherData();
+      this.updateWeatherEffect();
+      this.replaceContent(
+        this.createHTML(weatherData, this.settings.currentLocation)
+      );
     }
     async updateWeatherEffect() {
       const settings = await browser.runtime.sendMessage({
@@ -17343,8 +19833,9 @@ ${timeRange(rail.entry)}`;
     onRemove() {
       this.updateWeatherEffect();
     }
-    createHTML(weatherData) {
-      this.updateWeatherEffect();
+    // Pure: builds the widget for `weatherData` at `location`. The preview
+    // passes interactive = false.
+    createHTML(weatherData, location2, interactive = true) {
       let container = document.createElement("div");
       container.classList.add("weather-div");
       if (this.isCompact) container.classList.add("compact");
@@ -17354,18 +19845,20 @@ ${timeRange(rail.entry)}`;
       bottomContentContainer.classList.add("bottom-weather-content-container");
       let locationInput = document.createElement("input");
       locationInput.classList.add("weather-location-input");
-      locationInput.value = this.settings.currentLocation;
+      locationInput.value = location2;
       locationInput.type = "text";
       locationInput.placeholder = "Locatie";
       locationInput.spellcheck = false;
       locationInput.classList.add("inactive");
-      locationInput.addEventListener(
-        "change",
-        this.updateWeatherLocation.bind(this)
-      );
+      if (interactive) {
+        locationInput.addEventListener(
+          "change",
+          this.updateWeatherLocation.bind(this)
+        );
+      }
       topContentContainer.appendChild(locationInput);
       container.appendChild(topContentContainer);
-      if (this.settings.currentLocation == "Locatie") {
+      if (location2 == "Locatie") {
         locationInput.classList.add("not-initialized");
         locationInput.value = "";
         locationInput.addEventListener("focusin", (e5) => {
@@ -17458,71 +19951,53 @@ ${timeRange(rail.entry)}`;
     }
   };
   var WeatherWidget = class extends WeatherWidgetBase {
+    get displayName() {
+      return "Weer";
+    }
+    get category() {
+      return "travel";
+    }
+    get description() {
+      return "Het weer op je locatie.";
+    }
+    get keywords() {
+      return ["regen", "temperatuur", "wind", "weather", "rain", "temperature"];
+    }
+    get icon() {
+      return widgetWeatherIcon;
+    }
     isCompact = false;
   };
   var CompactWeatherWidget = class extends WeatherWidgetBase {
+    get displayName() {
+      return "Weer (compact)";
+    }
+    get category() {
+      return "travel";
+    }
+    get description() {
+      return "Het weer op je locatie, in een kleine widget.";
+    }
+    get keywords() {
+      return [
+        "regen",
+        "temperatuur",
+        "wind",
+        "weather",
+        "rain",
+        "temperature",
+        "klein",
+        "small",
+        "compact"
+      ];
+    }
+    get icon() {
+      return widgetCloudIcon;
+    }
     isCompact = true;
   };
   registerWidget(new CompactWeatherWidget());
   registerWidget(new WeatherWidget());
-  function createWeatherPreview(isCompact) {
-    let container = document.createElement("div");
-    container.classList.add("weather-div");
-    container.classList.add("preview");
-    if (isCompact) container.classList.add("compact");
-    let weatherTitle = document.createElement("div");
-    weatherTitle.classList.add("weather-preview-title");
-    weatherTitle.innerText = isCompact ? "Tiny Weather" : "Weather";
-    container.appendChild(weatherTitle);
-    let mainIcon = document.createElement("div");
-    mainIcon.classList.add("weather-icon-container");
-    mainIcon.innerHTML = getWeatherIcon(null, "broken clouds");
-    let conditionsContainer = document.createElement("div");
-    conditionsContainer.classList.add("conditions-container");
-    let humidityContainer = document.createElement("div");
-    humidityContainer.classList.add("humidity-container");
-    humidityContainer.classList.add("condition-container");
-    let humidityIcon = document.createElement("div");
-    humidityIcon.classList.add("humidity-icon");
-    humidityIcon.innerHTML = humiditySvg;
-    humidityContainer.appendChild(humidityIcon);
-    let feelsLikeContainer = document.createElement("div");
-    feelsLikeContainer.classList.add("feels-like-container");
-    feelsLikeContainer.classList.add("condition-container");
-    let feelsLikeIcon = document.createElement("div");
-    feelsLikeIcon.classList.add("feels-like-icon");
-    feelsLikeIcon.innerHTML = feelsLikeSvg;
-    feelsLikeContainer.appendChild(feelsLikeIcon);
-    let windContainer = document.createElement("div");
-    windContainer.classList.add("wind-container");
-    windContainer.classList.add("condition-container");
-    let windIcon = document.createElement("div");
-    windIcon.classList.add("wind-icon");
-    windIcon.innerHTML = windSvg;
-    windContainer.appendChild(windIcon);
-    if (isCompact) {
-      let temperatureContainer = document.createElement("div");
-      temperatureContainer.classList.add("temperature-container");
-      temperatureContainer.classList.add("condition-container");
-      let temperatureIcon = document.createElement("div");
-      temperatureIcon.classList.add("temperature-icon");
-      temperatureIcon.innerHTML = temperatureSvg;
-      temperatureContainer.appendChild(temperatureIcon);
-      conditionsContainer.appendChild(humidityContainer);
-      conditionsContainer.appendChild(windContainer);
-      conditionsContainer.appendChild(temperatureContainer);
-    } else {
-      conditionsContainer.appendChild(humidityContainer);
-      conditionsContainer.appendChild(feelsLikeContainer);
-      conditionsContainer.appendChild(windContainer);
-    }
-    let bottomContentContainer = document.createElement("div");
-    bottomContentContainer.classList.add("weather-widget-content");
-    bottomContentContainer.appendChild(mainIcon);
-    bottomContentContainer.appendChild(conditionsContainer);
-    container.appendChild(bottomContentContainer);
-    return container;
-  }
   function createNotFoundContent(code) {
     let notFoundContent = document.createElement("div");
     let notFoundText = document.createElement("span");
@@ -17580,13 +20055,31 @@ ${code}`;
 
   // src/widgets/clock.ts
   var ClockWidget = class extends WidgetBase {
+    get displayName() {
+      return "Klok";
+    }
+    get category() {
+      return "everyday";
+    }
+    get description() {
+      return "Een analoge klok met de tijd eronder.";
+    }
+    get keywords() {
+      return ["tijd", "uur", "clock", "time"];
+    }
+    get icon() {
+      return widgetClockIcon;
+    }
+    get previewFit() {
+      return "contain";
+    }
     #timer;
     #onVisibilityChange;
-    get category() {
-      return "other";
+    get frameClasses() {
+      return ["smpp-widget-transparent"];
     }
-    async createContent() {
-      this.element.classList.add("smpp-widget-transparent");
+    // The clock face and digital time, shared by the widget and its preview.
+    #build() {
       let clockContainer = document.createElement("div");
       clockContainer.classList.add("clock-widget");
       let container = document.createElement("div");
@@ -17614,6 +20107,10 @@ ${code}`;
       timeEl.classList.add("digital-time");
       timeEl.innerText = "00:00";
       bottomContainer.appendChild(timeEl);
+      return { clockContainer, hourHand, minuteHand, secondHand, timeEl };
+    }
+    async createContent() {
+      const { clockContainer, hourHand, minuteHand, secondHand, timeEl } = this.#build();
       const setHand = (hand, seconds) => {
         const animation = hand.getAnimations()[0];
         if (animation) {
@@ -17650,41 +20147,22 @@ ${code}`;
       clearTimeout(this.#timer);
       document.removeEventListener("visibilitychange", this.#onVisibilityChange);
     }
-    async createPreview() {
-      let div = document.createElement("div");
-      div.classList.add("clock-widget-preview");
-      let title = document.createElement("div");
-      title.classList.add("clock-preview-title");
-      title.innerText = "Clock";
-      div.appendChild(title);
-      let container = document.createElement("div");
-      container.classList.add("clock-container");
-      div.appendChild(container);
-      let clockFace = document.createElement("div");
-      clockFace.classList.add("clock-face");
-      container.appendChild(clockFace);
-      let minuteHand = document.createElement("div");
-      minuteHand.classList.add("clock-hand", "minute-hand");
-      minuteHand.style.transform = "rotate(0deg)";
-      clockFace.appendChild(minuteHand);
-      let hourHand = document.createElement("div");
-      hourHand.classList.add("clock-hand", "hour-hand");
-      hourHand.style.transform = "rotate(0deg)";
-      clockFace.appendChild(hourHand);
-      let secondHand = document.createElement("div");
-      secondHand.classList.add("clock-hand", "second-hand");
-      secondHand.style.transform = "rotate(0deg)";
-      clockFace.appendChild(secondHand);
-      const centerCircle = document.createElement("div");
-      centerCircle.classList.add("clock-center");
-      clockFace.appendChild(centerCircle);
-      let secondsAngle = 50;
-      let minutesAngle = 120;
-      let hoursAngle = 240;
-      secondHand.style.transform = `translate(-50%, -100%) rotate(${secondsAngle}deg)`;
-      minuteHand.style.transform = `translate(-50%, -100%) rotate(${minutesAngle}deg)`;
-      hourHand.style.transform = `translate(-50%, -100%) rotate(${hoursAngle}deg)`;
-      return div;
+    // Stands still at 10:10:30, the hands' animations paused.
+    createPreview() {
+      const { clockContainer, hourHand, minuteHand, secondHand, timeEl } = this.#build();
+      const hours = 10;
+      const minutes = 10;
+      const seconds = 30;
+      for (const [hand, at2] of [
+        [secondHand, seconds],
+        [minuteHand, minutes * 60 + seconds],
+        [hourHand, hours * 3600 + minutes * 60 + seconds]
+      ]) {
+        hand.style.animationDelay = `${-at2}s`;
+        hand.style.animationPlayState = "paused";
+      }
+      timeEl.innerText = "10:10";
+      return clockContainer;
     }
     async onThemeChange() {
     }
@@ -17693,19 +20171,35 @@ ${code}`;
 
   // src/widgets/calendar.ts
   var CalendarWidget = class extends WidgetBase {
+    get displayName() {
+      return "Kalender";
+    }
     get category() {
-      return "other";
+      return "school";
+    }
+    get description() {
+      return "Een maandkalender met vandaag aangeduid.";
+    }
+    get keywords() {
+      return ["datum", "maand", "calendar", "date", "month"];
+    }
+    get icon() {
+      return widgetCalendarIcon;
+    }
+    get previewFit() {
+      return "contain";
     }
     defaultSettings() {
       return {};
     }
     currentDate = /* @__PURE__ */ new Date();
-    generateCalendar() {
-      const year = this.currentDate.getFullYear();
-      const month = this.currentDate.getMonth();
+    // Renders the month of `date`. The preview passes interactive = false.
+    generateCalendar(date = this.currentDate, interactive = true) {
+      const year = date.getFullYear();
+      const month = date.getMonth();
       const monthName = new Intl.DateTimeFormat("en-US", {
         month: "long"
-      }).format(this.currentDate);
+      }).format(date);
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const container = document.createElement("div");
@@ -17715,23 +20209,25 @@ ${code}`;
       const prevBtn = document.createElement("button");
       prevBtn.className = "calendar-prev";
       prevBtn.innerHTML = chevronLeftSvg;
-      prevBtn.addEventListener("click", () => {
-        this.currentDate.setMonth(this.currentDate.getMonth() - 1);
-        const parent = container.parentElement;
-        const newCalendar = this.generateCalendar();
-        parent?.replaceChild(newCalendar, container);
-      });
+      if (interactive)
+        prevBtn.addEventListener("click", () => {
+          this.currentDate.setMonth(this.currentDate.getMonth() - 1);
+          const parent = container.parentElement;
+          const newCalendar = this.generateCalendar();
+          parent?.replaceChild(newCalendar, container);
+        });
       const title = document.createElement("h3");
       title.textContent = `${monthName} ${year}`;
       const nextBtn = document.createElement("button");
       nextBtn.className = "calendar-next";
       nextBtn.innerHTML = chevronLeftSvg;
-      nextBtn.addEventListener("click", () => {
-        this.currentDate.setMonth(this.currentDate.getMonth() + 1);
-        const parent = container.parentElement;
-        const newCalendar = this.generateCalendar();
-        parent?.replaceChild(newCalendar, container);
-      });
+      if (interactive)
+        nextBtn.addEventListener("click", () => {
+          this.currentDate.setMonth(this.currentDate.getMonth() + 1);
+          const parent = container.parentElement;
+          const newCalendar = this.generateCalendar();
+          parent?.replaceChild(newCalendar, container);
+        });
       header.appendChild(prevBtn);
       header.appendChild(title);
       header.appendChild(nextBtn);
@@ -17746,9 +20242,9 @@ ${code}`;
       const days = document.createElement("div");
       days.className = "calendar-days";
       for (let i5 = 0; i5 < firstDay; i5++) {
-        const empty = document.createElement("div");
-        empty.className = "calendar-day empty";
-        days.appendChild(empty);
+        const empty2 = document.createElement("div");
+        empty2.className = "calendar-day empty";
+        days.appendChild(empty2);
       }
       const today = /* @__PURE__ */ new Date();
       for (let day = 1; day <= daysInMonth; day++) {
@@ -17766,29 +20262,8 @@ ${code}`;
     async createContent() {
       return this.generateCalendar();
     }
-    async createPreview() {
-      const preview = document.createElement("div");
-      preview.className = "calendar-widget-preview";
-      preview.style.background = "none";
-      preview.style.display = "flex";
-      preview.style.flexDirection = "column";
-      preview.style.alignItems = "center";
-      preview.style.justifyContent = "center";
-      preview.style.gap = "12px";
-      preview.style.padding = "12px";
-      preview.style.minHeight = "auto";
-      const label = document.createElement("div");
-      label.style.fontSize = "2rem";
-      label.style.fontWeight = "700";
-      label.style.color = "var(--color-base05)";
-      label.style.marginBottom = "0.5rem";
-      label.textContent = "Calendar";
-      let image = document.createElement("img");
-      image.src = getExtensionImage("icons/widgets/kalender_512x512.png");
-      image.classList = "calendar-image";
-      preview.appendChild(label);
-      preview.appendChild(image);
-      return preview;
+    createPreview() {
+      return this.generateCalendar(/* @__PURE__ */ new Date(), false);
     }
   };
   registerWidget(new CalendarWidget());
@@ -17830,10 +20305,30 @@ ${code}`;
     }
   }
   var PuntenWidget = class extends WidgetBase {
-    body = null;
-    get category() {
-      return "other";
+    get displayName() {
+      return "Punten";
     }
+    get category() {
+      return "school";
+    }
+    get description() {
+      return "Je gemiddelde en je resultaten per vak.";
+    }
+    get keywords() {
+      return [
+        "resultaten",
+        "cijfers",
+        "rapport",
+        "gemiddelde",
+        "grades",
+        "results",
+        "scores"
+      ];
+    }
+    get icon() {
+      return widgetResultsIcon;
+    }
+    body = null;
     defaultSettings() {
       return {
         monochrome: false
@@ -17888,23 +20383,28 @@ ${code}`;
       if (waarde >= VOLDOENDE_GRENS) return "var(--color-orange)";
       return "var(--color-red)";
     }
-    async createContent() {
+    // The widget's frame: title and an empty body.
+    #build() {
       const container = document.createElement("div");
       container.classList.add("punten-widget");
       const title = document.createElement("h2");
-      title.classList.add("punten-title");
-      title.innerText = "Mijn Punten";
+      title.classList.add("punten-title", "smpp-widget-title");
+      title.innerText = this.displayName;
       container.appendChild(title);
       const body = document.createElement("div");
       body.classList.add("punten-body");
       container.appendChild(body);
+      return { container, body };
+    }
+    async createContent() {
+      const { container, body } = this.#build();
       this.body = body;
       this.loadPunten(body);
       return container;
     }
     maakVakRij(vak, monochrome) {
-      const row = document.createElement("div");
-      row.classList.add("punten-vak-row");
+      const row2 = document.createElement("div");
+      row2.classList.add("punten-vak-row");
       const naam = document.createElement("span");
       naam.classList.add("punten-vak-name");
       naam.innerText = vak.name;
@@ -17926,61 +20426,65 @@ ${code}`;
       if (!monochrome) {
         waarde.style.color = this.kleurVoorWaarde(vak.average);
       }
-      row.append(naam, barContainer, waarde);
-      return row;
+      row2.append(naam, barContainer, waarde);
+      return row2;
+    }
+    // Shows the averages of `evaluaties` in `body`. Shared with the preview.
+    renderPunten(body, evaluaties, monochrome) {
+      const { vakken: vakken2, overallAverage } = this.berekenGemiddeldes(evaluaties);
+      body.innerHTML = "";
+      if (overallAverage === null) {
+        const geen = document.createElement("div");
+        geen.classList.add("punten-geen-data");
+        geen.innerText = "Nog geen resultaten gevonden.";
+        body.appendChild(geen);
+        return;
+      }
+      const overallDiv = document.createElement("div");
+      overallDiv.classList.add("punten-overall");
+      const overallValue = document.createElement("div");
+      overallValue.classList.add("punten-overall-value");
+      overallValue.innerText = `${overallAverage.toFixed(1)}%`;
+      if (!monochrome) {
+        overallValue.style.color = this.kleurVoorWaarde(overallAverage);
+      }
+      overallDiv.appendChild(overallValue);
+      body.appendChild(overallDiv);
+      const groepen = [
+        {
+          titel: "Onvoldoende",
+          vakken: vakken2.filter((v3) => v3.average < VOLDOENDE_GRENS)
+        },
+        {
+          titel: "Kan beter",
+          vakken: vakken2.filter(
+            (v3) => v3.average >= VOLDOENDE_GRENS && v3.average < GOED_BEZIG_GRENS
+          )
+        },
+        {
+          titel: "Goed",
+          vakken: vakken2.filter((v3) => v3.average >= GOED_BEZIG_GRENS)
+        }
+      ];
+      for (const groep of groepen) {
+        if (groep.vakken.length === 0) continue;
+        const groepTitel = document.createElement("div");
+        groepTitel.classList.add("punten-groep-titel");
+        groepTitel.innerText = groep.titel;
+        body.appendChild(groepTitel);
+        const list2 = document.createElement("div");
+        list2.classList.add("punten-vakken-list");
+        groep.vakken.forEach((vak) => {
+          list2.appendChild(this.maakVakRij(vak, monochrome));
+        });
+        body.appendChild(list2);
+      }
     }
     loadPunten(body) {
       body.innerText = "Bezig met laden...";
       const monochrome = Boolean(this.settings.monochrome);
       this.fetchEvaluaties().then((evaluaties) => {
-        const { vakken: vakken2, overallAverage } = this.berekenGemiddeldes(evaluaties);
-        body.innerHTML = "";
-        if (overallAverage === null) {
-          const geen = document.createElement("div");
-          geen.classList.add("punten-geen-data");
-          geen.innerText = "Nog geen resultaten gevonden.";
-          body.appendChild(geen);
-          return;
-        }
-        const overallDiv = document.createElement("div");
-        overallDiv.classList.add("punten-overall");
-        const overallValue = document.createElement("div");
-        overallValue.classList.add("punten-overall-value");
-        overallValue.innerText = `${overallAverage.toFixed(1)}%`;
-        if (!monochrome) {
-          overallValue.style.color = this.kleurVoorWaarde(overallAverage);
-        }
-        overallDiv.appendChild(overallValue);
-        body.appendChild(overallDiv);
-        const groepen = [
-          {
-            titel: "Onvoldoende",
-            vakken: vakken2.filter((v3) => v3.average < VOLDOENDE_GRENS)
-          },
-          {
-            titel: "Kan beter",
-            vakken: vakken2.filter(
-              (v3) => v3.average >= VOLDOENDE_GRENS && v3.average < GOED_BEZIG_GRENS
-            )
-          },
-          {
-            titel: "Goed",
-            vakken: vakken2.filter((v3) => v3.average >= GOED_BEZIG_GRENS)
-          }
-        ];
-        for (const groep of groepen) {
-          if (groep.vakken.length === 0) continue;
-          const groepTitel = document.createElement("div");
-          groepTitel.classList.add("punten-groep-titel");
-          groepTitel.innerText = groep.titel;
-          body.appendChild(groepTitel);
-          const list = document.createElement("div");
-          list.classList.add("punten-vakken-list");
-          groep.vakken.forEach((vak) => {
-            list.appendChild(this.maakVakRij(vak, monochrome));
-          });
-          body.appendChild(list);
-        }
+        this.renderPunten(body, evaluaties, monochrome);
       }).catch((error) => {
         console.error("SMPP: Kon punten niet ophalen:", error);
         body.innerHTML = "";
@@ -17990,18 +20494,26 @@ ${code}`;
         body.appendChild(fout);
       });
     }
-    async createPreview() {
-      const previewContainer = document.createElement("div");
-      previewContainer.classList.add("punten-widget-preview");
-      const title = document.createElement("div");
-      title.classList.add("punten-preview-title");
-      title.innerText = "Punten";
-      previewContainer.appendChild(title);
-      const image = document.createElement("div");
-      image.classList.add("results-icon-128");
-      image.style.marginTop = "1rem";
-      previewContainer.appendChild(image);
-      return previewContainer;
+    createPreview() {
+      const { container, body } = this.#build();
+      const sample = [
+        ["Wiskunde", 74],
+        ["Wiskunde", 81],
+        ["Nederlands", 68],
+        ["Frans", 55],
+        ["Geschiedenis", 88],
+        ["Fysica", 46],
+        ["Fysica", 58]
+      ];
+      this.renderPunten(
+        body,
+        sample.map(([name, value]) => ({
+          graphic: { value },
+          courses: [{ name }]
+        })),
+        false
+      );
+      return container;
     }
   };
   registerWidget(new PuntenWidget());
@@ -18010,11 +20522,23 @@ ${code}`;
   var SAVE_DEBOUNCE_MS = 400;
   var CONFIRM_RESET_MS = 3e3;
   var NotesWidget = class extends WidgetBase {
+    get displayName() {
+      return "Notities";
+    }
+    get category() {
+      return "school";
+    }
+    get description() {
+      return "Een kladblok dat je notities bewaart.";
+    }
+    get keywords() {
+      return ["tekst", "memo", "kladblok", "notes", "notepad"];
+    }
+    get icon() {
+      return widgetNotesIcon;
+    }
     #saveTimeout;
     #confirmTimeout;
-    get category() {
-      return "other";
-    }
     defaultSettings() {
       return { text: "" };
     }
@@ -18035,15 +20559,16 @@ ${code}`;
       a5.click();
       URL.revokeObjectURL(url);
     }
-    async createContent() {
+    // The widget's markup, shared by the widget and its preview.
+    #build(text) {
       const container = document.createElement("div");
       container.classList.add("notes-widget");
       const header = document.createElement("div");
       header.classList.add("notes-header");
       container.appendChild(header);
       const title = document.createElement("div");
-      title.classList.add("notes-title");
-      title.innerText = "Notities";
+      title.classList.add("notes-title", "smpp-widget-title");
+      title.innerText = this.displayName;
       header.appendChild(title);
       const buttons = document.createElement("div");
       buttons.classList.add("notes-buttons");
@@ -18060,8 +20585,14 @@ ${code}`;
       textarea.classList.add("notes-textarea");
       textarea.placeholder = "Typ hier je notities...";
       textarea.spellcheck = false;
-      textarea.value = await this.getSetting("text");
+      textarea.value = text;
       container.appendChild(textarea);
+      return { container, newButton, downloadButton, textarea };
+    }
+    async createContent() {
+      const { container, newButton, downloadButton, textarea } = this.#build(
+        await this.getSetting("text")
+      );
       textarea.addEventListener("input", () => {
         this.#scheduleSave(textarea.value);
       });
@@ -18088,22 +20619,10 @@ ${code}`;
       });
       return container;
     }
-    async createPreview() {
-      const container = document.createElement("div");
-      container.classList.add("notes-widget-preview");
-      const title = document.createElement("div");
-      title.classList.add("notes-preview-title");
-      title.innerText = "Notities";
-      container.appendChild(title);
-      const lines = document.createElement("div");
-      lines.classList.add("notes-preview-lines");
-      for (let i5 = 0; i5 < 4; i5++) {
-        const line = document.createElement("div");
-        line.classList.add("notes-preview-line");
-        lines.appendChild(line);
-      }
-      container.appendChild(lines);
-      return container;
+    createPreview() {
+      return this.#build(
+        "Woensdag: turnzak meenemen\nBoek bibliotheek terugbrengen\nVraag over oefening 12 stellen"
+      ).container;
     }
     async onRemove() {
       clearTimeout(this.#saveTimeout);
@@ -18115,7 +20634,7 @@ ${code}`;
   // src/widgets/volgende-vak.ts
   var UPDATE_INTERVAL_MS = 3e4;
   var LOOKAHEAD_DAYS = 7;
-  function el2(tag, className, text) {
+  function el3(tag, className, text) {
     const element = document.createElement(tag);
     element.className = className;
     if (text !== void 0) element.textContent = text;
@@ -18167,18 +20686,33 @@ ${code}`;
     return schedule;
   }
   var VolgendeVakWidget = class extends WidgetBase {
+    get displayName() {
+      return "Volgend vak";
+    }
+    get category() {
+      return "school";
+    }
+    get description() {
+      return "Welke les er nu en straks is, en in welk lokaal.";
+    }
+    get keywords() {
+      return ["les", "lokaal", "vak", "next class", "next lesson", "room"];
+    }
+    get icon() {
+      return widgetNextLessonIcon;
+    }
     #interval;
     #container = null;
     #body = null;
     #signature = "";
     #message(text) {
-      const message = el2("div", "volgende-vak-message");
-      message.appendChild(el2("p", "", text));
-      message.appendChild(el2("div", "blue-ghost-96"));
+      const message = el3("div", "volgende-vak-message");
+      message.appendChild(el3("p", "", text));
+      message.appendChild(el3("div", "blue-ghost-96"));
       return message;
     }
     #link(className, entry) {
-      const anchor = el2("a", className);
+      const anchor = el3("a", className);
       anchor.href = plannerElementUrl(
         window.location.host,
         getUserId() ?? "",
@@ -18189,36 +20723,36 @@ ${code}`;
     }
     // The lesson that is going on now: small, with how much is left.
     #current(entry, now) {
-      const row = this.#link("volgende-vak-now", entry);
+      const row2 = this.#link("volgende-vak-now", entry);
       const total = entry.to.getTime() - entry.from.getTime();
       const done = total > 0 ? (now.getTime() - entry.from.getTime()) / total : 0;
-      row.style.setProperty("--progress", String(Math.min(Math.max(done, 0), 1)));
-      row.appendChild(el2("span", "volgende-vak-now-label", "Nu"));
-      row.appendChild(el2("span", "volgende-vak-now-title", titleText(entry)));
+      row2.style.setProperty("--progress", String(Math.min(Math.max(done, 0), 1)));
+      row2.appendChild(el3("span", "volgende-vak-now-label", "Nu"));
+      row2.appendChild(el3("span", "volgende-vak-now-title", titleText(entry)));
       const left = Math.max(
         1,
         Math.ceil((entry.to.getTime() - now.getTime()) / 6e4)
       );
-      row.appendChild(
-        el2("span", "volgende-vak-now-left", `nog ${durationText(left)}`)
+      row2.appendChild(
+        el3("span", "volgende-vak-now-left", `nog ${durationText(left)}`)
       );
-      return row;
+      return row2;
     }
     // The next lesson: large, like a planner card.
     #card(entry, now) {
       const card = this.#link("volgende-vak-card", entry);
       card.classList.add(`volgende-vak-card--${entry.kind}`);
-      const when = el2("div", "volgende-vak-when");
+      const when = el3("div", "volgende-vak-when");
       when.appendChild(
-        el2("span", "volgende-vak-countdown", whenText(entry.from, now))
+        el3("span", "volgende-vak-countdown", whenText(entry.from, now))
       );
       const badges = createBadges(entry);
       if (badges) when.appendChild(badges);
       card.appendChild(when);
-      card.appendChild(el2("h3", "volgende-vak-subject", titleText(entry)));
-      const meta = el2("div", "volgende-vak-meta");
+      card.appendChild(el3("h3", "volgende-vak-subject", titleText(entry)));
+      const meta = el3("div", "volgende-vak-meta");
       meta.appendChild(
-        el2(
+        el3(
           "span",
           "volgende-vak-time",
           `${formatTime2(entry.from)} \u2013 ${formatTime2(entry.to)}`
@@ -18226,24 +20760,24 @@ ${code}`;
       );
       if (entry.teachers.length) {
         meta.appendChild(
-          el2("span", "volgende-vak-teacher", entry.teachers.join(", "))
+          el3("span", "volgende-vak-teacher", entry.teachers.join(", "))
         );
       }
       card.appendChild(meta);
       const topics = entry.topics.filter((topic) => topic !== entry.title);
       if (topics.length) {
-        card.appendChild(el2("p", "volgende-vak-topic", topics.join(" \xB7 ")));
+        card.appendChild(el3("p", "volgende-vak-topic", topics.join(" \xB7 ")));
       }
       return card;
     }
     #after(entry) {
-      const row = el2("div", "volgende-vak-after");
-      row.appendChild(el2("span", "volgende-vak-after-label", "Daarna"));
-      row.appendChild(el2("span", "volgende-vak-after-title", titleText(entry)));
-      row.appendChild(
-        el2("span", "volgende-vak-after-time", formatTime2(entry.from))
+      const row2 = el3("div", "volgende-vak-after");
+      row2.appendChild(el3("span", "volgende-vak-after-label", "Daarna"));
+      row2.appendChild(el3("span", "volgende-vak-after-title", titleText(entry)));
+      row2.appendChild(
+        el3("span", "volgende-vak-after-time", formatTime2(entry.from))
       );
-      return row;
+      return row2;
     }
     async #update() {
       const container = this.#container;
@@ -18281,24 +20815,39 @@ ${code}`;
       else animateHeight(container, swap);
       this.#signature = signature;
     }
+    #createFrame() {
+      const container = el3("div", "volgende-vak-widget");
+      container.appendChild(
+        el3("h3", "volgende-vak-title smpp-widget-title", this.displayName)
+      );
+      const body = el3("div", "volgende-vak-body");
+      container.appendChild(body);
+      return { container, body };
+    }
     async createContent() {
-      this.#container = el2("div", "volgende-vak-widget");
-      this.#container.appendChild(el2("h3", "volgende-vak-title", "Volgend vak"));
-      this.#body = el2("div", "volgende-vak-body");
-      this.#container.appendChild(this.#body);
+      const { container, body } = this.#createFrame();
+      this.#container = container;
+      this.#body = body;
       this.#signature = "";
       await this.#update();
       clearInterval(this.#interval);
       this.#interval = setInterval(() => this.#update(), UPDATE_INTERVAL_MS);
       return this.#container;
     }
-    async createPreview() {
-      const container = el2("div", "volgende-vak-widget volgende-vak-preview");
-      container.appendChild(el2("h3", "volgende-vak-title", "Volgend vak"));
-      const card = el2("div", "volgende-vak-card");
-      card.appendChild(el2("span", "volgende-vak-countdown", "over 5 min"));
-      card.appendChild(el2("h3", "volgende-vak-subject", "Wiskunde \u2022 B12"));
-      container.appendChild(card);
+    // A sample morning: a lesson going on, the next one and the one after.
+    createPreview() {
+      const today = startOfDay(/* @__PURE__ */ new Date());
+      const now = new Date(today);
+      now.setHours(9, 40, 0, 0);
+      const lessons = layoutDay(samplePlannerDay(today), today).cards.map((card) => card.entry).sort((a5, b3) => a5.from.getTime() - b3.from.getTime());
+      const current = lessons.find(
+        (entry) => entry.from <= now && now < entry.to
+      );
+      const [next, after] = lessons.filter((entry) => entry.from > now);
+      const { container, body } = this.#createFrame();
+      if (current) body.appendChild(this.#current(current, now));
+      if (next) body.appendChild(this.#card(next, now));
+      if (after) body.appendChild(this.#after(after));
       return container;
     }
     async onRemove() {
@@ -18314,11 +20863,23 @@ ${code}`;
   var HOUR_MS = 1e3 * 60 * 60;
   var MINUTE_MS = 1e3 * 60;
   var CountdownWidget = class extends WidgetBase {
+    get displayName() {
+      return "Aftellen";
+    }
+    get category() {
+      return "everyday";
+    }
+    get description() {
+      return "Telt af naar een moment, zoals de vakantie.";
+    }
+    get keywords() {
+      return ["vakantie", "examen", "aftellen", "countdown", "days", "timer"];
+    }
+    get icon() {
+      return widgetHourglassIcon;
+    }
     #root = null;
     #tickInterval;
-    get category() {
-      return "other";
-    }
     defaultSettings() {
       return { date: "", label: "" };
     }
@@ -18336,8 +20897,8 @@ ${code}`;
       }
       root.replaceChildren();
       const title = document.createElement("div");
-      title.classList.add("countdown-title");
-      title.innerText = "Countdown";
+      title.classList.add("countdown-title", "smpp-widget-title");
+      title.innerText = this.displayName;
       root.appendChild(title);
       const hint = document.createElement("div");
       hint.classList.add("countdown-hint");
@@ -18383,61 +20944,73 @@ ${code}`;
       unit.appendChild(unitLabel);
       return { element: unit, value };
     }
-    #renderCountdown(target, label) {
-      this.#stopTicking();
-      const root = this.#root;
-      if (!root) {
-        return;
-      }
+    // The countdown's markup in `root`, shared by the widget and its preview.
+    #buildCountdown(root, label) {
       root.replaceChildren();
       const header = document.createElement("div");
       header.classList.add("countdown-header");
       root.appendChild(header);
       const title = document.createElement("div");
       title.classList.add("countdown-title");
-      title.innerText = label || "Countdown";
+      if (!label) title.classList.add("smpp-widget-title");
+      title.innerText = label || this.displayName;
       header.appendChild(title);
       const editButton = document.createElement("button");
       editButton.classList.add("countdown-edit-button");
       editButton.innerText = "Edit";
       editButton.title = "Change the countdown target";
-      editButton.addEventListener("click", () => {
-        void this.setSetting("date", "");
-      });
       header.appendChild(editButton);
       const grid = document.createElement("div");
       grid.classList.add("countdown-grid");
       root.appendChild(grid);
-      const days = this.#createUnit("Days");
-      const hours = this.#createUnit("Hours");
-      const minutes = this.#createUnit("Minutes");
-      const seconds = this.#createUnit("Seconds");
-      grid.append(days.element, hours.element, minutes.element, seconds.element);
+      const units = {
+        days: this.#createUnit("Days"),
+        hours: this.#createUnit("Hours"),
+        minutes: this.#createUnit("Minutes"),
+        seconds: this.#createUnit("Seconds")
+      };
+      grid.append(
+        units.days.element,
+        units.hours.element,
+        units.minutes.element,
+        units.seconds.element
+      );
       const doneMessage = document.createElement("div");
       doneMessage.classList.add("countdown-done-message");
       doneMessage.innerText = "Time's up!";
       root.appendChild(doneMessage);
-      const update = () => {
-        const diff = target.getTime() - Date.now();
+      const show = (diff) => {
         if (diff <= 0) {
-          this.#stopTicking();
-          days.value.innerText = "00";
-          hours.value.innerText = "00";
-          minutes.value.innerText = "00";
-          seconds.value.innerText = "00";
+          for (const unit of Object.values(units)) unit.value.innerText = "00";
           doneMessage.classList.add("visible");
-          return;
+          return false;
         }
-        days.value.innerText = String(Math.floor(diff / DAY_MS));
-        hours.value.innerText = String(
+        units.days.value.innerText = String(Math.floor(diff / DAY_MS));
+        units.hours.value.innerText = String(
           Math.floor(diff % DAY_MS / HOUR_MS)
         ).padStart(2, "0");
-        minutes.value.innerText = String(
+        units.minutes.value.innerText = String(
           Math.floor(diff % HOUR_MS / MINUTE_MS)
         ).padStart(2, "0");
-        seconds.value.innerText = String(
+        units.seconds.value.innerText = String(
           Math.floor(diff % MINUTE_MS / 1e3)
         ).padStart(2, "0");
+        return true;
+      };
+      return { editButton, show };
+    }
+    #renderCountdown(target, label) {
+      this.#stopTicking();
+      const root = this.#root;
+      if (!root) {
+        return;
+      }
+      const { editButton, show } = this.#buildCountdown(root, label);
+      editButton.addEventListener("click", () => {
+        void this.setSetting("date", "");
+      });
+      const update = () => {
+        if (!show(target.getTime() - Date.now())) this.#stopTicking();
       };
       update();
       this.#tickInterval = setInterval(update, 1e3);
@@ -18467,36 +21040,12 @@ ${code}`;
       this.#render();
       return root;
     }
-    async createPreview() {
-      const container = document.createElement("div");
-      container.classList.add("countdown-preview");
-      const title = document.createElement("div");
-      title.classList.add("countdown-preview-title");
-      title.innerText = "Countdown";
-      container.appendChild(title);
-      const grid = document.createElement("div");
-      grid.classList.add("countdown-preview-grid");
-      const sample = [
-        ["67", "Days"],
-        ["08", "Hours"],
-        ["46", "Minutes"],
-        ["32", "Seconds"]
-      ];
-      for (const [value, unitLabel] of sample) {
-        const unit = document.createElement("div");
-        unit.classList.add("countdown-unit");
-        const unitValue = document.createElement("div");
-        unitValue.classList.add("countdown-unit-value");
-        unitValue.innerText = value;
-        unit.appendChild(unitValue);
-        const label = document.createElement("div");
-        label.classList.add("countdown-unit-label");
-        label.innerText = unitLabel;
-        unit.appendChild(label);
-        grid.appendChild(unit);
-      }
-      container.appendChild(grid);
-      return container;
+    createPreview() {
+      const root = document.createElement("div");
+      root.classList.add("countdown-widget");
+      const { show } = this.#buildCountdown(root, "Examens");
+      show(12 * DAY_MS + 8 * HOUR_MS + 46 * MINUTE_MS + 32e3);
+      return root;
     }
     async onSettingsChange() {
       this.#render();
@@ -18509,6 +21058,21 @@ ${code}`;
 
   // src/widgets/quicks.ts
   var QuicksWidget = class extends WidgetBase {
+    get displayName() {
+      return "Quicks";
+    }
+    get category() {
+      return "everyday";
+    }
+    get description() {
+      return "Je snelkoppelingen uit het snelmenu.";
+    }
+    get keywords() {
+      return ["links", "snelkoppelingen", "favorieten", "shortcuts", "bookmarks"];
+    }
+    get icon() {
+      return widgetLinkIcon;
+    }
     #listEl = null;
     #formEl = null;
     #nameInput = null;
@@ -18519,36 +21083,30 @@ ${code}`;
       }
       void this.#reload();
     };
-    get category() {
-      return "other";
-    }
     async #reload() {
       await quickLoad();
       this.#renderList();
     }
     #renderList() {
-      const list = this.#listEl;
-      if (!list) {
-        return;
-      }
-      list.replaceChildren();
-      const quicks2 = [...getQuicks()].sort(
+      if (this.#listEl) this.#fillList(this.#listEl, getQuicks(), true);
+    }
+    // The list rows, shared by the widget and its preview.
+    #fillList(list2, items, interactive) {
+      list2.replaceChildren();
+      const quicks2 = [...items].sort(
         (a5, b3) => a5.name.localeCompare(b3.name)
       );
       if (quicks2.length === 0) {
-        const empty = document.createElement("div");
-        empty.classList.add("quicks-empty");
-        empty.innerText = "Geen quicks";
-        list.appendChild(empty);
+        const empty2 = document.createElement("div");
+        empty2.classList.add("quicks-empty");
+        empty2.innerText = "Geen quicks";
+        list2.appendChild(empty2);
         return;
       }
       for (const quick of quicks2) {
         const item = document.createElement("div");
         item.classList.add("quicks-item");
         item.title = quick.url;
-        item.addEventListener("click", () => {
-          openURL2(quick.url, true);
-        });
         const label = document.createElement("span");
         label.classList.add("quicks-item-name");
         label.innerText = quick.name;
@@ -18558,12 +21116,17 @@ ${code}`;
         deleteButton.classList.add("quicks-delete-button");
         deleteButton.title = "Quick verwijderen";
         deleteButton.innerHTML = trashSvg;
-        deleteButton.addEventListener("click", (event) => {
-          event.stopPropagation();
-          void this.#deleteQuick(quick.name);
-        });
         item.appendChild(deleteButton);
-        list.appendChild(item);
+        if (interactive) {
+          item.addEventListener("click", () => {
+            openURL2(quick.url, true);
+          });
+          deleteButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+            void this.#deleteQuick(quick.name);
+          });
+        }
+        list2.appendChild(item);
       }
     }
     async #deleteQuick(name) {
@@ -18596,51 +21159,72 @@ ${code}`;
     #hideForm() {
       this.#formEl?.classList.remove("quicks-form-visible");
     }
-    async createContent() {
-      await quickLoad();
+    // The widget's markup, shared by the widget and its preview.
+    #build() {
       const container = document.createElement("div");
       container.classList.add("quicks-widget");
       const header = document.createElement("div");
       header.classList.add("quicks-header");
       container.appendChild(header);
       const title = document.createElement("div");
-      title.classList.add("quicks-title");
-      title.innerText = "Quicks";
+      title.classList.add("quicks-title", "smpp-widget-title");
+      title.innerText = this.displayName;
       header.appendChild(title);
-      const addButton = document.createElement("button");
-      addButton.type = "button";
-      addButton.classList.add("quicks-add-button");
-      addButton.innerText = "+";
-      addButton.title = "Quick toevoegen";
-      header.appendChild(addButton);
-      const list = document.createElement("div");
-      list.classList.add("quicks-list");
-      container.appendChild(list);
-      this.#listEl = list;
+      const addButton2 = document.createElement("button");
+      addButton2.type = "button";
+      addButton2.classList.add("quicks-add-button");
+      addButton2.innerText = "+";
+      addButton2.title = "Quick toevoegen";
+      header.appendChild(addButton2);
+      const list2 = document.createElement("div");
+      list2.classList.add("quicks-list");
+      container.appendChild(list2);
       const form = document.createElement("div");
       form.classList.add("quicks-form");
       container.appendChild(form);
-      this.#formEl = form;
       const nameInput = document.createElement("input");
       nameInput.type = "text";
       nameInput.classList.add("quicks-input");
       nameInput.placeholder = "Naam";
       nameInput.spellcheck = false;
       form.appendChild(nameInput);
-      this.#nameInput = nameInput;
       const urlInput = document.createElement("input");
       urlInput.type = "text";
       urlInput.classList.add("quicks-input");
       urlInput.placeholder = "URL";
       urlInput.spellcheck = false;
       form.appendChild(urlInput);
-      this.#urlInput = urlInput;
       const saveButton = document.createElement("button");
       saveButton.type = "button";
       saveButton.classList.add("quicks-save-button");
       saveButton.innerText = "Toevoegen";
       form.appendChild(saveButton);
-      addButton.addEventListener("click", () => {
+      return {
+        container,
+        addButton: addButton2,
+        list: list2,
+        form,
+        nameInput,
+        urlInput,
+        saveButton
+      };
+    }
+    async createContent() {
+      await quickLoad();
+      const {
+        container,
+        addButton: addButton2,
+        list: list2,
+        form,
+        nameInput,
+        urlInput,
+        saveButton
+      } = this.#build();
+      this.#listEl = list2;
+      this.#formEl = form;
+      this.#nameInput = nameInput;
+      this.#urlInput = urlInput;
+      addButton2.addEventListener("click", () => {
         if (form.classList.contains("quicks-form-visible")) {
           this.#hideForm();
         } else {
@@ -18662,22 +21246,17 @@ ${code}`;
       browser.storage.onChanged.addListener(this.#onStorageChanged);
       return container;
     }
-    async createPreview() {
-      const container = document.createElement("div");
-      container.classList.add("quicks-preview");
-      const title = document.createElement("div");
-      title.classList.add("quicks-preview-title");
-      title.innerText = "Quicks";
-      container.appendChild(title);
-      const rows = document.createElement("div");
-      rows.classList.add("quicks-preview-rows");
-      for (const label of ["smartschool", "youtube", "wikipedia"]) {
-        const row = document.createElement("div");
-        row.classList.add("quicks-preview-row");
-        row.innerText = label;
-        rows.appendChild(row);
-      }
-      container.appendChild(rows);
+    createPreview() {
+      const { container, list: list2 } = this.#build();
+      this.#fillList(
+        list2,
+        [
+          { name: "Bibliotheek", url: "https://example.org/bibliotheek" },
+          { name: "Woordenboek", url: "https://example.org/woordenboek" },
+          { name: "Wiskunde-oefeningen", url: "https://example.org/wiskunde" }
+        ],
+        false
+      );
       return container;
     }
     async onRemove() {
@@ -18696,6 +21275,24 @@ ${code}`;
   <path d="M7 7L17 17M7 17L17 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
   var PhotoWidget = class extends WidgetBase {
+    get displayName() {
+      return "Foto";
+    }
+    get category() {
+      return "everyday";
+    }
+    get description() {
+      return "Een foto naar keuze op je startpagina.";
+    }
+    get keywords() {
+      return ["afbeelding", "foto", "prent", "photo", "image", "picture"];
+    }
+    get icon() {
+      return widgetImageIcon;
+    }
+    get previewFit() {
+      return "contain";
+    }
     #root = null;
     #imageSelector;
     #imageUrl = null;
@@ -18708,9 +21305,6 @@ ${code}`;
         this.#editing = false;
         void this.#render();
       };
-    }
-    get category() {
-      return "other";
     }
     defaultSettings() {
       return { showBorder: true };
@@ -18764,8 +21358,6 @@ ${code}`;
       }
       this.#imageUrl = imageUrl;
       const img = document.createElement("img");
-      img.classList.add("photo-widget-image");
-      img.alt = "Photo";
       try {
         await new Promise((resolve, reject) => {
           img.onload = () => resolve();
@@ -18786,7 +21378,13 @@ ${code}`;
       if (img.naturalWidth && img.naturalHeight) {
         img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
       }
-      root.replaceChildren(img, this.#createActions());
+      this.#showImage(root, img, true);
+    }
+    // The photo with its buttons, shared by the widget and its preview.
+    #showImage(root, img, interactive) {
+      img.classList.add("photo-widget-image");
+      img.alt = "Photo";
+      root.replaceChildren(img, this.#createActions(interactive));
     }
     #createUpload(showCancel) {
       const wrapper = document.createElement("div");
@@ -18821,7 +21419,7 @@ ${code}`;
       }
       return wrapper;
     }
-    #createActions() {
+    #createActions(interactive) {
       const actions = document.createElement("div");
       actions.classList.add("photo-widget-actions");
       const changeButton = document.createElement("button");
@@ -18830,10 +21428,6 @@ ${code}`;
       changeButton.title = "Nieuwe foto";
       changeButton.setAttribute("aria-label", "Nieuwe foto");
       changeButton.innerHTML = imageInputSvg;
-      changeButton.addEventListener("click", () => {
-        this.#editing = true;
-        void this.#render();
-      });
       actions.appendChild(changeButton);
       const clearButton = document.createElement("button");
       clearButton.type = "button";
@@ -18841,6 +21435,12 @@ ${code}`;
       clearButton.title = "Foto wissen";
       clearButton.setAttribute("aria-label", "Foto wissen");
       clearButton.innerHTML = clearIconSvg;
+      actions.appendChild(clearButton);
+      if (!interactive) return actions;
+      changeButton.addEventListener("click", () => {
+        this.#editing = true;
+        void this.#render();
+      });
       let confirming = false;
       let confirmTimeout;
       const resetClearButton = () => {
@@ -18862,7 +21462,6 @@ ${code}`;
         resetClearButton();
         void this.#clearImage();
       });
-      actions.appendChild(clearButton);
       return actions;
     }
     async #clearImage() {
@@ -18872,8 +21471,10 @@ ${code}`;
       selector.fileInputButton.classList.remove("active");
       await selector.storeImage();
     }
+    get frameClasses() {
+      return ["smpp-widget-photo"];
+    }
     async createContent() {
-      this.element.classList.add("smpp-widget-photo");
       this.#applyBorder();
       this.#imageSelector.id = this.#imageId();
       const root = document.createElement("div");
@@ -18882,19 +21483,15 @@ ${code}`;
       await this.#render();
       return root;
     }
-    async createPreview() {
-      this.element.classList.add("smpp-widget-photo");
-      const container = document.createElement("div");
-      container.classList.add("photo-widget-preview");
-      const icon = document.createElement("div");
-      icon.classList.add("photo-widget-preview-icon");
-      icon.innerHTML = imageInputSvg;
-      container.appendChild(icon);
-      const title = document.createElement("div");
-      title.classList.add("photo-widget-preview-title");
-      title.innerText = "Photo";
-      container.appendChild(title);
-      return container;
+    // One of the bundled theme pictures, so nothing is downloaded.
+    createPreview() {
+      const root = document.createElement("div");
+      root.classList.add("photo-widget");
+      const img = document.createElement("img");
+      img.src = getExtensionImage("theme-backgrounds/compressed/alps.jpg");
+      img.style.aspectRatio = "3 / 2";
+      this.#showImage(root, img, false);
+      return root;
     }
     async onSettingsChange() {
       this.#applyBorder();
@@ -18952,10 +21549,10 @@ ${code}`;
       overlay.appendChild(card);
       document.body.appendChild(overlay);
       let settled = false;
-      const close = (confirmed) => {
+      const close2 = (confirmed) => {
         if (settled) return;
         settled = true;
-        if (activePopupClose === close) activePopupClose = null;
+        if (activePopupClose === close2) activePopupClose = null;
         document.removeEventListener("keydown", onKeydown, true);
         overlay.remove();
         resolve({
@@ -18963,18 +21560,18 @@ ${code}`;
           dontShowAgain: confirmed && !!checkbox?.checked
         });
       };
-      activePopupClose = close;
+      activePopupClose = close2;
       const onKeydown = (event) => {
         if (event.key !== "Escape") return;
         event.preventDefault();
         event.stopPropagation();
         event.stopImmediatePropagation();
-        close(false);
+        close2(false);
       };
-      cancelButton.addEventListener("click", () => close(false));
-      confirmButton.addEventListener("click", () => close(true));
+      cancelButton.addEventListener("click", () => close2(false));
+      confirmButton.addEventListener("click", () => close2(true));
       overlay.addEventListener("click", (event) => {
-        if (event.target === overlay) close(false);
+        if (event.target === overlay) close2(false);
       });
       document.addEventListener("keydown", onKeydown, true);
       confirmButton.focus();
@@ -19036,7 +21633,7 @@ ${code}`;
         const elements = document.querySelectorAll(
           "#settings-window, .smpp-settings-window, .smpp-settings-modal, #global_chat_window"
         );
-        elements.forEach((el3) => el3.remove());
+        elements.forEach((el4) => el4.remove());
       }
     };
     if (!keyboardBlockInstalled) {
@@ -19077,6 +21674,21 @@ ${code}`;
     }
   }
   var PomodoroWidget = class extends WidgetBase {
+    get displayName() {
+      return "Pomodoro";
+    }
+    get category() {
+      return "school";
+    }
+    get description() {
+      return "Een focustimer die afleiding blokkeert.";
+    }
+    get keywords() {
+      return ["focus", "studeren", "timer", "concentratie", "study"];
+    }
+    get icon() {
+      return widgetTimerIcon;
+    }
     timer = null;
     timeLeft = 0;
     totalTime = 0;
@@ -19088,37 +21700,49 @@ ${code}`;
     startBtn;
     ring;
     circumference = 2 * Math.PI * 54;
-    get category() {
-      return "other";
-    }
     defaultSettings() {
       return { focusMinutes: 50, showStartWarning: true };
     }
-    async createContent() {
-      const el3 = document.createElement("div");
-      el3.className = "smpp-pomodoro";
-      el3.innerHTML = `
+    // The widget's markup, shared by the widget and its preview.
+    #build() {
+      const el4 = document.createElement("div");
+      el4.className = "smpp-pomodoro";
+      el4.innerHTML = `
       <div class="smpp-pomo-ring-wrap">
         <svg class="smpp-pomo-ring" viewBox="0 0 120 120">
           <circle class="smpp-pomo-ring-bg" cx="60" cy="60" r="54"/>
-          <circle class="smpp-pomo-ring-fg" id="pomo-ring" cx="60" cy="60" r="54"/>
+          <circle class="smpp-pomo-ring-fg pomo-ring" cx="60" cy="60" r="54"/>
         </svg>
         <div class="smpp-pomo-center">
-          <div class="smpp-pomo-timer" id="pomo-timer">
+          <div class="smpp-pomo-timer pomo-timer">
             <span class="pomo-seg">~50min</span>
           </div>
-          <div class="smpp-pomo-label" id="pomo-label">Focus</div>
+          <div class="smpp-pomo-label pomo-label">Focus</div>
         </div>
       </div>
       <div class="smpp-pomo-controls">
-        <button id="pomo-start-btn" class="smpp-pomo-btn">Start</button>
+        <button class="smpp-pomo-btn pomo-start-btn">Start</button>
       </div>`;
-      this.display = el3.querySelector(".pomo-seg");
-      this.label = el3.querySelector("#pomo-label");
-      this.startBtn = el3.querySelector("#pomo-start-btn");
-      this.ring = el3.querySelector("#pomo-ring");
-      this.ring.style.strokeDasharray = String(this.circumference);
-      this.ring.style.strokeDashoffset = "0";
+      const ring = el4.querySelector(".pomo-ring");
+      ring.style.strokeDasharray = String(this.circumference);
+      ring.style.strokeDashoffset = "0";
+      return {
+        el: el4,
+        display: el4.querySelector(".pomo-seg"),
+        label: el4.querySelector(".pomo-label"),
+        startBtn: el4.querySelector(".pomo-start-btn"),
+        ring
+      };
+    }
+    createPreview() {
+      return this.#build().el;
+    }
+    async createContent() {
+      const { el: el4, display, label, startBtn, ring } = this.#build();
+      this.display = display;
+      this.label = label;
+      this.startBtn = startBtn;
+      this.ring = ring;
       this.minutes = await this.getSetting("focusMinutes");
       this.render();
       const { pomoEndTime, pomoTotal } = await chrome.storage.local.get([
@@ -19142,34 +21766,34 @@ ${code}`;
       }
       this.display.addEventListener("click", () => this.startEdit());
       this.startBtn.addEventListener("click", () => this.start());
-      return el3;
+      return el4;
     }
     startEdit() {
       if (this.isRunning) return;
       const hours = Math.floor(this.minutes / 60);
       const minutes = this.minutes % 60;
-      const input = document.createElement("input");
-      input.type = "text";
-      input.maxLength = 5;
-      input.value = `${hours}:${String(minutes).padStart(2, "0")}`;
-      input.className = "pomo-edit-input";
-      input.setAttribute("aria-label", "Focus session duration");
-      input.style.width = "5ch";
-      input.style.background = "transparent";
-      input.style.border = "none";
-      input.style.color = "inherit";
-      input.style.font = "inherit";
-      input.style.fontWeight = "800";
-      input.style.textAlign = "center";
-      input.style.outline = "none";
-      input.style.padding = "0";
+      const input2 = document.createElement("input");
+      input2.type = "text";
+      input2.maxLength = 5;
+      input2.value = `${hours}:${String(minutes).padStart(2, "0")}`;
+      input2.className = "pomo-edit-input";
+      input2.setAttribute("aria-label", "Focus session duration");
+      input2.style.width = "5ch";
+      input2.style.background = "transparent";
+      input2.style.border = "none";
+      input2.style.color = "inherit";
+      input2.style.font = "inherit";
+      input2.style.fontWeight = "800";
+      input2.style.textAlign = "center";
+      input2.style.outline = "none";
+      input2.style.padding = "0";
       this.display.textContent = "";
-      this.display.appendChild(input);
-      input.focus();
-      input.select();
+      this.display.appendChild(input2);
+      input2.focus();
+      input2.select();
       const finish = async (save) => {
         if (save) {
-          const raw = input.value.trim();
+          const raw = input2.value.trim();
           const hm = raw.match(/^(\d{1,3})\s*[:h]\s*(\d{1,2})$/i);
           const onlyMinutes = raw.match(/^(\d{1,3})$/);
           let total = Number.NaN;
@@ -19194,15 +21818,15 @@ ${code}`;
       const onBlur = () => finish(true);
       const onKeydown = (e5) => {
         if (e5.key === "Enter") {
-          input.removeEventListener("blur", onBlur);
+          input2.removeEventListener("blur", onBlur);
           finish(true);
         } else if (e5.key === "Escape") {
-          input.removeEventListener("blur", onBlur);
+          input2.removeEventListener("blur", onBlur);
           finish(false);
         }
       };
-      input.addEventListener("blur", onBlur, { once: true });
-      input.addEventListener("keydown", onKeydown);
+      input2.addEventListener("blur", onBlur, { once: true });
+      input2.addEventListener("keydown", onKeydown);
     }
     async start() {
       if (this.isRunning || this.confirming) return;
@@ -19365,31 +21989,31 @@ ${code}`;
       markThemeSeen();
       return;
     }
-    const observer2 = new MutationObserver(() => {
+    const observer3 = new MutationObserver(() => {
       if (ssThemeActive()) {
-        observer2.disconnect();
+        observer3.disconnect();
         markThemeSeen();
       }
     });
-    observer2.observe(document.documentElement || document, {
+    observer3.observe(document.documentElement || document, {
       childList: true,
       subtree: true
     });
     const start2 = Date.now();
     const poll = () => {
       if (themeSeen || dismissed || warned) {
-        observer2.disconnect();
+        observer3.disconnect();
         return;
       }
       if (ssThemeActive()) {
-        observer2.disconnect();
+        observer3.disconnect();
         markThemeSeen();
         return;
       }
       if (Date.now() - start2 < POLL_MAX_MS) {
         window.setTimeout(poll, POLL_INTERVAL_MS);
       } else {
-        observer2.disconnect();
+        observer3.disconnect();
       }
     };
     window.setTimeout(poll, POLL_INTERVAL_MS);
@@ -19600,8 +22224,7 @@ ${code}`;
     { length: BANDS },
     (_, band) => `smpp-grain-b${band}`
   );
-  var observer = null;
-  var pending = /* @__PURE__ */ new Set();
+  var observer2 = null;
   var flushTimer = null;
   var TILE_SIZE = 155;
   var MAX_SPREAD = 5;
@@ -19731,7 +22354,7 @@ ${code}`;
     image.src = tile.src;
     image.decode().catch(() => {
     }).then(() => {
-      if (forGeneration !== generation || !observer) {
+      if (forGeneration !== generation || !observer2) {
         if (tile.blobUrl) URL.revokeObjectURL(tile.blobUrl);
         return;
       }
@@ -19741,7 +22364,7 @@ ${code}`;
       writeStyle();
     });
   }
-  var SKIPPED_TAGS = /* @__PURE__ */ new Set([
+  var SKIPPED_TAGS2 = /* @__PURE__ */ new Set([
     "IMG",
     "CANVAS",
     "VIDEO",
@@ -19783,60 +22406,190 @@ ${code}`;
     colorCache.set(color, result);
     return result;
   }
-  function bandOf(color) {
-    if (color === "transparent") return null;
-    const rgba = readColor(color);
-    if (!rgba || rgba[3] <= 0) return null;
-    const [r5, g2, b3] = rgba;
-    const y3 = 0.2126 * toLinear(r5 / 255) + 0.7152 * toLinear(g2 / 255) + 0.0722 * toLinear(b3 / 255);
-    return Math.min(BANDS - 1, Math.floor(lightness(y3) * BANDS / 100));
+  function lightnessOfRgb(r5, g2, b3) {
+    return lightness(
+      0.2126 * toLinear(r5 / 255) + 0.7152 * toLinear(g2 / 255) + 0.0722 * toLinear(b3 / 255)
+    );
+  }
+  var STICKY_BANDS = 1;
+  function bandFor(l4, previous) {
+    const width = 100 / BANDS;
+    if (previous !== null && l4 >= (previous - STICKY_BANDS) * width && l4 < (previous + 1 + STICKY_BANDS) * width)
+      return previous;
+    return Math.max(0, Math.min(BANDS - 1, Math.floor(l4 / width)));
+  }
+  function currentBand(element) {
+    if (!element.classList.contains(GRAINY)) return null;
+    const band = BAND_CLASSES.findIndex(
+      (name) => element.classList.contains(name)
+    );
+    return band < 0 ? null : band;
   }
   var IMAGE_LIKE = /image|img|picture|photo|preview|thumb|avatar|pfp|icon|logo/i;
   function isImageLike(element) {
     return IMAGE_LIKE.test(element.id) || IMAGE_LIKE.test(element.getAttribute("class") ?? "");
   }
   function collect(root, into) {
-    if (!(root instanceof HTMLElement) || SKIPPED_TAGS.has(root.tagName)) return;
+    if (!(root instanceof HTMLElement) || SKIPPED_TAGS2.has(root.tagName)) return;
     into.push(root);
     for (const element of root.getElementsByTagName("*")) {
-      if (element instanceof HTMLElement && !SKIPPED_TAGS.has(element.tagName))
+      if (element instanceof HTMLElement && !SKIPPED_TAGS2.has(element.tagName))
         into.push(element);
     }
   }
-  function classify(elements) {
-    for (const element of elements)
-      element.classList.remove(GRAINY, ...BAND_CLASSES);
-    const surfaces = [];
-    for (const element of elements) {
-      if (!element.isConnected || isImageLike(element)) continue;
+  var TINT_ALPHA = 0.5;
+  var OPAQUE_ALPHA = 0.98;
+  var Pass = class {
+    constructor(batch) {
+      this.batch = batch;
+    }
+    batch;
+    infos = /* @__PURE__ */ new Map();
+    // Info for an element outside the batch: its classes stay as they are.
+    info(element) {
+      let info = this.infos.get(element);
+      if (info) return info;
       const style = getComputedStyle(element);
-      if (style.backgroundImage !== "none") continue;
-      const band = bandOf(style.backgroundColor);
-      if (band !== null) surfaces.push([element, band]);
+      const grainy = element.classList.contains(GRAINY);
+      info = {
+        color: this.readBackground(style.backgroundColor),
+        // A grainy element's image is our grain.
+        picture: !grainy && style.backgroundImage !== "none",
+        grainy
+      };
+      this.infos.set(element, info);
+      return info;
     }
-    for (const [element, band] of surfaces) {
-      element.classList.add(GRAINY, BAND_CLASSES[band] ?? GRAINY);
-      if (!tiles.has(band)) makeTile(band);
+    readBackground(color) {
+      if (color === "transparent") return null;
+      const rgba = readColor(color);
+      return rgba && rgba[3] > 0 ? rgba : null;
     }
-    observer?.takeRecords();
+    // Decides an element of the batch: the lightness its grain is tuned to,
+    // or null for no grain. Its ancestors in the batch must have been decided
+    // already (the batch is in document order).
+    decide(element) {
+      const full = this.batch.get(element) ?? true;
+      const style = getComputedStyle(element);
+      const wasGrainy = element.classList.contains(GRAINY);
+      const picture = (full || !wasGrainy) && style.backgroundImage !== "none";
+      const color = this.readBackground(style.backgroundColor);
+      const info = { color, picture, grainy: false };
+      this.infos.set(element, info);
+      if (!element.isConnected || picture || !color || isImageLike(element))
+        return null;
+      const l4 = this.visibleLightness(element, color);
+      info.grainy = l4 !== null;
+      return l4;
+    }
+    // The lightness the background shows on screen, or null if it is a faint
+    // tint over grain.
+    visibleLightness(element, color) {
+      if (color[3] >= OPAQUE_ALPHA)
+        return lightnessOfRgb(color[0], color[1], color[2]);
+      const layers = [color];
+      let overGrain = false;
+      for (let parent = element.parentElement; parent; ) {
+        const info = this.info(parent);
+        if (info.grainy) overGrain = true;
+        if (info.picture) break;
+        if (info.color) {
+          layers.push(info.color);
+          if (info.color[3] >= OPAQUE_ALPHA) break;
+        }
+        parent = parent.parentElement;
+      }
+      if (overGrain && color[3] < TINT_ALPHA) return null;
+      const bottom = layers[layers.length - 1] ?? color;
+      let [r5, g2, b3] = bottom;
+      for (let i5 = layers.length - 2; i5 >= 0; i5--) {
+        const layer = layers[i5];
+        if (!layer) continue;
+        const a5 = layer[3];
+        r5 = layer[0] * a5 + r5 * (1 - a5);
+        g2 = layer[1] * a5 + g2 * (1 - a5);
+        b3 = layer[2] * a5 + b3 * (1 - a5);
+      }
+      return lightnessOfRgb(r5, g2, b3);
+    }
+  };
+  var pending = /* @__PURE__ */ new Map();
+  function byDocumentOrder(a5, b3) {
+    if (a5 === b3) return 0;
+    return a5.compareDocumentPosition(b3) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+  }
+  function classify(batch) {
+    const previous = /* @__PURE__ */ new Map();
+    for (const [element, full] of batch) {
+      previous.set(element, currentBand(element));
+      if (full) element.classList.remove(GRAINY, ...BAND_CLASSES);
+    }
+    const pass = new Pass(batch);
+    const decisions = [];
+    for (const element of batch.keys()) {
+      const l4 = pass.decide(element);
+      decisions.push([
+        element,
+        l4 === null ? null : bandFor(l4, previous.get(element) ?? null)
+      ]);
+    }
+    for (const [element, band] of decisions) {
+      const bandClass = band === null ? null : BAND_CLASSES[band];
+      for (const other of BAND_CLASSES) {
+        if (other !== bandClass && element.classList.contains(other))
+          element.classList.remove(other);
+      }
+      if (bandClass) {
+        if (!element.classList.contains(GRAINY)) element.classList.add(GRAINY);
+        if (!element.classList.contains(bandClass))
+          element.classList.add(bandClass);
+        if (band !== null && !tiles.has(band)) makeTile(band);
+      } else if (element.classList.contains(GRAINY)) {
+        element.classList.remove(GRAINY);
+      }
+    }
+    observer2?.takeRecords();
+  }
+  function backgroundsInTransition() {
+    const settling = /* @__PURE__ */ new Set();
+    if (typeof document.getAnimations !== "function") return settling;
+    for (const animation of document.getAnimations()) {
+      if (animation instanceof CSSTransition && animation.playState === "running" && animation.transitionProperty.startsWith("background") && animation.effect instanceof KeyframeEffect && animation.effect.target)
+        settling.add(animation.effect.target);
+    }
+    return settling;
   }
   function flush() {
     flushTimer = null;
+    const settling = backgroundsInTransition();
+    const waiting = /* @__PURE__ */ new Map();
     const elements = [];
-    for (const element of pending) {
-      if (element.isConnected) elements.push(element);
+    for (const [element, full] of pending) {
+      if (!element.isConnected) continue;
+      if (settling.has(element)) waiting.set(element, full);
+      else elements.push(element);
     }
-    pending.clear();
-    classify(elements);
+    elements.sort(byDocumentOrder);
+    const batch = /* @__PURE__ */ new Map();
+    for (const element of elements)
+      batch.set(element, pending.get(element) ?? true);
+    pending = waiting;
+    classify(batch);
   }
-  function queue(element) {
-    pending.add(element);
+  function queue(element, full) {
+    if (!(element instanceof HTMLElement) || SKIPPED_TAGS2.has(element.tagName))
+      return;
+    pending.set(element, full || (pending.get(element) ?? false));
     flushTimer ??= window.setTimeout(flush, 100);
   }
-  function queueTree(root) {
+  function queueTree(root, full) {
     const elements = [];
     collect(root, elements);
-    for (const element of elements) queue(element);
+    for (const element of elements) queue(element, full);
+  }
+  function queueAncestors(element) {
+    for (let parent = element.parentElement; parent && parent !== document.documentElement; parent = parent.parentElement)
+      queue(parent, false);
   }
   function backgroundDeclarations(style) {
     if (!style) return "";
@@ -19851,30 +22604,60 @@ ${code}`;
           if (backgroundDeclarations(mutation.oldValue) === backgroundDeclarations(target.getAttribute("style")))
             continue;
         }
-        queueTree(target);
+        queueTree(target, true);
         continue;
       }
       for (const node of mutation.addedNodes) {
-        if (node instanceof Element) queueTree(node);
+        if (node instanceof Element) queueTree(node, true);
       }
     }
   }
+  var MAX_STATE_TREE = 300;
+  function onStateChange(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.getElementsByTagName("*").length <= MAX_STATE_TREE)
+      queueTree(target, false);
+    else queue(target, false);
+    queueAncestors(target);
+  }
+  function onSettled(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (event instanceof TransitionEvent && !/^(background|all)/.test(event.propertyName))
+      return;
+    queueTree(target, false);
+  }
+  var STATE_EVENTS = ["mouseover", "mouseout", "focusin", "focusout"];
+  var SETTLE_EVENTS = ["transitionend", "transitioncancel", "animationend"];
+  var LISTENER_OPTIONS = { capture: true, passive: true };
   function start() {
     const elements = [];
     collect(document.documentElement, elements);
-    observer = new MutationObserver(onMutations);
-    classify(elements);
-    observer.observe(document.documentElement, {
+    observer2 = new MutationObserver(onMutations);
+    classify(new Map(elements.map((element) => [element, true])));
+    observer2.observe(document.documentElement, {
       childList: true,
       subtree: true,
       attributes: true,
       attributeFilter: ["class", "style"],
       attributeOldValue: true
     });
+    for (const type of STATE_EVENTS)
+      document.addEventListener(type, onStateChange, LISTENER_OPTIONS);
+    for (const type of SETTLE_EVENTS)
+      document.addEventListener(type, onSettled, LISTENER_OPTIONS);
+    for (let band = 0; band < BANDS; band++) {
+      if (!tiles.has(band)) makeTile(band);
+    }
   }
   function stop() {
-    observer?.disconnect();
-    observer = null;
+    observer2?.disconnect();
+    observer2 = null;
+    for (const type of STATE_EVENTS)
+      document.removeEventListener(type, onStateChange, LISTENER_OPTIONS);
+    for (const type of SETTLE_EVENTS)
+      document.removeEventListener(type, onSettled, LISTENER_OPTIONS);
     if (flushTimer !== null) clearTimeout(flushTimer);
     flushTimer = null;
     pending.clear();
@@ -19891,16 +22674,16 @@ ${code}`;
     spread = 0;
     generation++;
   }
-  function applyGrain(grain) {
-    if (!(grain > 0)) {
+  function applyGrain(grain2) {
+    if (!(grain2 > 0)) {
       stop();
       return;
     }
-    const newSpread = Math.min(grain, 100) / 100 * MAX_SPREAD;
+    const newSpread = Math.min(grain2, 100) / 100 * MAX_SPREAD;
     if (newSpread === spread) return;
     spread = newSpread;
     generation++;
-    if (!observer) {
+    if (!observer2) {
       start();
       return;
     }
@@ -20217,8 +23000,8 @@ ${code}`;
     await applyRandomTheme(appearance, forceRandomTheme);
     updateNews(appearance.news);
     updateTabLogo(appearance.tabLogo);
-    const blur = onLoginPage ? 0 : appearance.background.blur;
-    style.setProperty("--background-blur", blur > 0 ? `blur(${blur}px)` : "none");
+    const blur2 = onLoginPage ? 0 : appearance.background.blur;
+    style.setProperty("--background-blur", blur2 > 0 ? `blur(${blur2}px)` : "none");
   }
   function applyOther(other) {
     if (window.location.href.split("/")[3] == "login" && !isSmartschoolLook())
@@ -20294,8 +23077,8 @@ ${code}`;
     document.getElementById("profileMenu")?.querySelector(".topnav__menu")?.appendChild(createProfileSettingButton());
   }
   function createProfileSettingButton() {
-    let button = document.createElement("a");
-    button.addEventListener("click", (e5) => {
+    let button2 = document.createElement("a");
+    button2.addEventListener("click", (e5) => {
       openSettingsWindow(e5);
       let topNavProfileMenu = document.getElementById("profileMenu");
       let settingsPageProfileButton = document.querySelector(
@@ -20305,17 +23088,17 @@ ${code}`;
       topNavProfileMenu.hidden = true;
       settingsPageProfileButton.click();
     });
-    button.classList.add("topnav__menuitem");
-    button.classList.add("topnav__menuitem--img");
-    button.classList.add("smpp-profile-menu-item");
+    button2.classList.add("topnav__menuitem");
+    button2.classList.add("topnav__menuitem--img");
+    button2.classList.add("smpp-profile-menu-item");
     let textContent = document.createElement("span");
     textContent.textContent = "Smartschool++ Profile";
     let image = document.createElement("img");
     image.src = getExtensionImage("icons/smpp/128.png");
     image.style.borderRadius = "0.5rem";
-    button.appendChild(image);
-    button.appendChild(textContent);
-    return button;
+    button2.appendChild(image);
+    button2.appendChild(textContent);
+    return button2;
   }
   function updateTopButtons(data) {
     let GOButton = document.querySelector(`[data-go=""]`);

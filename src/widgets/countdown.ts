@@ -1,3 +1,4 @@
+import { widgetHourglassIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 
 const DAY_MS = 1000 * 60 * 60 * 24;
@@ -5,12 +6,28 @@ const HOUR_MS = 1000 * 60 * 60;
 const MINUTE_MS = 1000 * 60;
 
 class CountdownWidget extends WidgetBase {
-  #root: HTMLElement | null = null;
-  #tickInterval: ReturnType<typeof setInterval> | undefined;
+  override get displayName() {
+    return "Aftellen";
+  }
 
   override get category() {
-    return "other";
+    return "everyday" as const;
   }
+
+  override get description() {
+    return "Telt af naar een moment, zoals de vakantie.";
+  }
+
+  override get keywords() {
+    return ["vakantie", "examen", "aftellen", "countdown", "days", "timer"];
+  }
+
+  override get icon() {
+    return widgetHourglassIcon;
+  }
+
+  #root: HTMLElement | null = null;
+  #tickInterval: ReturnType<typeof setInterval> | undefined;
 
   override defaultSettings() {
     return { date: "", label: "" };
@@ -32,8 +49,8 @@ class CountdownWidget extends WidgetBase {
     root.replaceChildren();
 
     const title = document.createElement("div");
-    title.classList.add("countdown-title");
-    title.innerText = "Countdown";
+    title.classList.add("countdown-title", "smpp-widget-title");
+    title.innerText = this.displayName;
     root.appendChild(title);
 
     const hint = document.createElement("div");
@@ -89,12 +106,8 @@ class CountdownWidget extends WidgetBase {
     return { element: unit, value };
   }
 
-  #renderCountdown(target: Date, label: string) {
-    this.#stopTicking();
-    const root = this.#root;
-    if (!root) {
-      return;
-    }
+  // The countdown's markup in `root`, shared by the widget and its preview.
+  #buildCountdown(root: HTMLElement, label: string) {
     root.replaceChildren();
 
     const header = document.createElement("div");
@@ -103,56 +116,74 @@ class CountdownWidget extends WidgetBase {
 
     const title = document.createElement("div");
     title.classList.add("countdown-title");
-    title.innerText = label || "Countdown";
+    if (!label) title.classList.add("smpp-widget-title");
+    title.innerText = label || this.displayName;
     header.appendChild(title);
 
     const editButton = document.createElement("button");
     editButton.classList.add("countdown-edit-button");
     editButton.innerText = "Edit";
     editButton.title = "Change the countdown target";
-    editButton.addEventListener("click", () => {
-      void this.setSetting("date", "");
-    });
     header.appendChild(editButton);
 
     const grid = document.createElement("div");
     grid.classList.add("countdown-grid");
     root.appendChild(grid);
 
-    const days = this.#createUnit("Days");
-    const hours = this.#createUnit("Hours");
-    const minutes = this.#createUnit("Minutes");
-    const seconds = this.#createUnit("Seconds");
-    grid.append(days.element, hours.element, minutes.element, seconds.element);
+    const units = {
+      days: this.#createUnit("Days"),
+      hours: this.#createUnit("Hours"),
+      minutes: this.#createUnit("Minutes"),
+      seconds: this.#createUnit("Seconds"),
+    };
+    grid.append(
+      units.days.element,
+      units.hours.element,
+      units.minutes.element,
+      units.seconds.element
+    );
 
     const doneMessage = document.createElement("div");
     doneMessage.classList.add("countdown-done-message");
     doneMessage.innerText = "Time's up!";
     root.appendChild(doneMessage);
 
-    const update = () => {
-      const diff = target.getTime() - Date.now();
-
+    // Shows `diff` milliseconds; returns false once the time is up.
+    const show = (diff: number) => {
       if (diff <= 0) {
-        this.#stopTicking();
-        days.value.innerText = "00";
-        hours.value.innerText = "00";
-        minutes.value.innerText = "00";
-        seconds.value.innerText = "00";
+        for (const unit of Object.values(units)) unit.value.innerText = "00";
         doneMessage.classList.add("visible");
-        return;
+        return false;
       }
-
-      days.value.innerText = String(Math.floor(diff / DAY_MS));
-      hours.value.innerText = String(
+      units.days.value.innerText = String(Math.floor(diff / DAY_MS));
+      units.hours.value.innerText = String(
         Math.floor((diff % DAY_MS) / HOUR_MS)
       ).padStart(2, "0");
-      minutes.value.innerText = String(
+      units.minutes.value.innerText = String(
         Math.floor((diff % HOUR_MS) / MINUTE_MS)
       ).padStart(2, "0");
-      seconds.value.innerText = String(
+      units.seconds.value.innerText = String(
         Math.floor((diff % MINUTE_MS) / 1000)
       ).padStart(2, "0");
+      return true;
+    };
+
+    return { editButton, show };
+  }
+
+  #renderCountdown(target: Date, label: string) {
+    this.#stopTicking();
+    const root = this.#root;
+    if (!root) {
+      return;
+    }
+    const { editButton, show } = this.#buildCountdown(root, label);
+    editButton.addEventListener("click", () => {
+      void this.setSetting("date", "");
+    });
+
+    const update = () => {
+      if (!show(target.getTime() - Date.now())) this.#stopTicking();
     };
 
     update();
@@ -189,43 +220,12 @@ class CountdownWidget extends WidgetBase {
     return root;
   }
 
-  override async createPreview() {
-    const container = document.createElement("div");
-    container.classList.add("countdown-preview");
-
-    const title = document.createElement("div");
-    title.classList.add("countdown-preview-title");
-    title.innerText = "Countdown";
-    container.appendChild(title);
-
-    const grid = document.createElement("div");
-    grid.classList.add("countdown-preview-grid");
-
-    const sample = [
-      ["67", "Days"],
-      ["08", "Hours"],
-      ["46", "Minutes"],
-      ["32", "Seconds"],
-    ] as const;
-    for (const [value, unitLabel] of sample) {
-      const unit = document.createElement("div");
-      unit.classList.add("countdown-unit");
-
-      const unitValue = document.createElement("div");
-      unitValue.classList.add("countdown-unit-value");
-      unitValue.innerText = value;
-      unit.appendChild(unitValue);
-
-      const label = document.createElement("div");
-      label.classList.add("countdown-unit-label");
-      label.innerText = unitLabel;
-      unit.appendChild(label);
-
-      grid.appendChild(unit);
-    }
-    container.appendChild(grid);
-
-    return container;
+  override createPreview() {
+    const root = document.createElement("div");
+    root.classList.add("countdown-widget");
+    const { show } = this.#buildCountdown(root, "Examens");
+    show(12 * DAY_MS + 8 * HOUR_MS + 46 * MINUTE_MS + 32_000);
+    return root;
   }
 
   override async onSettingsChange() {

@@ -11,6 +11,8 @@
 @import "./core/clock.css";
 @import "./core/calendar.css";
 @import "./core/widgets.css";
+@import "./core/widget-tray.css";
+@import "./core/widget-command-bar.css";
 @import "./core/tutorial-widget.css";
 @import "./core/settings.css";
 @import "./core/eyedropper.css";

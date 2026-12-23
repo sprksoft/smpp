@@ -1,4 +1,5 @@
 import { WidgetBase } from "../widgets/widgets.js";
+import { widgetGameIcon } from "../fixes-utils/svgs.js";
 
 const GAME_OPTION_TYPE_SLIDER = 0;
 
@@ -76,8 +77,28 @@ export class GameBase extends WidgetBase {
   #scoreEl: HTMLSpanElement | undefined;
   #buttonEl: HTMLButtonElement | undefined;
 
-  override get category(): string {
-    return "games";
+  override get category() {
+    return "games" as const;
+  }
+
+  override get displayName(): string {
+    return this.title;
+  }
+
+  override get description(): string {
+    return `Speel ${this.title} op je startpagina.`;
+  }
+
+  override get keywords(): string[] {
+    return ["spel", "spelletje", "game", "games"];
+  }
+
+  override get icon(): string {
+    return widgetGameIcon;
+  }
+
+  override get previewFit() {
+    return "contain" as const;
   }
 
   constructor() {
@@ -188,6 +209,15 @@ export class GameBase extends WidgetBase {
     });
   }
 
+  #createTitle() {
+    let title = document.createElement("h2");
+    title.classList.add("game-title");
+    title.innerText = this.title.endsWith("++")
+      ? this.title
+      : this.title + "++";
+    return title;
+  }
+
   override defaultSettings(): GameSettings {
     return { score: 0, options: {} };
   }
@@ -217,12 +247,7 @@ export class GameBase extends WidgetBase {
     let menu = document.createElement("div");
     menu.classList.add("game-menu");
 
-    let title = document.createElement("h2");
-    title.classList.add("game-title");
-    title.innerText = this.title.endsWith("++")
-      ? this.title
-      : this.title + "++";
-    menuTop.appendChild(title);
+    menuTop.appendChild(this.#createTitle());
 
     this.#scoreEl = document.createElement("span");
     this.#scoreEl.classList.add("game-score");
@@ -315,7 +340,8 @@ export class GameBase extends WidgetBase {
     this.#hiScore = this.gameSettings.score;
     this.#updateScore();
   }
-  override async createPreview(): Promise<HTMLDivElement> {
+  // The game's menu: its title and the play button.
+  override createPreview(): HTMLDivElement {
     let div = document.createElement("div");
     div.classList.add("game-container");
 
@@ -326,12 +352,7 @@ export class GameBase extends WidgetBase {
     let menu = document.createElement("div");
     menu.classList.add("game-menu");
 
-    let title = document.createElement("h2");
-    title.classList.add("game-title");
-    title.innerText = this.title.endsWith("++")
-      ? this.title
-      : this.title + "++";
-    menuTop.appendChild(title);
+    menuTop.appendChild(this.#createTitle());
 
     let buttonEl = document.createElement("button");
     buttonEl.classList.add("game-button");
@@ -341,7 +362,6 @@ export class GameBase extends WidgetBase {
 
     menu.appendChild(menuTop);
     menu.appendChild(menuBottom);
-    this.menu = menu;
     div.appendChild(menu);
 
     return div;

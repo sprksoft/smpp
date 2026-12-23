@@ -1,6 +1,8 @@
+import { widgetImageIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { ImageSelector, getImageURL } from "../main-features/modules/images.js";
 import { imageInputSvg } from "../fixes-utils/svgs.js";
+import { getExtensionImage } from "../common/utils.js";
 
 const CONFIRM_CLEAR_MS = 3000;
 
@@ -9,6 +11,30 @@ const clearIconSvg = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.
 </svg>`;
 
 class PhotoWidget extends WidgetBase {
+  override get displayName() {
+    return "Foto";
+  }
+
+  override get category() {
+    return "everyday" as const;
+  }
+
+  override get description() {
+    return "Een foto naar keuze op je startpagina.";
+  }
+
+  override get keywords() {
+    return ["afbeelding", "foto", "prent", "photo", "image", "picture"];
+  }
+
+  override get icon() {
+    return widgetImageIcon;
+  }
+
+  override get previewFit() {
+    return "contain" as const;
+  }
+
   #root: HTMLElement | null = null;
   #imageSelector: ImageSelector;
   #imageUrl: string | null = null;
@@ -22,10 +48,6 @@ class PhotoWidget extends WidgetBase {
       this.#editing = false;
       void this.#render();
     };
-  }
-
-  override get category() {
-    return "other";
   }
 
   override defaultSettings() {
@@ -87,8 +109,6 @@ class PhotoWidget extends WidgetBase {
 
     this.#imageUrl = imageUrl;
     const img = document.createElement("img");
-    img.classList.add("photo-widget-image");
-    img.alt = "Photo";
     try {
       await new Promise<void>((resolve, reject) => {
         img.onload = () => resolve();
@@ -109,7 +129,14 @@ class PhotoWidget extends WidgetBase {
     if (img.naturalWidth && img.naturalHeight) {
       img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
     }
-    root.replaceChildren(img, this.#createActions());
+    this.#showImage(root, img, true);
+  }
+
+  // The photo with its buttons, shared by the widget and its preview.
+  #showImage(root: HTMLElement, img: HTMLImageElement, interactive: boolean) {
+    img.classList.add("photo-widget-image");
+    img.alt = "Photo";
+    root.replaceChildren(img, this.#createActions(interactive));
   }
 
   #createUpload(showCancel: boolean) {
@@ -153,7 +180,7 @@ class PhotoWidget extends WidgetBase {
     return wrapper;
   }
 
-  #createActions() {
+  #createActions(interactive: boolean) {
     const actions = document.createElement("div");
     actions.classList.add("photo-widget-actions");
 
@@ -163,10 +190,6 @@ class PhotoWidget extends WidgetBase {
     changeButton.title = "Nieuwe foto";
     changeButton.setAttribute("aria-label", "Nieuwe foto");
     changeButton.innerHTML = imageInputSvg;
-    changeButton.addEventListener("click", () => {
-      this.#editing = true;
-      void this.#render();
-    });
     actions.appendChild(changeButton);
 
     const clearButton = document.createElement("button");
@@ -175,6 +198,13 @@ class PhotoWidget extends WidgetBase {
     clearButton.title = "Foto wissen";
     clearButton.setAttribute("aria-label", "Foto wissen");
     clearButton.innerHTML = clearIconSvg;
+    actions.appendChild(clearButton);
+    if (!interactive) return actions;
+
+    changeButton.addEventListener("click", () => {
+      this.#editing = true;
+      void this.#render();
+    });
 
     let confirming = false;
     let confirmTimeout: ReturnType<typeof setTimeout> | undefined;
@@ -197,7 +227,6 @@ class PhotoWidget extends WidgetBase {
       resetClearButton();
       void this.#clearImage();
     });
-    actions.appendChild(clearButton);
 
     return actions;
   }
@@ -210,8 +239,11 @@ class PhotoWidget extends WidgetBase {
     await selector.storeImage();
   }
 
+  override get frameClasses() {
+    return ["smpp-widget-photo"];
+  }
+
   override async createContent() {
-    this.element.classList.add("smpp-widget-photo");
     this.#applyBorder();
     this.#imageSelector.id = this.#imageId();
 
@@ -222,22 +254,15 @@ class PhotoWidget extends WidgetBase {
     return root;
   }
 
-  override async createPreview() {
-    this.element.classList.add("smpp-widget-photo");
-    const container = document.createElement("div");
-    container.classList.add("photo-widget-preview");
-
-    const icon = document.createElement("div");
-    icon.classList.add("photo-widget-preview-icon");
-    icon.innerHTML = imageInputSvg;
-    container.appendChild(icon);
-
-    const title = document.createElement("div");
-    title.classList.add("photo-widget-preview-title");
-    title.innerText = "Photo";
-    container.appendChild(title);
-
-    return container;
+  // One of the bundled theme pictures, so nothing is downloaded.
+  override createPreview() {
+    const root = document.createElement("div");
+    root.classList.add("photo-widget");
+    const img = document.createElement("img");
+    img.src = getExtensionImage("theme-backgrounds/compressed/alps.jpg");
+    img.style.aspectRatio = "3 / 2";
+    this.#showImage(root, img, false);
+    return root;
   }
 
   override async onSettingsChange() {

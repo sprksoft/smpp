@@ -148,6 +148,32 @@ input:checked + .slider:before {
   pointer-events: none;
 }
 
+/* The weather canvas is kept when settings change: opacity changes fade. */
+.enableAnimations .smpp-weather-canvas {
+  transition: opacity 0.8s ease;
+}
+
+/* The shade over the page while it rains (weather-effects.ts): a hint of
+   cool grey and slightly darker edges. A weather effect, not part of the
+   theme, so its colors are fixed. Under the rain itself. */
+.smpp-weather-mood {
+  position: fixed;
+  inset: 0;
+  z-index: 999997;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 85% 80% at 50% 45%,
+      transparent 55%,
+      rgba(8, 14, 26, 0.2) 100%
+    ),
+    linear-gradient(rgba(28, 40, 60, 0.07), rgba(28, 40, 60, 0.07));
+}
+
+.enableAnimations .smpp-weather-mood {
+  transition: opacity 2s ease;
+}
+
 .main-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -624,7 +650,8 @@ input#background-blur-amount-slider {
   max-height: 500px !important;
 }
 
-body:has(> #smscleftnav):has(> #smscMain.showLeftNav) > .smpp-background-image-container,
+body:has(> #smscleftnav):has(> #smscMain.showLeftNav)
+  > .smpp-background-image-container,
 body:has(.view_lpath_left_parts) .smpp-background-image-container {
   position: fixed !important;
   inset: 0 !important;

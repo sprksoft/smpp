@@ -1,11 +1,9 @@
 // @ts-nocheck
+import { widgetBusIcon } from "../fixes-utils/svgs.js";
+import { appearOnce } from "../main-features/appearance/appear-once.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { randomChance, browser } from "../common/utils.ts";
-import {
-  lijnIconSvg,
-  loadingSpinnerSvg,
-  searchButtonSvg,
-} from "../fixes-utils/svgs.js";
+import { loadingSpinnerSvg, searchButtonSvg } from "../fixes-utils/svgs.js";
 import { animateHeight } from "../main-features/appearance/height-animation.js";
 
 // Constants and configuration
@@ -27,6 +25,8 @@ function calculateTimeUntilDepartureInMins(ETA) {
 }
 
 function getHexByCode(code) {
+  // Sample data in previews gives the colors directly.
+  if (typeof code === "string" && code.startsWith("#")) return code;
   const color = lijnDataKleuren?.kleuren?.find((color) => color.code === code);
   return color ? "#" + color.hex : null;
 }
@@ -52,6 +52,7 @@ function setCardAppear(card, appearIndex) {
     card.style.animation = "none";
   } else {
     card.style.animationDelay = `${appearIndex * CARD_APPEAR_STAGGER_MS}ms`;
+    appearOnce(card);
   }
 }
 
@@ -137,7 +138,16 @@ function applyLijnInfo(lijnNumberElement, lijnInfo, monochrome) {
 
 // Display functions
 async function createHalteDoorkomst(doorkomst, monochrome, appearIndex) {
-  const entiteitnummer = doorkomst.entiteitnummer;
+  // Falls back to the internal line number without colors.
+  const lijnInfo = await getLijnInfoOrNull(
+    doorkomst.entiteitnummer,
+    doorkomst.lijnnummer
+  );
+  return renderHalteDoorkomst(doorkomst, lijnInfo, monochrome, appearIndex);
+}
+
+// Builds a departure card. Pure, shared with the preview.
+function renderHalteDoorkomst(doorkomst, lijnInfo, monochrome, appearIndex) {
   const lijnnummer = doorkomst.lijnnummer;
   const destination = doorkomst.bestemming;
 
@@ -218,8 +228,6 @@ async function createHalteDoorkomst(doorkomst, monochrome, appearIndex) {
   lijnCard.appendChild(arrivalTimeDeviationElement);
   lijnCard.appendChild(lijnCardBottom);
 
-  // Falls back to the internal line number without colors.
-  const lijnInfo = await getLijnInfoOrNull(entiteitnummer, lijnnummer);
   if (lijnInfo) applyLijnInfo(lijnNumberElement, lijnInfo, monochrome);
 
   return lijnCard;
@@ -239,6 +247,26 @@ function createDelijnAttest() {
 }
 
 class DelijnWidget extends WidgetBase {
+  override get displayName() {
+    return "De Lijn";
+  }
+
+  override get category() {
+    return "travel" as const;
+  }
+
+  override get description() {
+    return "Vertrektijden van bussen en trams aan je halte.";
+  }
+
+  override get keywords() {
+    return ["bus", "tram", "halte", "vertrek", "stop", "departures"];
+  }
+
+  override get icon() {
+    return widgetBusIcon;
+  }
+
   constructor() {
     super();
     this.searchResultLimit = 5;
@@ -261,11 +289,13 @@ class DelijnWidget extends WidgetBase {
     };
   }
 
+  get frameClasses() {
+    return ["smpp-widget-transparent"];
+  }
+
   async createContent() {
-    this.element.classList.add("smpp-widget-transparent");
-    this.container = document.createElement("div");
-    this.initializeData();
     this.initializeHTML();
+    this.initializeData();
     return this.container;
   }
 
@@ -276,35 +306,54 @@ class DelijnWidget extends WidgetBase {
     this.initializeData();
   }
 
+  // The search bar and an empty list, shared by the widget and its preview.
+  buildShell() {
+    const container = document.createElement("div");
+    container.classList.add("delijncontainer");
+
+    const topContainer = document.createElement("div");
+    topContainer.classList.add("delijnTopContainer");
+
+    const searchInput = document.createElement("input");
+    searchInput.classList.add("popupinput");
+    searchInput.classList.add("halteInput");
+    searchInput.spellcheck = false;
+
+    const searchButton = document.createElement("button");
+    searchButton.classList.add("delijnSearchButton");
+    searchButton.innerHTML = searchButtonSvg;
+
+    const bottomContainer = document.createElement("div");
+    bottomContainer.classList.add("delijnBottomContainer");
+
+    topContainer.appendChild(searchInput);
+    topContainer.appendChild(searchButton);
+    container.appendChild(topContainer);
+    container.appendChild(bottomContainer);
+    return {
+      container,
+      topContainer,
+      searchInput,
+      searchButton,
+      bottomContainer,
+    };
+  }
+
   initializeHTML() {
-    // Create container structure
-    this.container.id = "delijncontainer";
+    const shell = this.buildShell();
+    this.container = shell.container;
+    this.elements.topContainer = shell.topContainer;
+    this.elements.searchInput = shell.searchInput;
+    this.elements.searchButton = shell.searchButton;
+    this.elements.bottomContainer = shell.bottomContainer;
+    this.elements.infoContainer = null;
 
-    this.elements.topContainer = document.createElement("div");
-    this.elements.topContainer.id = "delijnTopContainer";
-
-    this.elements.searchInput = document.createElement("input");
-    this.elements.searchInput.classList.add("popupinput");
-    this.elements.searchInput.classList.add("halteInput");
-    this.elements.searchInput.spellcheck = false;
     this.elements.searchInput.addEventListener("keyup", (event) => {
       if (event.key === "Enter") this.handleHalteSearch();
     });
-
-    this.elements.searchButton = document.createElement("button");
-    this.elements.searchButton.classList.add("delijnSearchButton");
-    this.elements.searchButton.innerHTML = searchButtonSvg;
     this.elements.searchButton.addEventListener("click", () =>
       this.handleHalteSearch()
     );
-
-    this.elements.bottomContainer = document.createElement("div");
-    this.elements.bottomContainer.id = "delijnBottomContainer";
-
-    this.elements.topContainer.appendChild(this.elements.searchInput);
-    this.elements.topContainer.appendChild(this.elements.searchButton);
-    this.container.appendChild(this.elements.topContainer);
-    this.container.appendChild(this.elements.bottomContainer);
 
     this.displayInfo("Loading...");
   }
@@ -610,22 +659,70 @@ class DelijnWidget extends WidgetBase {
     });
   }
 
-  async createPreview() {
-    const previewElement = document.createElement("div");
-
-    const previewElementTitle = document.createElement("div");
-    previewElementTitle.classList.add("delijn-preview-title");
-    previewElementTitle.innerText = "De Lijn";
-
-    const previewElementIcon = document.createElement("div");
-    previewElementIcon.classList.add("delijn-icon-128-container");
-    previewElementIcon.innerHTML = lijnIconSvg;
-    previewElementIcon.style.marginBottom = "1rem";
-
-    previewElement.appendChild(previewElementTitle);
-    previewElement.appendChild(previewElementIcon);
-
-    return previewElement;
+  // A stop with three sample departures, rendered like real ones.
+  createPreview() {
+    const { container, searchInput, bottomContainer } = this.buildShell();
+    searchInput.value = "Leuven Station";
+    const inMinutes = (minutes) =>
+      new Date(Date.now() + minutes * 60_000).toISOString();
+    const departures = [
+      {
+        lijn: {
+          publicNumber: "2",
+          colors: {
+            background: "#e3007a",
+            border: "#e3007a",
+            foreground: "#ffffff",
+          },
+        },
+        doorkomst: {
+          lijnnummer: "2",
+          bestemming: "Kessel-Lo",
+          dienstregelingTijdstip: inMinutes(3),
+          "real-timeTijdstip": inMinutes(3),
+          predictionStatussen: ["REALTIME"],
+        },
+      },
+      {
+        lijn: {
+          publicNumber: "3",
+          colors: {
+            background: "#ffdd00",
+            border: "#ffdd00",
+            foreground: "#000000",
+          },
+        },
+        doorkomst: {
+          lijnnummer: "3",
+          bestemming: "Gasthuisberg",
+          dienstregelingTijdstip: inMinutes(6),
+          "real-timeTijdstip": inMinutes(8),
+          predictionStatussen: ["REALTIME"],
+        },
+      },
+      {
+        lijn: {
+          publicNumber: "600",
+          colors: {
+            background: "#0074bd",
+            border: "#0074bd",
+            foreground: "#ffffff",
+          },
+        },
+        doorkomst: {
+          lijnnummer: "600",
+          bestemming: "Heverlee Campus",
+          dienstregelingTijdstip: inMinutes(14),
+          predictionStatussen: ["GEENREALTIME"],
+        },
+      },
+    ];
+    bottomContainer.append(
+      ...departures.map(({ lijn, doorkomst }) =>
+        renderHalteDoorkomst(doorkomst, lijn, false, null)
+      )
+    );
+    return container;
   }
 }
 

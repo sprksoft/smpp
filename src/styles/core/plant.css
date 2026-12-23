@@ -1,21 +1,10 @@
-#plantWidget {
+.plantWidget {
   text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
-#plantPreviewWidget {
-  justify-content: center;
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-#plant-preview-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-}
-#buttondivforplant {
+.buttondivforplant {
   display: flex;
   flex-direction: row;
   gap: 15px;
@@ -23,7 +12,7 @@
   margin: 0px 5px 0px 5px;
 }
 
-#watering_button {
+.watering_button {
   border: 3px solid var(--color-base03);
   background-color: var(--color-base02);
   fill: var(--color-accent);
@@ -33,24 +22,24 @@
   height: 50px;
 }
 
-#watering_button.disabled {
+.watering_button.disabled {
   fill: var(--color-base03);
 }
-#watering_button.disabled:hover {
+.watering_button.disabled:hover {
   cursor: not-allowed;
 }
-.enableAnimations #watering_button {
+.enableAnimations .watering_button {
   transition: ease-in-out;
   transition-duration: 0.1s;
 }
 
-#watering_button:hover:not(.disabled) {
+.watering_button:hover:not(.disabled) {
   background-color: var(--color-base03);
   border-color: var(--color-accent);
   cursor: pointer;
 }
 
-#time_difference_last_watered {
+.time_difference_last_watered {
   font-weight: bold;
   display: flex;
   align-items: center;
@@ -64,7 +53,7 @@
   max-height: 50px !important;
 }
 
-#glass-container {
+.glass-container {
   flex: 1;
   border: 3px solid var(--color-base03);
   border-radius: 10px;
@@ -74,7 +63,7 @@
   overflow: hidden;
 }
 
-#glass-fill {
+.glass-fill {
   width: 100%;
   background: linear-gradient(
     0deg,
@@ -86,19 +75,19 @@
   bottom: 0;
 }
 
-.enableAnimations #glass-fill {
+.enableAnimations .glass-fill {
   transition: height 1.5s ease-in-out;
   /* smooth transition */
   /*lukas wat een stoeffer dat jij bent :/ */
 }
 
-#remove-button-bottom-div {
+.remove-button-bottom-div {
   display: flex;
   flex-direction: row;
   justify-content: center;
 }
 
-#remove_button_info {
+.remove_button_info {
   border: 3px solid var(--color-base03);
   background-color: var(--color-base02);
   border-radius: 50%;
@@ -112,18 +101,18 @@
   position: absolute;
   right: 32px;
 }
-#remove-button-div {
+.remove-button-div {
   align-items: center;
   justify-content: center;
   flex-direction: column;
   display: flex;
 }
-.enableAnimations #remove_button_info {
+.enableAnimations .remove_button_info {
   transition: ease-in-out;
   transition-duration: 0.1s;
 }
 
-#removeplantButton {
+.removeplantButton {
   border: 3px solid var(--color-base03);
   background-color: var(--color-base02);
   border-radius: 10px;
@@ -137,25 +126,25 @@
   font-weight: 600;
 }
 
-.enableAnimations #removeplantButton {
+.enableAnimations .removeplantButton {
   transition-property: background-color, border-color;
   transition-duration: 0.2s;
   transition-timing-function: ease-in-out;
 }
 
-#removeplantButton:hover {
+.removeplantButton:hover {
   background-color: var(--color-base03);
   border-color: var(--color-accent);
   cursor: pointer;
 }
 
-#remove_button_info:hover {
+.remove_button_info:hover {
   background-color: var(--color-base03);
   border-color: var(--color-accent);
   cursor: pointer;
 }
 
-#plant_remove_info_text {
+.plant_remove_info_text {
   top: -45px;
   background-color: var(--color-base02);
   border: 2px solid var(--color-base03);
@@ -169,13 +158,13 @@
   font-weight: 400;
 }
 
-.enableAnimations #plant_remove_info_text {
+.enableAnimations .plant_remove_info_text {
   transition-duration: 0.2s;
   transition-delay: 0.2s;
   transition-timing-function: ease-in-out;
 }
 
-#plant_streak {
+.plant_streak {
   color: var(--color-accent) !important;
   font-size: 50px !important;
   font-weight: 800 !important;
@@ -225,13 +214,13 @@
   cursor: pointer !important;
 }
 
-#water_title {
+.water_title {
   font-size: 15px !important;
   font-weight: 600 !important;
   margin: 0px !important;
 }
 
-#water_time {
+.water_time {
   font-size: 15px !important;
   font-weight: 400 !important;
   margin: 0px !important;
@@ -242,16 +231,13 @@
   border-color: var(--color-red) !important;
   color: var(--color-red) !important;
 }
-.smpp-widget-preview div:has(.planttheplantbutton) {
-  width: 100% !important;
-}
 .planttheplantbutton {
   background-color: transparent !important;
   border: none !important;
   width: 100% !important;
 }
 
-#remove-button-top-div {
+.remove-button-top-div {
   height: 0px;
   width: 90%;
 }

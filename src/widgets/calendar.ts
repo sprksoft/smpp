@@ -1,11 +1,31 @@
 // @ts-nocheck
-import { getExtensionImage } from "../common/utils.js";
+import { widgetCalendarIcon } from "../fixes-utils/svgs.js";
 import { chevronLeftSvg } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 
 class CalendarWidget extends WidgetBase {
-  get category() {
-    return "other";
+  override get displayName() {
+    return "Kalender";
+  }
+
+  override get category() {
+    return "school" as const;
+  }
+
+  override get description() {
+    return "Een maandkalender met vandaag aangeduid.";
+  }
+
+  override get keywords() {
+    return ["datum", "maand", "calendar", "date", "month"];
+  }
+
+  override get icon() {
+    return widgetCalendarIcon;
+  }
+
+  override get previewFit() {
+    return "contain" as const;
   }
 
   defaultSettings() {
@@ -14,12 +34,13 @@ class CalendarWidget extends WidgetBase {
 
   private currentDate = new Date();
 
-  private generateCalendar() {
-    const year = this.currentDate.getFullYear();
-    const month = this.currentDate.getMonth();
+  // Renders the month of `date`. The preview passes interactive = false.
+  private generateCalendar(date = this.currentDate, interactive = true) {
+    const year = date.getFullYear();
+    const month = date.getMonth();
     const monthName = new Intl.DateTimeFormat("en-US", {
       month: "long",
-    }).format(this.currentDate);
+    }).format(date);
 
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -33,12 +54,13 @@ class CalendarWidget extends WidgetBase {
     const prevBtn = document.createElement("button");
     prevBtn.className = "calendar-prev";
     prevBtn.innerHTML = chevronLeftSvg;
-    prevBtn.addEventListener("click", () => {
-      this.currentDate.setMonth(this.currentDate.getMonth() - 1);
-      const parent = container.parentElement;
-      const newCalendar = this.generateCalendar();
-      parent?.replaceChild(newCalendar, container);
-    });
+    if (interactive)
+      prevBtn.addEventListener("click", () => {
+        this.currentDate.setMonth(this.currentDate.getMonth() - 1);
+        const parent = container.parentElement;
+        const newCalendar = this.generateCalendar();
+        parent?.replaceChild(newCalendar, container);
+      });
 
     const title = document.createElement("h3");
     title.textContent = `${monthName} ${year}`;
@@ -46,12 +68,13 @@ class CalendarWidget extends WidgetBase {
     const nextBtn = document.createElement("button");
     nextBtn.className = "calendar-next";
     nextBtn.innerHTML = chevronLeftSvg;
-    nextBtn.addEventListener("click", () => {
-      this.currentDate.setMonth(this.currentDate.getMonth() + 1);
-      const parent = container.parentElement;
-      const newCalendar = this.generateCalendar();
-      parent?.replaceChild(newCalendar, container);
-    });
+    if (interactive)
+      nextBtn.addEventListener("click", () => {
+        this.currentDate.setMonth(this.currentDate.getMonth() + 1);
+        const parent = container.parentElement;
+        const newCalendar = this.generateCalendar();
+        parent?.replaceChild(newCalendar, container);
+      });
 
     header.appendChild(prevBtn);
     header.appendChild(title);
@@ -101,33 +124,8 @@ class CalendarWidget extends WidgetBase {
     return this.generateCalendar();
   }
 
-  async createPreview() {
-    const preview = document.createElement("div");
-    preview.className = "calendar-widget-preview";
-    preview.style.background = "none";
-    preview.style.display = "flex";
-    preview.style.flexDirection = "column";
-    preview.style.alignItems = "center";
-    preview.style.justifyContent = "center";
-    preview.style.gap = "12px";
-    preview.style.padding = "12px";
-    preview.style.minHeight = "auto";
-
-    // Calendar text label
-    const label = document.createElement("div");
-    label.style.fontSize = "2rem";
-    label.style.fontWeight = "700";
-    label.style.color = "var(--color-base05)";
-    label.style.marginBottom = "0.5rem";
-    label.textContent = "Calendar";
-
-    let image = document.createElement("img");
-    image.src = getExtensionImage("icons/widgets/kalender_512x512.png");
-    image.classList = "calendar-image";
-    preview.appendChild(label);
-    preview.appendChild(image);
-
-    return preview;
+  createPreview() {
+    return this.generateCalendar(new Date(), false);
   }
 }
 

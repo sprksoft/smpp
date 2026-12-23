@@ -1,17 +1,42 @@
 // @ts-nocheck
+import { widgetClockIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 
 // gemaakt door Lou (Flying_dinonugget) analog clock gestolen van Lukaz.vb
 class ClockWidget extends WidgetBase {
+  override get displayName() {
+    return "Klok";
+  }
+
+  override get category() {
+    return "everyday" as const;
+  }
+
+  override get description() {
+    return "Een analoge klok met de tijd eronder.";
+  }
+
+  override get keywords() {
+    return ["tijd", "uur", "clock", "time"];
+  }
+
+  override get icon() {
+    return widgetClockIcon;
+  }
+
+  override get previewFit() {
+    return "contain" as const;
+  }
+
   #timer;
   #onVisibilityChange;
 
-  get category() {
-    return "other";
+  get frameClasses() {
+    return ["smpp-widget-transparent"];
   }
 
-  async createContent() {
-    this.element.classList.add("smpp-widget-transparent");
+  // The clock face and digital time, shared by the widget and its preview.
+  #build() {
     let clockContainer = document.createElement("div");
     clockContainer.classList.add("clock-widget");
 
@@ -47,6 +72,13 @@ class ClockWidget extends WidgetBase {
     timeEl.classList.add("digital-time");
     timeEl.innerText = "00:00";
     bottomContainer.appendChild(timeEl);
+
+    return { clockContainer, hourHand, minuteHand, secondHand, timeEl };
+  }
+
+  async createContent() {
+    const { clockContainer, hourHand, minuteHand, secondHand, timeEl } =
+      this.#build();
 
     // The hands turn with a CSS animation (see clock.css), which runs on the
     // compositor instead of redrawing from JavaScript every frame.
@@ -106,51 +138,23 @@ class ClockWidget extends WidgetBase {
     document.removeEventListener("visibilitychange", this.#onVisibilityChange);
   }
 
-  async createPreview() {
-    let div = document.createElement("div");
-    div.classList.add("clock-widget-preview");
-
-    let title = document.createElement("div");
-    title.classList.add("clock-preview-title");
-    title.innerText = "Clock";
-    div.appendChild(title);
-
-    let container = document.createElement("div");
-    container.classList.add("clock-container");
-    div.appendChild(container);
-
-    let clockFace = document.createElement("div");
-    clockFace.classList.add("clock-face");
-    container.appendChild(clockFace);
-
-    let minuteHand = document.createElement("div");
-    minuteHand.classList.add("clock-hand", "minute-hand");
-    minuteHand.style.transform = "rotate(0deg)";
-    clockFace.appendChild(minuteHand);
-
-    let hourHand = document.createElement("div");
-    hourHand.classList.add("clock-hand", "hour-hand");
-    hourHand.style.transform = "rotate(0deg)";
-    clockFace.appendChild(hourHand);
-
-    let secondHand = document.createElement("div");
-    secondHand.classList.add("clock-hand", "second-hand");
-    secondHand.style.transform = "rotate(0deg)";
-    clockFace.appendChild(secondHand);
-
-    const centerCircle = document.createElement("div");
-    centerCircle.classList.add("clock-center");
-    clockFace.appendChild(centerCircle);
-
-    let secondsAngle = 50;
-    let minutesAngle = 120;
-    let hoursAngle = 240;
-
-    secondHand.style.transform = `translate(-50%, -100%) rotate(${secondsAngle}deg)`;
-    minuteHand.style.transform = `translate(-50%, -100%) rotate(${minutesAngle}deg)`;
-    hourHand.style.transform = `translate(-50%, -100%) rotate(${hoursAngle}deg)`;
-
-    return div;
+  // Stands still at 10:10:30, the hands' animations paused.
+  createPreview() {
+    const { clockContainer, hourHand, minuteHand, secondHand, timeEl } =
+      this.#build();
+    const hours = 10;
+    const minutes = 10;
+    const seconds = 30;
+    for (const [hand, at] of [
+      [secondHand, seconds],
+      [minuteHand, minutes * 60 + seconds],
+      [hourHand, hours * 3600 + minutes * 60 + seconds],
+    ]) {
+      hand.style.animationDelay = `${-at}s`;
+      hand.style.animationPlayState = "paused";
+    }
+    timeEl.innerText = "10:10";
+    return clockContainer;
   }
 
   async onThemeChange() {}
