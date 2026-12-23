@@ -54,6 +54,7 @@
       "dmenu": "keybind",
       "widgetEditMode": "keybind",
       "widgetBag": "keybind",
+      "widgetSearch": "keybind",
       "settings": "keybind",
       "gc": "keybind"
     }

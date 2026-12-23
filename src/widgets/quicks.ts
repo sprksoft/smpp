@@ -1,3 +1,4 @@
+import { widgetLinkIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { browser, openURL } from "../common/utils.js";
 import {
@@ -11,6 +12,26 @@ import { trashSvg } from "../fixes-utils/svgs.js";
 type Quick = { name: string; url: string; favorite?: boolean };
 
 class QuicksWidget extends WidgetBase {
+  override get displayName() {
+    return "Quicks";
+  }
+
+  override get category() {
+    return "everyday" as const;
+  }
+
+  override get description() {
+    return "Je snelkoppelingen uit het snelmenu.";
+  }
+
+  override get keywords() {
+    return ["links", "snelkoppelingen", "favorieten", "shortcuts", "bookmarks"];
+  }
+
+  override get icon() {
+    return widgetLinkIcon;
+  }
+
   #listEl: HTMLElement | null = null;
   #formEl: HTMLElement | null = null;
   #nameInput: HTMLInputElement | null = null;
@@ -22,23 +43,20 @@ class QuicksWidget extends WidgetBase {
     void this.#reload();
   };
 
-  override get category() {
-    return "other";
-  }
-
   async #reload() {
     await quickLoad();
     this.#renderList();
   }
 
   #renderList() {
-    const list = this.#listEl;
-    if (!list) {
-      return;
-    }
+    if (this.#listEl) this.#fillList(this.#listEl, getQuicks(), true);
+  }
+
+  // The list rows, shared by the widget and its preview.
+  #fillList(list: HTMLElement, items: Quick[], interactive: boolean) {
     list.replaceChildren();
 
-    const quicks = [...getQuicks()].sort((a: Quick, b: Quick) =>
+    const quicks = [...items].sort((a: Quick, b: Quick) =>
       a.name.localeCompare(b.name)
     );
 
@@ -54,9 +72,6 @@ class QuicksWidget extends WidgetBase {
       const item = document.createElement("div");
       item.classList.add("quicks-item");
       item.title = quick.url;
-      item.addEventListener("click", () => {
-        openURL(quick.url, true);
-      });
 
       const label = document.createElement("span");
       label.classList.add("quicks-item-name");
@@ -68,11 +83,17 @@ class QuicksWidget extends WidgetBase {
       deleteButton.classList.add("quicks-delete-button");
       deleteButton.title = "Quick verwijderen";
       deleteButton.innerHTML = trashSvg;
-      deleteButton.addEventListener("click", (event) => {
-        event.stopPropagation();
-        void this.#deleteQuick(quick.name);
-      });
       item.appendChild(deleteButton);
+
+      if (interactive) {
+        item.addEventListener("click", () => {
+          openURL(quick.url, true);
+        });
+        deleteButton.addEventListener("click", (event) => {
+          event.stopPropagation();
+          void this.#deleteQuick(quick.name);
+        });
+      }
 
       list.appendChild(item);
     }
@@ -112,9 +133,8 @@ class QuicksWidget extends WidgetBase {
     this.#formEl?.classList.remove("quicks-form-visible");
   }
 
-  override async createContent() {
-    await quickLoad();
-
+  // The widget's markup, shared by the widget and its preview.
+  #build() {
     const container = document.createElement("div");
     container.classList.add("quicks-widget");
 
@@ -123,8 +143,8 @@ class QuicksWidget extends WidgetBase {
     container.appendChild(header);
 
     const title = document.createElement("div");
-    title.classList.add("quicks-title");
-    title.innerText = "Quicks";
+    title.classList.add("quicks-title", "smpp-widget-title");
+    title.innerText = this.displayName;
     header.appendChild(title);
 
     const addButton = document.createElement("button");
@@ -137,12 +157,10 @@ class QuicksWidget extends WidgetBase {
     const list = document.createElement("div");
     list.classList.add("quicks-list");
     container.appendChild(list);
-    this.#listEl = list;
 
     const form = document.createElement("div");
     form.classList.add("quicks-form");
     container.appendChild(form);
-    this.#formEl = form;
 
     const nameInput = document.createElement("input");
     nameInput.type = "text";
@@ -150,7 +168,6 @@ class QuicksWidget extends WidgetBase {
     nameInput.placeholder = "Naam";
     nameInput.spellcheck = false;
     form.appendChild(nameInput);
-    this.#nameInput = nameInput;
 
     const urlInput = document.createElement("input");
     urlInput.type = "text";
@@ -158,13 +175,39 @@ class QuicksWidget extends WidgetBase {
     urlInput.placeholder = "URL";
     urlInput.spellcheck = false;
     form.appendChild(urlInput);
-    this.#urlInput = urlInput;
 
     const saveButton = document.createElement("button");
     saveButton.type = "button";
     saveButton.classList.add("quicks-save-button");
     saveButton.innerText = "Toevoegen";
     form.appendChild(saveButton);
+
+    return {
+      container,
+      addButton,
+      list,
+      form,
+      nameInput,
+      urlInput,
+      saveButton,
+    };
+  }
+
+  override async createContent() {
+    await quickLoad();
+    const {
+      container,
+      addButton,
+      list,
+      form,
+      nameInput,
+      urlInput,
+      saveButton,
+    } = this.#build();
+    this.#listEl = list;
+    this.#formEl = form;
+    this.#nameInput = nameInput;
+    this.#urlInput = urlInput;
 
     addButton.addEventListener("click", () => {
       if (form.classList.contains("quicks-form-visible")) {
@@ -193,25 +236,17 @@ class QuicksWidget extends WidgetBase {
     return container;
   }
 
-  override async createPreview() {
-    const container = document.createElement("div");
-    container.classList.add("quicks-preview");
-
-    const title = document.createElement("div");
-    title.classList.add("quicks-preview-title");
-    title.innerText = "Quicks";
-    container.appendChild(title);
-
-    const rows = document.createElement("div");
-    rows.classList.add("quicks-preview-rows");
-    for (const label of ["smartschool", "youtube", "wikipedia"]) {
-      const row = document.createElement("div");
-      row.classList.add("quicks-preview-row");
-      row.innerText = label;
-      rows.appendChild(row);
-    }
-    container.appendChild(rows);
-
+  override createPreview() {
+    const { container, list } = this.#build();
+    this.#fillList(
+      list,
+      [
+        { name: "Bibliotheek", url: "https://example.org/bibliotheek" },
+        { name: "Woordenboek", url: "https://example.org/woordenboek" },
+        { name: "Wiskunde-oefeningen", url: "https://example.org/wiskunde" },
+      ],
+      false
+    );
     return container;
   }
 

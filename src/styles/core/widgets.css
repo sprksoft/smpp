@@ -1,19 +1,14 @@
 html {
   --smpp-widget-insertion-point-size: 4px;
-  --smpp-widget-bag-widget-margin: 1rem;
-  --smpp-widget-bag-margin: 3%;
-  --smpp-widget-bag-handle-radius: 40px;
-  --smpp-widget-bag-handle-height: 60px;
-
-  --pannel-width: calc(
-    300px + 1rem * 2
-  ); /*  panelWidth(300px) + widgetMargin(1rem) + widgetBorderSize(3px) * 2  // times 2 because left and right border+margin */
-
-  --preview-width: calc(var(--pannel-width) * 0.7);
-  --bag-close-transformy: calc(
-    -100% - var(--smpp-widget-bag-margin) - 8px +
-      var(--smpp-widget-bag-handle-height)
-  ); /* -8px for 2 times the border size */
+  /* Above and below an insertion point between widgets. */
+  --smpp-widget-insertion-point-margin: 0.5rem;
+  /* The width of a widget on a panel, also used for previews. Plain px, it's
+     read from JS (widgetFrameWidth in widgets.ts). */
+  --smpp-widget-width: 300px;
+  /* Space left and right of a widget on a panel. */
+  --smpp-widget-gap: 1rem;
+  /* Panel scrollbars: only a handle, no track. */
+  --smpp-scrollbar-size: 8px;
 }
 
 /* Loading spinner animation */
@@ -46,17 +41,12 @@ html {
   padding: 1.5rem;
   border-radius: 1.75rem;
   box-shadow: 0 0 10px var(--color-shadow);
-  margin: 0rem 1rem 0rem 1rem;
+  margin: 0 var(--smpp-widget-gap);
   border: 3px solid var(--color-base03);
   box-sizing: border-box;
   /* Needed to make getClientBounds return the width without the border size*/
   font-size: 1rem;
   /* Inherited font-size is not in rem */
-}
-
-.smpp-widget-preview {
-  overflow: visible;
-  position: relative;
 }
 
 .smpp-widgets-container {
@@ -69,6 +59,8 @@ html {
 /* NEWS */
 .smpp-news-container {
   flex-grow: 1;
+  /* The news toggle adapts to the column's width (see below). */
+  container-type: inline-size;
   overflow: auto;
   overflow-x: hidden;
 }
@@ -102,39 +94,106 @@ html {
   background-color: var(--darken-background);
 }
 
+/* The "Nieuws tonen" toggle: no minimum width, it fits whatever space the
+   news column has left. The side margins shrink with the column, and when
+   the label and switch no longer fit side by side they stack. */
+.smpp-news-editor {
+  margin-inline: min(3rem, 6cqi);
+}
+
+.smpp-news-editor .smpp-input-with-label {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.smpp-news-editor .smpp-input-with-label span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 26rem) {
+  .smpp-news-editor .smpp-input-with-label {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 0.75rem;
+    border-radius: 1.5rem;
+    text-align: center;
+  }
+
+  .smpp-news-editor .smpp-input-with-label > .switch,
+  .smpp-news-editor .smpp-input-with-label > input {
+    margin-left: 0 !important;
+  }
+}
+
+/* PREVIEWS (widget-preview.ts): a widget frame at real width with sample
+   content, shown in the tray, the command bar and while dragging a new one. */
 .smpp-widget.smpp-widget-preview {
+  width: var(--smpp-widget-width);
   margin: 0;
+  pointer-events: none;
+  user-select: none;
+  /* fitPreview sets the scale; it must not animate in. */
+  transition: none;
 }
 
-.smpp-widget-preview {
-  min-width: var(--preview-width);
-  max-width: var(--preview-width);
-}
-
-.smpp-widget-preview:has(.smpp-widget-smartschool) {
-  min-width: var(--pannel-width);
-  max-width: var(--pannel-width);
-}
-
-.smpp-widget-bag-placeholder {
-  display: none;
-}
-
-.smpp-widget-bag-placeholder {
-  background: var(--color-base02);
-  border-radius: 1.5rem;
+.smpp-widget-preview-placeholder {
+  padding: 2rem 0;
+  text-align: center;
+  font-weight: 600;
 }
 .glass .smpp-widget-pannel {
   background-color: transparent !important;
   backdrop-filter: none !important;
 }
 
+/* A panel is exactly one widget wide, plus a scrollbar gutter on both sides
+   that is always reserved: a scrollbar that appears (more widgets, or the
+   tray's bottom space in edit mode) doesn't shift or narrow the widgets, and
+   the empty gutter on the left keeps it symmetrical. The gutters come on top
+   of the width (max-content includes them), not out of the widgets. */
 .smpp-widget-pannel {
-  min-width: calc(
-    300px + 1rem * 2
-  ); /* panelWidth(300px) + widgetMargin(1rem) + widgetBorderSize(3px) * 2  // times 2 because left and right border+margin */
-  max-width: calc(300px + (1rem) * 2);
+  flex: none;
+  width: max-content;
   overflow: auto; /* Enable scroll because when there are too many widgets in 1 panel the page scrolls weird*/
+  scrollbar-gutter: stable both-edges;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-base03) transparent;
+}
+
+/* Keeps an empty panel (while dragging) as wide as a full one. */
+.smpp-widget-pannel::before {
+  content: "";
+  display: block;
+  width: calc(var(--smpp-widget-width) + var(--smpp-widget-gap) * 2);
+}
+
+.smpp-widget-pannel > .smpp-widget {
+  width: var(--smpp-widget-width);
+}
+
+/* Browsers without scrollbar-color (Safari): a handle without a track. */
+.smpp-widget-pannel::-webkit-scrollbar {
+  width: var(--smpp-scrollbar-size);
+  height: var(--smpp-scrollbar-size);
+  background: transparent !important;
+}
+.smpp-widget-pannel::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+.smpp-widget-pannel::-webkit-scrollbar-thumb {
+  background: var(--color-base03) !important;
+  border-radius: var(--smpp-scrollbar-size);
+}
+
+/* Without scrollbar-gutter: always reserve the (custom, fixed-width)
+   scrollbar, and the same space on the left. */
+@supports not (scrollbar-gutter: stable) {
+  .smpp-widget-pannel {
+    overflow-y: scroll;
+    padding-left: var(--smpp-scrollbar-size);
+  }
 }
 
 .smpp-widget-insertion-point {
@@ -144,11 +203,7 @@ html {
   min-width: unset;
   max-width: unset;
   border-radius: 100000px;
-  margin: 0.5rem 1rem;
-}
-
-.enableAnimations .smpp-widget-insertion-point {
-  transition: background-color 0.5s;
+  margin: var(--smpp-widget-insertion-point-margin) 1rem;
 }
 
 body:not(.smpp-news-editmode).glass
@@ -165,11 +220,85 @@ body:not(.smpp-news-editmode).glass
   margin: 0px;
 }
 
-/* Drop indicator: the spot where the dragged widget will land. The selector
-   is as specific as the transparent .glass rule above so it also shows there. */
-body.smpp-widget-dragging-something:not(.smpp-news-editmode)
-  .smpp-widget-insertion-point.smpp-widget-insertion-point-targeted {
-  background-color: var(--color-accent) !important;
+/* Drop indicator. The gap takes exactly the space the widget will take
+   once dropped (the widget plus the insertion point that comes with it), so
+   nothing moves on drop or pickup. The dashed outline (::before) sits where
+   the widget itself will be. --smpp-drop-gap (the widget's height) and
+   --smpp-drop-pannel (a panel's width) are set by widgets.ts. */
+body.smpp-widget-dragging-something
+  .smpp-widget-insertion-point.smpp-widget-insertion-point-targeted:not(
+    .smpp-widget-insertion-point-pannel
+  ) {
+  --smpp-drop-edge: calc(
+    var(--smpp-widget-insertion-point-size) +
+      var(--smpp-widget-insertion-point-margin)
+  );
+  position: relative;
+  min-height: calc(var(--smpp-drop-gap, 6rem) + var(--smpp-drop-edge) * 2);
+  max-height: calc(var(--smpp-drop-gap, 6rem) + var(--smpp-drop-edge) * 2);
+  border-radius: 0;
+}
+
+body.smpp-widget-dragging-something
+  .smpp-widget-insertion-point.smpp-widget-insertion-point-targeted:not(
+    .smpp-widget-insertion-point-pannel
+  )::before {
+  content: "";
+  position: absolute;
+  top: var(--smpp-drop-edge);
+  bottom: var(--smpp-drop-edge);
+  /* The insertion point has 1rem side margins, a widget --smpp-widget-gap. */
+  left: calc(var(--smpp-widget-gap) - 1rem);
+  right: calc(var(--smpp-widget-gap) - 1rem);
+  border-radius: 1.75rem;
+  outline: 2px dashed var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* Between panels or next to the news: a new panel goes here, as wide as one
+   (plus the insertion point it brings), with the widget at its top. */
+body.smpp-widget-dragging-something
+  .smpp-widget-insertion-point.smpp-widget-insertion-point-pannel.smpp-widget-insertion-point-targeted {
+  --smpp-drop-pannel-width: var(
+    --smpp-drop-pannel,
+    calc(var(--smpp-widget-width) + var(--smpp-widget-gap) * 2)
+  );
+  position: relative;
+  min-width: calc(
+    var(--smpp-drop-pannel-width) + var(--smpp-widget-insertion-point-size) * 2
+  );
+  max-width: calc(
+    var(--smpp-drop-pannel-width) + var(--smpp-widget-insertion-point-size) * 2
+  );
+  border-radius: 0;
+}
+
+body.smpp-widget-dragging-something
+  .smpp-widget-insertion-point.smpp-widget-insertion-point-pannel.smpp-widget-insertion-point-targeted::before {
+  content: "";
+  position: absolute;
+  top: calc(
+    var(--smpp-widget-insertion-point-margin) * 2 +
+      var(--smpp-widget-insertion-point-size)
+  );
+  left: calc(
+    var(--smpp-widget-insertion-point-size) +
+      (var(--smpp-drop-pannel-width) - var(--smpp-widget-width)) / 2
+  );
+  width: var(--smpp-widget-width);
+  height: var(--smpp-drop-gap, 6rem);
+  border-radius: 1.75rem;
+  outline: 2px dashed var(--color-accent);
+  outline-offset: -2px;
+}
+
+.enableAnimations .smpp-widget-insertion-point {
+  transition:
+    min-height 0.2s ease,
+    max-height 0.2s ease,
+    min-width 0.2s ease,
+    max-width 0.2s ease,
+    margin 0.2s ease;
 }
 
 /* EDITMODE */
@@ -210,6 +339,107 @@ body.smpp-widget-dragging-something:not(.smpp-news-editmode)
   cursor: move;
 }
 
+/* Room below the panels, so the last drop position can scroll above the
+   tray. --smpp-tray-space follows the tray's state. */
+body.smpp-tray-open {
+  --smpp-tray-space: 320px;
+}
+body.smpp-tray-collapsed {
+  --smpp-tray-space: 80px;
+}
+.smpp-widget-edit-mode .smpp-widget-pannel {
+  padding-bottom: var(--smpp-tray-space, 0px);
+}
+.smpp-widget-edit-mode .smpp-news-editor {
+  height: calc(100% - 6rem - var(--smpp-tray-space, 0px));
+}
+
+/* Remove button: edit mode only, on hover or keyboard focus. */
+.smpp-widget-remove {
+  display: none;
+}
+
+/* For the remove button. Only on panels: a dragged widget is moved to <body>
+   and must stay position: fixed (.smpp-widget-dragging). */
+.smpp-widget-edit-mode .smpp-widget-pannel > .smpp-widget {
+  position: relative;
+}
+
+.smpp-widget-edit-mode .smpp-widget > .smpp-widget-remove {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.75rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 2px solid var(--color-base03);
+  border-radius: 50%;
+  background-color: var(--color-base01);
+  box-shadow: 0 2px 8px var(--color-shadow);
+  cursor: pointer;
+  opacity: 0;
+  /* Edit mode turns off pointer events on everything inside a widget. */
+  pointer-events: auto;
+}
+
+.smpp-widget-remove svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke: var(--color-red);
+}
+
+.smpp-widget-edit-mode .smpp-widget:hover > .smpp-widget-remove,
+.smpp-widget-edit-mode .smpp-widget > .smpp-widget-remove:focus-visible {
+  opacity: 1;
+}
+
+.smpp-widget-remove:hover {
+  background-color: var(--color-base02);
+}
+
+.smpp-widget-remove:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.smpp-widget-dragging-something .smpp-widget > .smpp-widget-remove {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.smpp-widget.smpp-widget-dragging > .smpp-widget-remove {
+  display: none;
+}
+
+.enableAnimations .smpp-widget-remove {
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease;
+}
+
+/* A widget that was just added, for a moment. */
+.smpp-widget.smpp-widget-highlight {
+  box-shadow: 0 0 0 3px var(--color-accent) !important;
+}
+
+.enableAnimations .smpp-widget.smpp-widget-highlight {
+  animation: smppWidgetHighlight 1s ease-out;
+}
+
+@keyframes smppWidgetHighlight {
+  0%,
+  60% {
+    box-shadow: 0 0 0 3px var(--color-accent);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+
 .smpp-widget.smpp-widget-dragging {
   margin: 0px;
   position: fixed;
@@ -220,9 +450,18 @@ body.smpp-widget-dragging-something:not(.smpp-news-editmode)
   cursor: move;
 }
 
+/* A new widget being dragged from the tray or command bar. */
+.smpp-widget.smpp-widget-preview.smpp-widget-dragging {
+  opacity: 0.9;
+  box-shadow: 0 12px 32px var(--color-shadow);
+}
+
 .smpp-widget.smpp-widget-delete {
-  animation: smppWidgetDelete 0.4s infinite;
   border-color: var(--color-red);
+}
+
+.enableAnimations .smpp-widget.smpp-widget-delete {
+  animation: smppWidgetDelete 0.4s infinite;
 }
 
 @keyframes smppWidgetDelete {
@@ -242,134 +481,6 @@ body.smpp-widget-dragging-something:not(.smpp-news-editmode)
 .edit_button {
   fill: none;
   stroke: var(--color-accent);
-}
-
-/* BAG */
-.smpp-widget-bag {
-  position: fixed;
-  left: var(--smpp-widget-bag-margin);
-  right: var(--smpp-widget-bag-margin);
-  top: var(--smpp-widget-bag-margin);
-  bottom: var(--smpp-widget-bag-margin);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: none;
-  transform: translateY(-100vh);
-
-  z-index: 100;
-}
-
-.smpp-widget-edit-mode .smpp-widget-bag {
-  transform: translateY(calc(var(--bag-close-transformy) - 10px));
-  @starting-style {
-    transform: translateY(-100vh);
-  }
-}
-
-.smpp-widget-edit-mode .smpp-widget-bag.smpp-widget-bag-delete,
-.smpp-widget-edit-mode .smpp-widget-bag:not(.smpp-widget-bag-open):hover {
-  transform: translateY(var(--bag-close-transformy));
-}
-
-.enableAnimations .smpp-widget-bag {
-  transition: transform 0.5s;
-}
-
-.glass .smpp-widget-bag-content {
-  background: var(--darken-background);
-  backdrop-filter: var(--surface-blur);
-}
-
-.smpp-widget-bag-content {
-  width: 100%;
-  background-color: var(--color-base01);
-  color: var(--color-text);
-  border: solid var(--color-accent) 4px;
-  border-radius: 50px;
-
-  box-shadow: 0px 0px 100px #000000aa;
-
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-
-  pointer-events: auto;
-  overflow: hidden;
-}
-
-.smpp-widget-bag-inner-content {
-  padding-top: 20px;
-  overflow: scroll;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.smpp-widget-bag.smpp-widget-bag-delete .smpp-widget-bag-handle,
-.smpp-widget-bag.smpp-widget-bag-delete .smpp-widget-bag-content {
-  border-color: var(--color-red);
-}
-
-.smpp-widget-bag-group {
-  margin: 1rem;
-  gap: 2rem;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-}
-
-.smpp-widget-bag-group-title {
-  margin: 1rem 1rem 0.5rem 3rem !important;
-  width: fit-content;
-  font-size: 2.5rem;
-  border-bottom: 3px solid var(--color-base02) !important;
-}
-
-.smpp-widget-bag.smpp-widget-bag-open {
-  transform: translateY(0px);
-}
-
-/* BAG HANDLE */
-.smpp-widget-bag-handle {
-  height: var(--smpp-widget-bag-handle-height);
-  width: 40%;
-
-  background-color: var(--color-base01);
-  color: var(--color-accent);
-  border: solid var(--color-accent) 4px;
-  border-top: none;
-  border-bottom-left-radius: var(--smpp-widget-bag-handle-radius);
-  border-bottom-right-radius: var(--smpp-widget-bag-handle-radius);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-.smpp-widget-bag.smpp-widget-bag-delete .smpp-widget-bag-handle-icon {
-  color: var(--color-red);
-}
-
-.enableAnimations .smpp-widget-bag-handle-icon,
-.enableAnimations .smpp-widget-bag-handle {
-  transition:
-    border-color 0.5s,
-    color 0.5s,
-    transform 0.5s;
-}
-
-.smpp-widget-bag-open .smpp-widget-bag-handle-icon {
-  transform: rotate(180deg);
-}
-
-.smpp-widget-bag-handle-icon {
-  width: 50px;
-  display: block;
 }
 
 /* WIDGET STYLES */
@@ -440,130 +551,25 @@ div.smpp-widget.smpp-widget-transparent {
   padding: 1rem;
 }
 
-@keyframes moveDoneButton {
-  0% {
-    opacity: 0;
-  }
-
-  50% {
-    opacity: 0;
-    transform: translateY(-30px) translateX(0px);
-  }
-
-  70% {
-    opacity: 1;
-    transform: translateY(10px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-@keyframes moveDoneButtonBack {
-  0% {
-    opacity: 0;
-  }
-
-  50% {
-    opacity: 0;
-    transform: translateY(-30px) translateX(0px);
-  }
-
-  90% {
-    opacity: 1;
-    transform: translateY(2px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.widgets-done-button {
-  padding: 0 !important;
-  position: absolute;
-  right: 0.5rem;
-  top: 0.5rem;
-  height: 3.25rem;
-  display: flex !important;
-  gap: 1rem;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.7rem;
-  font-weight: 700;
-  opacity: 1;
-  border-radius: 100000px;
-  padding: 0rem 1.5rem !important;
-  border: 3px solid var(--color-base02);
-  background-color: var(--color-base01);
-  box-shadow: 0rem -0.5rem 2rem 1rem rgba(0, 0, 0, 0.5);
-  z-index: 90;
-}
-
-.widgets-done-button:active {
-  scale: 0.9;
-}
-
-.enableAnimations .widgets-done-button {
-  animation: moveDoneButtonBack 0.5s ease-in-out 0s 1;
-}
-.enableAnimations .widgets-done-button.smpp-widget-bag-open {
-  animation: moveDoneButton 0.5s ease-in-out 0s 1;
-}
-.widgets-done-button.smpp-widget-bag-open {
-  top: 5%;
-  right: 5%;
-  z-index: 1000;
-  height: 4rem;
-  font-size: 2rem;
-  box-shadow: 0rem 0rem 2rem 0rem rgba(0, 0, 0, 0.194);
-}
-
-.enableAnimations .widgets-done-button {
-  transition:
-    opacity 0.2s ease-in,
-    top 0.4s ease-in-out,
-    right 0.4s ease-in-out,
-    font-size 0.4s ease-in-out,
-    height 0.4s ease-in-out;
-}
-
-.enableAnimations .widgets-done-button {
-  transition-property: border-color, background-color;
-  transition-duration: 0.1s;
-  transition-timing-function: ease-out;
-}
-.enableAnimations .widgets-done-button > svg {
-  transition-property: border-color, background-color, fill;
-  transition-duration: 0.1s;
-  transition-timing-function: ease-out;
-}
-.widgets-done-button:hover {
-  border-color: var(--color-base03);
-  background-color: var(--color-base02);
-}
-
-.widgets-done-button.hidden {
-  display: flex !important;
-  opacity: 0;
-}
-
-.widgets-done-button:hover > svg {
-  fill: var(--color-green);
-}
-
-.widgets-done-button > svg {
-  width: 1.7rem;
-  overflow: visible;
-  margin: 0;
-  fill: var(--color-text);
-}
-
-.smpp-widget-bag-group:last-child {
-  margin-bottom: 1rem;
-}
-
 svg .pencil {
   fill: var(--color-accent);
+}
+
+/* Snow piled up on a widget (appearance/snow-accumulation.ts). Positioned by
+   the script; the widget's transform makes it the containing block. */
+.smpp-snow-cap {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smpp-widget-insertion-point,
+  .smpp-widget-remove {
+    transition: none !important;
+  }
+  .smpp-widget.smpp-widget-delete,
+  .smpp-widget.smpp-widget-highlight {
+    animation: none !important;
+  }
 }

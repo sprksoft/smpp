@@ -5,6 +5,9 @@ import "./modules/windows.ts";
 import "./modules/images.ts";
 import "./profile.ts";
 import "../main-features/keybinds.ts";
+// The widget tray and command bar register themselves with the widget system.
+import "../widgets/widget-tray.ts";
+import "../widgets/widget-command-bar.ts";
 import "./appearance/background-image.ts";
 import "./appearance/weather-effects.ts";
 // Games

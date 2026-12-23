@@ -18,6 +18,10 @@ function themeColor(varName: string): string {
 }
 
 class FlappyWidget extends GameBase {
+  override get keywords() {
+    return [...super.keywords, ...["vogel", "vliegen", "bird", "fly"]];
+  }
+
   bgX = 0;
   birdY = 0;
   birdVel = 0;

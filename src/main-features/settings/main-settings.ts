@@ -81,6 +81,7 @@ export type Settings = {
       dmenu: Keybind;
       widgetEditMode: Keybind;
       widgetBag: Keybind;
+      widgetSearch: Keybind;
       settings: Keybind;
       gc: Keybind;
     };
@@ -727,6 +728,10 @@ export class SettingsWindow extends BaseWindow {
           settings.other.keybinds.widgetBag
         );
         loadKeybind(
+          "settings-widget-search-keybinding",
+          settings.other.keybinds.widgetSearch
+        );
+        loadKeybind(
           "settings-page-settings-keybinding",
           settings.other.keybinds.settings
         );
@@ -1060,6 +1065,9 @@ export class SettingsWindow extends BaseWindow {
         );
         settings.other.keybinds.widgetBag = saveKeybind(
           "settings-widget-bag-keybinding"
+        );
+        settings.other.keybinds.widgetSearch = saveKeybind(
+          "settings-widget-search-keybinding"
         );
         settings.other.keybinds.settings = saveKeybind(
           "settings-page-settings-keybinding"
@@ -1881,7 +1889,17 @@ export class SettingsWindow extends BaseWindow {
         );
 
         this.settingsPage.appendChild(
-          createKeybindInput("settings-widget-bag-keybinding", "Widget bag")
+          createKeybindInput(
+            "settings-widget-bag-keybinding",
+            "Widget tray (open/close)"
+          )
+        );
+
+        this.settingsPage.appendChild(
+          createKeybindInput(
+            "settings-widget-search-keybinding",
+            "Widget search"
+          )
         );
 
         this.settingsPage.appendChild(
@@ -1925,9 +1943,14 @@ export function createSettingsWindow(): Promise<SettingsWindow> {
     await window.create();
     await window.loadPage();
     window.hide();
+    await window.themeSelector.ready;
     settingsWindow = window;
     return window;
   })();
+  // A failed attempt must not stick: let the next open try again.
+  settingsWindowCreation.catch(() => {
+    settingsWindowCreation = undefined;
+  });
   return settingsWindowCreation;
 }
 
@@ -1936,6 +1959,10 @@ export async function openSettingsWindow(
 ) {
   const settingsWindow = await createSettingsWindow();
   settingsWindow.show(event);
+  // Size the tile grid now, before the first frame: offsetWidth ignores the
+  // pop-in scale, and a hidden window measured 0 wide.
+  settingsWindow.themeSelector.updateSizes();
+  settingsWindow.themeSelector.updateContentHeight();
   settingsWindow.themeSelector.updateThemeTiles();
 
   let updateHeight = () => {

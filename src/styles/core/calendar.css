@@ -3,14 +3,6 @@
   font-family: inherit;
 }
 
-.calendar-widget-preview {
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
-}
-
 .calendar-header {
   display: flex;
   justify-content: space-between;
@@ -104,8 +96,4 @@
   background-color: var(--color-accent);
   color: var(--color-base00);
   font-weight: 600;
-}
-
-.calendar-image {
-  width: 80%;
 }

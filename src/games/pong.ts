@@ -18,6 +18,10 @@ function themeColor(varName: string): string {
 }
 
 class PongWidget extends GameBase {
+  override get keywords() {
+    return [...super.keywords, ...["tennis", "arcade", "paddle"]];
+  }
+
   ball: Ball = { x: 0, y: 0, dx: 0, dy: 0 };
   leftY = 0;
   rightY = 0;

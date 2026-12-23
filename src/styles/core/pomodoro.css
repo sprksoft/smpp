@@ -130,10 +130,9 @@
   padding: 0;
 }
 
-body.smpp-pomodoro-active .smpp-widget-bag,
-body.smpp-pomodoro-active .smpp-widget-bag-handle,
+body.smpp-pomodoro-active .smpp-tray,
+body.smpp-pomodoro-active .smpp-cmdbar-backdrop,
 body.smpp-pomodoro-active #smpp-widget-edit-mode-btn,
-body.smpp-pomodoro-active .widgets-done-button,
 body.smpp-pomodoro-active .smpp-news-editor,
 body.smpp-pomodoro-active .smpp-button,
 body.smpp-pomodoro-active #global_chat_button,

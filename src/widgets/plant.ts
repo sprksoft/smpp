@@ -1,34 +1,61 @@
 // @ts-nocheck
+import { widgetPlantIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { browser } from "../common/utils.js";
 import { plantThePlantSvg, waterPlantSvg } from "../fixes-utils/svgs.js";
 
 const plantVersion = 2;
 class PlantWidget extends WidgetBase {
+  override get displayName() {
+    return "Plant";
+  }
+
+  override get category() {
+    return "everyday" as const;
+  }
+
+  override get description() {
+    return "Een plant die groeit zolang je ze water geeft.";
+  }
+
+  override get keywords() {
+    return ["water", "groeien", "bloem", "grow", "flower"];
+  }
+
+  override get icon() {
+    return widgetPlantIcon;
+  }
+
+  override get previewFit() {
+    return "contain" as const;
+  }
+
   async createContent() {
     let plantDiv = document.createElement("div");
-    plantDiv.id = "plantWidget";
+    plantDiv.classList.add("plantWidget");
     plantDiv = await createPlantWidget(plantDiv);
     return plantDiv;
   }
+  // A sample plant: nine days old, watered five hours ago. Built with the
+  // same functions as the widget, but nothing is read or saved.
   async createPreview() {
-    let plantPreviewDiv = document.createElement("div");
-    plantPreviewDiv.id = "plantPreviewWidget";
-    let plantData = await browser.runtime.sendMessage({
-      action: "getPlantAppData",
-    });
-    let plantTitle = document.createElement("div");
-    plantTitle.id = "plant-preview-title";
-    plantTitle.innerText = "Plant";
-    plantPreviewDiv.appendChild(plantTitle);
-    let plantPreviewImg = document.createElement("div");
-    if (plantData.age == null || plantData.age == 0) {
-      plantPreviewImg.appendChild(createPlantThePlantVisual());
-    } else {
-      plantPreviewImg.innerHTML = getPlantHTML(plantData);
-    }
-    plantPreviewDiv.appendChild(plantPreviewImg);
-    return plantPreviewDiv;
+    const day = 24 * 60 * 60 * 1000;
+    const data = {
+      age: 5,
+      isAlive: true,
+      uniqueColor: "#f474d8",
+      plantVersion,
+      birthday: new Date(Date.now() - 8 * day),
+      daysSinceBirthday: 9,
+      lastWaterTime: new Date(Date.now() - 5 * 60 * 60 * 1000),
+      lastGrowTime: new Date(),
+    };
+    const plantDiv = document.createElement("div");
+    plantDiv.classList.add("plantWidget", "plant-widget-sample");
+    plantDiv.appendChild(createPlantStreak(data));
+    plantDiv.appendChild(createPlantVisual(data));
+    plantDiv.appendChild(await createPlantBottomUI(data));
+    return plantDiv;
   }
 }
 registerWidget(new PlantWidget());
@@ -60,7 +87,7 @@ async function createPlantWidget(plantDiv) {
 
 function createPlantVisual(data) {
   let plantVisualContainer = document.createElement("div");
-  plantVisualContainer.id = "plant_image_container";
+  plantVisualContainer.classList.add("plant_image_container");
   plantVisualContainer.innerHTML = getPlantHTML(data);
   return plantVisualContainer;
 }
@@ -70,23 +97,23 @@ async function createPlantBottomUI(data) {
   let lastWaterTime = new Date(data.lastWaterTime);
   let timeSinceLastWater = currentTime - lastWaterTime;
   let bottomUIContainer = document.createElement("div");
-  bottomUIContainer.id = "buttondivforplant";
+  bottomUIContainer.classList.add("buttondivforplant");
   let topUIContainer = document.createElement("div");
-  topUIContainer.id = "top-plant-button-div";
+  topUIContainer.classList.add("top-plant-button-div");
   let UIContainer = document.createElement("div");
-  UIContainer.id = "fullbuttondivforplant";
+  UIContainer.classList.add("fullbuttondivforplant");
 
   let waterAmountContainer = document.createElement("div");
-  waterAmountContainer.id = "glass-container";
+  waterAmountContainer.classList.add("glass-container");
 
   let waterAmount = document.createElement("div");
-  waterAmount.id = "glass-fill";
+  waterAmount.classList.add("glass-fill");
   waterAmount.style.height =
     calculatePercentile(timeSinceLastWater / 1000) + `%`;
   waterAmountContainer.appendChild(waterAmount);
 
   let waterButton = document.createElement("button");
-  waterButton.id = "watering_button";
+  waterButton.classList.add("watering_button");
   waterButton.innerHTML = waterPlantSvg;
   if (data.isAlive) {
     waterButton.addEventListener("click", userWateredPlant);
@@ -95,14 +122,14 @@ async function createPlantBottomUI(data) {
   }
 
   let lastWaterTimeContainer = document.createElement("div");
-  lastWaterTimeContainer.id = "time_difference_last_watered";
+  lastWaterTimeContainer.classList.add("time_difference_last_watered");
 
   let lastWaterTimeTitle = document.createElement("span");
-  lastWaterTimeTitle.id = "water_title";
+  lastWaterTimeTitle.classList.add("water_title");
   lastWaterTimeTitle.innerText = "Watered";
 
   let lastWaterTimeElement = document.createElement("span");
-  lastWaterTimeElement.id = "water_time";
+  lastWaterTimeElement.classList.add("water_time");
   lastWaterTimeElement.innerText = getTimeInCorrectFormat(timeSinceLastWater);
   lastWaterTimeContainer.appendChild(lastWaterTimeTitle);
   lastWaterTimeContainer.appendChild(lastWaterTimeElement);
@@ -127,28 +154,32 @@ async function updatePlantBottomUI(data) {
   let currentTime = new Date();
   let lastWaterTime = new Date(data.lastWaterTime);
   let timeSinceLastWater = currentTime - lastWaterTime;
-  document.querySelectorAll("#plantWidget").forEach((plantDiv) => {
-    const glassFill = plantDiv.querySelector("#glass-fill");
-    if (glassFill) {
-      glassFill.style.height =
-        calculatePercentile(timeSinceLastWater / 1000) + `%`;
-    }
-    const waterTime = plantDiv.querySelector("#water_time");
-    if (waterTime) {
-      waterTime.innerText = getTimeInCorrectFormat(timeSinceLastWater);
-    }
-  });
+  document
+    .querySelectorAll(".plantWidget:not(.plant-widget-sample)")
+    .forEach((plantDiv) => {
+      const glassFill = plantDiv.querySelector(".glass-fill");
+      if (glassFill) {
+        glassFill.style.height =
+          calculatePercentile(timeSinceLastWater / 1000) + `%`;
+      }
+      const waterTime = plantDiv.querySelector(".water_time");
+      if (waterTime) {
+        waterTime.innerText = getTimeInCorrectFormat(timeSinceLastWater);
+      }
+    });
 }
 
 async function refreshPlantWidgets() {
-  const plantWidgets = Array.from(document.querySelectorAll("#plantWidget"));
+  const plantWidgets = Array.from(
+    document.querySelectorAll(".plantWidget:not(.plant-widget-sample)")
+  );
   await Promise.all(
     plantWidgets.map((plantDiv) => createPlantWidget(plantDiv))
   );
 }
 function createPlantStreak(data) {
   let plantStreak = document.createElement("h2");
-  plantStreak.id = "plant_streak";
+  plantStreak.classList.add("plant_streak");
   plantStreak.innerText = `${data.daysSinceBirthday} ${
     data.daysSinceBirthday == 1 ? "Day" : "Days"
   }`;
@@ -161,14 +192,14 @@ function checkIfOutdated(version) {
 
 function createUpdatePrompt(data) {
   let updatePromptContainer = document.createElement("div");
-  updatePromptContainer.id = "update-prompt-container";
+  updatePromptContainer.classList.add("update-prompt-container");
   let updatePromptTitle = document.createElement("h1");
   updatePromptTitle.innerText = `Update Required!`;
   let updatePromptDescription = document.createElement("p");
   updatePromptDescription.innerHTML = `You have to reset to be up to date \nYour version: <b>${data.plantVersion}</b> is not the newest available version`;
   let resetButton = document.createElement("button");
   resetButton.innerText = "Reset Plant";
-  resetButton.id = "removeplantButton";
+  resetButton.classList.add("removeplantButton");
   resetButton.addEventListener("click", resetPlant);
   updatePromptContainer.appendChild(updatePromptTitle);
   updatePromptContainer.appendChild(updatePromptDescription);
@@ -203,20 +234,20 @@ function getTimeInCorrectFormat(t) {
 
 function createRemoveButton(isAlive) {
   let removeButtonDiv = document.createElement("div");
-  removeButtonDiv.id = "remove-button-div";
+  removeButtonDiv.classList.add("remove-button-div");
 
   let removeButtonBottomDiv = document.createElement("div");
-  removeButtonBottomDiv.id = "remove-button-bottom-div";
+  removeButtonBottomDiv.classList.add("remove-button-bottom-div");
 
   let removeButtonTopDiv = document.createElement("div");
-  removeButtonTopDiv.id = "remove-button-top-div";
+  removeButtonTopDiv.classList.add("remove-button-top-div");
 
   let removeButton = document.createElement("button");
-  removeButton.id = "removeplantButton";
+  removeButton.classList.add("removeplantButton");
   removeButton.innerText = "Remove plant";
 
   let removeInfoButton = document.createElement("div");
-  removeInfoButton.id = "remove_button_info";
+  removeInfoButton.classList.add("remove_button_info");
   removeInfoButton.innerText = "?";
 
   removeInfoButton.addEventListener("mouseover", function () {
@@ -227,7 +258,7 @@ function createRemoveButton(isAlive) {
   });
 
   let removeInfo = document.createElement("div");
-  removeInfo.id = "plant_remove_info_text";
+  removeInfo.classList.add("plant_remove_info_text");
   if (isAlive) {
     removeInfo.innerText =
       "Your plant is fully grown, remove it to plant a new one (optional)";

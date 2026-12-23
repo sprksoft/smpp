@@ -1,3 +1,5 @@
+import { widgetTrainIcon } from "../fixes-utils/svgs.js";
+import { appearOnce } from "../main-features/appearance/appear-once.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { browser } from "../common/utils.js";
 import {
@@ -5,7 +7,6 @@ import {
   loadingSpinnerSvg,
   occupancyPersonSvg,
 } from "../fixes-utils/svgs.js";
-import { getExtensionImage } from "../common/utils.js";
 import { animateHeight } from "../main-features/appearance/height-animation.js";
 
 let stationSearchCache: any[] | null = null;
@@ -281,6 +282,7 @@ function setCardAppear(card: HTMLElement, appearIndex: number | null) {
     card.style.animation = "none";
   } else {
     card.style.animationDelay = `${appearIndex * CARD_APPEAR_STAGGER_MS}ms`;
+    appearOnce(card);
   }
 }
 
@@ -499,7 +501,6 @@ function createDepartureCard(
 
     if (!fetchedStops.length) {
       canFetchVehicleStops = false;
-      card.classList.remove("trainCardExpandable");
       if (routePreview.parentElement === card) {
         routePreview.remove();
       }
@@ -511,26 +512,50 @@ function createDepartureCard(
     routeLoaded = true;
   };
 
+  // Nothing to open (a bus, an international train, no stops found): the
+  // card bulges and flashes once, so the click is still answered. Through
+  // the Web Animations API: a CSS animation class would replace the card's
+  // appear animation, which then plays again when the class goes.
+  let nothingAnimation: Animation | null = null;
+  const showNothingToOpen = () => {
+    if (
+      !document.body.classList.contains("enableAnimations") ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    nothingAnimation?.cancel();
+    nothingAnimation = card.animate(
+      [
+        {},
+        { transform: "scale(1.05)", filter: "brightness(1.25)", offset: 0.4 },
+        {},
+      ],
+      { duration: 350, easing: "ease-out" }
+    );
+  };
+
   const toggleStops = async () => {
+    if (isLoadingRoute) {
+      return;
+    }
     if (!routeLoaded && canFetchVehicleStops) {
       await loadVehicleStops();
     }
 
     if (!routeLoaded) {
+      if (!signal?.aborted) showNothingToOpen();
       return;
     }
 
     setExpanded(!card.classList.contains("expanded"));
   };
 
-  if (routeLoaded || canFetchVehicleStops) {
-    if (routeLoaded) {
-      renderStopList(stops);
-    }
-
-    card.classList.add("trainCardExpandable");
-    card.addEventListener("click", () => toggleStops());
+  if (routeLoaded) {
+    renderStopList(stops);
   }
+  card.classList.add("trainCardExpandable");
+  card.addEventListener("click", () => toggleStops());
 
   card.appendChild(cardTop);
   card.appendChild(statusLabel);
@@ -545,6 +570,26 @@ function createDepartureCard(
 }
 
 class NmbsWidget extends WidgetBase {
+  override get displayName() {
+    return "NMBS";
+  }
+
+  override get category() {
+    return "travel" as const;
+  }
+
+  override get description() {
+    return "Vertrekkende treinen in je station.";
+  }
+
+  override get keywords() {
+    return ["trein", "station", "spoor", "train", "sncb", "railway"];
+  }
+
+  override get icon() {
+    return widgetTrainIcon;
+  }
+
   searchResultLimit: number;
   currentStationSearchAbortController: AbortController | null;
   currentLiveboardAbortController: AbortController | null;
@@ -581,10 +626,6 @@ class NmbsWidget extends WidgetBase {
     this.container = null;
   }
 
-  override get category(): string {
-    return "other";
-  }
-
   override defaultSettings() {
     return {
       maxTrains: 5,
@@ -592,9 +633,11 @@ class NmbsWidget extends WidgetBase {
     };
   }
 
+  override get frameClasses() {
+    return ["smpp-widget-transparent"];
+  }
+
   override async createContent(): Promise<HTMLElement> {
-    this.element.classList.add("smpp-widget-transparent");
-    this.container = document.createElement("div");
     this.initializeHTML();
     this.initializeData();
     return this.container!;
@@ -607,41 +650,55 @@ class NmbsWidget extends WidgetBase {
     this.initializeData();
   }
 
+  // The search bar and an empty list, shared by the widget and its preview.
+  buildShell() {
+    const container = document.createElement("div");
+    container.classList.add("nmbsContainer");
+
+    const topContainer = document.createElement("div");
+    topContainer.classList.add("nmbsTopContainer");
+
+    const searchInput = document.createElement("input");
+    searchInput.classList.add("popupinput", "stationInput");
+    searchInput.spellcheck = false;
+
+    const searchButton = document.createElement("button");
+    searchButton.classList.add("nmbsSearchButton");
+    searchButton.innerHTML = searchButtonSvg;
+
+    const bottomContainer = document.createElement("div");
+    bottomContainer.classList.add("nmbsBottomContainer");
+
+    topContainer.appendChild(searchInput);
+    topContainer.appendChild(searchButton);
+    container.appendChild(topContainer);
+    container.appendChild(bottomContainer);
+    return {
+      container,
+      topContainer,
+      searchInput,
+      searchButton,
+      bottomContainer,
+    };
+  }
+
   initializeHTML() {
-    this.container!.id = "nmbsContainer";
+    const shell = this.buildShell();
+    this.container = shell.container;
+    this.elements.topContainer = shell.topContainer;
+    this.elements.searchInput = shell.searchInput;
+    this.elements.searchButton = shell.searchButton;
+    this.elements.bottomContainer = shell.bottomContainer;
+    this.elements.infoContainer = null;
 
-    this.elements.topContainer = document.createElement("div");
-    this.elements.topContainer!.id = "nmbsTopContainer";
-
-    this.elements.searchInput = document.createElement("input");
-    this.elements.searchInput!.classList.add("popupinput", "stationInput");
-    this.elements.searchInput!.spellcheck = false;
-    this.elements.searchInput!.addEventListener(
-      "keyup",
-      (event: KeyboardEvent) => {
-        if (event.key === "Enter") {
-          this.handleStationSearch();
-        } else {
-          // not needed for now
-          // this.debouncedSearch();
-        }
+    shell.searchInput.addEventListener("keyup", (event: KeyboardEvent) => {
+      if (event.key === "Enter") {
+        this.handleStationSearch();
       }
-    );
-
-    this.elements.searchButton = document.createElement("button");
-    this.elements.searchButton!.classList.add("nmbsSearchButton");
-    this.elements.searchButton!.innerHTML = searchButtonSvg;
-    this.elements.searchButton!.addEventListener("click", () =>
+    });
+    shell.searchButton.addEventListener("click", () =>
       this.handleStationSearch()
     );
-
-    this.elements.bottomContainer = document.createElement("div");
-    this.elements.bottomContainer!.id = "nmbsBottomContainer";
-
-    this.elements.topContainer!.appendChild(this.elements.searchInput!);
-    this.elements.topContainer!.appendChild(this.elements.searchButton!);
-    this.container!.appendChild(this.elements.topContainer!);
-    this.container!.appendChild(this.elements.bottomContainer!);
 
     this.displayInfo("Bezig met laden...");
   }
@@ -1027,21 +1084,46 @@ class NmbsWidget extends WidgetBase {
     });
   }
 
-  override async createPreview(): Promise<HTMLElement> {
-    const previewElement = document.createElement("div");
-    previewElement.classList.add("nmbs-preview");
-
-    const previewElementTitle = document.createElement("div");
-    previewElementTitle.classList.add("nmbs-preview-title");
-    previewElementTitle.innerText = "NMBS";
-
-    const previewImage = document.createElement("img");
-    previewImage.src = getExtensionImage("icons/widgets/train_550x264.png");
-    previewImage.classList.add("nmbs-preview-image");
-    previewElement.appendChild(previewElementTitle);
-    previewElement.appendChild(previewImage);
-
-    return previewElement;
+  // A station with three sample departures, rendered like real ones. The
+  // samples have no vehicle id, so the cards never fetch their stops.
+  override createPreview(): HTMLElement {
+    const { container, searchInput, bottomContainer } = this.buildShell();
+    searchInput.value = "Leuven";
+    const inMinutes = (minutes: number) =>
+      Math.round(Date.now() / 1000 / 60 + minutes) * 60;
+    const departures = [
+      {
+        time: inMinutes(4),
+        delay: 0,
+        platform: "6",
+        direction: { name: "Brussel-Zuid" },
+        vehicleinfo: { type: "IC", shortname: "IC 2013" },
+        occupancy: { name: "low" },
+      },
+      {
+        time: inMinutes(11),
+        delay: 240,
+        platform: "9",
+        direction: { name: "Antwerpen-Centraal" },
+        vehicleinfo: { type: "IC", shortname: "IC 2913" },
+        occupancy: { name: "medium" },
+      },
+      {
+        time: inMinutes(19),
+        delay: 0,
+        platform: "3",
+        direction: { name: "Hasselt" },
+        vehicleinfo: { type: "L", shortname: "L 4569" },
+        occupancy: { name: "low" },
+      },
+    ];
+    const tracker: ExpandedCardTracker = { card: null };
+    bottomContainer.append(
+      ...departures.map((departure) =>
+        createDepartureCard(departure, tracker, "Leuven", null)
+      )
+    );
+    return container;
   }
 }
 

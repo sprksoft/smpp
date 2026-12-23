@@ -32,6 +32,10 @@ const DIR_DOWN = new Point(0, 1);
 const CELL_COUNT = 15;
 const FRAME_TIME = 400;
 class SnakeWidget extends GameBase {
+  override get keywords() {
+    return [...super.keywords, ...["slang", "arcade"]];
+  }
+
   #targetDir = DIR_DOWN;
   #curDir = DIR_DOWN;
   #counter = 0;

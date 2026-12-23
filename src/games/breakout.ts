@@ -22,6 +22,10 @@ function themeColor(varName: string): string {
 }
 
 class BreakoutWidget extends GameBase {
+  override get keywords() {
+    return [...super.keywords, ...["blokken", "stenen", "arcade", "bricks"]];
+  }
+
   ball: Ball = { x: 0, y: 0, dx: 0, dy: 0 };
   paddleX = 0;
   leftPressed = false;

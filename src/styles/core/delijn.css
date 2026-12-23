@@ -211,7 +211,7 @@
   text-align: center;
 }
 
-#delijnTopContainer {
+.delijnTopContainer {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -228,13 +228,13 @@
   font-size: 16px !important;
 }
 
-#delijncontainer {
+.delijncontainer {
   display: flex;
   flex-direction: column;
   gap: 12.5px !important;
 }
 
-#delijnBottomContainer {
+.delijnBottomContainer {
   display: flex;
   flex-direction: column;
   gap: 12.5px;
@@ -276,20 +276,4 @@
   background-color: var(--darken-background);
   padding: 0.5rem 1rem;
   border-radius: 1rem;
-}
-
-.delijn-preview-title {
-  text-align: center;
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-.delijn-icon-128-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.delijn-icon-128 {
-  width: 128px;
 }

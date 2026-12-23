@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { WidgetBase, registerWidget } from "./widgets.js";
+import { commandBarKey } from "./widget-command-bar.js";
 
 class TutorialWidget extends WidgetBase {
   constructor() {
@@ -74,8 +75,20 @@ class TutorialWidget extends WidgetBase {
     }
   }
 
-  bagTutorial() {
+  // Step 3 is done as soon as any widget is added (tray or command bar).
+  addedTutorial() {
+    this.stopAddedTutorial();
     this.displayWidgetTutorial(4);
+  }
+
+  stopAddedTutorial() {
+    if (!this.boundAddedTutorial) return;
+    document.removeEventListener("smpp-widget-added", this.boundAddedTutorial);
+    this.boundAddedTutorial = null;
+  }
+
+  onRemove() {
+    this.stopAddedTutorial();
   }
 
   displayWidgetTutorial(stage) {
@@ -125,33 +138,37 @@ class TutorialWidget extends WidgetBase {
         this.boundMoveTutorial = this.moveTutorial.bind(this);
         this.element.addEventListener("mousedown", this.boundMoveTutorial);
         break;
-      case 3:
-        title.innerHTML =
-          this.lang === "dutch"
-            ? `3. Widgets toevoegen <svg class="smpp-widget-bag-handle-icon" style="pointer-events: none; height: 1em; width: 1.2em; display:inline" version="1.1" viewBox="0 0 448 448" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-.898 -124.01)"><path d="m26.458 288.48 198.44 119.06 198.44-119.06" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="100px"></path></g></svg>`
-            : `3. Add widgets <svg class="smpp-widget-bag-handle-icon" style="pointer-events: none; height: 1em; width: 1.2em; display:inline" version="1.1" viewBox="0 0 448 448" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-.898 -124.01)"><path d="m26.458 288.48 198.44 119.06 198.44-119.06" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="100px"></path></g></svg>`;
-        title.style = "font-size: 1.6rem !important;";
+      case 3: {
+        const key = commandBarKey();
+        const keyHtml = key
+          ? ` <kbd class="tutorial-key">${key === "Space" ? (this.lang === "dutch" ? "Spatie" : "Space") : key}</kbd>`
+          : "";
+        title.textContent =
+          this.lang === "dutch" ? "3. Widgets toevoegen➕" : "3. Add widgets➕";
         description.innerHTML =
           this.lang === "dutch"
-            ? "Klik bovenaan op de <strong><i>balk met het pijltje</i></strong> om widgets te kiezen en toe te voegen. "
-            : "Click the <strong><i>bar with the arrow</i></strong> at the top to pick and add widgets.";
+            ? `Onderaan staan alle widgets. Klik op een widget om hem toe te voegen, of sleep hem naar de gewenste plek. Zoeken kan ook: druk op${keyHtml || " de zoekknop"}.`
+            : `All widgets are at the bottom. Click a widget to add it, or drag it to where you want it. You can also search: press${keyHtml || " the search button"}.`;
         this.container.appendChild(title);
         this.container.appendChild(description);
 
-        const bagHandle = document.querySelector(".smpp-widget-bag-handle");
-        if (bagHandle) {
-          this.boundBagTutorial = this.bagTutorial.bind(this);
-          bagHandle.addEventListener("click", this.boundBagTutorial);
+        if (!this.boundAddedTutorial) {
+          this.boundAddedTutorial = this.addedTutorial.bind(this);
+          document.addEventListener(
+            "smpp-widget-added",
+            this.boundAddedTutorial
+          );
         }
         break;
+      }
 
       case 4:
         title.textContent =
           this.lang === "dutch" ? "4. Verwijderen❌" : "4. Removing❌";
         description.innerHTML =
           this.lang === "dutch"
-            ? "Sleep <strong><i>deze widget</i></strong> naar diezelfde balk om hem te verwijderen."
-            : "Drag <strong><i>this widget</i></strong> back to that same bar to remove it.";
+            ? "Sleep een widget naar de <strong><i>balk onderaan</i></strong> om hem te verwijderen, of klik op de rode <strong><i>prullenbak</i></strong> die verschijnt als je over een widget beweegt."
+            : "Drag a widget to the <strong><i>bar at the bottom</i></strong> to remove it, or click the red <strong><i>bin</i></strong> that appears when you hover over a widget.";
         this.container.appendChild(title);
         this.container.appendChild(description);
         break;
@@ -159,7 +176,7 @@ class TutorialWidget extends WidgetBase {
   }
 
   get category() {
-    return undefined;
+    return null;
   }
 }
 registerWidget(new TutorialWidget());

@@ -1,15 +1,32 @@
+import { widgetNotesIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 
 const SAVE_DEBOUNCE_MS = 400;
 const CONFIRM_RESET_MS = 3000;
 
 class NotesWidget extends WidgetBase {
-  #saveTimeout: ReturnType<typeof setTimeout> | undefined;
-  #confirmTimeout: ReturnType<typeof setTimeout> | undefined;
+  override get displayName() {
+    return "Notities";
+  }
 
   override get category() {
-    return "other";
+    return "school" as const;
   }
+
+  override get description() {
+    return "Een kladblok dat je notities bewaart.";
+  }
+
+  override get keywords() {
+    return ["tekst", "memo", "kladblok", "notes", "notepad"];
+  }
+
+  override get icon() {
+    return widgetNotesIcon;
+  }
+
+  #saveTimeout: ReturnType<typeof setTimeout> | undefined;
+  #confirmTimeout: ReturnType<typeof setTimeout> | undefined;
 
   override defaultSettings() {
     return { text: "" };
@@ -40,7 +57,8 @@ class NotesWidget extends WidgetBase {
     URL.revokeObjectURL(url);
   }
 
-  override async createContent() {
+  // The widget's markup, shared by the widget and its preview.
+  #build(text: string) {
     const container = document.createElement("div");
     container.classList.add("notes-widget");
 
@@ -49,8 +67,8 @@ class NotesWidget extends WidgetBase {
     container.appendChild(header);
 
     const title = document.createElement("div");
-    title.classList.add("notes-title");
-    title.innerText = "Notities";
+    title.classList.add("notes-title", "smpp-widget-title");
+    title.innerText = this.displayName;
     header.appendChild(title);
 
     const buttons = document.createElement("div");
@@ -71,8 +89,16 @@ class NotesWidget extends WidgetBase {
     textarea.classList.add("notes-textarea");
     textarea.placeholder = "Typ hier je notities...";
     textarea.spellcheck = false;
-    textarea.value = await this.getSetting("text");
+    textarea.value = text;
     container.appendChild(textarea);
+
+    return { container, newButton, downloadButton, textarea };
+  }
+
+  override async createContent() {
+    const { container, newButton, downloadButton, textarea } = this.#build(
+      await this.getSetting("text")
+    );
 
     textarea.addEventListener("input", () => {
       this.#scheduleSave(textarea.value);
@@ -106,25 +132,10 @@ class NotesWidget extends WidgetBase {
     return container;
   }
 
-  override async createPreview() {
-    const container = document.createElement("div");
-    container.classList.add("notes-widget-preview");
-
-    const title = document.createElement("div");
-    title.classList.add("notes-preview-title");
-    title.innerText = "Notities";
-    container.appendChild(title);
-
-    const lines = document.createElement("div");
-    lines.classList.add("notes-preview-lines");
-    for (let i = 0; i < 4; i++) {
-      const line = document.createElement("div");
-      line.classList.add("notes-preview-line");
-      lines.appendChild(line);
-    }
-    container.appendChild(lines);
-
-    return container;
+  override createPreview() {
+    return this.#build(
+      "Woensdag: turnzak meenemen\nBoek bibliotheek terugbrengen\nVraag over oefening 12 stellen"
+    ).container;
   }
 
   override async onRemove() {

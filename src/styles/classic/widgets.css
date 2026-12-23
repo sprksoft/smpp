@@ -63,8 +63,8 @@
      [36]  Leuven Station        2 Min.
            16:37               On time
 */
-#delijnBottomContainer,
-#nmbsBottomContainer {
+.delijnBottomContainer,
+.nmbsBottomContainer {
   gap: 0;
 }
 
@@ -304,8 +304,8 @@
   color: var(--color-accent);
 }
 
-#delijnTopContainer,
-#nmbsTopContainer {
+.delijnTopContainer,
+.nmbsTopContainer {
   gap: 0.5rem !important;
   margin-bottom: 0.25rem;
 }
@@ -336,8 +336,7 @@
 }
 
 /* Clock */
-.digital-time,
-.clock-widget-preview .digital-time {
+.digital-time {
   font-weight: 600;
 }
 
@@ -346,8 +345,7 @@
 }
 
 /* Calendar */
-.calendar-widget,
-.calendar-widget-preview {
+.calendar-widget {
   border-radius: 0.5rem;
 }
 
@@ -374,8 +372,7 @@
 }
 
 /* Notes */
-.notes-button,
-.notes-preview-line {
+.notes-button {
   border-radius: 0.5rem;
 }
 
@@ -418,24 +415,24 @@
 }
 
 /* Plant */
-#watering_button,
-#removeplantButton,
-#glass-container {
+.watering_button,
+.removeplantButton,
+.glass-container {
   border: 1px solid var(--color-base03);
   border-radius: 0.5rem;
 }
 
-#remove_button_info {
+.remove_button_info {
   border: 1px solid var(--color-base03);
 }
 
-#plant_remove_info_text {
+.plant_remove_info_text {
   border: 1px solid var(--color-base03);
   border-radius: 0.5rem;
   box-shadow: 0 4px 12px var(--color-shadow);
 }
 
-#plant_streak {
+.plant_streak {
   font-weight: 600 !important;
 }
 
@@ -465,10 +462,6 @@ h2.assignments-title {
   font-size: 2.25rem;
   font-weight: 700;
   margin-bottom: 0.25rem !important;
-}
-
-.smpp-widget-preview .game-title {
-  font-size: 2rem;
 }
 
 .game-slide-container {
@@ -513,7 +506,7 @@ h2.assignments-title {
      body / controls   1rem
      labels            0.85rem
      big value         2rem - 2.5rem      (temperature, average, clock time)
-   The widget bag previews keep their own (larger) titles. */
+*/
 h2.assignments-title,
 .planner-header h3,
 .calendar-header h3,
@@ -551,7 +544,7 @@ h2.assignments-title,
   background: none !important;
 }
 
-#plant_streak {
+.plant_streak {
   font-size: 2rem !important;
 }
 

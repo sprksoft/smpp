@@ -45,7 +45,7 @@ De extensie is ontwikkeld door [drie middelbare scholieren met hulp van vrijwill
 ### ⚡ Handigheidjes
 
 - **Snelmenu**: Typ `:` (of gebruik een andere toets) voor razendsnelle navigatie door Smartschool.
-- **Toetsenbord sneltoetsen**: Stel zelf in met welke toets je het snelmenu, de instellingen en de widget-editor opent.
+- **Toetsenbord sneltoetsen**: Stel zelf in met welke toets je het snelmenu, de instellingen en de widget-editor opent. Druk op de startpagina op **W** om een widget te zoeken en toe te voegen.
 - **Profiel**: Pas je weergegeven naam en profielfoto aan net als de inlogtekst en de knoppen in de bovenbalk.
 
 ---

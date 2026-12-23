@@ -1,5 +1,12 @@
 .smpp-widget.smpp-widget-photo {
   padding: 0 !important;
+}
+
+/* The photo is rounded off here rather than by overflow: hidden on the
+   widget, so things drawn just outside the widget (the snow on top) aren't
+   cut off. */
+.smpp-widget.smpp-widget-photo > .photo-widget {
+  border-radius: inherit;
   overflow: hidden;
 }
 
@@ -19,7 +26,6 @@
   width: 100%;
   height: auto;
 }
-
 
 .photo-widget-actions {
   position: absolute;
@@ -79,7 +85,6 @@
   color: var(--color-red);
 }
 
-
 .photo-widget-upload {
   display: flex;
   flex-direction: column;
@@ -131,32 +136,4 @@
 .photo-widget-cancel:hover,
 .photo-widget-cancel:focus-visible {
   border-color: var(--color-accent);
-}
-
-
-.photo-widget-preview {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 6rem;
-}
-
-.photo-widget-preview-icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  color: var(--color-accent);
-}
-
-.photo-widget-preview-icon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  stroke: currentColor;
-}
-
-.photo-widget-preview-title {
-  font-size: 1.2rem;
-  font-weight: 600;
 }

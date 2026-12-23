@@ -1,4 +1,6 @@
 // @ts-nocheck
+import { widgetCloudIcon } from "../fixes-utils/svgs.js";
+import { widgetWeatherIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { browser } from "../common/utils.js";
 import { applyWeatherEffects } from "../main-features/appearance/weather-effects.js";
@@ -15,8 +17,8 @@ class WeatherWidgetBase extends WidgetBase {
 
   async createContent() {
     let newWeatherData = await this.getWeatherData();
-
-    return this.createHTML(newWeatherData);
+    this.updateWeatherEffect();
+    return this.createHTML(newWeatherData, this.settings.currentLocation);
   }
 
   async getWeatherData() {
@@ -63,9 +65,18 @@ class WeatherWidgetBase extends WidgetBase {
     };
   }
 
-  async createPreview() {
-    this.element.innerHTML = "";
-    return createWeatherPreview(this.isCompact);
+  // Fixed sample weather through the same createHTML as the widget.
+  createPreview() {
+    return this.createHTML(
+      {
+        cod: 200,
+        weather: [{ main: "Clouds", description: "broken clouds" }],
+        main: { temp: 7.4, feels_like: 4.6, humidity: 81 },
+        wind: { speed: 4.2 },
+      },
+      "Brussel",
+      false
+    );
   }
 
   async updateWeatherLocation(event) {
@@ -80,8 +91,11 @@ class WeatherWidgetBase extends WidgetBase {
   }
 
   async updateHTML() {
-    this.element.innerHTML = "";
-    this.element.appendChild(this.createHTML(await this.getWeatherData()));
+    const weatherData = await this.getWeatherData();
+    this.updateWeatherEffect();
+    this.replaceContent(
+      this.createHTML(weatherData, this.settings.currentLocation)
+    );
   }
 
   async updateWeatherEffect() {
@@ -95,8 +109,9 @@ class WeatherWidgetBase extends WidgetBase {
     this.updateWeatherEffect();
   }
 
-  createHTML(weatherData) {
-    this.updateWeatherEffect();
+  // Pure: builds the widget for `weatherData` at `location`. The preview
+  // passes interactive = false.
+  createHTML(weatherData, location, interactive = true) {
     let container = document.createElement("div");
     container.classList.add("weather-div");
     if (this.isCompact) container.classList.add("compact");
@@ -108,20 +123,22 @@ class WeatherWidgetBase extends WidgetBase {
 
     let locationInput = document.createElement("input");
     locationInput.classList.add("weather-location-input");
-    locationInput.value = this.settings.currentLocation;
+    locationInput.value = location;
     locationInput.type = "text";
     locationInput.placeholder = "Locatie";
     locationInput.spellcheck = false;
     locationInput.classList.add("inactive");
-    locationInput.addEventListener(
-      "change",
-      this.updateWeatherLocation.bind(this)
-    );
+    if (interactive) {
+      locationInput.addEventListener(
+        "change",
+        this.updateWeatherLocation.bind(this)
+      );
+    }
 
     topContentContainer.appendChild(locationInput);
     container.appendChild(topContentContainer);
 
-    if (this.settings.currentLocation == "Locatie") {
+    if (location == "Locatie") {
       locationInput.classList.add("not-initialized");
       locationInput.value = "";
 
@@ -230,83 +247,65 @@ class WeatherWidgetBase extends WidgetBase {
 }
 
 class WeatherWidget extends WeatherWidgetBase {
+  override get displayName() {
+    return "Weer";
+  }
+
+  override get category() {
+    return "travel" as const;
+  }
+
+  override get description() {
+    return "Het weer op je locatie.";
+  }
+
+  override get keywords() {
+    return ["regen", "temperatuur", "wind", "weather", "rain", "temperature"];
+  }
+
+  override get icon() {
+    return widgetWeatherIcon;
+  }
+
   isCompact = false;
 }
 
 class CompactWeatherWidget extends WeatherWidgetBase {
+  override get displayName() {
+    return "Weer (compact)";
+  }
+
+  override get category() {
+    return "travel" as const;
+  }
+
+  override get description() {
+    return "Het weer op je locatie, in een kleine widget.";
+  }
+
+  override get keywords() {
+    return [
+      "regen",
+      "temperatuur",
+      "wind",
+      "weather",
+      "rain",
+      "temperature",
+      "klein",
+      "small",
+      "compact",
+    ];
+  }
+
+  override get icon() {
+    return widgetCloudIcon;
+  }
+
   isCompact = true;
 }
 
 registerWidget(new CompactWeatherWidget());
 registerWidget(new WeatherWidget());
-
-function createWeatherPreview(isCompact) {
-  let container = document.createElement("div");
-  container.classList.add("weather-div");
-  container.classList.add("preview");
-  if (isCompact) container.classList.add("compact");
-  let weatherTitle = document.createElement("div");
-  weatherTitle.classList.add("weather-preview-title");
-  weatherTitle.innerText = isCompact ? "Tiny Weather" : "Weather";
-  container.appendChild(weatherTitle);
-
-  let mainIcon = document.createElement("div");
-  mainIcon.classList.add("weather-icon-container");
-
-  mainIcon.innerHTML = getWeatherIcon(null, "broken clouds");
-  let conditionsContainer = document.createElement("div");
-  conditionsContainer.classList.add("conditions-container");
-
-  let humidityContainer = document.createElement("div");
-  humidityContainer.classList.add("humidity-container");
-  humidityContainer.classList.add("condition-container");
-  let humidityIcon = document.createElement("div");
-  humidityIcon.classList.add("humidity-icon");
-  humidityIcon.innerHTML = humiditySvg;
-  humidityContainer.appendChild(humidityIcon);
-
-  let feelsLikeContainer = document.createElement("div");
-  feelsLikeContainer.classList.add("feels-like-container");
-  feelsLikeContainer.classList.add("condition-container");
-  let feelsLikeIcon = document.createElement("div");
-  feelsLikeIcon.classList.add("feels-like-icon");
-  feelsLikeIcon.innerHTML = feelsLikeSvg;
-  feelsLikeContainer.appendChild(feelsLikeIcon);
-
-  let windContainer = document.createElement("div");
-  windContainer.classList.add("wind-container");
-  windContainer.classList.add("condition-container");
-  let windIcon = document.createElement("div");
-  windIcon.classList.add("wind-icon");
-  windIcon.innerHTML = windSvg;
-  windContainer.appendChild(windIcon);
-
-  if (isCompact) {
-    let temperatureContainer = document.createElement("div");
-    temperatureContainer.classList.add("temperature-container");
-    temperatureContainer.classList.add("condition-container");
-    let temperatureIcon = document.createElement("div");
-    temperatureIcon.classList.add("temperature-icon");
-    temperatureIcon.innerHTML = temperatureSvg;
-    temperatureContainer.appendChild(temperatureIcon);
-
-    conditionsContainer.appendChild(humidityContainer);
-    conditionsContainer.appendChild(windContainer);
-    conditionsContainer.appendChild(temperatureContainer);
-  } else {
-    conditionsContainer.appendChild(humidityContainer);
-    conditionsContainer.appendChild(feelsLikeContainer);
-    conditionsContainer.appendChild(windContainer);
-  }
-  let bottomContentContainer = document.createElement("div");
-  bottomContentContainer.classList.add("weather-widget-content");
-
-  bottomContentContainer.appendChild(mainIcon);
-  bottomContentContainer.appendChild(conditionsContainer);
-  container.appendChild(bottomContentContainer);
-
-  return container;
-}
 
 function createNotFoundContent(code) {
   let notFoundContent = document.createElement("div");
