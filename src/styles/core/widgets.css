@@ -5,8 +5,10 @@ html {
   /* The width of a widget on a panel, also used for previews. Plain px, it's
      read from JS (widgetFrameWidth in widgets.ts). */
   --smpp-widget-width: 300px;
-  /* Space left and right of a widget on a panel. */
-  --smpp-widget-gap: 1rem;
+  /* Extra space left and right of a widget on a panel. The panel's scrollbar
+     gutters (both edges) already leave room for the edit-mode outline and
+     the shadow, so none is needed on top. */
+  --smpp-widget-gap: 0px;
   /* Panel scrollbars: only a handle, no track. */
   --smpp-scrollbar-size: 8px;
 }
