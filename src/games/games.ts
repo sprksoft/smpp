@@ -63,15 +63,35 @@ export function drawRoundedRect(
 export class GameBase extends WidgetBase {
   static #focusedGame: GameBase | null = null;
 
-  #focusGame() {
-    GameBase.#focusedGame?.element.classList.remove("smpp-game-focused");
+  async #focusGame() {
+    if (GameBase.#focusedGame === this) return;
+
+    if (GameBase.#focusedGame) {
+      await GameBase.#focusedGame.#unfocusGame();
+    }
+
     GameBase.#focusedGame = this;
     this.element.classList.add("smpp-game-focused");
+
+    if (this.playing) {
+      this.#lastTs = undefined;
+      this.#animationFrameId = requestAnimationFrame((ts) => {
+        this.#draw(ts);
+      });
+    }
   }
 
-  #unfocusGame() {
+  async #unfocusGame() {
     if (GameBase.#focusedGame !== this) return;
 
+    await this.#releasePressedKeys();
+
+    if (this.#animationFrameId !== null) {
+      cancelAnimationFrame(this.#animationFrameId);
+      this.#animationFrameId = null;
+    }
+
+    this.#lastTs = undefined;
     GameBase.#focusedGame = null;
     this.element.classList.remove("smpp-game-focused");
   }
@@ -87,6 +107,8 @@ export class GameBase extends WidgetBase {
   #optionElements: Record<string, OptionElements> = {};
   #lastTs: number | undefined;
   #ctx: CanvasRenderingContext2D | null = null;
+  #pressedKeys = new Map<string, { key: string; code: string }>();
+  #animationFrameId: number | null = null;
 
   #scoreEl: HTMLSpanElement | undefined;
   #buttonEl: HTMLButtonElement | undefined;
@@ -117,7 +139,7 @@ export class GameBase extends WidgetBase {
 
   constructor() {
     super();
-    this.element.addEventListener("pointerdown", () => {
+    this.element.addEventListener("pointerdown", async () => {
       if (
         document.body.classList.contains("smpp-widget-edit-mode") ||
         this.element.classList.contains("smpp-widget-preview") ||
@@ -126,15 +148,15 @@ export class GameBase extends WidgetBase {
         return;
       }
 
-      this.#focusGame();
+      await this.#focusGame();
     });
 
-    document.addEventListener("pointerdown", (e) => {
+    document.addEventListener("pointerdown", async (e) => {
       if (
         GameBase.#focusedGame === this &&
         !this.element.contains(e.target as Node)
       ) {
-        this.#unfocusGame();
+        await this.#unfocusGame();
       }
     });
     this.element.classList.add("smpp-game-widget");
@@ -142,7 +164,9 @@ export class GameBase extends WidgetBase {
       if (GameBase.#focusedGame !== this || e.repeat) {
         return;
       }
+
       if (this.playing) {
+        this.#pressedKeys.set(e.code, { key: e.key, code: e.code });
         await this.onKeyDown(e);
       } else if (this.hasPlayedAtLeastOnce && e.code === "Space") {
         await this.#startGame();
@@ -150,9 +174,10 @@ export class GameBase extends WidgetBase {
     });
 
     document.addEventListener("keyup", async (e) => {
-      if (GameBase.#focusedGame === this && this.playing) {
-        await this.onKeyUp(e);
-      }
+      if (!this.#pressedKeys.has(e.code)) return;
+
+      this.#pressedKeys.delete(e.code);
+      await this.onKeyUp(e);
     });
   }
 
@@ -172,6 +197,19 @@ export class GameBase extends WidgetBase {
     return this.settings;
   }
   // End protected
+  async #releasePressedKeys() {
+    const pressedKeys = [...this.#pressedKeys.values()];
+    this.#pressedKeys.clear();
+
+    for (const key of pressedKeys) {
+      await this.onKeyUp(
+        new KeyboardEvent("keyup", {
+          key: key.key,
+          code: key.code,
+        })
+      );
+    }
+  }
 
   #updateOpt(name: string, value: number) {
     const elements = this.#optionElements[name];
@@ -196,6 +234,11 @@ export class GameBase extends WidgetBase {
   }
 
   #draw(ts: number) {
+    this.#animationFrameId = null;
+
+    if (!this.playing || GameBase.#focusedGame !== this) {
+      return;
+    }
     if (this.#lastTs === undefined) {
       this.#lastTs = ts;
     }
@@ -221,14 +264,14 @@ export class GameBase extends WidgetBase {
     }
 
     if (this.playing) {
-      requestAnimationFrame((ts) => {
+      this.#animationFrameId = requestAnimationFrame((ts) => {
         this.#draw(ts);
       });
     }
   }
 
   async #startGame() {
-    this.#focusGame();
+    await this.#focusGame();
     this.canvas.style.display = "block";
     this.menu.style.display = "none";
     this.#requestStopGame = false;
@@ -238,7 +281,7 @@ export class GameBase extends WidgetBase {
     await this.onGameStart();
 
     this.#lastTs = undefined;
-    window.requestAnimationFrame((ts) => {
+    this.#animationFrameId = requestAnimationFrame((ts) => {
       this.#draw(ts);
     });
   }
