@@ -1,12 +1,80 @@
 // @ts-nocheck
 import { randomChance, browser } from "../../common/utils.js";
-import { filledStarSvg, starSvg } from "../../fixes-utils/svgs.js";
+import {
+  filledStarSvg,
+  starSvg,
+  uiSearchIcon,
+  uiChevronUpIcon,
+  uiChevronDownIcon,
+  widgetGenericIcon,
+  widgetLinkIcon,
+  dmenuQuickIcon,
+  dmenuCourseIcon,
+  dmenuGotoIcon,
+  dmenuCommandIcon,
+  dmenuConfigIcon,
+} from "../../fixes-utils/svgs.js";
 import { do_qm } from "./quick.js";
+
+const dmenuKindIcons = {
+  quick: dmenuQuickIcon,
+  vak: dmenuCourseIcon,
+  link: widgetLinkIcon,
+  goto: dmenuGotoIcon,
+  cmd: dmenuCommandIcon,
+  config: dmenuConfigIcon,
+};
+
+function dmenuIconFor(item) {
+  let kind = "";
+  if (item != null && typeof item == "object") {
+    kind = item.kind || "";
+    if (!kind && item.meta) kind = String(item.meta).split(" ")[0];
+  }
+  return dmenuKindIcons[String(kind).toLowerCase()] || widgetGenericIcon;
+}
+
+const dmenuPlaceholder = "Zoek quicks, vakken, links of commando's…";
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (char) => {
+    switch (char) {
+      case "&":
+        return "&amp;";
+      case "<":
+        return "&lt;";
+      case ">":
+        return "&gt;";
+      case '"':
+        return "&quot;";
+      default:
+        return "&#39;";
+    }
+  });
+}
+
+function mkHint(keys, label) {
+  const hint = document.createElement("span");
+  hint.classList.add("dmenu-hint");
+  for (const key of keys) {
+    const keyEl = document.createElement("kbd");
+    keyEl.classList.add("dmenu-key");
+    if (key.startsWith("<")) {
+      keyEl.innerHTML = key;
+    } else {
+      keyEl.innerText = key;
+    }
+    hint.appendChild(keyEl);
+  }
+  const labelEl = document.createElement("span");
+  labelEl.innerText = label;
+  hint.appendChild(labelEl);
+  return hint;
+}
 
 let active_dmenu = null;
 export let dmenuConfig = null;
 
-// Called by apply
 export async function reloadDMenuConfig() {
   dmenuConfig = await browser.runtime.sendMessage({
     action: "getSetting",
@@ -14,7 +82,6 @@ export async function reloadDMenuConfig() {
   });
 }
 
-// Load the config if it wasn't already loaded
 export async function loadDMenuConfig() {
   if (!dmenuConfig) {
     await reloadDMenuConfig();
@@ -29,6 +96,8 @@ class DMenu {
   #inputEl;
   #itemListEl;
   #titleEl;
+  #emptyEl;
+  #countEl;
   #userText;
   #selectedIndex;
   #title = "";
@@ -224,8 +293,10 @@ class DMenu {
       }
       let children = match.__children;
       if (!children) {
-        if (this.#titleEl) {
-          this.#titleEl.innerText = this.#title + " laden...";
+        if (this.#countEl) {
+          this.#countEl.innerText = this.#title
+            ? this.#title + " laden…"
+            : "Laden…";
         }
         try {
           children = await match.loadChildren();
@@ -249,22 +320,7 @@ class DMenu {
       this.#renderItems(this.#currentItems());
     }
 
-    this.#updateTitle();
     this.#sort();
-  }
-
-  #updateTitle() {
-    if (!this.#titleEl) {
-      return;
-    }
-    if (this.#scope.length === 0) {
-      this.#titleEl.innerText = this.#title;
-      return;
-    }
-    const path = this.#scope
-      .map((entry) => String(entry.item.value))
-      .join(" > ");
-    this.#titleEl.innerText = this.#title + " " + path + " > ";
   }
 
   #selNext() {
@@ -283,9 +339,17 @@ class DMenu {
   }
 
   #select(index) {
+    const step = index >= this.selectedIndex ? 1 : -1;
+    while (
+      this.#validIndex(index) &&
+      this.#itemListEl.childNodes[index].dataset.header == "true"
+    ) {
+      index += step;
+    }
     if (!this.#validIndex(index)) {
       return;
     }
+
     let row = this.#itemListEl.childNodes[this.selectedIndex];
     row?.classList.remove("dmenu-selected");
     this.selectedIndex = index;
@@ -299,35 +363,43 @@ class DMenu {
     this.selectedIndex = 0;
     let searchq = this.#remaining().trim();
 
-    // update scores
     let items = [];
     let itemIndex = 0;
+    let totalRows = 0;
+    let visibleRows = 0;
     for (let node of this.#itemListEl.childNodes) {
       const isHeader = node.dataset.header == "true";
       const isFavorite = node.dataset.favorite == "true";
+      const group = Number(node.dataset.group) || 0;
       if (isHeader) {
         items.push({
           score: Number.MAX_SAFE_INTEGER,
           htmlNode: node,
           header: true,
           favorite: true,
+          group: group,
           index: itemIndex,
         });
         itemIndex += 1;
         continue;
       }
 
-      let score = this.#matchScore(node.dataset.content, searchq);
+      let match = this.#matchInfo(node.dataset.content, searchq);
+      let score = match.score;
+      totalRows += 1;
 
       if (score == 0 && searchq != "") {
         node.classList.add("hidden");
       } else {
         node.classList.remove("hidden");
+        visibleRows += 1;
+        this.#highlight(node, match);
       }
       items.push({
         score: score,
         htmlNode: node,
         favorite: isFavorite,
+        group: group,
         index: itemIndex,
       });
       itemIndex += 1;
@@ -338,6 +410,7 @@ class DMenu {
     }
 
     let sortedItems = items.sort(function (a, b) {
+      if (a.group != b.group) return a.group - b.group;
       if (a.header != b.header) return a.header ? -1 : 1;
       if (a.favorite != b.favorite) return a.favorite ? -1 : 1;
       if (a.score < b.score) return 1;
@@ -348,40 +421,60 @@ class DMenu {
     });
 
     for (let i = 0; i < sortedItems.length; i++) {
-      let item = sortedItems[i];
-      if (i == 0) {
-        item.htmlNode.classList.add("dmenu-selected");
-      } else {
-        item.htmlNode.classList.remove("dmenu-selected");
+      let header = sortedItems[i];
+      if (!header.header) continue;
+      let hasResults = false;
+      for (let j = i + 1; j < sortedItems.length; j++) {
+        let entry = sortedItems[j];
+        if (entry.group != header.group) break;
+        if (!entry.htmlNode.classList.contains("hidden")) {
+          hasResults = true;
+          break;
+        }
       }
+      header.htmlNode.classList.toggle("hidden", !hasResults);
+    }
 
+    const firstSelectable = sortedItems.findIndex(
+      (entry) => !entry.header && !entry.htmlNode.classList.contains("hidden")
+    );
+
+    for (let i = 0; i < sortedItems.length; i++) {
+      let item = sortedItems[i];
+      item.htmlNode.classList.toggle("dmenu-selected", i == firstSelectable);
       this.#itemListEl.appendChild(item.htmlNode);
     }
 
-    if (
-      sortedItems.length > 0 &&
-      (sortedItems[0].header ||
-        sortedItems[0].htmlNode.classList.contains("hidden"))
-    ) {
-      const firstVisible = sortedItems.findIndex(
-        (entry) => !entry.header && !entry.htmlNode.classList.contains("hidden")
-      );
-      if (firstVisible !== -1) {
-        sortedItems[0].htmlNode.classList.remove("dmenu-selected");
-        sortedItems[firstVisible].htmlNode.classList.add("dmenu-selected");
-        this.selectedIndex = firstVisible;
+    this.selectedIndex = firstSelectable == -1 ? 0 : firstSelectable;
+
+    const canFilter = totalRows > 0;
+
+    if (this.#emptyEl) {
+      this.#emptyEl.hidden = !canFilter || visibleRows > 0;
+      if (!this.#emptyEl.hidden) {
+        this.#emptyEl.innerText = searchq
+          ? 'Geen resultaten voor "' + searchq + '"'
+          : "Geen resultaten";
       }
+    }
+
+    if (this.#countEl) {
+      this.#countEl.innerText =
+        canFilter && searchq
+          ? visibleRows + (visibleRows == 1 ? " resultaat" : " resultaten")
+          : "";
     }
   }
 
-  #matchScore(str, match) {
-    str = str.toLowerCase();
-    match = match.toLowerCase();
+  #matchInfo(str, match) {
+    str = String(str).toLowerCase();
+    match = String(match).toLowerCase();
     let score = 0;
     let mi = 0;
     let i = 0;
     let streak = 0;
     let streakStartI = 0;
+    let positions = [];
     while (true) {
       if (i >= str.length || mi >= match.length) {
         break;
@@ -391,6 +484,7 @@ class DMenu {
           (streak + 1) *
           (streak + 1) *
           ((str.length - streakStartI) / str.length);
+        positions.push(i);
         mi += 1;
         streak += 1;
       } else {
@@ -400,15 +494,37 @@ class DMenu {
       i++;
     }
     if (mi < match.length) {
-      return 0;
+      return { score: 0, positions: [] };
     }
     if (score < 0) {
       score = 0;
     }
-    return score;
+    return { score: score, positions: positions };
   }
 
-  #mkRow(item, parent) {
+  #highlight(node, match) {
+    const contentEl = node.getElementsByClassName("dmenu-content")[0];
+    const content = node.dataset.content;
+    if (!contentEl || content == undefined) return;
+    if (!match.positions.length) {
+      contentEl.innerText = content;
+      return;
+    }
+    let html = "";
+    let last = 0;
+    for (const position of match.positions) {
+      html += escapeHtml(content.slice(last, position));
+      html +=
+        '<span class="dmenu-match">' +
+        escapeHtml(content.charAt(position)) +
+        "</span>";
+      last = position + 1;
+    }
+    html += escapeHtml(content.slice(last));
+    contentEl.innerHTML = html;
+  }
+
+  #mkRow(item, parent, group) {
     let cmd;
     let meta = undefined;
     if (typeof item == "string") {
@@ -417,23 +533,35 @@ class DMenu {
       cmd = item.value;
       meta = item.meta;
     }
+    const isHeader = item != null && item.header == true;
+
     let row = document.createElement("div");
     row.classList.add("dmenu-row");
-    row.innerHTML =
-      '<div class="dmenu-content"></div><div class="dmenu-meta"></div><div class="dmenu-score"></div><div class="dmenu-favorite"></div>';
+    if (isHeader) {
+      row.innerHTML =
+        '<div class="dmenu-row-main"><div class="dmenu-content"></div></div>';
+    } else {
+      row.innerHTML =
+        '<div class="dmenu-row-icon"></div><div class="dmenu-row-main"><div class="dmenu-content"></div><div class="dmenu-meta"></div></div><div class="dmenu-score"></div><div class="dmenu-favorite"></div>';
+    }
     row.getElementsByClassName("dmenu-content")[0].innerText = cmd;
-    if (item.header) {
+    if (isHeader) {
       row.classList.add("dmenu-category");
       row.dataset.header = "true";
+    } else {
+      row.getElementsByClassName("dmenu-row-icon")[0].innerHTML =
+        dmenuIconFor(item);
+      if (meta != undefined && String(meta) != "") {
+        row.getElementsByClassName("dmenu-meta")[0].innerText = meta;
+      }
     }
     row.dataset.content = cmd;
-    row.dataset.favorite = item.favorite == true ? "true" : "false";
-    if (meta != undefined) {
-      row.getElementsByClassName("dmenu-meta")[0].innerText = meta;
-    }
+    row.dataset.favorite =
+      item != null && item.favorite == true ? "true" : "false";
+    row.dataset.group = String(group);
 
     const favoriteContainer = row.getElementsByClassName("dmenu-favorite")[0];
-    if (typeof item.onFavoriteToggle == "function") {
+    if (item != null && typeof item.onFavoriteToggle == "function") {
       const favoriteButton = document.createElement("button");
       favoriteButton.type = "button";
       favoriteButton.classList.add("dmenu-favorite-button");
@@ -450,14 +578,14 @@ class DMenu {
       favoriteContainer.appendChild(favoriteButton);
     }
 
-    if (dmenuConfig.itemScore) {
+    if (dmenuConfig.itemScore && !isHeader) {
       row.getElementsByClassName("dmenu-score")[0].innerText = "0";
     }
 
     this.#rowItems.set(row, item);
 
     let klass = this;
-    if (item.header) {
+    if (isHeader) {
       row.addEventListener("click", function () {
         return;
       });
@@ -472,8 +600,12 @@ class DMenu {
 
   #renderItems(items) {
     this.#itemListEl.replaceChildren();
+    let group = -1;
     for (let item of items) {
-      this.#mkRow(item, this.#itemListEl);
+      if (item != null && item.header == true) {
+        group += 1;
+      }
+      this.#mkRow(item, this.#itemListEl, Math.max(group, 0));
     }
     this.#sort();
   }
@@ -489,15 +621,25 @@ class DMenu {
     let top = document.createElement("div");
     top.classList.add("dmenu-top");
 
-    let dtitle = document.createElement("label");
-    dtitle.innerText = title;
-    dtitle.classList.add("dmenu-title");
-    top.appendChild(dtitle);
-    this.#titleEl = dtitle;
+    let searchIcon = document.createElement("span");
+    searchIcon.classList.add("dmenu-search-icon");
+    searchIcon.innerHTML = uiSearchIcon;
+    top.appendChild(searchIcon);
+
+    if (title) {
+      let dtitle = document.createElement("label");
+      dtitle.innerText = title;
+      dtitle.classList.add("dmenu-title");
+      top.appendChild(dtitle);
+      this.#titleEl = dtitle;
+    }
 
     this.#inputEl = document.createElement("input");
     this.#inputEl.type = "text";
     this.#inputEl.classList.add("dmenu-input");
+    this.#inputEl.placeholder = dmenuPlaceholder;
+    this.#inputEl.spellcheck = false;
+    this.#inputEl.autocomplete = "off";
     let klass = this;
     this.#inputEl.addEventListener("keydown", (e) => {
       klass.#onKeydown(e);
@@ -512,6 +654,25 @@ class DMenu {
     this.#itemListEl = document.createElement("div");
     this.#itemListEl.classList.add("dmenu-itemlist");
     this.menuEl.appendChild(this.#itemListEl);
+
+    this.#emptyEl = document.createElement("div");
+    this.#emptyEl.classList.add("dmenu-empty");
+    this.#emptyEl.hidden = true;
+    this.menuEl.appendChild(this.#emptyEl);
+
+    let footer = document.createElement("div");
+    footer.classList.add("dmenu-footer");
+    let hints = document.createElement("div");
+    hints.classList.add("dmenu-hints");
+    hints.appendChild(mkHint([uiChevronUpIcon, uiChevronDownIcon], "Kiezen"));
+    hints.appendChild(mkHint(["↵"], "Openen"));
+    hints.appendChild(mkHint(["⇥"], "Voltooien"));
+    hints.appendChild(mkHint(["Esc"], "Sluiten"));
+    footer.appendChild(hints);
+    this.#countEl = document.createElement("span");
+    this.#countEl.classList.add("dmenu-count");
+    footer.appendChild(this.#countEl);
+    this.menuEl.appendChild(footer);
 
     this.#renderItems(itemList);
     this.#renderedScopeKey = "";

@@ -1,11 +1,3 @@
-/* Smartschool look: overrides for the things tokens can't express.
-   Smartschool uses flat, white cards with thin light-grey borders, small
-   radii and subtle shadows; core/ uses big rounded, thick-bordered surfaces.
-   This file is loaded after core/, so same-specificity rules win. Only use
-   !important where the core rule uses it too. */
-
-/* Widgets: look like Smartschool's own homepage blocks. Flat white block,
-   thin grey border. */
 .smpp-widget {
   background-color: var(--color-base00);
   border: 0px solid var(--color-base03);
@@ -16,15 +8,12 @@
   margin: 0 var(--smpp-widget-gap) !important;
 }
 
-/* Previews (tray, command bar) stand alone, so they get a full frame. */
 .smpp-widget.smpp-widget-preview {
   border: 1px solid var(--color-base03);
   margin: 0 !important;
   border-radius: 1rem;
 }
 
-/* Widgets that are frameless in the SMPP look (clock, planner, De Lijn,
-   NMBS) get the same block here, so the homepage reads as one grid. */
 div.smpp-widget.smpp-widget-transparent,
 .smpp-widget-edit-mode .smpp-widget-transparent {
   background: var(--color-base00) !important;
@@ -50,20 +39,17 @@ div:not(.smpp-news-container)
   border-right: 1px solid var(--color-base03) !important;
 }
 
-/* Smartschool's own blocks keep their native look inside our frame. */
 .smpp-widget:has(> .smpp-widget-smartschool) {
   padding: 0;
   overflow: hidden;
 }
 
-/* Windows (settings, global chat, games) and dialogs */
 .base-window {
   border: 1px solid var(--color-base03);
   border-radius: 1rem;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* Quick settings dropdown, styled like Smartschool's topnav menus */
 #quickSettings {
   background-color: var(--color-base00) !important;
   border: 1px solid var(--color-base03) !important;
@@ -71,14 +57,24 @@ div:not(.smpp-news-container)
   box-shadow: 0 4px 12px var(--color-shadow) !important;
 }
 
-/* Quick menu */
 .dmenu {
   border: 1px solid var(--color-base03);
   border-radius: 1rem !important;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* Popups, toasts, tooltips */
+.dmenu-row {
+  border-radius: 0.5rem;
+}
+
+.dmenu-title {
+  border-radius: 6px !important;
+}
+
+.dmenu-category {
+  border-radius: 0.5rem !important;
+}
+
 .smpp-popup-card {
   background: var(--color-base00);
   border: 1px solid var(--color-base03);
@@ -97,15 +93,11 @@ div:not(.smpp-news-container)
   border-radius: 1rem;
 }
 
-/* Glass never applies in the Smartschool look */
 .glass .smpp-widget {
   background: var(--color-base00) !important;
   backdrop-filter: none !important;
 }
 
-/* Topnav: our buttons look like Smartschool's own (Start, bell, logout, ...).
-   They have the topnav__btn class, so Smartschool's styles give them the
-   native text color; the icons follow that color. */
 #global_chat_button,
 #smpp-widget-edit-mode-btn {
   display: flex;
@@ -122,10 +114,9 @@ div:not(.smpp-news-container)
 
 #global_chat_button svg,
 #quickSettingsButton svg {
-  fill: currentColor !important; /* beats the .st1 accent fill */
+  fill: currentColor !important;
 }
 
-/* The "S++" in the global chat bubble is cut out in the topnav color. */
 #global_chat_button svg path[style] {
   fill: var(--color-accent) !important;
 }
@@ -136,7 +127,6 @@ div:not(.smpp-news-container)
   justify-content: center;
 }
 
-/* Edit icon: an outlined box with a filled pencil */
 #smpp-widget-edit-mode-btn .edit_button {
   fill: none;
   stroke: currentColor;
@@ -146,7 +136,6 @@ div:not(.smpp-news-container)
   border-radius: 1rem !important;
 }
 
-/* The drop outline has the shape of a widget in edit mode. */
 .smpp-widget-insertion-point-targeted::before {
   border-radius: 1rem !important;
 }
