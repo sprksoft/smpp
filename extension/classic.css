@@ -2205,7 +2205,7 @@ html {
   --smpp-widget-insertion-point-size: 4px;
   --smpp-widget-insertion-point-margin: 0.5rem;
   --smpp-widget-width: 300px;
-  --smpp-widget-gap: 1rem;
+  --smpp-widget-gap: 0px;
   --smpp-scrollbar-size: 8px;
 }
 .loading-spinner {
