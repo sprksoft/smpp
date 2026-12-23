@@ -2950,6 +2950,14 @@
         sendResponse(getByPath(settingsTemplate2, message.name));
         console.log("Settings options sent.");
       }
+      if (message.action === "getUpdateState") {
+        const stored = await browser.storage.local.get("updateState");
+        sendResponse(stored.updateState ?? null);
+      }
+      if (message.action === "setUpdateState") {
+        await browser.storage.local.set({ updateState: message.state });
+        sendResponse({ success: true });
+      }
       if (message.action === "getWidgetLayout") {
         console.log("Loading widget layout...");
         const data = await browser.storage.local.get("widgets");

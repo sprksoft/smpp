@@ -50,6 +50,7 @@
 @import "./core/smartschool-widgets.css";
 @import "./core/pomodoro.css";
 @import "./core/popup.css";
+@import "./core/updates.css";
 
 /* Lets the content script see which stylesheet was injected. */
 html {

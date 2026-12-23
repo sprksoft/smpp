@@ -11954,7 +11954,7 @@ Is it scaring you off?`,
           });
           return { input: input2, label };
         }
-        updateLogo(element, state2) {
+        updateLogo(element, state3) {
         }
         load() {
           this.updateLogo(this.label, this.element.checked);
@@ -22805,6 +22805,225 @@ ${code}`;
     }
   }
 
+  // src/main-features/updates/updates.ts
+  var UPDATE_MESSAGES = [
+    {
+      id: "6.2.1-widget-tray",
+      version: "6.2.1",
+      date: "2026-12-23",
+      title: "Nieuwe widget-lade en zoekbalk",
+      body: "De widget-bag is vernieuwd: een lade onderaan met categorie\xEBn en een zoekbalk. Druk op W om widgets te zoeken."
+    },
+    {
+      id: "6.2.1-quicks",
+      version: "6.2.1",
+      date: "2026-12-23",
+      title: "Quicks widget",
+      body: "Sla je favoriete links op en open ze in een klik vanuit de Quicks widget."
+    },
+    {
+      id: "6.2.1-photo-widget",
+      version: "6.2.1",
+      date: "2026-12-23",
+      title: "Foto widget",
+      body: "Toon je eigen foto op je startpagina met de nieuwe Foto widget."
+    },
+    {
+      id: "6.2.1-pomodoro",
+      version: "6.2.1",
+      date: "2026-12-23",
+      title: "Vernieuwde Pomodoro",
+      body: "De Pomodoro widget heeft een nieuwe opmaak en meer instellingen gekregen."
+    }
+  ];
+  var state2 = null;
+  async function loadState() {
+    const stored = await browser.runtime.sendMessage({
+      action: "getUpdateState"
+    });
+    return stored ?? null;
+  }
+  async function saveState() {
+    if (!state2) return;
+    await browser.runtime.sendMessage({
+      action: "setUpdateState",
+      state: state2
+    });
+  }
+  function messagesForVersion(version) {
+    return UPDATE_MESSAGES.filter((message) => message.version === version);
+  }
+  function countUnread() {
+    if (!state2) return 0;
+    return UPDATE_MESSAGES.filter(
+      (message) => !state2?.readIds.includes(message.id)
+    ).length;
+  }
+  async function markRead(id) {
+    if (!state2 || state2.readIds.includes(id)) return;
+    state2.readIds = [...state2.readIds, id];
+    await saveState();
+    document.querySelectorAll(".smpp-updates-section").forEach((section) => renderSection(section));
+  }
+  function renderSection(section) {
+    const header = document.createElement("div");
+    header.classList.add("smpp-updates-header");
+    const logo = document.createElement("img");
+    logo.classList.add("smpp-updates-logo");
+    logo.src = getExtensionImage("icons/smpp/128.png");
+    logo.alt = "";
+    const heading = document.createElement("span");
+    heading.classList.add("smpp-updates-heading");
+    heading.textContent = "Smartschool++";
+    header.appendChild(logo);
+    header.appendChild(heading);
+    const unread = countUnread();
+    if (unread > 0) {
+      const badge = document.createElement("span");
+      badge.classList.add("smpp-updates-unread");
+      badge.textContent = String(unread);
+      header.appendChild(badge);
+    }
+    const list2 = document.createElement("div");
+    list2.classList.add("smpp-updates-list");
+    if (UPDATE_MESSAGES.length === 0) {
+      const empty2 = document.createElement("p");
+      empty2.classList.add("smpp-updates-empty");
+      empty2.textContent = "Geen updates.";
+      list2.appendChild(empty2);
+    }
+    for (const message of UPDATE_MESSAGES) {
+      const read = state2?.readIds.includes(message.id) ?? false;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.classList.add("smpp-update-card");
+      card.classList.add(read ? "is-read" : "is-unread");
+      const top = document.createElement("div");
+      top.classList.add("smpp-update-card-top");
+      const dot = document.createElement("span");
+      dot.classList.add("smpp-update-dot");
+      const title = document.createElement("span");
+      title.classList.add("smpp-update-card-title");
+      title.textContent = message.title;
+      const version = document.createElement("span");
+      version.classList.add("smpp-update-card-version");
+      version.textContent = "v" + message.version;
+      top.appendChild(dot);
+      top.appendChild(title);
+      top.appendChild(version);
+      const body = document.createElement("span");
+      body.classList.add("smpp-update-card-body");
+      body.textContent = message.body;
+      card.appendChild(top);
+      card.appendChild(body);
+      card.addEventListener("click", () => {
+        void markRead(message.id);
+      });
+      list2.appendChild(card);
+    }
+    section.replaceChildren(header, list2);
+  }
+  function ensureSection() {
+    const menu = document.getElementById("notifsMenu");
+    if (!menu) return;
+    if (menu.querySelector(".smpp-updates-section")) return;
+    const section = document.createElement("section");
+    section.classList.add("smpp-updates-section");
+    renderSection(section);
+    const list2 = menu.querySelector(".js-notifs-list");
+    if (list2?.parentElement) {
+      list2.parentElement.insertBefore(section, list2);
+      return;
+    }
+    const content = menu.querySelector(".notifs__content");
+    if (content) {
+      content.prepend(section);
+      return;
+    }
+    menu.prepend(section);
+  }
+  function startNotificationInjection() {
+    ensureSection();
+    let frame2 = 0;
+    const observer2 = new MutationObserver(() => {
+      if (frame2) return;
+      frame2 = requestAnimationFrame(() => {
+        frame2 = 0;
+        ensureSection();
+      });
+    });
+    observer2.observe(document.body, { childList: true, subtree: true });
+  }
+  function showUpdateSplash(version, onContinue) {
+    if (document.querySelector(".smpp-updates-splash")) return;
+    const overlay = document.createElement("div");
+    overlay.classList.add("smpp-updates-splash");
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    const card = document.createElement("div");
+    card.classList.add("smpp-updates-splash-card");
+    const logo = document.createElement("img");
+    logo.classList.add("smpp-updates-splash-logo");
+    logo.src = getExtensionImage("icons/smpp/128.png");
+    logo.alt = "Smartschool++";
+    const title = document.createElement("h2");
+    title.classList.add("smpp-updates-splash-title");
+    title.textContent = "Hey, er zijn nieuwe features!";
+    const text = document.createElement("p");
+    text.classList.add("smpp-updates-splash-text");
+    text.textContent = "Smartschool++ is bijgewerkt naar versie " + version + ".";
+    const highlights = document.createElement("ul");
+    highlights.classList.add("smpp-updates-splash-list");
+    for (const message of messagesForVersion(version)) {
+      const item = document.createElement("li");
+      item.textContent = message.title;
+      highlights.appendChild(item);
+    }
+    const hint = document.createElement("p");
+    hint.classList.add("smpp-updates-splash-hint");
+    hint.textContent = "Je vindt alle updates later terug bij Meldingen, onder Smartschool++.";
+    const button2 = document.createElement("button");
+    button2.type = "button";
+    button2.classList.add("smpp-updates-splash-button");
+    button2.textContent = "Verdergaan";
+    card.appendChild(logo);
+    card.appendChild(title);
+    card.appendChild(text);
+    if (highlights.childElementCount > 0) card.appendChild(highlights);
+    card.appendChild(hint);
+    card.appendChild(button2);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+    let closed = false;
+    const close2 = () => {
+      if (closed) return;
+      closed = true;
+      overlay.remove();
+      onContinue();
+    };
+    button2.addEventListener("click", close2);
+    button2.focus();
+  }
+  async function initUpdates(showSplash) {
+    if (window !== window.top) return;
+    const version = browser.runtime.getManifest().version;
+    state2 = await loadState();
+    if (!state2) {
+      state2 = { lastSeenVersion: null, readIds: [] };
+    }
+    if (state2.lastSeenVersion === null) {
+      state2.lastSeenVersion = version;
+      await saveState();
+    } else if (state2.lastSeenVersion !== version && showSplash) {
+      showUpdateSplash(version, () => {
+        if (!state2) return;
+        state2.lastSeenVersion = version;
+        void saveState();
+      });
+    }
+    startNotificationInjection();
+  }
+
   // src/main-features/appearance/grain.ts
   var TILE_SIZE = 155;
   var WHITE_STRENGTH = 0.075;
@@ -23318,6 +23537,7 @@ ${code}`;
       createTopButtons();
     }
     await apply();
+    void initUpdates(!onLoginPage);
     initPomodoroBlock();
     void initSmarterSmartschoolWarning();
   }

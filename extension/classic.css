@@ -7805,6 +7805,251 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
   }
 }
 
+/* src/styles/core/updates.css */
+.smpp-updates-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  margin-bottom: 0.4rem;
+  border-radius: 15px;
+  border: 2px solid var(--color-base02);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-accent) 16%, var(--color-base01)) 0%,
+      color-mix(in srgb, var(--color-accent) 6%, var(--color-base01)) 55%,
+      var(--color-base01) 100%);
+}
+.glass .smpp-updates-section {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-accent) 18%, transparent) 0%,
+      color-mix(in srgb, var(--color-accent) 6%, transparent) 60%,
+      var(--darken-background) 100%);
+  backdrop-filter: var(--small-blur);
+}
+.smpp-updates-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+}
+.smpp-updates-logo {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.4rem;
+  flex: 0 0 auto;
+}
+.smpp-updates-heading {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-text);
+  margin-right: auto;
+}
+.smpp-updates-unread {
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-base00);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.smpp-updates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.smpp-updates-empty {
+  margin: 0;
+  color: var(--color-text);
+  opacity: 0.6;
+  font-size: 0.8rem;
+}
+.smpp-update-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
+  border: 2px solid var(--color-base02);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-accent) 22%, var(--color-base01)) 0%,
+      color-mix(in srgb, var(--color-accent) 10%, var(--color-base01)) 45%,
+      var(--color-base01) 100%);
+  color: var(--color-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    filter 0.15s ease,
+    opacity 0.15s ease;
+}
+.smpp-update-card:hover,
+.smpp-update-card:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+  filter: brightness(1.05);
+}
+.smpp-update-card.is-unread {
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-base02));
+}
+.smpp-update-card.is-read {
+  background: var(--color-base01);
+  opacity: 0.75;
+}
+.smpp-update-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.smpp-update-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+.smpp-update-card.is-read .smpp-update-dot {
+  background-color: var(--color-base03);
+  box-shadow: none;
+}
+.smpp-update-card-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  margin-right: auto;
+}
+.smpp-update-card-version {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  opacity: 0.9;
+  white-space: nowrap;
+}
+.smpp-update-card-body {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+.smpp-updates-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--color-shadow) 50%, transparent);
+  animation: popup-fade 0.2s ease-out;
+}
+.smpp-updates-splash-card {
+  width: 100%;
+  max-width: 30rem;
+  box-sizing: border-box;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  border-radius: 2rem;
+  border: 3px solid var(--color-base02);
+  background:
+    linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--color-accent) 24%, var(--color-base01)) 0%,
+      color-mix(in srgb, var(--color-accent) 8%, var(--color-base01)) 50%,
+      var(--color-base01) 100%);
+  box-shadow: 0px 10px 20px 10px var(--color-shadow);
+  color: var(--color-text);
+  animation: popup-pop 0.3s cubic-bezier(0.01, 1.13, 0.32, 0.96);
+}
+.glass .smpp-updates-splash-card {
+  background:
+    linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--color-accent) 26%, transparent) 0%,
+      color-mix(in srgb, var(--color-accent) 8%, transparent) 55%,
+      var(--darken-background) 100%);
+  backdrop-filter: var(--surface-blur);
+}
+.smpp-updates-splash-logo {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 18px var(--color-shadow);
+}
+.smpp-updates-splash-title {
+  margin: 0.4rem 0 0 0;
+  font-size: 1.8rem;
+  color: var(--color-text);
+}
+.smpp-updates-splash-text {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-text);
+  opacity: 0.9;
+}
+.smpp-updates-splash-list {
+  margin: 0.4rem 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+.smpp-updates-splash-list li {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--color-base02);
+  background: color-mix(in srgb, var(--color-base01) 70%, transparent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.smpp-updates-splash-hint {
+  margin: 0.3rem 0 0.6rem 0;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  opacity: 0.7;
+}
+.smpp-updates-splash-button {
+  padding: 0.75rem 2.5rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--color-accent) 20%, var(--color-base01));
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, scale 0.15s ease;
+}
+.smpp-updates-splash-button:hover,
+.smpp-updates-splash-button:focus-visible {
+  background: color-mix(in srgb, var(--color-accent) 32%, var(--color-base01));
+  outline: none;
+}
+.smpp-updates-splash-button:active {
+  scale: 0.96;
+}
+
 /* src/styles/classic/tokens.css */
 html {
   --color-accent: #1b96f1;

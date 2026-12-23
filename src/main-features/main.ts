@@ -55,6 +55,7 @@ import {
 } from "./settings/quick-settings.js";
 import { type Settings } from "./settings/main-settings.js";
 import { quickLoad } from "./quick-menu/quick.js";
+import { initUpdates } from "./updates/updates.js";
 
 export var originalUsername: string;
 export var onHomePage: boolean;
@@ -678,6 +679,7 @@ async function main() {
   }
 
   await apply();
+  void initUpdates(!onLoginPage);
   initPomodoroBlock();
   void initSmarterSmartschoolWarning();
 }

@@ -215,6 +215,16 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
       console.log("Settings options sent.");
     }
 
+    // Updates
+    if (message.action === "getUpdateState") {
+      const stored = await browser.storage.local.get("updateState");
+      sendResponse(stored.updateState ?? null);
+    }
+    if (message.action === "setUpdateState") {
+      await browser.storage.local.set({ updateState: message.state });
+      sendResponse({ success: true });
+    }
+
     // Widgets
     if (message.action === "getWidgetLayout") {
       console.log("Loading widget layout...");
