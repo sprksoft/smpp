@@ -10476,7 +10476,8 @@ hr.separator.todo-column__pinned__seperator {
 }
 button[class*=button-module_button__].bp-c-combo-hover-plain-outline--300,
 button[class*=button-module_button__].bp-c-combo-plain-outline--300,
-button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300 {
+button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300,
+button[class*=button-module_button__].bp-color-warning.bp-tint-300 {
   color: var(--color-text) !important;
   background: var(--color-base01) !important;
   border: 2px solid var(--color-base02) !important;
@@ -10484,13 +10485,15 @@ button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300 {
 }
 .glass button[class*=button-module_button__].bp-c-combo-hover-plain-outline--300,
 .glass button[class*=button-module_button__].bp-c-combo-plain-outline--300,
-.glass button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300 {
+.glass button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300,
+.glass button[class*=button-module_button__].bp-color-warning.bp-tint-300 {
   background: var(--darken-background) !important;
   backdrop-filter: var(--small-blur) !important;
 }
 button[class*=button-module_button__].bp-c-combo-hover-plain-outline--300:hover,
 button[class*=button-module_button__].bp-c-combo-plain-outline--300:hover,
-button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300:hover {
+button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300:hover,
+button[class*=button-module_button__].bp-color-warning.bp-tint-300:hover {
   background: var(--color-base02) !important;
   border-color: var(--color-accent) !important;
 }
@@ -10502,7 +10505,10 @@ button[class*=button-module_button__].bp-c-combo-plain-outline--300 [class*=text
 button[class*=button-module_button__].bp-c-combo-plain-outline--300 svg path,
 button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300 [class*=label],
 button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300 [class*=text-],
-button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300 svg path {
+button[class*=button-module_button__].bp-color-plain-outline.bp-tint-300 svg path,
+button[class*=button-module_button__].bp-color-warning.bp-tint-300 [class*=label],
+button[class*=button-module_button__].bp-color-warning.bp-tint-300 [class*=text-],
+button[class*=button-module_button__].bp-color-warning.bp-tint-300 svg path {
   color: var(--color-text) !important;
   fill: currentColor !important;
 }
@@ -11302,6 +11308,43 @@ button.filter-btn.c-red-combo-hover--100:hover {
 .iconLabel-module_label__89RYV {
   color: var(--color-accent) !important;
 }
+[class*=treeItem-module_treeItem__] {
+  border-radius: 1rem !important;
+}
+[class*=treeItem-module_treeItemContentWrapper__] {
+  border-radius: 1rem !important;
+  padding: 0.25rem 0.5rem !important;
+}
+[class*=treeItem-module_treeItemContentWrapper__]:hover {
+  background-color: var(--color-base02) !important;
+}
+[class*=treeItem-module_treeItem__] label,
+[class*=treeItem-module_treeItem__] span,
+[class*=treeItem-module_treeItem__] [class*=label-] {
+  color: var(--color-text) !important;
+}
+[class*=treeItem-module_selectAll__] [class*=checkbox-module_label__] {
+  color: var(--color-accent) !important;
+  font-weight: 600 !important;
+}
+[class*=treeItem-module_treeItem__] input[type=checkbox] {
+  appearance: none !important;
+  background: var(--color-base02) !important;
+  border: 2px solid var(--color-base03) !important;
+  border-radius: 0.4rem !important;
+  flex: 0 0 1.3rem !important;
+  width: 1.3rem !important;
+  height: 1.3rem !important;
+}
+[class*=treeItem-module_treeItem__] input[type=checkbox]:checked,
+[class*=treeItem-module_treeItem__] input[type=checkbox]:indeterminate {
+  background: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+}
+[class*=treeItem-module_treeItem__] input[type=checkbox]:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 2px !important;
+}
 .filterButton-KvpZ5 {
   background-color: var(--color-base01) !important;
   border-color: var(--color-base02) !important;
@@ -11319,8 +11362,52 @@ button.filter-btn.c-red-combo-hover--100:hover {
   backdrop-filter: var(--small-blur) !important;
   border-color: transparent !important;
 }
-.bubble-module_bubble__W48bE {
+[class*=bubble-module_bubble__] {
   background: var(--color-base01) !important;
+}
+.glass [class*=bubble-module_bubble__] {
+  background: var(--darken-background) !important;
+  backdrop-filter: var(--medium-blur) !important;
+}
+[class*=bubble-module_bubble__]:has([role=tree]) {
+  background: var(--color-base01) !important;
+  border: 2px solid var(--color-base02) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 2px 10px 0 var(--color-shadow) !important;
+  padding: 0.75rem !important;
+}
+.glass [class*=bubble-module_bubble__]:has([role=tree]) {
+  background: var(--darken-background) !important;
+  backdrop-filter: var(--medium-blur) !important;
+  border-color: transparent !important;
+}
+[class*=tree-module_tree__] {
+  background: transparent !important;
+  color: var(--color-text) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+[class*=tree-module_tree__] ul,
+[class*=group-module_group__] {
+  list-style: none !important;
+  margin: 0 !important;
+  padding-left: 0.75rem !important;
+}
+[class*=treeItem-module_treeItemContentWrapper__] {
+  display: flex !important;
+  align-items: center !important;
+}
+[class*=treeItem-module_treeItem__] [class*=checkbox-module_checkbox__] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+  cursor: pointer !important;
+}
+[class*=treeItem-module_treeItem__] [class*=label-VfORO] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
 }
 .SidebarView-module_itemsWrapper__nO6eD {
   overflow-x: hidden !important;
@@ -11541,7 +11628,7 @@ input.textInput-module_input__QXUhg,
   background-color: var(--color-base02) !important;
   border-radius: 1rem !important;
 }
-.bubble-module_bubble__W48bE {
+[class*=bubble-module_bubble__] {
   border-radius: 1.5rem !important;
 }
 .badgeButton-module_badgeButton__qmorB {
