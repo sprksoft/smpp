@@ -257,8 +257,21 @@ textarea#formval_omschrijving {
     color 0.3s;
 }
 
+::-webkit-scrollbar {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
 ::-webkit-scrollbar-thumb {
   background: var(--color-base02) !important;
+  border-radius: 8px !important;
   box-shadow: none !important;
   -webkit-box-shadow: none !important;
   transition: background-color 1s ease-in-out !important;

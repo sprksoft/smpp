@@ -1955,3 +1955,8 @@ kbd.hint-BhrXn.bp-c-combo-white--100 {
 .ple.ple--past .ple__past-blanket {
   background-color: transparent !important;
 }
+
+body:has(.planner-header) *,
+body:has(.timegrid) * {
+  scrollbar-color: var(--color-base02) transparent !important;
+}

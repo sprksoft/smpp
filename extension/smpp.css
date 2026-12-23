@@ -6344,8 +6344,18 @@ textarea#formval_omschrijving {
     background-color 0.3s,
     color 0.3s;
 }
+::-webkit-scrollbar {
+  background: transparent !important;
+}
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
 ::-webkit-scrollbar-thumb {
   background: var(--color-base02) !important;
+  border-radius: 8px !important;
   box-shadow: none !important;
   -webkit-box-shadow: none !important;
   transition: background-color 1s ease-in-out !important;
@@ -11705,6 +11715,10 @@ kbd.hint-BhrXn.bp-c-combo-white--100 {
 }
 .ple.ple--past .ple__past-blanket {
   background-color: transparent !important;
+}
+body:has(.planner-header) *,
+body:has(.timegrid) * {
+  scrollbar-color: var(--color-base02) transparent !important;
 }
 
 /* src/styles/smpp/planner-colors.css */
