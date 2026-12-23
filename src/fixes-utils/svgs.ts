@@ -235,8 +235,6 @@ export const exportThemeSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="curr
 export const importThemeSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 export const pipetteSvg = `<svg class="pipette-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>`;
 
-// Widget icons: one style for the widget tray and the command bar. 24x24, no
-// fill, stroke in the text color, 1.8 wide, round caps and joins.
 const widgetIcon = (body: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
@@ -298,7 +296,6 @@ export const widgetSmartschoolIcon = widgetIcon(
   `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M7 13h10M7 17h6"/>`
 );
 
-// Icons for the widget tray and command bar controls, same style.
 export const uiSearchIcon = widgetIcon(
   `<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>`
 );
@@ -309,3 +306,19 @@ export const uiChevronUpIcon = widgetIcon(`<path d="m18 15-6-6-6 6"/>`);
 export const uiPlusIcon = widgetIcon(`<path d="M12 5v14M5 12h14"/>`);
 export const uiGripIcon = widgetIcon(`<path d="M5 9h14M5 15h14"/>`);
 export const uiCheckIcon = widgetIcon(`<path d="M20 6 9 17l-5-5"/>`);
+
+export const dmenuQuickIcon = widgetIcon(
+  `<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>`
+);
+export const dmenuCourseIcon = widgetIcon(
+  `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>`
+);
+export const dmenuGotoIcon = widgetIcon(
+  `<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>`
+);
+export const dmenuCommandIcon = widgetIcon(
+  `<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m7 10 3 3-3 3"/><path d="M13 16h4"/>`
+);
+export const dmenuConfigIcon = widgetIcon(
+  `<path d="M21 4H14"/><path d="M10 4H3"/><path d="M21 12H12"/><path d="M8 12H3"/><path d="M21 20H16"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>`
+);

@@ -7,7 +7,6 @@ import { resetPlant } from "../../widgets/plant.js";
 import { openURL, browser } from "../../common/utils.ts";
 import { getCourseOptions } from "./course-options.js";
 
-// Fonts only the easter eggs use, so they aren't loaded on every page.
 function loadGoogleFont(family: string) {
   const href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
   if (document.querySelector(`link[href="${href}"]`)) return;
@@ -78,6 +77,7 @@ function createQuickMenuItem(kind, value, meta, extra = {}) {
   const extraFavoriteToggle = extra.onFavoriteToggle;
   return {
     ...extra,
+    kind,
     value,
     meta,
     favorite,
@@ -120,7 +120,7 @@ function quick_cmd_list() {
   let cmd_list = [];
   for (let quick of quicks) {
     cmd_list.push(
-      createQuickMenuItem("quick", quick.name, "quick", {
+      createQuickMenuItem("quick", quick.name, quick.url, {
         url: quick.url,
       })
     );
@@ -171,7 +171,6 @@ export async function quickLoad() {
     name: "other.quicks",
   });
   if (!loadedQuicks || Object.keys(loadedQuicks).length === 0) {
-    // migrate older version of '{}' by setting to [] which on save+load does a correct map merge of objects in arr
     quicks = [];
     return [];
   }
@@ -283,7 +282,7 @@ async function fetch_links() {
       links.push({
         url: response_data[i].url,
         value: response_data[i].name.toLowerCase().replace(/\s+/g, " ").trim(),
-        meta: "link",
+        meta: response_data[i].url,
       });
     }
   } else {
@@ -300,14 +299,10 @@ async function fetch_vakken() {
     let response_data = await response.json();
     for (let i = 0; i < response_data.own.length; i++) {
       let vak = response_data.own[i];
-      let meta = "vak";
-      if (vak.descr != "") {
-        meta += "  [ " + vak.descr + " ]";
-      }
       vakken.push({
         url: vak.url,
         value: vak.name.toLowerCase().replace(/\s+/g, " ").trim(),
-        meta: meta,
+        meta: vak.descr,
       });
     }
   } else {
@@ -321,10 +316,14 @@ function scrape_goto() {
   let goto_items_html = document.querySelectorAll(".js-shortcuts-container a");
   for (let i = 0; i < goto_items_html.length; i++) {
     const item = goto_items_html[i];
+    let path = item.href;
+    try {
+      path = new URL(item.href).pathname || item.href;
+    } catch {}
     goto_items.push({
       url: item.href,
       value: item.innerText.toLowerCase().replace(/\s+/g, " ").trim(),
-      meta: "goto",
+      meta: path,
     });
   }
 }
@@ -335,44 +334,69 @@ export function unbloat() {
 
 export async function do_qm(opener = "") {
   await Promise.all([loadFavoriteKeys(), ensureQuickData()]);
-  let cmd_list = quick_cmd_list()
-    .concat(
-      goto_items.map((item) =>
-        createQuickMenuItem("goto", item.value, item.meta, { url: item.url })
-      )
-    )
-    .concat(
+
+  const groups = [
+    ["quicks", quick_cmd_list()],
+    [
+      "vakken",
       vakken.map((item) =>
         createQuickMenuItem("vak", item.value, item.meta, {
           url: item.url,
           loadChildren: () => getCourseOptions(item.url),
         })
-      )
-    )
-    .concat(
+      ),
+    ],
+    [
+      "links",
       links.map((item) =>
         createQuickMenuItem("link", item.value, item.meta, { url: item.url })
-      )
-    )
-    .concat([
-      createQuickMenuItem("cmd", "home", "command"),
-      createQuickMenuItem("cmd", "quick add", "command"),
-      createQuickMenuItem("cmd", "quick remove", "command"),
-      createQuickMenuItem("cmd", "unbloat", "command"),
-      createQuickMenuItem("cmd", "config", "command"),
-      createQuickMenuItem("cmd", "clearsettings", "command"),
-      createQuickMenuItem("cmd", "discord", "command"),
-      createQuickMenuItem("cmd", "dizzy", "command"),
-      createQuickMenuItem("cmd", "breakdmenu", "command"),
-      createQuickMenuItem("cmd", "glass", "command"),
-      createQuickMenuItem("cmd", "ridge", "command"),
-      createQuickMenuItem("cmd", "reset plant", "command"),
-      createQuickMenuItem("cmd", "remove current theme", "command"),
-      createQuickMenuItem("cmd", "posh text", "command"),
-      createQuickMenuItem("cmd", "funny text", "command"),
-    ]);
+      ),
+    ],
+    [
+      "go to",
+      goto_items.map((item) =>
+        createQuickMenuItem("goto", item.value, item.meta, { url: item.url })
+      ),
+    ],
+    [
+      "commando's",
+      [
+        createQuickMenuItem("cmd", "home", "Ga naar de startpagina"),
+        createQuickMenuItem("cmd", "quick add", "Voeg een quick toe"),
+        createQuickMenuItem("cmd", "quick remove", "Verwijder een quick"),
+        createQuickMenuItem("cmd", "unbloat", "Wis de hele pagina"),
+        createQuickMenuItem("cmd", "config", "Bewerk de instellingen"),
+        createQuickMenuItem("cmd", "clearsettings", "Wis alle SMPP-data"),
+        createQuickMenuItem("cmd", "discord", "Open de SMPP-Discord"),
+        createQuickMenuItem("cmd", "dizzy", "Laat alles draaien"),
+        createQuickMenuItem("cmd", "breakdmenu", "Zet de match-scores uit"),
+        createQuickMenuItem("cmd", "glass", "Zet glas-modus aan"),
+        createQuickMenuItem("cmd", "ridge", "Zet ridge-modus aan"),
+        createQuickMenuItem("cmd", "reset plant", "Herstart de plant"),
+        createQuickMenuItem(
+          "cmd",
+          "remove current theme",
+          "Verwijder het huidige thema"
+        ),
+        createQuickMenuItem("cmd", "posh text", "Chique lettertype aanzetten"),
+        createQuickMenuItem(
+          "cmd",
+          "funny text",
+          "Grappig lettertype aanzetten"
+        ),
+      ],
+    ],
+  ];
+
+  let cmd_list = [];
+  for (const [label, items] of groups) {
+    if (items.length == 0) continue;
+    cmd_list.push({ header: true, value: label });
+    cmd_list = cmd_list.concat(items);
+  }
 
   if (dmenuConfig.toplevelConfig) {
+    cmd_list.push({ header: true, value: "config" });
     cmd_list = cmd_list.concat(await getDMenuOptionsForSettings(true));
   }
 
@@ -412,7 +436,7 @@ export async function do_qm(opener = "") {
           remove_quick_interactive();
           return;
         case "discord":
-          openURL("https://discord.com/invite/qCHZYepDqZ");
+          openURL("https://discord.com/invite/A77xPC9qdW");
           return;
         case "home":
           openURL("/");
@@ -422,6 +446,9 @@ export async function do_qm(opener = "") {
           return;
         case "ridge":
           document.body.classList.add("ridge");
+          return;
+        case "glass":
+          document.body.classList.add("glass");
           return;
         case "gcbeta":
           openGlobalChat(null, true);
@@ -494,7 +521,7 @@ export async function do_qm(opener = "") {
         }
       }
     },
-    "quick:",
+    "",
     (opener = opener)
   );
 }

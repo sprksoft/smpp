@@ -26,10 +26,10 @@ The extension version lives in `extension/manifest.json`. The `package.json` ver
 
 There are two bundles, which talk to each other through `browser.runtime.sendMessage`:
 
-| Bundle | Entry | Role |
-|---|---|---|
-| Content script | `src/index.ts` → `src/main-features/main.ts` | Runs in every Smartschool frame. Builds all UI. |
-| Background service worker | `src/background-scripts/index.ts` | Owns `browser.storage.local`, settings, themes, images, external API calls, and stylesheet registration. |
+| Bundle                    | Entry                                        | Role                                                                                                     |
+| ------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Content script            | `src/index.ts` → `src/main-features/main.ts` | Runs in every Smartschool frame. Builds all UI.                                                          |
+| Background service worker | `src/background-scripts/index.ts`            | Owns `browser.storage.local`, settings, themes, images, external API calls, and stylesheet registration. |
 
 - **Message bus:** the content script sends `{ action: "...", ...args }`. `handleMessage` in `src/background-scripts/index.ts` is one long `if (message.action === ...)` chain. To add a capability, add a branch there and call `sendResponse`. Actions marked `// for migration, NEVER use this!!!` are only for `src/fixes-utils/migration.ts`.
 - **Network requests** to third-party APIs (OpenWeather, De Lijn, iRail, theme sharing) go through the background script, not the content script. Validate URLs that come in through messages (see `fetchIRailData`).
@@ -91,6 +91,7 @@ Where CSS goes in `src/styles/`:
 
 ## Conventions and gotchas
 
+- Do not add comments to code. No `//` or `/* */` comments in new or changed code.
 - Text the user sees is a mix of Dutch and English, with Dutch as the target audience's language. Match the language of the surrounding feature. Code and identifiers are in English, and comments are in either language.
 - TypeScript is strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`, `verbatimModuleSyntax`, so use `import { type X }` for types). About 15 older files (mostly widgets and some UI) begin with `// @ts-nocheck`. Don't add it to new files, and don't remove it from an existing one unless you fix the resulting errors.
 - The content script runs with `all_frames: true`, so code can run inside iframes as well. Guard with `window === window.top` where it matters.
