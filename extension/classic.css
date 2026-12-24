@@ -5814,7 +5814,9 @@ button.open-theme-editor-button:hover {
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  text-wrap-mode: nowrap;
+  overflow-x: hidden;
 }
 .punten-vak-value {
   color: var(--punten-waarde);
@@ -5914,6 +5916,7 @@ button.open-theme-editor-button:hover {
 }
 .notes-surface {
   --notes-line: 1.75rem;
+  position: relative;
 }
 .notes-textarea {
   display: block;
@@ -5959,9 +5962,18 @@ button.open-theme-editor-button:hover {
 .notes-textarea:focus-visible {
   outline: none;
 }
-.notes-widget .notes-textarea::placeholder {
-  color: var(--color-text) !important;
-  opacity: 0.45 !important;
+.notes-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: var(--notes-line);
+  opacity: 0.45;
+  pointer-events: none;
+}
+.notes-placeholder[hidden] {
+  display: none;
 }
 
 /* src/styles/core/volgende-vak.css */

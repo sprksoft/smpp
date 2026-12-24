@@ -134,7 +134,9 @@
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  text-wrap-mode: nowrap;
+  overflow-x: hidden;
 }
 
 .punten-vak-value {

@@ -3,6 +3,26 @@ import { WidgetBase, registerWidget } from "./widgets.js";
 
 const SAVE_DEBOUNCE_MS = 400;
 const UNDO_MS = 6000;
+const MIN_LINES = 8;
+
+function trimNote(value: string) {
+  return value.trimEnd();
+}
+
+function padNote(value: string) {
+  const missing = MIN_LINES - value.split("\n").length;
+  return missing > 0 ? value + "\n".repeat(missing) : value;
+}
+
+function setNoteValue(textarea: HTMLTextAreaElement, value: string) {
+  if (textarea.value === value) return;
+  const { selectionStart, selectionEnd } = textarea;
+  textarea.value = value;
+  textarea.setSelectionRange(
+    Math.min(selectionStart, value.length),
+    Math.min(selectionEnd, value.length)
+  );
+}
 
 class NotesWidget extends WidgetBase {
   override get displayName() {
@@ -66,109 +86,84 @@ class NotesWidget extends WidgetBase {
     clearButton.type = "button";
     clearButton.classList.add("notes-action");
     clearButton.innerText = "Wissen";
-    clearButton.hidden = text.length === 0;
+    clearButton.hidden = trimNote(text) === "";
     header.appendChild(clearButton);
 
     const textarea = document.createElement("textarea");
     textarea.classList.add("notes-textarea");
-    textarea.placeholder = "Schrijf hier iets...";
+    textarea.ariaLabel = this.displayName;
     textarea.spellcheck = false;
-    textarea.value = text;
+    textarea.value = padNote(text);
+    textarea.setSelectionRange(text.length, text.length);
+
+    const placeholder = document.createElement("div");
+    placeholder.classList.add("notes-placeholder");
+    placeholder.ariaHidden = "true";
+    placeholder.innerText = "Schrijf hier iets...";
+    placeholder.hidden = trimNote(text) !== "";
+
     const surface = document.createElement("div");
     surface.classList.add("notes-surface");
-    surface.appendChild(textarea);
+    surface.append(textarea, placeholder);
     container.appendChild(surface);
 
-    return { container, clearButton, textarea };
+    return { container, clearButton, textarea, placeholder };
   }
 
   override async createContent() {
-    const { container, clearButton, textarea } = this.#build(
+    const { container, clearButton, textarea, placeholder } = this.#build(
       await this.getSetting("text")
     );
 
     let undoText: string | null = null;
 
-    const showClear = () => {
+    const refresh = () => {
       clearTimeout(this.#undoTimeout);
       undoText = null;
       clearButton.innerText = "Wissen";
       clearButton.classList.remove("notes-action--undo");
-      clearButton.hidden = textarea.value.length === 0;
+      const isEmpty = trimNote(textarea.value) === "";
+      clearButton.hidden = isEmpty;
+      placeholder.hidden = !isEmpty;
     };
 
-    textarea.addEventListener("input", () => {
-      this.#scheduleSave(textarea.value);
-      showClear();
-    });
-
-    textarea.addEventListener("click", (event) => {
-      if (textarea.selectionStart !== textarea.value.length) return;
-      const lineHeight = parseFloat(getComputedStyle(textarea).lineHeight);
-      if (!lineHeight) return;
-      const rect = textarea.getBoundingClientRect();
-      const clickedLine = Math.floor(
-        (event.clientY - rect.top + textarea.scrollTop) / lineHeight
-      );
-      const usedLines = this.#contentLines(textarea, lineHeight);
-      const missing = clickedLine - usedLines + 1;
-      if (missing <= 0) return;
-      textarea.setRangeText(
-        "\n".repeat(missing),
-        textarea.value.length,
-        textarea.value.length,
-        "end"
-      );
-      this.#scheduleSave(textarea.value);
-      showClear();
+    textarea.addEventListener("input", (event) => {
+      if (!(event instanceof InputEvent && event.isComposing)) {
+        setNoteValue(textarea, padNote(textarea.value));
+      }
+      this.#scheduleSave(trimNote(textarea.value));
+      refresh();
     });
 
     textarea.addEventListener("blur", () => {
-      const trimmed = textarea.value.replace(/\s+$/, "");
-      if (trimmed !== textarea.value) {
-        textarea.value = trimmed;
-        this.#scheduleSave(trimmed);
-        showClear();
-      }
+      setNoteValue(textarea, padNote(trimNote(textarea.value)));
       this.#flushSave();
     });
 
     clearButton.addEventListener("click", () => {
       if (undoText !== null) {
-        textarea.value = undoText;
-        this.#scheduleSave(undoText);
+        const restored = undoText;
+        textarea.value = padNote(restored);
+        this.#scheduleSave(restored);
         this.#flushSave();
-        showClear();
+        refresh();
         textarea.focus();
-        textarea.setSelectionRange(undoText.length, undoText.length);
+        textarea.setSelectionRange(restored.length, restored.length);
         return;
       }
 
-      undoText = textarea.value;
-      textarea.value = "";
+      undoText = trimNote(textarea.value);
+      textarea.value = padNote("");
+      textarea.setSelectionRange(0, 0);
+      placeholder.hidden = false;
       this.#scheduleSave("");
       this.#flushSave();
       clearButton.innerText = "Ongedaan maken";
       clearButton.classList.add("notes-action--undo");
-      this.#undoTimeout = setTimeout(showClear, UNDO_MS);
+      this.#undoTimeout = setTimeout(refresh, UNDO_MS);
     });
 
     return container;
-  }
-
-  #contentLines(textarea: HTMLTextAreaElement, lineHeight: number) {
-    const { height, minHeight } = textarea.style;
-    const fieldSizing = textarea.style.getPropertyValue("field-sizing");
-    const scrollTop = textarea.scrollTop;
-    textarea.style.setProperty("field-sizing", "fixed");
-    textarea.style.minHeight = "0";
-    textarea.style.height = "0";
-    const lines = Math.max(1, Math.round(textarea.scrollHeight / lineHeight));
-    textarea.style.height = height;
-    textarea.style.minHeight = minHeight;
-    textarea.style.setProperty("field-sizing", fieldSizing);
-    textarea.scrollTop = scrollTop;
-    return lines;
   }
 
   override createPreview() {
