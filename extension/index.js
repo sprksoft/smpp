@@ -14930,7 +14930,33 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     ctx.quadraticCurveTo(x3, y3, x3 + radius, y3);
     ctx.closePath();
   }
-  var GameBase = class extends WidgetBase {
+  var GameBase = class _GameBase extends WidgetBase {
+    static #focusedGame = null;
+    async #focusGame() {
+      if (_GameBase.#focusedGame === this) return;
+      if (_GameBase.#focusedGame) {
+        await _GameBase.#focusedGame.#unfocusGame();
+      }
+      _GameBase.#focusedGame = this;
+      this.element.classList.add("smpp-game-focused");
+      if (this.playing) {
+        this.#lastTs = void 0;
+        this.#animationFrameId = requestAnimationFrame((ts) => {
+          this.#draw(ts);
+        });
+      }
+    }
+    async #unfocusGame() {
+      if (_GameBase.#focusedGame !== this) return;
+      await this.#releasePressedKeys();
+      if (this.#animationFrameId !== null) {
+        cancelAnimationFrame(this.#animationFrameId);
+        this.#animationFrameId = null;
+      }
+      this.#lastTs = void 0;
+      _GameBase.#focusedGame = null;
+      this.element.classList.remove("smpp-game-focused");
+    }
     // canvas and menu are created in createContent(), before a game can start
     canvas;
     menu;
@@ -14943,6 +14969,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     #optionElements = {};
     #lastTs;
     #ctx = null;
+    #pressedKeys = /* @__PURE__ */ new Map();
+    #animationFrameId = null;
     #scoreEl;
     #buttonEl;
     get category() {
@@ -14965,23 +14993,33 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     }
     constructor() {
       super();
+      this.element.addEventListener("pointerdown", async () => {
+        if (document.body.classList.contains("smpp-widget-edit-mode") || this.element.classList.contains("smpp-widget-preview") || this.element.classList.contains("smpp-widget-dragging")) {
+          return;
+        }
+        await this.#focusGame();
+      });
+      document.addEventListener("pointerdown", async (e5) => {
+        if (_GameBase.#focusedGame === this && !this.element.contains(e5.target)) {
+          await this.#unfocusGame();
+        }
+      });
       this.element.classList.add("smpp-game-widget");
       document.addEventListener("keydown", async (e5) => {
-        if (e5.repeat) {
+        if (_GameBase.#focusedGame !== this || e5.repeat) {
           return;
         }
         if (this.playing) {
+          this.#pressedKeys.set(e5.code, { key: e5.key, code: e5.code });
           await this.onKeyDown(e5);
-        } else if (this.hasPlayedAtLeastOnce) {
-          if (e5.code === "Space") {
-            await this.#startGame();
-          }
+        } else if (this.hasPlayedAtLeastOnce && e5.code === "Space") {
+          await this.#startGame();
         }
       });
       document.addEventListener("keyup", async (e5) => {
-        if (this.playing) {
-          await this.onKeyUp(e5);
-        }
+        if (!this.#pressedKeys.has(e5.code)) return;
+        this.#pressedKeys.delete(e5.code);
+        await this.onKeyUp(e5);
       });
     }
     // Start Protected (Use these functions in sub classes)
@@ -14998,6 +15036,18 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       return this.settings;
     }
     // End protected
+    async #releasePressedKeys() {
+      const pressedKeys = [...this.#pressedKeys.values()];
+      this.#pressedKeys.clear();
+      for (const key of pressedKeys) {
+        await this.onKeyUp(
+          new KeyboardEvent("keyup", {
+            key: key.key,
+            code: key.code
+          })
+        );
+      }
+    }
     #updateOpt(name, value) {
       const elements = this.#optionElements[name];
       if (!elements) return;
@@ -15014,6 +15064,10 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
     }
     #draw(ts) {
+      this.#animationFrameId = null;
+      if (!this.playing || _GameBase.#focusedGame !== this) {
+        return;
+      }
       if (this.#lastTs === void 0) {
         this.#lastTs = ts;
       }
@@ -15037,12 +15091,13 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         return;
       }
       if (this.playing) {
-        requestAnimationFrame((ts2) => {
+        this.#animationFrameId = requestAnimationFrame((ts2) => {
           this.#draw(ts2);
         });
       }
     }
     async #startGame() {
+      await this.#focusGame();
       this.canvas.style.display = "block";
       this.menu.style.display = "none";
       this.#requestStopGame = false;
@@ -15051,7 +15106,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       this.score = 0;
       await this.onGameStart();
       this.#lastTs = void 0;
-      window.requestAnimationFrame((ts) => {
+      this.#animationFrameId = requestAnimationFrame((ts) => {
         this.#draw(ts);
       });
     }
