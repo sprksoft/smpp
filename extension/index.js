@@ -597,10 +597,10 @@ Is it scaring you off?`,
       for (var h4 = 0; h4 < l4; h4++) {
         i6(s4, o5), o5 += 4, o5 += 4, o5 += 4, i6(s4, o5 += 4);
         c5 = i6(s4, o5 += 4);
-        var d3 = i6(s4, o5 += 4), A2 = r6(s4, o5 += 4), g3 = r6(s4, o5 + 2), p4 = r6(s4, o5 + 4);
+        var d3 = i6(s4, o5 += 4), A = r6(s4, o5 += 4), g2 = r6(s4, o5 + 2), p4 = r6(s4, o5 + 4);
         o5 += 6;
         var m2 = i6(s4, o5 += 8);
-        o5 += 4, o5 += A2 + g3 + p4, UZIP2._readLocal(s4, m2, a5, c5, d3, t5);
+        o5 += 4, o5 += A + g2 + p4, UZIP2._readLocal(s4, m2, a5, c5, d3, t5);
       }
       return a5;
     }, UZIP2._readLocal = function(e6, t5, r6, i6, o5, a5) {
@@ -617,8 +617,8 @@ Is it scaring you off?`,
         if (0 == l4) r6[h4] = new Uint8Array(d3.buffer.slice(t5, t5 + i6));
         else {
           if (8 != l4) throw "unknown compression method: " + l4;
-          var A2 = new Uint8Array(o5);
-          UZIP2.inflateRaw(d3, A2), r6[h4] = A2;
+          var A = new Uint8Array(o5);
+          UZIP2.inflateRaw(d3, A), r6[h4] = A;
         }
       }
     }, UZIP2.inflateRaw = function(e6, t5) {
@@ -646,16 +646,16 @@ Is it scaring you off?`,
       r6 += 22;
       var u4 = new Uint8Array(r6), h4 = 0, d3 = [];
       for (var s4 in a5) {
-        var A2 = a5[s4];
-        d3.push(h4), h4 = UZIP2._writeHeader(u4, h4, s4, A2, 0);
+        var A = a5[s4];
+        d3.push(h4), h4 = UZIP2._writeHeader(u4, h4, s4, A, 0);
       }
-      var g3 = 0, p4 = h4;
+      var g2 = 0, p4 = h4;
       for (var s4 in a5) {
-        A2 = a5[s4];
-        d3.push(h4), h4 = UZIP2._writeHeader(u4, h4, s4, A2, 1, d3[g3++]);
+        A = a5[s4];
+        d3.push(h4), h4 = UZIP2._writeHeader(u4, h4, s4, A, 1, d3[g2++]);
       }
       var m2 = h4 - p4;
-      return i6(u4, h4, 101010256), h4 += 4, o5(u4, h4 += 4, g3), o5(u4, h4 += 2, g3), i6(u4, h4 += 2, m2), i6(u4, h4 += 4, p4), h4 += 4, h4 += 2, u4.buffer;
+      return i6(u4, h4, 101010256), h4 += 4, o5(u4, h4 += 4, g2), o5(u4, h4 += 2, g2), i6(u4, h4 += 2, m2), i6(u4, h4 += 4, p4), h4 += 4, h4 += 2, u4.buffer;
     }, UZIP2._noNeed = function(e6) {
       var t5 = e6.split(".").pop().toLowerCase();
       return -1 != "png,jpg,jpeg,zip".indexOf(t5);
@@ -736,24 +736,24 @@ Is it scaring you off?`,
         }
         return c5 >>> 3;
       }
-      var d3 = a5.lits, A2 = a5.strt, g3 = a5.prev, p4 = 0, m2 = 0, w2 = 0, v3 = 0, b4 = 0, y3 = 0;
-      for (h4 > 2 && (A2[y3 = UZIP2.F._hash(e6, 0)] = 0), l4 = 0; l4 < h4; l4++) {
-        if (b4 = y3, l4 + 1 < h4 - 2) {
+      var d3 = a5.lits, A = a5.strt, g2 = a5.prev, p4 = 0, m2 = 0, w2 = 0, v3 = 0, b3 = 0, y3 = 0;
+      for (h4 > 2 && (A[y3 = UZIP2.F._hash(e6, 0)] = 0), l4 = 0; l4 < h4; l4++) {
+        if (b3 = y3, l4 + 1 < h4 - 2) {
           y3 = UZIP2.F._hash(e6, l4 + 1);
-          var E2 = l4 + 1 & 32767;
-          g3[E2] = A2[y3], A2[y3] = E2;
+          var E = l4 + 1 & 32767;
+          g2[E] = A[y3], A[y3] = E;
         }
         if (u4 <= l4) {
           (p4 > 14e3 || m2 > 26697) && h4 - l4 > 100 && (u4 < l4 && (d3[p4] = l4 - u4, p4 += 2, u4 = l4), c5 = UZIP2.F._writeBlock(l4 == h4 - 1 || u4 == h4 ? 1 : 0, d3, p4, v3, e6, w2, l4 - w2, t5, c5), p4 = m2 = v3 = 0, w2 = l4);
           var F = 0;
-          l4 < h4 - 2 && (F = UZIP2.F._bestMatch(e6, l4, g3, b4, Math.min(o5[2], h4 - l4), o5[3]));
+          l4 < h4 - 2 && (F = UZIP2.F._bestMatch(e6, l4, g2, b3, Math.min(o5[2], h4 - l4), o5[3]));
           var _ = F >>> 16, B = 65535 & F;
           if (0 != F) {
             B = 65535 & F;
             var U = s4(_ = F >>> 16, a5.of0);
             a5.lhst[257 + U]++;
-            var C2 = s4(B, a5.df0);
-            a5.dhst[C2]++, v3 += a5.exb[U] + a5.dxb[C2], d3[p4] = _ << 23 | l4 - u4, d3[p4 + 1] = B << 16 | U << 8 | C2, p4 += 2, u4 = l4 + _;
+            var C = s4(B, a5.df0);
+            a5.dhst[C]++, v3 += a5.exb[U] + a5.dxb[C], d3[p4] = _ << 23 | l4 - u4, d3[p4 + 1] = B << 16 | U << 8 | C, p4 += 2, u4 = l4 + _;
           } else a5.lhst[e6[l4]]++;
           m2++;
         }
@@ -769,9 +769,9 @@ Is it scaring you off?`,
           if (d3 > c5) {
             if (u4 = l4, (c5 = d3) >= o5) break;
             l4 + 2 < d3 && (d3 = l4 + 2);
-            for (var A2 = 0, g3 = 0; g3 < d3 - 2; g3++) {
-              var p4 = t5 - l4 + g3 + 32768 & 32767, m2 = p4 - r6[p4] + 32768 & 32767;
-              m2 > A2 && (A2 = m2, f5 = p4);
+            for (var A = 0, g2 = 0; g2 < d3 - 2; g2++) {
+              var p4 = t5 - l4 + g2 + 32768 & 32767, m2 = p4 - r6[p4] + 32768 & 32767;
+              m2 > A && (A = m2, f5 = p4);
             }
           }
         }
@@ -786,32 +786,32 @@ Is it scaring you off?`,
     }, UZIP2.F._hash = function(e6, t5) {
       return (e6[t5] << 8 | e6[t5 + 1]) + (e6[t5 + 2] << 4) & 65535;
     }, UZIP2.saved = 0, UZIP2.F._writeBlock = function(e6, t5, r6, i6, o5, a5, s4, f5, l4) {
-      var c5, u4, h4, d3, A2, g3, p4, m2, w2, v3 = UZIP2.F.U, b4 = UZIP2.F._putsF, y3 = UZIP2.F._putsE;
-      v3.lhst[256]++, u4 = (c5 = UZIP2.F.getTrees())[0], h4 = c5[1], d3 = c5[2], A2 = c5[3], g3 = c5[4], p4 = c5[5], m2 = c5[6], w2 = c5[7];
-      var E2 = 32 + (0 == (l4 + 3 & 7) ? 0 : 8 - (l4 + 3 & 7)) + (s4 << 3), F = i6 + UZIP2.F.contSize(v3.fltree, v3.lhst) + UZIP2.F.contSize(v3.fdtree, v3.dhst), _ = i6 + UZIP2.F.contSize(v3.ltree, v3.lhst) + UZIP2.F.contSize(v3.dtree, v3.dhst);
+      var c5, u4, h4, d3, A, g2, p4, m2, w2, v3 = UZIP2.F.U, b3 = UZIP2.F._putsF, y3 = UZIP2.F._putsE;
+      v3.lhst[256]++, u4 = (c5 = UZIP2.F.getTrees())[0], h4 = c5[1], d3 = c5[2], A = c5[3], g2 = c5[4], p4 = c5[5], m2 = c5[6], w2 = c5[7];
+      var E = 32 + (0 == (l4 + 3 & 7) ? 0 : 8 - (l4 + 3 & 7)) + (s4 << 3), F = i6 + UZIP2.F.contSize(v3.fltree, v3.lhst) + UZIP2.F.contSize(v3.fdtree, v3.dhst), _ = i6 + UZIP2.F.contSize(v3.ltree, v3.lhst) + UZIP2.F.contSize(v3.dtree, v3.dhst);
       _ += 14 + 3 * p4 + UZIP2.F.contSize(v3.itree, v3.ihst) + (2 * v3.ihst[16] + 3 * v3.ihst[17] + 7 * v3.ihst[18]);
       for (var B = 0; B < 286; B++) v3.lhst[B] = 0;
       for (B = 0; B < 30; B++) v3.dhst[B] = 0;
       for (B = 0; B < 19; B++) v3.ihst[B] = 0;
-      var U = E2 < F && E2 < _ ? 0 : F < _ ? 1 : 2;
-      if (b4(f5, l4, e6), b4(f5, l4 + 1, U), l4 += 3, 0 == U) {
+      var U = E < F && E < _ ? 0 : F < _ ? 1 : 2;
+      if (b3(f5, l4, e6), b3(f5, l4 + 1, U), l4 += 3, 0 == U) {
         for (; 0 != (7 & l4); ) l4++;
         l4 = UZIP2.F._copyExact(o5, a5, s4, f5, l4);
       } else {
-        var C2, I;
-        if (1 == U && (C2 = v3.fltree, I = v3.fdtree), 2 == U) {
-          UZIP2.F.makeCodes(v3.ltree, u4), UZIP2.F.revCodes(v3.ltree, u4), UZIP2.F.makeCodes(v3.dtree, h4), UZIP2.F.revCodes(v3.dtree, h4), UZIP2.F.makeCodes(v3.itree, d3), UZIP2.F.revCodes(v3.itree, d3), C2 = v3.ltree, I = v3.dtree, y3(f5, l4, A2 - 257), y3(f5, l4 += 5, g3 - 1), y3(f5, l4 += 5, p4 - 4), l4 += 4;
+        var C, I;
+        if (1 == U && (C = v3.fltree, I = v3.fdtree), 2 == U) {
+          UZIP2.F.makeCodes(v3.ltree, u4), UZIP2.F.revCodes(v3.ltree, u4), UZIP2.F.makeCodes(v3.dtree, h4), UZIP2.F.revCodes(v3.dtree, h4), UZIP2.F.makeCodes(v3.itree, d3), UZIP2.F.revCodes(v3.itree, d3), C = v3.ltree, I = v3.dtree, y3(f5, l4, A - 257), y3(f5, l4 += 5, g2 - 1), y3(f5, l4 += 5, p4 - 4), l4 += 4;
           for (var Q = 0; Q < p4; Q++) y3(f5, l4 + 3 * Q, v3.itree[1 + (v3.ordr[Q] << 1)]);
           l4 += 3 * p4, l4 = UZIP2.F._codeTiny(m2, v3.itree, f5, l4), l4 = UZIP2.F._codeTiny(w2, v3.itree, f5, l4);
         }
         for (var M3 = a5, x3 = 0; x3 < r6; x3 += 2) {
-          for (var S2 = t5[x3], R2 = S2 >>> 23, T = M3 + (8388607 & S2); M3 < T; ) l4 = UZIP2.F._writeLit(o5[M3++], C2, f5, l4);
-          if (0 != R2) {
-            var O = t5[x3 + 1], P = O >> 16, H2 = O >> 8 & 255, L2 = 255 & O;
-            y3(f5, l4 = UZIP2.F._writeLit(257 + H2, C2, f5, l4), R2 - v3.of0[H2]), l4 += v3.exb[H2], b4(f5, l4 = UZIP2.F._writeLit(L2, I, f5, l4), P - v3.df0[L2]), l4 += v3.dxb[L2], M3 += R2;
+          for (var S2 = t5[x3], R = S2 >>> 23, T = M3 + (8388607 & S2); M3 < T; ) l4 = UZIP2.F._writeLit(o5[M3++], C, f5, l4);
+          if (0 != R) {
+            var O = t5[x3 + 1], P = O >> 16, H2 = O >> 8 & 255, L = 255 & O;
+            y3(f5, l4 = UZIP2.F._writeLit(257 + H2, C, f5, l4), R - v3.of0[H2]), l4 += v3.exb[H2], b3(f5, l4 = UZIP2.F._writeLit(L, I, f5, l4), P - v3.df0[L]), l4 += v3.dxb[L], M3 += R;
           }
         }
-        l4 = UZIP2.F._writeLit(256, C2, f5, l4);
+        l4 = UZIP2.F._writeLit(256, C, f5, l4);
       }
       return l4;
     }, UZIP2.F._copyExact = function(e6, t5, r6, i6, o5) {
@@ -867,9 +867,9 @@ Is it scaring you off?`,
       i6.sort((function(e7, t6) {
         return e7.f - t6.f;
       }));
-      var u4 = i6[0], h4 = i6[1], d3 = 0, A2 = 1, g3 = 2;
-      for (i6[0] = { lit: -1, f: u4.f + h4.f, l: u4, r: h4, d: 0 }; A2 != f5 - 1; ) u4 = d3 != A2 && (g3 == f5 || i6[d3].f < i6[g3].f) ? i6[d3++] : i6[g3++], h4 = d3 != A2 && (g3 == f5 || i6[d3].f < i6[g3].f) ? i6[d3++] : i6[g3++], i6[A2++] = { lit: -1, f: u4.f + h4.f, l: u4, r: h4 };
-      var p4 = UZIP2.F.setDepth(i6[A2 - 1], 0);
+      var u4 = i6[0], h4 = i6[1], d3 = 0, A = 1, g2 = 2;
+      for (i6[0] = { lit: -1, f: u4.f + h4.f, l: u4, r: h4, d: 0 }; A != f5 - 1; ) u4 = d3 != A && (g2 == f5 || i6[d3].f < i6[g2].f) ? i6[d3++] : i6[g2++], h4 = d3 != A && (g2 == f5 || i6[d3].f < i6[g2].f) ? i6[d3++] : i6[g2++], i6[A++] = { lit: -1, f: u4.f + h4.f, l: u4, r: h4 };
+      var p4 = UZIP2.F.setDepth(i6[A - 1], 0);
       for (p4 > r6 && (UZIP2.F.restrictDepth(l4, r6, p4), p4 = r6), s4 = 0; s4 < f5; s4++) t5[1 + (l4[s4].lit << 1)] = l4[s4].d;
       return p4;
     }, UZIP2.F.setDepth = function(e6, t5) {
@@ -897,8 +897,8 @@ Is it scaring you off?`,
       if (3 == e6[0] && 0 == e6[1]) return t5 || new r6(0);
       var i6 = UZIP2.F, o5 = i6._bitsF, a5 = i6._bitsE, s4 = i6._decodeTiny, f5 = i6.makeCodes, l4 = i6.codes2map, c5 = i6._get17, u4 = i6.U, h4 = null == t5;
       h4 && (t5 = new r6(e6.length >>> 2 << 3));
-      for (var d3, A2, g3 = 0, p4 = 0, m2 = 0, w2 = 0, v3 = 0, b4 = 0, y3 = 0, E2 = 0, F = 0; 0 == g3; ) if (g3 = o5(e6, F, 1), p4 = o5(e6, F + 1, 2), F += 3, 0 != p4) {
-        if (h4 && (t5 = UZIP2.F._check(t5, E2 + (1 << 17))), 1 == p4 && (d3 = u4.flmap, A2 = u4.fdmap, b4 = 511, y3 = 31), 2 == p4) {
+      for (var d3, A, g2 = 0, p4 = 0, m2 = 0, w2 = 0, v3 = 0, b3 = 0, y3 = 0, E = 0, F = 0; 0 == g2; ) if (g2 = o5(e6, F, 1), p4 = o5(e6, F + 1, 2), F += 3, 0 != p4) {
+        if (h4 && (t5 = UZIP2.F._check(t5, E + (1 << 17))), 1 == p4 && (d3 = u4.flmap, A = u4.fdmap, b3 = 511, y3 = 31), 2 == p4) {
           m2 = a5(e6, F, 5) + 257, w2 = a5(e6, F + 5, 5) + 1, v3 = a5(e6, F + 10, 4) + 4, F += 14;
           for (var _ = 0; _ < 38; _ += 2) u4.itree[_] = 0, u4.itree[_ + 1] = 0;
           var B = 1;
@@ -906,37 +906,37 @@ Is it scaring you off?`,
             var U = a5(e6, F + 3 * _, 3);
             u4.itree[1 + (u4.ordr[_] << 1)] = U, U > B && (B = U);
           }
-          F += 3 * v3, f5(u4.itree, B), l4(u4.itree, B, u4.imap), d3 = u4.lmap, A2 = u4.dmap, F = s4(u4.imap, (1 << B) - 1, m2 + w2, e6, F, u4.ttree);
-          var C2 = i6._copyOut(u4.ttree, 0, m2, u4.ltree);
-          b4 = (1 << C2) - 1;
+          F += 3 * v3, f5(u4.itree, B), l4(u4.itree, B, u4.imap), d3 = u4.lmap, A = u4.dmap, F = s4(u4.imap, (1 << B) - 1, m2 + w2, e6, F, u4.ttree);
+          var C = i6._copyOut(u4.ttree, 0, m2, u4.ltree);
+          b3 = (1 << C) - 1;
           var I = i6._copyOut(u4.ttree, m2, w2, u4.dtree);
-          y3 = (1 << I) - 1, f5(u4.ltree, C2), l4(u4.ltree, C2, d3), f5(u4.dtree, I), l4(u4.dtree, I, A2);
+          y3 = (1 << I) - 1, f5(u4.ltree, C), l4(u4.ltree, C, d3), f5(u4.dtree, I), l4(u4.dtree, I, A);
         }
         for (; ; ) {
-          var Q = d3[c5(e6, F) & b4];
+          var Q = d3[c5(e6, F) & b3];
           F += 15 & Q;
           var M3 = Q >>> 4;
-          if (M3 >>> 8 == 0) t5[E2++] = M3;
+          if (M3 >>> 8 == 0) t5[E++] = M3;
           else {
             if (256 == M3) break;
-            var x3 = E2 + M3 - 254;
+            var x3 = E + M3 - 254;
             if (M3 > 264) {
               var S2 = u4.ldef[M3 - 257];
-              x3 = E2 + (S2 >>> 3) + a5(e6, F, 7 & S2), F += 7 & S2;
+              x3 = E + (S2 >>> 3) + a5(e6, F, 7 & S2), F += 7 & S2;
             }
-            var R2 = A2[c5(e6, F) & y3];
-            F += 15 & R2;
-            var T = R2 >>> 4, O = u4.ddef[T], P = (O >>> 4) + o5(e6, F, 15 & O);
-            for (F += 15 & O, h4 && (t5 = UZIP2.F._check(t5, E2 + (1 << 17))); E2 < x3; ) t5[E2] = t5[E2++ - P], t5[E2] = t5[E2++ - P], t5[E2] = t5[E2++ - P], t5[E2] = t5[E2++ - P];
-            E2 = x3;
+            var R = A[c5(e6, F) & y3];
+            F += 15 & R;
+            var T = R >>> 4, O = u4.ddef[T], P = (O >>> 4) + o5(e6, F, 15 & O);
+            for (F += 15 & O, h4 && (t5 = UZIP2.F._check(t5, E + (1 << 17))); E < x3; ) t5[E] = t5[E++ - P], t5[E] = t5[E++ - P], t5[E] = t5[E++ - P], t5[E] = t5[E++ - P];
+            E = x3;
           }
         }
       } else {
         0 != (7 & F) && (F += 8 - (7 & F));
-        var H2 = 4 + (F >>> 3), L2 = e6[H2 - 4] | e6[H2 - 3] << 8;
-        h4 && (t5 = UZIP2.F._check(t5, E2 + L2)), t5.set(new r6(e6.buffer, e6.byteOffset + H2, L2), E2), F = H2 + L2 << 3, E2 += L2;
+        var H2 = 4 + (F >>> 3), L = e6[H2 - 4] | e6[H2 - 3] << 8;
+        h4 && (t5 = UZIP2.F._check(t5, E + L)), t5.set(new r6(e6.buffer, e6.byteOffset + H2, L), E), F = H2 + L << 3, E += L;
       }
-      return t5.length == E2 ? t5 : t5.slice(0, E2);
+      return t5.length == E ? t5 : t5.slice(0, E);
     }, UZIP2.F._check = function(e6, t5) {
       var r6 = e6.length;
       if (t5 <= r6) return e6;
@@ -951,7 +951,7 @@ Is it scaring you off?`,
         else {
           var h4 = 0, d3 = 0;
           16 == u4 ? (d3 = 3 + s4(i6, o5, 2), o5 += 2, h4 = a5[l4 - 1]) : 17 == u4 ? (d3 = 3 + s4(i6, o5, 3), o5 += 3) : 18 == u4 && (d3 = 11 + s4(i6, o5, 7), o5 += 7);
-          for (var A2 = l4 + d3; l4 < A2; ) a5[l4] = h4, l4++;
+          for (var A = l4 + d3; l4 < A; ) a5[l4] = h4, l4++;
         }
       }
       return o5;
@@ -1038,64 +1038,64 @@ Is it scaring you off?`,
       const a5 = r5 * i5, s4 = _getBPP(o5), f5 = Math.ceil(r5 * s4 / 8), l4 = new Uint8Array(4 * a5), c5 = new Uint32Array(l4.buffer), { ctype: u4 } = o5, { depth: h4 } = o5, d3 = e5.readUshort;
       if (6 == u4) {
         const e6 = a5 << 2;
-        if (8 == h4) for (var A2 = 0; A2 < e6; A2 += 4) l4[A2] = t6[A2], l4[A2 + 1] = t6[A2 + 1], l4[A2 + 2] = t6[A2 + 2], l4[A2 + 3] = t6[A2 + 3];
-        if (16 == h4) for (A2 = 0; A2 < e6; A2++) l4[A2] = t6[A2 << 1];
+        if (8 == h4) for (var A = 0; A < e6; A += 4) l4[A] = t6[A], l4[A + 1] = t6[A + 1], l4[A + 2] = t6[A + 2], l4[A + 3] = t6[A + 3];
+        if (16 == h4) for (A = 0; A < e6; A++) l4[A] = t6[A << 1];
       } else if (2 == u4) {
         const e6 = o5.tabs.tRNS;
         if (null == e6) {
-          if (8 == h4) for (A2 = 0; A2 < a5; A2++) {
-            var g3 = 3 * A2;
-            c5[A2] = 255 << 24 | t6[g3 + 2] << 16 | t6[g3 + 1] << 8 | t6[g3];
+          if (8 == h4) for (A = 0; A < a5; A++) {
+            var g2 = 3 * A;
+            c5[A] = 255 << 24 | t6[g2 + 2] << 16 | t6[g2 + 1] << 8 | t6[g2];
           }
-          if (16 == h4) for (A2 = 0; A2 < a5; A2++) {
-            g3 = 6 * A2;
-            c5[A2] = 255 << 24 | t6[g3 + 4] << 16 | t6[g3 + 2] << 8 | t6[g3];
+          if (16 == h4) for (A = 0; A < a5; A++) {
+            g2 = 6 * A;
+            c5[A] = 255 << 24 | t6[g2 + 4] << 16 | t6[g2 + 2] << 8 | t6[g2];
           }
         } else {
           var p4 = e6[0];
           const r6 = e6[1], i6 = e6[2];
-          if (8 == h4) for (A2 = 0; A2 < a5; A2++) {
-            var m2 = A2 << 2;
-            g3 = 3 * A2;
-            c5[A2] = 255 << 24 | t6[g3 + 2] << 16 | t6[g3 + 1] << 8 | t6[g3], t6[g3] == p4 && t6[g3 + 1] == r6 && t6[g3 + 2] == i6 && (l4[m2 + 3] = 0);
+          if (8 == h4) for (A = 0; A < a5; A++) {
+            var m2 = A << 2;
+            g2 = 3 * A;
+            c5[A] = 255 << 24 | t6[g2 + 2] << 16 | t6[g2 + 1] << 8 | t6[g2], t6[g2] == p4 && t6[g2 + 1] == r6 && t6[g2 + 2] == i6 && (l4[m2 + 3] = 0);
           }
-          if (16 == h4) for (A2 = 0; A2 < a5; A2++) {
-            m2 = A2 << 2, g3 = 6 * A2;
-            c5[A2] = 255 << 24 | t6[g3 + 4] << 16 | t6[g3 + 2] << 8 | t6[g3], d3(t6, g3) == p4 && d3(t6, g3 + 2) == r6 && d3(t6, g3 + 4) == i6 && (l4[m2 + 3] = 0);
+          if (16 == h4) for (A = 0; A < a5; A++) {
+            m2 = A << 2, g2 = 6 * A;
+            c5[A] = 255 << 24 | t6[g2 + 4] << 16 | t6[g2 + 2] << 8 | t6[g2], d3(t6, g2) == p4 && d3(t6, g2 + 2) == r6 && d3(t6, g2 + 4) == i6 && (l4[m2 + 3] = 0);
           }
         }
       } else if (3 == u4) {
         const e6 = o5.tabs.PLTE, s5 = o5.tabs.tRNS, c6 = s5 ? s5.length : 0;
         if (1 == h4) for (var w2 = 0; w2 < i5; w2++) {
-          var v3 = w2 * f5, b4 = w2 * r5;
-          for (A2 = 0; A2 < r5; A2++) {
-            m2 = b4 + A2 << 2;
-            var y3 = 3 * (E2 = t6[v3 + (A2 >> 3)] >> 7 - ((7 & A2) << 0) & 1);
-            l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E2 < c6 ? s5[E2] : 255;
+          var v3 = w2 * f5, b3 = w2 * r5;
+          for (A = 0; A < r5; A++) {
+            m2 = b3 + A << 2;
+            var y3 = 3 * (E = t6[v3 + (A >> 3)] >> 7 - ((7 & A) << 0) & 1);
+            l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E < c6 ? s5[E] : 255;
           }
         }
-        if (2 == h4) for (w2 = 0; w2 < i5; w2++) for (v3 = w2 * f5, b4 = w2 * r5, A2 = 0; A2 < r5; A2++) {
-          m2 = b4 + A2 << 2, y3 = 3 * (E2 = t6[v3 + (A2 >> 2)] >> 6 - ((3 & A2) << 1) & 3);
-          l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E2 < c6 ? s5[E2] : 255;
+        if (2 == h4) for (w2 = 0; w2 < i5; w2++) for (v3 = w2 * f5, b3 = w2 * r5, A = 0; A < r5; A++) {
+          m2 = b3 + A << 2, y3 = 3 * (E = t6[v3 + (A >> 2)] >> 6 - ((3 & A) << 1) & 3);
+          l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E < c6 ? s5[E] : 255;
         }
-        if (4 == h4) for (w2 = 0; w2 < i5; w2++) for (v3 = w2 * f5, b4 = w2 * r5, A2 = 0; A2 < r5; A2++) {
-          m2 = b4 + A2 << 2, y3 = 3 * (E2 = t6[v3 + (A2 >> 1)] >> 4 - ((1 & A2) << 2) & 15);
-          l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E2 < c6 ? s5[E2] : 255;
+        if (4 == h4) for (w2 = 0; w2 < i5; w2++) for (v3 = w2 * f5, b3 = w2 * r5, A = 0; A < r5; A++) {
+          m2 = b3 + A << 2, y3 = 3 * (E = t6[v3 + (A >> 1)] >> 4 - ((1 & A) << 2) & 15);
+          l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E < c6 ? s5[E] : 255;
         }
-        if (8 == h4) for (A2 = 0; A2 < a5; A2++) {
-          var E2;
-          m2 = A2 << 2, y3 = 3 * (E2 = t6[A2]);
-          l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E2 < c6 ? s5[E2] : 255;
+        if (8 == h4) for (A = 0; A < a5; A++) {
+          var E;
+          m2 = A << 2, y3 = 3 * (E = t6[A]);
+          l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E < c6 ? s5[E] : 255;
         }
       } else if (4 == u4) {
-        if (8 == h4) for (A2 = 0; A2 < a5; A2++) {
-          m2 = A2 << 2;
-          var F = t6[_ = A2 << 1];
+        if (8 == h4) for (A = 0; A < a5; A++) {
+          m2 = A << 2;
+          var F = t6[_ = A << 1];
           l4[m2] = F, l4[m2 + 1] = F, l4[m2 + 2] = F, l4[m2 + 3] = t6[_ + 1];
         }
-        if (16 == h4) for (A2 = 0; A2 < a5; A2++) {
+        if (16 == h4) for (A = 0; A < a5; A++) {
           var _;
-          m2 = A2 << 2, F = t6[_ = A2 << 2];
+          m2 = A << 2, F = t6[_ = A << 2];
           l4[m2] = F, l4[m2 + 1] = F, l4[m2 + 2] = F, l4[m2 + 3] = t6[_ + 2];
         }
       } else if (0 == u4) for (p4 = o5.tabs.tRNS ? o5.tabs.tRNS : -1, w2 = 0; w2 < i5; w2++) {
@@ -1129,23 +1129,23 @@ Is it scaring you off?`,
         const r6 = t6.width, i6 = t6.height, o6 = _getBPP(t6), a6 = o6 >> 3, s5 = Math.ceil(r6 * o6 / 8), f6 = new Uint8Array(i6 * s5);
         let l4 = 0;
         const c5 = [0, 0, 4, 0, 2, 0, 1], u4 = [0, 4, 0, 2, 0, 1, 0], h4 = [8, 8, 8, 4, 4, 2, 2], d3 = [8, 8, 4, 4, 2, 2, 1];
-        let A2 = 0;
-        for (; A2 < 7; ) {
-          const p4 = h4[A2], m2 = d3[A2];
-          let w2 = 0, v3 = 0, b4 = c5[A2];
-          for (; b4 < i6; ) b4 += p4, v3++;
-          let y3 = u4[A2];
+        let A = 0;
+        for (; A < 7; ) {
+          const p4 = h4[A], m2 = d3[A];
+          let w2 = 0, v3 = 0, b3 = c5[A];
+          for (; b3 < i6; ) b3 += p4, v3++;
+          let y3 = u4[A];
           for (; y3 < r6; ) y3 += m2, w2++;
-          const E2 = Math.ceil(w2 * o6 / 8);
+          const E = Math.ceil(w2 * o6 / 8);
           _filterZero(e7, t6, l4, w2, v3);
-          let F = 0, _ = c5[A2];
+          let F = 0, _ = c5[A];
           for (; _ < i6; ) {
-            let t7 = u4[A2], i7 = l4 + F * E2 << 3;
+            let t7 = u4[A], i7 = l4 + F * E << 3;
             for (; t7 < r6; ) {
-              var g3;
-              if (1 == o6) g3 = (g3 = e7[i7 >> 3]) >> 7 - (7 & i7) & 1, f6[_ * s5 + (t7 >> 3)] |= g3 << 7 - ((7 & t7) << 0);
-              if (2 == o6) g3 = (g3 = e7[i7 >> 3]) >> 6 - (7 & i7) & 3, f6[_ * s5 + (t7 >> 2)] |= g3 << 6 - ((3 & t7) << 1);
-              if (4 == o6) g3 = (g3 = e7[i7 >> 3]) >> 4 - (7 & i7) & 15, f6[_ * s5 + (t7 >> 1)] |= g3 << 4 - ((1 & t7) << 2);
+              var g2;
+              if (1 == o6) g2 = (g2 = e7[i7 >> 3]) >> 7 - (7 & i7) & 1, f6[_ * s5 + (t7 >> 3)] |= g2 << 7 - ((7 & t7) << 0);
+              if (2 == o6) g2 = (g2 = e7[i7 >> 3]) >> 6 - (7 & i7) & 3, f6[_ * s5 + (t7 >> 2)] |= g2 << 6 - ((3 & t7) << 1);
+              if (4 == o6) g2 = (g2 = e7[i7 >> 3]) >> 4 - (7 & i7) & 15, f6[_ * s5 + (t7 >> 1)] |= g2 << 4 - ((1 & t7) << 2);
               if (o6 >= 8) {
                 const r7 = _ * s5 + t7 * a6;
                 for (let t8 = 0; t8 < a6; t8++) f6[r7 + t8] = e7[(i7 >> 3) + t8];
@@ -1154,7 +1154,7 @@ Is it scaring you off?`,
             }
             F++, _ += p4;
           }
-          w2 * v3 != 0 && (l4 += v3 * (1 + E2)), A2 += 1;
+          w2 * v3 != 0 && (l4 += v3 * (1 + E)), A += 1;
         }
         return f6;
       })(r5, e6)), r5;
@@ -1166,51 +1166,51 @@ Is it scaring you off?`,
       const e6 = { H: {} };
       return e6.H.N = function(t6, r5) {
         const i5 = Uint8Array;
-        let o5, a5, s4 = 0, f5 = 0, l4 = 0, c5 = 0, u4 = 0, h4 = 0, d3 = 0, A2 = 0, g3 = 0;
+        let o5, a5, s4 = 0, f5 = 0, l4 = 0, c5 = 0, u4 = 0, h4 = 0, d3 = 0, A = 0, g2 = 0;
         if (3 == t6[0] && 0 == t6[1]) return r5 || new i5(0);
-        const p4 = e6.H, m2 = p4.b, w2 = p4.e, v3 = p4.R, b4 = p4.n, y3 = p4.A, E2 = p4.Z, F = p4.m, _ = null == r5;
-        for (_ && (r5 = new i5(t6.length >>> 2 << 5)); 0 == s4; ) if (s4 = m2(t6, g3, 1), f5 = m2(t6, g3 + 1, 2), g3 += 3, 0 != f5) {
-          if (_ && (r5 = e6.H.W(r5, A2 + (1 << 17))), 1 == f5 && (o5 = F.J, a5 = F.h, h4 = 511, d3 = 31), 2 == f5) {
-            l4 = w2(t6, g3, 5) + 257, c5 = w2(t6, g3 + 5, 5) + 1, u4 = w2(t6, g3 + 10, 4) + 4, g3 += 14;
+        const p4 = e6.H, m2 = p4.b, w2 = p4.e, v3 = p4.R, b3 = p4.n, y3 = p4.A, E = p4.Z, F = p4.m, _ = null == r5;
+        for (_ && (r5 = new i5(t6.length >>> 2 << 5)); 0 == s4; ) if (s4 = m2(t6, g2, 1), f5 = m2(t6, g2 + 1, 2), g2 += 3, 0 != f5) {
+          if (_ && (r5 = e6.H.W(r5, A + (1 << 17))), 1 == f5 && (o5 = F.J, a5 = F.h, h4 = 511, d3 = 31), 2 == f5) {
+            l4 = w2(t6, g2, 5) + 257, c5 = w2(t6, g2 + 5, 5) + 1, u4 = w2(t6, g2 + 10, 4) + 4, g2 += 14;
             let e7 = 1;
             for (var B = 0; B < 38; B += 2) F.Q[B] = 0, F.Q[B + 1] = 0;
             for (B = 0; B < u4; B++) {
-              const r7 = w2(t6, g3 + 3 * B, 3);
+              const r7 = w2(t6, g2 + 3 * B, 3);
               F.Q[1 + (F.X[B] << 1)] = r7, r7 > e7 && (e7 = r7);
             }
-            g3 += 3 * u4, b4(F.Q, e7), y3(F.Q, e7, F.u), o5 = F.w, a5 = F.d, g3 = v3(F.u, (1 << e7) - 1, l4 + c5, t6, g3, F.v);
+            g2 += 3 * u4, b3(F.Q, e7), y3(F.Q, e7, F.u), o5 = F.w, a5 = F.d, g2 = v3(F.u, (1 << e7) - 1, l4 + c5, t6, g2, F.v);
             const r6 = p4.V(F.v, 0, l4, F.C);
             h4 = (1 << r6) - 1;
             const i6 = p4.V(F.v, l4, c5, F.D);
-            d3 = (1 << i6) - 1, b4(F.C, r6), y3(F.C, r6, o5), b4(F.D, i6), y3(F.D, i6, a5);
+            d3 = (1 << i6) - 1, b3(F.C, r6), y3(F.C, r6, o5), b3(F.D, i6), y3(F.D, i6, a5);
           }
           for (; ; ) {
-            const e7 = o5[E2(t6, g3) & h4];
-            g3 += 15 & e7;
+            const e7 = o5[E(t6, g2) & h4];
+            g2 += 15 & e7;
             const i6 = e7 >>> 4;
-            if (i6 >>> 8 == 0) r5[A2++] = i6;
+            if (i6 >>> 8 == 0) r5[A++] = i6;
             else {
               if (256 == i6) break;
               {
-                let e8 = A2 + i6 - 254;
+                let e8 = A + i6 - 254;
                 if (i6 > 264) {
                   const r6 = F.q[i6 - 257];
-                  e8 = A2 + (r6 >>> 3) + w2(t6, g3, 7 & r6), g3 += 7 & r6;
+                  e8 = A + (r6 >>> 3) + w2(t6, g2, 7 & r6), g2 += 7 & r6;
                 }
-                const o6 = a5[E2(t6, g3) & d3];
-                g3 += 15 & o6;
-                const s5 = o6 >>> 4, f6 = F.c[s5], l5 = (f6 >>> 4) + m2(t6, g3, 15 & f6);
-                for (g3 += 15 & f6; A2 < e8; ) r5[A2] = r5[A2++ - l5], r5[A2] = r5[A2++ - l5], r5[A2] = r5[A2++ - l5], r5[A2] = r5[A2++ - l5];
-                A2 = e8;
+                const o6 = a5[E(t6, g2) & d3];
+                g2 += 15 & o6;
+                const s5 = o6 >>> 4, f6 = F.c[s5], l5 = (f6 >>> 4) + m2(t6, g2, 15 & f6);
+                for (g2 += 15 & f6; A < e8; ) r5[A] = r5[A++ - l5], r5[A] = r5[A++ - l5], r5[A] = r5[A++ - l5], r5[A] = r5[A++ - l5];
+                A = e8;
               }
             }
           }
         } else {
-          0 != (7 & g3) && (g3 += 8 - (7 & g3));
-          const o6 = 4 + (g3 >>> 3), a6 = t6[o6 - 4] | t6[o6 - 3] << 8;
-          _ && (r5 = e6.H.W(r5, A2 + a6)), r5.set(new i5(t6.buffer, t6.byteOffset + o6, a6), A2), g3 = o6 + a6 << 3, A2 += a6;
+          0 != (7 & g2) && (g2 += 8 - (7 & g2));
+          const o6 = 4 + (g2 >>> 3), a6 = t6[o6 - 4] | t6[o6 - 3] << 8;
+          _ && (r5 = e6.H.W(r5, A + a6)), r5.set(new i5(t6.buffer, t6.byteOffset + o6, a6), A), g2 = o6 + a6 << 3, A += a6;
         }
-        return r5.length == A2 ? r5 : r5.slice(0, A2);
+        return r5.length == A ? r5 : r5.slice(0, A);
       }, e6.H.W = function(e7, t6) {
         const r5 = e7.length;
         if (t6 <= r5) return e7;
@@ -1335,16 +1335,16 @@ Is it scaring you off?`,
       let h4 = 0, d3 = 0;
       for (let r6 = 0; r6 < u4; r6++) for (let a6 = 0; a6 < c5; a6++) if (s4 >= 0 && f5 >= 0 ? (h4 = r6 * t6 + a6 << 2, d3 = (f5 + r6) * o5 + s4 + a6 << 2) : (h4 = (-f5 + r6) * t6 - s4 + a6 << 2, d3 = r6 * o5 + a6 << 2), 0 == l4) i5[d3] = e6[h4], i5[d3 + 1] = e6[h4 + 1], i5[d3 + 2] = e6[h4 + 2], i5[d3 + 3] = e6[h4 + 3];
       else if (1 == l4) {
-        var A2 = e6[h4 + 3] * (1 / 255), g3 = e6[h4] * A2, p4 = e6[h4 + 1] * A2, m2 = e6[h4 + 2] * A2, w2 = i5[d3 + 3] * (1 / 255), v3 = i5[d3] * w2, b4 = i5[d3 + 1] * w2, y3 = i5[d3 + 2] * w2;
-        const t7 = 1 - A2, r7 = A2 + w2 * t7, o6 = 0 == r7 ? 0 : 1 / r7;
-        i5[d3 + 3] = 255 * r7, i5[d3 + 0] = (g3 + v3 * t7) * o6, i5[d3 + 1] = (p4 + b4 * t7) * o6, i5[d3 + 2] = (m2 + y3 * t7) * o6;
+        var A = e6[h4 + 3] * (1 / 255), g2 = e6[h4] * A, p4 = e6[h4 + 1] * A, m2 = e6[h4 + 2] * A, w2 = i5[d3 + 3] * (1 / 255), v3 = i5[d3] * w2, b3 = i5[d3 + 1] * w2, y3 = i5[d3 + 2] * w2;
+        const t7 = 1 - A, r7 = A + w2 * t7, o6 = 0 == r7 ? 0 : 1 / r7;
+        i5[d3 + 3] = 255 * r7, i5[d3 + 0] = (g2 + v3 * t7) * o6, i5[d3 + 1] = (p4 + b3 * t7) * o6, i5[d3 + 2] = (m2 + y3 * t7) * o6;
       } else if (2 == l4) {
-        A2 = e6[h4 + 3], g3 = e6[h4], p4 = e6[h4 + 1], m2 = e6[h4 + 2], w2 = i5[d3 + 3], v3 = i5[d3], b4 = i5[d3 + 1], y3 = i5[d3 + 2];
-        A2 == w2 && g3 == v3 && p4 == b4 && m2 == y3 ? (i5[d3] = 0, i5[d3 + 1] = 0, i5[d3 + 2] = 0, i5[d3 + 3] = 0) : (i5[d3] = g3, i5[d3 + 1] = p4, i5[d3 + 2] = m2, i5[d3 + 3] = A2);
+        A = e6[h4 + 3], g2 = e6[h4], p4 = e6[h4 + 1], m2 = e6[h4 + 2], w2 = i5[d3 + 3], v3 = i5[d3], b3 = i5[d3 + 1], y3 = i5[d3 + 2];
+        A == w2 && g2 == v3 && p4 == b3 && m2 == y3 ? (i5[d3] = 0, i5[d3 + 1] = 0, i5[d3 + 2] = 0, i5[d3 + 3] = 0) : (i5[d3] = g2, i5[d3 + 1] = p4, i5[d3 + 2] = m2, i5[d3 + 3] = A);
       } else if (3 == l4) {
-        A2 = e6[h4 + 3], g3 = e6[h4], p4 = e6[h4 + 1], m2 = e6[h4 + 2], w2 = i5[d3 + 3], v3 = i5[d3], b4 = i5[d3 + 1], y3 = i5[d3 + 2];
-        if (A2 == w2 && g3 == v3 && p4 == b4 && m2 == y3) continue;
-        if (A2 < 220 && w2 > 20) return false;
+        A = e6[h4 + 3], g2 = e6[h4], p4 = e6[h4 + 1], m2 = e6[h4 + 2], w2 = i5[d3 + 3], v3 = i5[d3], b3 = i5[d3 + 1], y3 = i5[d3 + 2];
+        if (A == w2 && g2 == v3 && p4 == b3 && m2 == y3) continue;
+        if (A < 220 && w2 > 20) return false;
       }
       return true;
     }
@@ -1353,8 +1353,8 @@ Is it scaring you off?`,
       let o5 = 8;
       const a5 = e5, s4 = a5.readUshort, f5 = a5.readUint, l4 = { tabs: {}, frames: [] }, c5 = new Uint8Array(i5.length);
       let u4, h4 = 0, d3 = 0;
-      const A2 = [137, 80, 78, 71, 13, 10, 26, 10];
-      for (var g3 = 0; g3 < 8; g3++) if (i5[g3] != A2[g3]) throw "The input is not a PNG file!";
+      const A = [137, 80, 78, 71, 13, 10, 26, 10];
+      for (var g2 = 0; g2 < 8; g2++) if (i5[g2] != A[g2]) throw "The input is not a PNG file!";
       for (; o5 < i5.length; ) {
         const e6 = a5.readUint(i5, o5);
         o5 += 4;
@@ -1373,30 +1373,30 @@ Is it scaring you off?`,
           l4.tabs[r6] = f6;
         } else if ("CgBI" == r6) l4.tabs[r6] = i5.slice(o5, o5 + 4);
         else if ("IDAT" == r6) {
-          for (g3 = 0; g3 < e6; g3++) c5[h4 + g3] = i5[o5 + g3];
+          for (g2 = 0; g2 < e6; g2++) c5[h4 + g2] = i5[o5 + g2];
           h4 += e6;
         } else if ("acTL" == r6) l4.tabs[r6] = { num_frames: f5(i5, o5), num_plays: f5(i5, o5 + 4) }, u4 = new Uint8Array(i5.length);
         else if ("fcTL" == r6) {
-          if (0 != d3) (E2 = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u4.slice(0, d3), E2.rect.width, E2.rect.height), d3 = 0;
+          if (0 != d3) (E = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u4.slice(0, d3), E.rect.width, E.rect.height), d3 = 0;
           const e7 = { x: f5(i5, o5 + 12), y: f5(i5, o5 + 16), width: f5(i5, o5 + 4), height: f5(i5, o5 + 8) };
           let t6 = s4(i5, o5 + 22);
           t6 = s4(i5, o5 + 20) / (0 == t6 ? 100 : t6);
           const r7 = { rect: e7, delay: Math.round(1e3 * t6), dispose: i5[o5 + 24], blend: i5[o5 + 25] };
           l4.frames.push(r7);
         } else if ("fdAT" == r6) {
-          for (g3 = 0; g3 < e6 - 4; g3++) u4[d3 + g3] = i5[o5 + g3 + 4];
+          for (g2 = 0; g2 < e6 - 4; g2++) u4[d3 + g2] = i5[o5 + g2 + 4];
           d3 += e6 - 4;
         } else if ("pHYs" == r6) l4.tabs[r6] = [a5.readUint(i5, o5), a5.readUint(i5, o5 + 4), i5[o5 + 8]];
         else if ("cHRM" == r6) {
           l4.tabs[r6] = [];
-          for (g3 = 0; g3 < 8; g3++) l4.tabs[r6].push(a5.readUint(i5, o5 + 4 * g3));
+          for (g2 = 0; g2 < 8; g2++) l4.tabs[r6].push(a5.readUint(i5, o5 + 4 * g2));
         } else if ("tEXt" == r6 || "zTXt" == r6) {
           null == l4.tabs[r6] && (l4.tabs[r6] = {});
           var m2 = a5.nextZero(i5, o5), w2 = a5.readASCII(i5, o5, m2 - o5), v3 = o5 + e6 - m2 - 1;
           if ("tEXt" == r6) y3 = a5.readASCII(i5, m2 + 1, v3);
           else {
-            var b4 = _inflate(i5.slice(m2 + 2, m2 + 2 + v3));
-            y3 = a5.readUTF8(b4, 0, b4.length);
+            var b3 = _inflate(i5.slice(m2 + 2, m2 + 2 + v3));
+            y3 = a5.readUTF8(b3, 0, b3.length);
           }
           l4.tabs[r6][w2] = y3;
         } else if ("iTXt" == r6) {
@@ -1410,15 +1410,15 @@ Is it scaring you off?`,
           v3 = e6 - ((p4 = m2 + 1) - o5);
           if (0 == t6) y3 = a5.readUTF8(i5, p4, v3);
           else {
-            b4 = _inflate(i5.slice(p4, p4 + v3));
-            y3 = a5.readUTF8(b4, 0, b4.length);
+            b3 = _inflate(i5.slice(p4, p4 + v3));
+            y3 = a5.readUTF8(b3, 0, b3.length);
           }
           l4.tabs[r6][w2] = y3;
         } else if ("PLTE" == r6) l4.tabs[r6] = a5.readBytes(i5, o5, e6);
         else if ("hIST" == r6) {
           const e7 = l4.tabs.PLTE.length / 3;
           l4.tabs[r6] = [];
-          for (g3 = 0; g3 < e7; g3++) l4.tabs[r6].push(s4(i5, o5 + 2 * g3));
+          for (g2 = 0; g2 < e7; g2++) l4.tabs[r6].push(s4(i5, o5 + 2 * g2));
         } else if ("tRNS" == r6) 3 == l4.ctype ? l4.tabs[r6] = a5.readBytes(i5, o5, e6) : 0 == l4.ctype ? l4.tabs[r6] = s4(i5, o5) : 2 == l4.ctype && (l4.tabs[r6] = [s4(i5, o5), s4(i5, o5 + 2), s4(i5, o5 + 4)]);
         else if ("gAMA" == r6) l4.tabs[r6] = a5.readUint(i5, o5) / 1e5;
         else if ("sRGB" == r6) l4.tabs[r6] = i5[o5];
@@ -1426,8 +1426,8 @@ Is it scaring you off?`,
         else if ("IEND" == r6) break;
         o5 += e6, a5.readUint(i5, o5), o5 += 4;
       }
-      var E2;
-      return 0 != d3 && ((E2 = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u4.slice(0, d3), E2.rect.width, E2.rect.height)), l4.data = _decompress(l4, c5, l4.width, l4.height), delete l4.compress, delete l4.interlace, delete l4.filter, l4;
+      var E;
+      return 0 != d3 && ((E = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u4.slice(0, d3), E.rect.width, E.rect.height)), l4.data = _decompress(l4, c5, l4.width, l4.height), delete l4.compress, delete l4.interlace, delete l4.filter, l4;
     }, toRGBA8: function toRGBA8(e6) {
       const t6 = e6.width, r5 = e6.height;
       if (null == e6.tabs.acTL) return [decodeImage(e6.data, t6, r5, e6).buffer];
@@ -1435,10 +1435,10 @@ Is it scaring you off?`,
       null == e6.frames[0].data && (e6.frames[0].data = e6.data);
       const o5 = t6 * r5 * 4, a5 = new Uint8Array(o5), s4 = new Uint8Array(o5), f5 = new Uint8Array(o5);
       for (let c5 = 0; c5 < e6.frames.length; c5++) {
-        const u4 = e6.frames[c5], h4 = u4.rect.x, d3 = u4.rect.y, A2 = u4.rect.width, g3 = u4.rect.height, p4 = decodeImage(u4.data, A2, g3, e6);
+        const u4 = e6.frames[c5], h4 = u4.rect.x, d3 = u4.rect.y, A = u4.rect.width, g2 = u4.rect.height, p4 = decodeImage(u4.data, A, g2, e6);
         if (0 != c5) for (var l4 = 0; l4 < o5; l4++) f5[l4] = a5[l4];
-        if (0 == u4.blend ? _copyTile(p4, A2, g3, a5, t6, r5, h4, d3, 0) : 1 == u4.blend && _copyTile(p4, A2, g3, a5, t6, r5, h4, d3, 1), i5.push(a5.buffer.slice(0)), 0 == u4.dispose) ;
-        else if (1 == u4.dispose) _copyTile(s4, A2, g3, a5, t6, r5, h4, d3, 0);
+        if (0 == u4.blend ? _copyTile(p4, A, g2, a5, t6, r5, h4, d3, 0) : 1 == u4.blend && _copyTile(p4, A, g2, a5, t6, r5, h4, d3, 1), i5.push(a5.buffer.slice(0)), 0 == u4.dispose) ;
+        else if (1 == u4.dispose) _copyTile(s4, A, g2, a5, t6, r5, h4, d3, 0);
         else if (2 == u4.dispose) for (l4 = 0; l4 < o5; l4++) a5[l4] = f5[l4];
       }
       return i5;
@@ -1464,7 +1464,7 @@ Is it scaring you off?`,
     function N2(e6) {
       return Math.max(0, Math.min(255, e6));
     }
-    function D2(e6, t6) {
+    function D(e6, t6) {
       const r6 = e6[0] - t6[0], i6 = e6[1] - t6[1], o6 = e6[2] - t6[2], a5 = e6[3] - t6[3];
       return r6 * r6 + i6 * i6 + o6 * o6 + a5 * a5;
     }
@@ -1478,16 +1478,16 @@ Is it scaring you off?`,
       for (c5 = 0; c5 < f5; c5++) {
         let e7 = 4294967295;
         for (var u4 = 0, h4 = 0; h4 < f5; h4++) {
-          var d3 = D2(l4[c5], l4[h4]);
+          var d3 = D(l4[c5], l4[h4]);
           h4 != c5 && d3 < e7 && (e7 = d3, u4 = h4);
         }
       }
-      const A2 = new Uint32Array(o6.buffer), g3 = new Int16Array(t6 * r6 * 4), p4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+      const A = new Uint32Array(o6.buffer), g2 = new Int16Array(t6 * r6 * 4), p4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
       for (c5 = 0; c5 < p4.length; c5++) p4[c5] = 255 * ((p4[c5] + 0.5) / 16 - 0.5);
       for (let o7 = 0; o7 < r6; o7++) for (let w2 = 0; w2 < t6; w2++) {
         var m2;
         c5 = 4 * (o7 * t6 + w2);
-        if (2 != s4) m2 = [N2(e6[c5] + g3[c5]), N2(e6[c5 + 1] + g3[c5 + 1]), N2(e6[c5 + 2] + g3[c5 + 2]), N2(e6[c5 + 3] + g3[c5 + 3])];
+        if (2 != s4) m2 = [N2(e6[c5] + g2[c5]), N2(e6[c5 + 1] + g2[c5 + 1]), N2(e6[c5 + 2] + g2[c5 + 2]), N2(e6[c5 + 3] + g2[c5 + 3])];
         else {
           d3 = p4[4 * (3 & o7) + (3 & w2)];
           m2 = [N2(e6[c5] + d3), N2(e6[c5 + 1] + d3), N2(e6[c5 + 2] + d3), N2(e6[c5 + 3] + d3)];
@@ -1495,11 +1495,11 @@ Is it scaring you off?`,
         u4 = 0;
         let v3 = 16777215;
         for (h4 = 0; h4 < f5; h4++) {
-          const e7 = D2(m2, l4[h4]);
+          const e7 = D(m2, l4[h4]);
           e7 < v3 && (v3 = e7, u4 = h4);
         }
-        const b4 = l4[u4], y3 = [m2[0] - b4[0], m2[1] - b4[1], m2[2] - b4[2], m2[3] - b4[3]];
-        1 == s4 && (w2 != t6 - 1 && addErr(y3, g3, c5 + 4, 7), o7 != r6 - 1 && (0 != w2 && addErr(y3, g3, c5 + 4 * t6 - 4, 3), addErr(y3, g3, c5 + 4 * t6, 5), w2 != t6 - 1 && addErr(y3, g3, c5 + 4 * t6 + 4, 1))), a5[c5 >> 2] = u4, A2[c5 >> 2] = i6[u4];
+        const b3 = l4[u4], y3 = [m2[0] - b3[0], m2[1] - b3[1], m2[2] - b3[2], m2[3] - b3[3]];
+        1 == s4 && (w2 != t6 - 1 && addErr(y3, g2, c5 + 4, 7), o7 != r6 - 1 && (0 != w2 && addErr(y3, g2, c5 + 4 * t6 - 4, 3), addErr(y3, g2, c5 + 4 * t6, 5), w2 != t6 - 1 && addErr(y3, g2, c5 + 4 * t6 + 4, 1))), a5[c5 >> 2] = u4, A[c5 >> 2] = i6[u4];
       }
     }
     function _main(e6, r6, o6, a5, s4) {
@@ -1507,43 +1507,43 @@ Is it scaring you off?`,
       const { crc: f5 } = i5, l4 = t5.writeUint, c5 = t5.writeUshort, u4 = t5.writeASCII;
       let h4 = 8;
       const d3 = e6.frames.length > 1;
-      let A2, g3 = false, p4 = 33 + (d3 ? 20 : 0);
-      if (null != s4.sRGB && (p4 += 13), null != s4.pHYs && (p4 += 21), null != s4.iCCP && (A2 = pako.deflate(s4.iCCP), p4 += 21 + A2.length + 4), 3 == e6.ctype) {
-        for (var m2 = e6.plte.length, w2 = 0; w2 < m2; w2++) e6.plte[w2] >>> 24 != 255 && (g3 = true);
-        p4 += 8 + 3 * m2 + 4 + (g3 ? 8 + 1 * m2 + 4 : 0);
+      let A, g2 = false, p4 = 33 + (d3 ? 20 : 0);
+      if (null != s4.sRGB && (p4 += 13), null != s4.pHYs && (p4 += 21), null != s4.iCCP && (A = pako.deflate(s4.iCCP), p4 += 21 + A.length + 4), 3 == e6.ctype) {
+        for (var m2 = e6.plte.length, w2 = 0; w2 < m2; w2++) e6.plte[w2] >>> 24 != 255 && (g2 = true);
+        p4 += 8 + 3 * m2 + 4 + (g2 ? 8 + 1 * m2 + 4 : 0);
       }
       for (var v3 = 0; v3 < e6.frames.length; v3++) {
         d3 && (p4 += 38), p4 += (F = e6.frames[v3]).cimg.length + 12, 0 != v3 && (p4 += 4);
       }
       p4 += 12;
-      const b4 = new Uint8Array(p4), y3 = [137, 80, 78, 71, 13, 10, 26, 10];
-      for (w2 = 0; w2 < 8; w2++) b4[w2] = y3[w2];
-      if (l4(b4, h4, 13), h4 += 4, u4(b4, h4, "IHDR"), h4 += 4, l4(b4, h4, r6), h4 += 4, l4(b4, h4, o6), h4 += 4, b4[h4] = e6.depth, h4++, b4[h4] = e6.ctype, h4++, b4[h4] = 0, h4++, b4[h4] = 0, h4++, b4[h4] = 0, h4++, l4(b4, h4, f5(b4, h4 - 17, 17)), h4 += 4, null != s4.sRGB && (l4(b4, h4, 1), h4 += 4, u4(b4, h4, "sRGB"), h4 += 4, b4[h4] = s4.sRGB, h4++, l4(b4, h4, f5(b4, h4 - 5, 5)), h4 += 4), null != s4.iCCP) {
-        const e7 = 13 + A2.length;
-        l4(b4, h4, e7), h4 += 4, u4(b4, h4, "iCCP"), h4 += 4, u4(b4, h4, "ICC profile"), h4 += 11, h4 += 2, b4.set(A2, h4), h4 += A2.length, l4(b4, h4, f5(b4, h4 - (e7 + 4), e7 + 4)), h4 += 4;
+      const b3 = new Uint8Array(p4), y3 = [137, 80, 78, 71, 13, 10, 26, 10];
+      for (w2 = 0; w2 < 8; w2++) b3[w2] = y3[w2];
+      if (l4(b3, h4, 13), h4 += 4, u4(b3, h4, "IHDR"), h4 += 4, l4(b3, h4, r6), h4 += 4, l4(b3, h4, o6), h4 += 4, b3[h4] = e6.depth, h4++, b3[h4] = e6.ctype, h4++, b3[h4] = 0, h4++, b3[h4] = 0, h4++, b3[h4] = 0, h4++, l4(b3, h4, f5(b3, h4 - 17, 17)), h4 += 4, null != s4.sRGB && (l4(b3, h4, 1), h4 += 4, u4(b3, h4, "sRGB"), h4 += 4, b3[h4] = s4.sRGB, h4++, l4(b3, h4, f5(b3, h4 - 5, 5)), h4 += 4), null != s4.iCCP) {
+        const e7 = 13 + A.length;
+        l4(b3, h4, e7), h4 += 4, u4(b3, h4, "iCCP"), h4 += 4, u4(b3, h4, "ICC profile"), h4 += 11, h4 += 2, b3.set(A, h4), h4 += A.length, l4(b3, h4, f5(b3, h4 - (e7 + 4), e7 + 4)), h4 += 4;
       }
-      if (null != s4.pHYs && (l4(b4, h4, 9), h4 += 4, u4(b4, h4, "pHYs"), h4 += 4, l4(b4, h4, s4.pHYs[0]), h4 += 4, l4(b4, h4, s4.pHYs[1]), h4 += 4, b4[h4] = s4.pHYs[2], h4++, l4(b4, h4, f5(b4, h4 - 13, 13)), h4 += 4), d3 && (l4(b4, h4, 8), h4 += 4, u4(b4, h4, "acTL"), h4 += 4, l4(b4, h4, e6.frames.length), h4 += 4, l4(b4, h4, null != s4.loop ? s4.loop : 0), h4 += 4, l4(b4, h4, f5(b4, h4 - 12, 12)), h4 += 4), 3 == e6.ctype) {
-        l4(b4, h4, 3 * (m2 = e6.plte.length)), h4 += 4, u4(b4, h4, "PLTE"), h4 += 4;
+      if (null != s4.pHYs && (l4(b3, h4, 9), h4 += 4, u4(b3, h4, "pHYs"), h4 += 4, l4(b3, h4, s4.pHYs[0]), h4 += 4, l4(b3, h4, s4.pHYs[1]), h4 += 4, b3[h4] = s4.pHYs[2], h4++, l4(b3, h4, f5(b3, h4 - 13, 13)), h4 += 4), d3 && (l4(b3, h4, 8), h4 += 4, u4(b3, h4, "acTL"), h4 += 4, l4(b3, h4, e6.frames.length), h4 += 4, l4(b3, h4, null != s4.loop ? s4.loop : 0), h4 += 4, l4(b3, h4, f5(b3, h4 - 12, 12)), h4 += 4), 3 == e6.ctype) {
+        l4(b3, h4, 3 * (m2 = e6.plte.length)), h4 += 4, u4(b3, h4, "PLTE"), h4 += 4;
         for (w2 = 0; w2 < m2; w2++) {
           const t6 = 3 * w2, r7 = e6.plte[w2], i6 = 255 & r7, o7 = r7 >>> 8 & 255, a6 = r7 >>> 16 & 255;
-          b4[h4 + t6 + 0] = i6, b4[h4 + t6 + 1] = o7, b4[h4 + t6 + 2] = a6;
+          b3[h4 + t6 + 0] = i6, b3[h4 + t6 + 1] = o7, b3[h4 + t6 + 2] = a6;
         }
-        if (h4 += 3 * m2, l4(b4, h4, f5(b4, h4 - 3 * m2 - 4, 3 * m2 + 4)), h4 += 4, g3) {
-          l4(b4, h4, m2), h4 += 4, u4(b4, h4, "tRNS"), h4 += 4;
-          for (w2 = 0; w2 < m2; w2++) b4[h4 + w2] = e6.plte[w2] >>> 24 & 255;
-          h4 += m2, l4(b4, h4, f5(b4, h4 - m2 - 4, m2 + 4)), h4 += 4;
+        if (h4 += 3 * m2, l4(b3, h4, f5(b3, h4 - 3 * m2 - 4, 3 * m2 + 4)), h4 += 4, g2) {
+          l4(b3, h4, m2), h4 += 4, u4(b3, h4, "tRNS"), h4 += 4;
+          for (w2 = 0; w2 < m2; w2++) b3[h4 + w2] = e6.plte[w2] >>> 24 & 255;
+          h4 += m2, l4(b3, h4, f5(b3, h4 - m2 - 4, m2 + 4)), h4 += 4;
         }
       }
-      let E2 = 0;
+      let E = 0;
       for (v3 = 0; v3 < e6.frames.length; v3++) {
         var F = e6.frames[v3];
-        d3 && (l4(b4, h4, 26), h4 += 4, u4(b4, h4, "fcTL"), h4 += 4, l4(b4, h4, E2++), h4 += 4, l4(b4, h4, F.rect.width), h4 += 4, l4(b4, h4, F.rect.height), h4 += 4, l4(b4, h4, F.rect.x), h4 += 4, l4(b4, h4, F.rect.y), h4 += 4, c5(b4, h4, a5[v3]), h4 += 2, c5(b4, h4, 1e3), h4 += 2, b4[h4] = F.dispose, h4++, b4[h4] = F.blend, h4++, l4(b4, h4, f5(b4, h4 - 30, 30)), h4 += 4);
+        d3 && (l4(b3, h4, 26), h4 += 4, u4(b3, h4, "fcTL"), h4 += 4, l4(b3, h4, E++), h4 += 4, l4(b3, h4, F.rect.width), h4 += 4, l4(b3, h4, F.rect.height), h4 += 4, l4(b3, h4, F.rect.x), h4 += 4, l4(b3, h4, F.rect.y), h4 += 4, c5(b3, h4, a5[v3]), h4 += 2, c5(b3, h4, 1e3), h4 += 2, b3[h4] = F.dispose, h4++, b3[h4] = F.blend, h4++, l4(b3, h4, f5(b3, h4 - 30, 30)), h4 += 4);
         const t6 = F.cimg;
-        l4(b4, h4, (m2 = t6.length) + (0 == v3 ? 0 : 4)), h4 += 4;
+        l4(b3, h4, (m2 = t6.length) + (0 == v3 ? 0 : 4)), h4 += 4;
         const r7 = h4;
-        u4(b4, h4, 0 == v3 ? "IDAT" : "fdAT"), h4 += 4, 0 != v3 && (l4(b4, h4, E2++), h4 += 4), b4.set(t6, h4), h4 += m2, l4(b4, h4, f5(b4, r7, h4 - r7)), h4 += 4;
+        u4(b3, h4, 0 == v3 ? "IDAT" : "fdAT"), h4 += 4, 0 != v3 && (l4(b3, h4, E++), h4 += 4), b3.set(t6, h4), h4 += m2, l4(b3, h4, f5(b3, r7, h4 - r7)), h4 += 4;
       }
-      return l4(b4, h4, 0), h4 += 4, u4(b4, h4, "IEND"), h4 += 4, l4(b4, h4, f5(b4, h4 - 4, 4)), h4 += 4, b4.buffer;
+      return l4(b3, h4, 0), h4 += 4, u4(b3, h4, "IEND"), h4 += 4, l4(b3, h4, f5(b3, h4 - 4, 4)), h4 += 4, b3.buffer;
     }
     function compressPNG(e6, t6, r6) {
       for (let i6 = 0; i6 < e6.frames.length; i6++) {
@@ -1555,51 +1555,51 @@ Is it scaring you off?`,
     }
     function compress2(t6, r6, i6, o6, a5) {
       const s4 = a5[0], f5 = a5[1], l4 = a5[2], c5 = a5[3], u4 = a5[4], h4 = a5[5];
-      let d3 = 6, A2 = 8, g3 = 255;
+      let d3 = 6, A = 8, g2 = 255;
       for (var p4 = 0; p4 < t6.length; p4++) {
         const e6 = new Uint8Array(t6[p4]);
-        for (var m2 = e6.length, w2 = 0; w2 < m2; w2 += 4) g3 &= e6[w2 + 3];
+        for (var m2 = e6.length, w2 = 0; w2 < m2; w2 += 4) g2 &= e6[w2 + 3];
       }
-      const v3 = 255 != g3, b4 = (function framize(t7, r7, i7, o7, a6, s5) {
+      const v3 = 255 != g2, b3 = (function framize(t7, r7, i7, o7, a6, s5) {
         const f6 = [];
         for (var l5 = 0; l5 < t7.length; l5++) {
-          const h6 = new Uint8Array(t7[l5]), A4 = new Uint32Array(h6.buffer);
+          const h6 = new Uint8Array(t7[l5]), A3 = new Uint32Array(h6.buffer);
           var c6;
-          let g4 = 0, p5 = 0, m3 = r7, w3 = i7, v4 = o7 ? 1 : 0;
+          let g3 = 0, p5 = 0, m3 = r7, w3 = i7, v4 = o7 ? 1 : 0;
           if (0 != l5) {
-            const b5 = s5 || o7 || 1 == l5 || 0 != f6[l5 - 2].dispose ? 1 : 2;
-            let y4 = 0, E3 = 1e9;
-            for (let e6 = 0; e6 < b5; e6++) {
+            const b4 = s5 || o7 || 1 == l5 || 0 != f6[l5 - 2].dispose ? 1 : 2;
+            let y4 = 0, E2 = 1e9;
+            for (let e6 = 0; e6 < b4; e6++) {
               var u5 = new Uint8Array(t7[l5 - 1 - e6]);
               const o8 = new Uint32Array(t7[l5 - 1 - e6]);
               let s6 = r7, f7 = i7, c7 = -1, h7 = -1;
               for (let e7 = 0; e7 < i7; e7++) for (let t8 = 0; t8 < r7; t8++) {
-                A4[d4 = e7 * r7 + t8] != o8[d4] && (t8 < s6 && (s6 = t8), t8 > c7 && (c7 = t8), e7 < f7 && (f7 = e7), e7 > h7 && (h7 = e7));
+                A3[d4 = e7 * r7 + t8] != o8[d4] && (t8 < s6 && (s6 = t8), t8 > c7 && (c7 = t8), e7 < f7 && (f7 = e7), e7 > h7 && (h7 = e7));
               }
               -1 == c7 && (s6 = f7 = c7 = h7 = 0), a6 && (1 == (1 & s6) && s6--, 1 == (1 & f7) && f7--);
               const v5 = (c7 - s6 + 1) * (h7 - f7 + 1);
-              v5 < E3 && (E3 = v5, y4 = e6, g4 = s6, p5 = f7, m3 = c7 - s6 + 1, w3 = h7 - f7 + 1);
+              v5 < E2 && (E2 = v5, y4 = e6, g3 = s6, p5 = f7, m3 = c7 - s6 + 1, w3 = h7 - f7 + 1);
             }
             u5 = new Uint8Array(t7[l5 - 1 - y4]);
-            1 == y4 && (f6[l5 - 1].dispose = 2), c6 = new Uint8Array(m3 * w3 * 4), e5(u5, r7, i7, c6, m3, w3, -g4, -p5, 0), v4 = e5(h6, r7, i7, c6, m3, w3, -g4, -p5, 3) ? 1 : 0, 1 == v4 ? _prepareDiff(h6, r7, i7, c6, { x: g4, y: p5, width: m3, height: w3 }) : e5(h6, r7, i7, c6, m3, w3, -g4, -p5, 0);
+            1 == y4 && (f6[l5 - 1].dispose = 2), c6 = new Uint8Array(m3 * w3 * 4), e5(u5, r7, i7, c6, m3, w3, -g3, -p5, 0), v4 = e5(h6, r7, i7, c6, m3, w3, -g3, -p5, 3) ? 1 : 0, 1 == v4 ? _prepareDiff(h6, r7, i7, c6, { x: g3, y: p5, width: m3, height: w3 }) : e5(h6, r7, i7, c6, m3, w3, -g3, -p5, 0);
           } else c6 = h6.slice(0);
-          f6.push({ rect: { x: g4, y: p5, width: m3, height: w3 }, img: c6, blend: v4, dispose: 0 });
+          f6.push({ rect: { x: g3, y: p5, width: m3, height: w3 }, img: c6, blend: v4, dispose: 0 });
         }
         if (o7) for (l5 = 0; l5 < f6.length; l5++) {
-          if (1 == (A3 = f6[l5]).blend) continue;
-          const e6 = A3.rect, o8 = f6[l5 - 1].rect, s6 = Math.min(e6.x, o8.x), c7 = Math.min(e6.y, o8.y), u6 = { x: s6, y: c7, width: Math.max(e6.x + e6.width, o8.x + o8.width) - s6, height: Math.max(e6.y + e6.height, o8.y + o8.height) - c7 };
+          if (1 == (A2 = f6[l5]).blend) continue;
+          const e6 = A2.rect, o8 = f6[l5 - 1].rect, s6 = Math.min(e6.x, o8.x), c7 = Math.min(e6.y, o8.y), u6 = { x: s6, y: c7, width: Math.max(e6.x + e6.width, o8.x + o8.width) - s6, height: Math.max(e6.y + e6.height, o8.y + o8.height) - c7 };
           f6[l5 - 1].dispose = 1, l5 - 1 != 0 && _updateFrame(t7, r7, i7, f6, l5 - 1, u6, a6), _updateFrame(t7, r7, i7, f6, l5, u6, a6);
         }
         let h5 = 0;
         if (1 != t7.length) for (var d4 = 0; d4 < f6.length; d4++) {
-          var A3;
-          h5 += (A3 = f6[d4]).rect.width * A3.rect.height;
+          var A2;
+          h5 += (A2 = f6[d4]).rect.width * A2.rect.height;
         }
         return f6;
-      })(t6, r6, i6, s4, f5, l4), y3 = {}, E2 = [], F = [];
+      })(t6, r6, i6, s4, f5, l4), y3 = {}, E = [], F = [];
       if (0 != o6) {
         const e6 = [];
-        for (w2 = 0; w2 < b4.length; w2++) e6.push(b4[w2].img.buffer);
+        for (w2 = 0; w2 < b3.length; w2++) e6.push(b3[w2].img.buffer);
         const t7 = (function concatRGBA(e7) {
           let t8 = 0;
           for (var r8 = 0; r8 < e7.length; r8++) t8 += e7[r8].byteLength;
@@ -1616,17 +1616,17 @@ Is it scaring you off?`,
           }
           return i8.buffer;
         })(e6), r7 = quantize(t7, o6);
-        for (w2 = 0; w2 < r7.plte.length; w2++) E2.push(r7.plte[w2].est.rgba);
+        for (w2 = 0; w2 < r7.plte.length; w2++) E.push(r7.plte[w2].est.rgba);
         let i7 = 0;
-        for (w2 = 0; w2 < b4.length; w2++) {
-          const e7 = (B = b4[w2]).img.length;
+        for (w2 = 0; w2 < b3.length; w2++) {
+          const e7 = (B = b3[w2]).img.length;
           var _ = new Uint8Array(r7.inds.buffer, i7 >> 2, e7 >> 2);
           F.push(_);
           const t8 = new Uint8Array(r7.abuf, i7, e7);
-          h4 && dither(B.img, B.rect.width, B.rect.height, E2, t8, _), B.img.set(t8), i7 += e7;
+          h4 && dither(B.img, B.rect.width, B.rect.height, E, t8, _), B.img.set(t8), i7 += e7;
         }
-      } else for (p4 = 0; p4 < b4.length; p4++) {
-        var B = b4[p4];
+      } else for (p4 = 0; p4 < b3.length; p4++) {
+        var B = b3[p4];
         const e6 = new Uint32Array(B.img.buffer);
         var U = B.rect.width;
         m2 = e6.length, _ = new Uint8Array(m2);
@@ -1637,34 +1637,34 @@ Is it scaring you off?`,
           else if (w2 > U && t7 == e6[w2 - U]) _[w2] = _[w2 - U];
           else {
             let e7 = y3[t7];
-            if (null == e7 && (y3[t7] = e7 = E2.length, E2.push(t7), E2.length >= 300)) break;
+            if (null == e7 && (y3[t7] = e7 = E.length, E.push(t7), E.length >= 300)) break;
             _[w2] = e7;
           }
         }
       }
-      const C2 = E2.length;
-      C2 <= 256 && 0 == u4 && (A2 = C2 <= 2 ? 1 : C2 <= 4 ? 2 : C2 <= 16 ? 4 : 8, A2 = Math.max(A2, c5));
-      for (p4 = 0; p4 < b4.length; p4++) {
-        (B = b4[p4]).rect.x, B.rect.y;
+      const C = E.length;
+      C <= 256 && 0 == u4 && (A = C <= 2 ? 1 : C <= 4 ? 2 : C <= 16 ? 4 : 8, A = Math.max(A, c5));
+      for (p4 = 0; p4 < b3.length; p4++) {
+        (B = b3[p4]).rect.x, B.rect.y;
         U = B.rect.width;
         const e6 = B.rect.height;
         let t7 = B.img;
         new Uint32Array(t7.buffer);
         let r7 = 4 * U, i7 = 4;
-        if (C2 <= 256 && 0 == u4) {
-          r7 = Math.ceil(A2 * U / 8);
+        if (C <= 256 && 0 == u4) {
+          r7 = Math.ceil(A * U / 8);
           var I = new Uint8Array(r7 * e6);
           const o7 = F[p4];
           for (let t8 = 0; t8 < e6; t8++) {
             w2 = t8 * r7;
             const e7 = t8 * U;
-            if (8 == A2) for (var Q = 0; Q < U; Q++) I[w2 + Q] = o7[e7 + Q];
-            else if (4 == A2) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 1)] |= o7[e7 + Q] << 4 - 4 * (1 & Q);
-            else if (2 == A2) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 2)] |= o7[e7 + Q] << 6 - 2 * (3 & Q);
-            else if (1 == A2) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 3)] |= o7[e7 + Q] << 7 - 1 * (7 & Q);
+            if (8 == A) for (var Q = 0; Q < U; Q++) I[w2 + Q] = o7[e7 + Q];
+            else if (4 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 1)] |= o7[e7 + Q] << 4 - 4 * (1 & Q);
+            else if (2 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 2)] |= o7[e7 + Q] << 6 - 2 * (3 & Q);
+            else if (1 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 3)] |= o7[e7 + Q] << 7 - 1 * (7 & Q);
           }
           t7 = I, d3 = 3, i7 = 1;
-        } else if (0 == v3 && 1 == b4.length) {
+        } else if (0 == v3 && 1 == b3.length) {
           I = new Uint8Array(U * e6 * 3);
           const o7 = U * e6;
           for (w2 = 0; w2 < o7; w2++) {
@@ -1675,18 +1675,18 @@ Is it scaring you off?`,
         }
         B.img = t7, B.bpl = r7, B.bpp = i7;
       }
-      return { ctype: d3, depth: A2, plte: E2, frames: b4 };
+      return { ctype: d3, depth: A, plte: E, frames: b3 };
     }
     function _updateFrame(t6, r6, i6, o6, a5, s4, f5) {
-      const l4 = Uint8Array, c5 = Uint32Array, u4 = new l4(t6[a5 - 1]), h4 = new c5(t6[a5 - 1]), d3 = a5 + 1 < t6.length ? new l4(t6[a5 + 1]) : null, A2 = new l4(t6[a5]), g3 = new c5(A2.buffer);
+      const l4 = Uint8Array, c5 = Uint32Array, u4 = new l4(t6[a5 - 1]), h4 = new c5(t6[a5 - 1]), d3 = a5 + 1 < t6.length ? new l4(t6[a5 + 1]) : null, A = new l4(t6[a5]), g2 = new c5(A.buffer);
       let p4 = r6, m2 = i6, w2 = -1, v3 = -1;
       for (let e6 = 0; e6 < s4.height; e6++) for (let t7 = 0; t7 < s4.width; t7++) {
-        const i7 = s4.x + t7, f6 = s4.y + e6, l5 = f6 * r6 + i7, c6 = g3[l5];
+        const i7 = s4.x + t7, f6 = s4.y + e6, l5 = f6 * r6 + i7, c6 = g2[l5];
         0 == c6 || 0 == o6[a5 - 1].dispose && h4[l5] == c6 && (null == d3 || 0 != d3[4 * l5 + 3]) || (i7 < p4 && (p4 = i7), i7 > w2 && (w2 = i7), f6 < m2 && (m2 = f6), f6 > v3 && (v3 = f6));
       }
       -1 == w2 && (p4 = m2 = w2 = v3 = 0), f5 && (1 == (1 & p4) && p4--, 1 == (1 & m2) && m2--), s4 = { x: p4, y: m2, width: w2 - p4 + 1, height: v3 - m2 + 1 };
-      const b4 = o6[a5];
-      b4.rect = s4, b4.blend = 1, b4.img = new Uint8Array(s4.width * s4.height * 4), 0 == o6[a5 - 1].dispose ? (e5(u4, r6, i6, b4.img, s4.width, s4.height, -s4.x, -s4.y, 0), _prepareDiff(A2, r6, i6, b4.img, s4)) : e5(A2, r6, i6, b4.img, s4.width, s4.height, -s4.x, -s4.y, 0);
+      const b3 = o6[a5];
+      b3.rect = s4, b3.blend = 1, b3.img = new Uint8Array(s4.width * s4.height * 4), 0 == o6[a5 - 1].dispose ? (e5(u4, r6, i6, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0), _prepareDiff(A, r6, i6, b3.img, s4)) : e5(A, r6, i6, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0);
     }
     function _prepareDiff(t6, r6, i6, o6, a5) {
       e5(t6, r6, i6, o6, a5.width, a5.height, -a5.x, -a5.y, 2);
@@ -1700,8 +1700,8 @@ Is it scaring you off?`,
         for (let a6 = 0; a6 < t6; a6++) _filterLine(o6, e6, a6, i6, r6, c5[h4]);
         f5.push(u4.deflate(o6, l4));
       }
-      let d3, A2 = 1e9;
-      for (h4 = 0; h4 < f5.length; h4++) f5[h4].length < A2 && (d3 = h4, A2 = f5[h4].length);
+      let d3, A = 1e9;
+      for (h4 = 0; h4 < f5.length; h4++) f5[h4].length < A && (d3 = h4, A = f5[h4].length);
       return f5[d3];
     }
     function _filterLine(e6, t6, i6, o6, a5, s4) {
@@ -1733,11 +1733,11 @@ Is it scaring you off?`,
       const r6 = new Uint8Array(e6), i6 = r6.slice(0), o6 = new Uint32Array(i6.buffer), a5 = getKDtree(i6, t6), s4 = a5[0], f5 = a5[1], l4 = r6.length, c5 = new Uint8Array(l4 >> 2);
       let u4;
       if (r6.length < 2e7) for (var h4 = 0; h4 < l4; h4 += 4) {
-        u4 = getNearest(s4, d3 = r6[h4] * (1 / 255), A2 = r6[h4 + 1] * (1 / 255), g3 = r6[h4 + 2] * (1 / 255), p4 = r6[h4 + 3] * (1 / 255)), c5[h4 >> 2] = u4.ind, o6[h4 >> 2] = u4.est.rgba;
+        u4 = getNearest(s4, d3 = r6[h4] * (1 / 255), A = r6[h4 + 1] * (1 / 255), g2 = r6[h4 + 2] * (1 / 255), p4 = r6[h4 + 3] * (1 / 255)), c5[h4 >> 2] = u4.ind, o6[h4 >> 2] = u4.est.rgba;
       }
       else for (h4 = 0; h4 < l4; h4 += 4) {
-        var d3 = r6[h4] * (1 / 255), A2 = r6[h4 + 1] * (1 / 255), g3 = r6[h4 + 2] * (1 / 255), p4 = r6[h4 + 3] * (1 / 255);
-        for (u4 = s4; u4.left; ) u4 = planeDst(u4.est, d3, A2, g3, p4) <= 0 ? u4.left : u4.right;
+        var d3 = r6[h4] * (1 / 255), A = r6[h4 + 1] * (1 / 255), g2 = r6[h4 + 2] * (1 / 255), p4 = r6[h4 + 3] * (1 / 255);
+        for (u4 = s4; u4.left; ) u4 = planeDst(u4.est, d3, A, g2, p4) <= 0 ? u4.left : u4.right;
         c5[h4 >> 2] = u4.ind, o6[h4 >> 2] = u4.est.rgba;
       }
       return { abuf: i6.buffer, inds: c5, plte: f5 };
@@ -1809,10 +1809,10 @@ Is it scaring you off?`,
     }
     function estats(e6) {
       const { R: t6 } = e6, { m: r6 } = e6, { N: i6 } = e6, a5 = r6[0], s4 = r6[1], f5 = r6[2], l4 = r6[3], c5 = 0 == i6 ? 0 : 1 / i6, u4 = [t6[0] - a5 * a5 * c5, t6[1] - a5 * s4 * c5, t6[2] - a5 * f5 * c5, t6[3] - a5 * l4 * c5, t6[4] - s4 * a5 * c5, t6[5] - s4 * s4 * c5, t6[6] - s4 * f5 * c5, t6[7] - s4 * l4 * c5, t6[8] - f5 * a5 * c5, t6[9] - f5 * s4 * c5, t6[10] - f5 * f5 * c5, t6[11] - f5 * l4 * c5, t6[12] - l4 * a5 * c5, t6[13] - l4 * s4 * c5, t6[14] - l4 * f5 * c5, t6[15] - l4 * l4 * c5], h4 = u4, d3 = o5;
-      let A2 = [Math.random(), Math.random(), Math.random(), Math.random()], g3 = 0, p4 = 0;
-      if (0 != i6) for (let e7 = 0; e7 < 16 && (A2 = d3.multVec(h4, A2), p4 = Math.sqrt(d3.dot(A2, A2)), A2 = d3.sml(1 / p4, A2), !(0 != e7 && Math.abs(p4 - g3) < 1e-9)); e7++) g3 = p4;
+      let A = [Math.random(), Math.random(), Math.random(), Math.random()], g2 = 0, p4 = 0;
+      if (0 != i6) for (let e7 = 0; e7 < 16 && (A = d3.multVec(h4, A), p4 = Math.sqrt(d3.dot(A, A)), A = d3.sml(1 / p4, A), !(0 != e7 && Math.abs(p4 - g2) < 1e-9)); e7++) g2 = p4;
       const m2 = [a5 * c5, s4 * c5, f5 * c5, l4 * c5];
-      return { Cov: u4, q: m2, e: A2, L: g3, eMq255: d3.dot(d3.sml(255, m2), A2), eMq: d3.dot(A2, m2), rgba: (Math.round(255 * m2[3]) << 24 | Math.round(255 * m2[2]) << 16 | Math.round(255 * m2[1]) << 8 | Math.round(255 * m2[0]) << 0) >>> 0 };
+      return { Cov: u4, q: m2, e: A, L: g2, eMq255: d3.dot(d3.sml(255, m2), A), eMq: d3.dot(A, m2), rgba: (Math.round(255 * m2[3]) << 24 | Math.round(255 * m2[2]) << 16 | Math.round(255 * m2[1]) << 8 | Math.round(255 * m2[0]) << 0) >>> 0 };
     }
     var o5 = { multVec: (e6, t6) => [e6[0] * t6[0] + e6[1] * t6[1] + e6[2] * t6[2] + e6[3] * t6[3], e6[4] * t6[0] + e6[5] * t6[1] + e6[6] * t6[2] + e6[7] * t6[3], e6[8] * t6[0] + e6[9] * t6[1] + e6[10] * t6[2] + e6[11] * t6[3], e6[12] * t6[0] + e6[13] * t6[1] + e6[14] * t6[2] + e6[15] * t6[3]], dot: (e6, t6) => e6[0] * t6[0] + e6[1] * t6[1] + e6[2] * t6[2] + e6[3] * t6[3], sml: (e6, t6) => [e6 * t6[0], e6 * t6[1], e6 * t6[2], e6 * t6[3]] };
     UPNG.encode = function encode(e6, t6, r6, i6, o6, a5, s4) {
@@ -1826,8 +1826,8 @@ Is it scaring you off?`,
     }, UPNG.encode.compress = compress2, UPNG.encode.dither = dither, UPNG.quantize = quantize, UPNG.quantize.getKDtree = getKDtree, UPNG.quantize.getNearest = getNearest;
   })();
   var r = { toArrayBuffer(e5, t5) {
-    const i5 = e5.width, o5 = e5.height, a5 = i5 << 2, s4 = e5.getContext("2d").getImageData(0, 0, i5, o5), f5 = new Uint32Array(s4.data.buffer), l4 = (32 * i5 + 31) / 32 << 2, c5 = l4 * o5, u4 = 122 + c5, h4 = new ArrayBuffer(u4), d3 = new DataView(h4), A2 = 1 << 20;
-    let g3, p4, m2, w2, v3 = A2, b4 = 0, y3 = 0, E2 = 0;
+    const i5 = e5.width, o5 = e5.height, a5 = i5 << 2, s4 = e5.getContext("2d").getImageData(0, 0, i5, o5), f5 = new Uint32Array(s4.data.buffer), l4 = (32 * i5 + 31) / 32 << 2, c5 = l4 * o5, u4 = 122 + c5, h4 = new ArrayBuffer(u4), d3 = new DataView(h4), A = 1 << 20;
+    let g2, p4, m2, w2, v3 = A, b3 = 0, y3 = 0, E = 0;
     function set16(e6) {
       d3.setUint16(y3, e6, true), y3 += 2;
     }
@@ -1838,11 +1838,11 @@ Is it scaring you off?`,
       y3 += e6;
     }
     set16(19778), set32(u4), seek(4), set32(122), set32(108), set32(i5), set32(-o5 >>> 0), set16(1), set16(32), set32(3), set32(c5), set32(2835), set32(2835), seek(8), set32(16711680), set32(65280), set32(255), set32(4278190080), set32(1466527264), (function convert() {
-      for (; b4 < o5 && v3 > 0; ) {
-        for (w2 = 122 + b4 * l4, g3 = 0; g3 < a5; ) v3--, p4 = f5[E2++], m2 = p4 >>> 24, d3.setUint32(w2 + g3, p4 << 8 | m2), g3 += 4;
-        b4++;
+      for (; b3 < o5 && v3 > 0; ) {
+        for (w2 = 122 + b3 * l4, g2 = 0; g2 < a5; ) v3--, p4 = f5[E++], m2 = p4 >>> 24, d3.setUint32(w2 + g2, p4 << 8 | m2), g2 += 4;
+        b3++;
       }
-      E2 < f5.length ? (v3 = A2, setTimeout(convert, r._dly)) : t5(h4);
+      E < f5.length ? (v3 = A, setTimeout(convert, r._dly)) : t5(h4);
     })();
   }, toBlob(e5, t5) {
     this.toArrayBuffer(e5, ((e6) => {
@@ -2110,7 +2110,7 @@ Is it scaring you off?`,
   }
   function compress(e5, t5, r5 = 0) {
     return new Promise((function(i5, o5) {
-      let a5, s4, f5, l4, c5, u4, h4, d3, A2, g3, p4, m2, w2, v3, b4, y3, E2, F, _, B;
+      let a5, s4, f5, l4, c5, u4, h4, d3, A, g2, p4, m2, w2, v3, b3, y3, E, F, _, B;
       function incProgress(e6 = 5) {
         if (t5.signal && t5.signal.aborted) throw t5.signal.reason;
         a5 += e6, t5.onProgress(Math.min(a5, 100));
@@ -2138,15 +2138,15 @@ Is it scaring you off?`,
             try {
               return u4 = r7, incProgress(), isAutoOrientationInBrowser().then(function(r8) {
                 try {
-                  return h4 = r8 ? c5 : followExifOrientation(c5, u4), incProgress(), d3 = t5.initialQuality || 1, A2 = t5.fileType || e5.type, canvasToFile(h4, A2, e5.name, e5.lastModified, d3).then(function(r9) {
+                  return h4 = r8 ? c5 : followExifOrientation(c5, u4), incProgress(), d3 = t5.initialQuality || 1, A = t5.fileType || e5.type, canvasToFile(h4, A, e5.name, e5.lastModified, d3).then(function(r9) {
                     try {
                       {
                         let $Loop_3 = function() {
-                          if (s4-- && (b4 > f5 || b4 > w2)) {
+                          if (s4-- && (b3 > f5 || b3 > w2)) {
                             let t6, r10;
-                            return t6 = B ? 0.95 * _.width : _.width, r10 = B ? 0.95 * _.height : _.height, [E2, F] = getNewCanvasAndCtx(t6, r10), F.drawImage(_, 0, 0, t6, r10), d3 *= "image/png" === A2 ? 0.85 : 0.95, canvasToFile(E2, A2, e5.name, e5.lastModified, d3).then((function(e6) {
+                            return t6 = B ? 0.95 * _.width : _.width, r10 = B ? 0.95 * _.height : _.height, [E, F] = getNewCanvasAndCtx(t6, r10), F.drawImage(_, 0, 0, t6, r10), d3 *= "image/png" === A ? 0.85 : 0.95, canvasToFile(E, A, e5.name, e5.lastModified, d3).then((function(e6) {
                               try {
-                                return y3 = e6, cleanupCanvasMemory(_), _ = E2, b4 = y3.size, setProgress(Math.min(99, Math.floor((v3 - b4) / (v3 - f5) * 100))), $Loop_3;
+                                return y3 = e6, cleanupCanvasMemory(_), _ = E, b3 = y3.size, setProgress(Math.min(99, Math.floor((v3 - b3) / (v3 - f5) * 100))), $Loop_3;
                               } catch (e7) {
                                 return o5(e7);
                               }
@@ -2154,11 +2154,11 @@ Is it scaring you off?`,
                           }
                           return [1];
                         }, $Loop_3_exit = function() {
-                          return cleanupCanvasMemory(_), cleanupCanvasMemory(E2), cleanupCanvasMemory(c5), cleanupCanvasMemory(h4), cleanupCanvasMemory(l4), setProgress(100), i5(y3);
+                          return cleanupCanvasMemory(_), cleanupCanvasMemory(E), cleanupCanvasMemory(c5), cleanupCanvasMemory(h4), cleanupCanvasMemory(l4), setProgress(100), i5(y3);
                         };
-                        if (g3 = r9, incProgress(), p4 = g3.size > f5, m2 = g3.size > e5.size, !p4 && !m2) return setProgress(100), i5(g3);
+                        if (g2 = r9, incProgress(), p4 = g2.size > f5, m2 = g2.size > e5.size, !p4 && !m2) return setProgress(100), i5(g2);
                         var a6;
-                        return w2 = e5.size, v3 = g3.size, b4 = v3, _ = h4, B = !t5.alwaysKeepResolution && p4, (a6 = function(e6) {
+                        return w2 = e5.size, v3 = g2.size, b3 = v3, _ = h4, B = !t5.alwaysKeepResolution && p4, (a6 = function(e6) {
                           for (; e6; ) {
                             if (e6.then) return void e6.then(a6, o5);
                             try {
@@ -3642,11 +3642,11 @@ Is it scaring you off?`,
           node.getElementsByClassName("dmenu-score")[0].innerText = score;
         }
       }
-      let sortedItems = items.sort(function(a5, b4) {
-        if (a5.favorite != b4.favorite) return a5.favorite ? -1 : 1;
-        if (a5.score < b4.score) return 1;
-        if (a5.score > b4.score) return -1;
-        return a5.index - b4.index;
+      let sortedItems = items.sort(function(a5, b3) {
+        if (a5.favorite != b3.favorite) return a5.favorite ? -1 : 1;
+        if (a5.score < b3.score) return 1;
+        if (a5.score > b3.score) return -1;
+        return a5.index - b3.index;
       });
       const firstSelectable = sortedItems.findIndex(
         (entry) => !entry.htmlNode.classList.contains("hidden")
@@ -4034,8 +4034,8 @@ Is it scaring you off?`,
       let bmax;
       let bmin;
       let r5;
-      let g3;
-      let b4;
+      let g2;
+      let b3;
       let a5;
       rmax = gmax = bmax = 0;
       rmin = gmin = bmin = Number.MAX_VALUE;
@@ -4045,22 +4045,22 @@ Is it scaring you off?`,
         const offset = i5 * 4;
         i5++;
         r5 = pixels[offset + 0];
-        g3 = pixels[offset + 1];
-        b4 = pixels[offset + 2];
+        g2 = pixels[offset + 1];
+        b3 = pixels[offset + 2];
         a5 = pixels[offset + 3];
         if (a5 === 0) continue;
         r5 = r5 >> rshift;
-        g3 = g3 >> rshift;
-        b4 = b4 >> rshift;
-        const index = getColorIndex(r5, g3, b4);
+        g2 = g2 >> rshift;
+        b3 = b3 >> rshift;
+        const index = getColorIndex(r5, g2, b3);
         if (hist[index] === void 0) hist[index] = 0;
         hist[index] += 1;
         if (r5 > rmax) rmax = r5;
         if (r5 < rmin) rmin = r5;
-        if (g3 > gmax) gmax = g3;
-        if (g3 < gmin) gmin = g3;
-        if (b4 > bmax) bmax = b4;
-        if (b4 < bmin) bmin = b4;
+        if (g2 > gmax) gmax = g2;
+        if (g2 < gmin) gmin = g2;
+        if (b3 > bmax) bmax = b3;
+        if (b3 < bmin) bmin = b3;
       }
       this._colorCount = hist.reduce(
         (total, c5) => c5 > 0 ? total + 1 : total,
@@ -4100,17 +4100,17 @@ Is it scaring you off?`,
       const n4 = pixels.length / 4;
       let offset;
       let r5;
-      let g3;
-      let b4;
+      let g2;
+      let b3;
       let a5;
       for (let i5 = 0; i5 < n4; i5++) {
         offset = i5 * 4;
         r5 = pixels[offset + 0];
-        g3 = pixels[offset + 1];
-        b4 = pixels[offset + 2];
+        g2 = pixels[offset + 1];
+        b3 = pixels[offset + 2];
         a5 = pixels[offset + 3];
         for (let j2 = 0; j2 < filters.length; j2++) {
-          if (!filters[j2]?.(r5, g3, b4, a5)) {
+          if (!filters[j2]?.(r5, g2, b3, a5)) {
             pixels[offset + 3] = 0;
             break;
           }
@@ -4125,9 +4125,9 @@ Is it scaring you off?`,
     const u4 = new URL(url, location.href);
     return u4.protocol === location.protocol && u4.host === location.host && u4.port === location.port;
   }
-  function isSameOrigin(a5, b4) {
+  function isSameOrigin(a5, b3) {
     const ua = new URL(a5);
-    const ub = new URL(b4);
+    const ub = new URL(b3);
     return ua.protocol === ub.protocol && ua.hostname === ub.hostname && ua.port === ub.port;
   }
   var BrowserImage = class extends ImageBase {
@@ -4267,12 +4267,12 @@ Is it scaring you off?`,
   function buildProcessOptions(opts, override) {
     const { colorCount, quantizer, generators, filters } = opts;
     const commonQuantizerOpts = { colorCount };
-    const q2 = typeof quantizer === "string" ? { name: quantizer, options: {} } : quantizer;
-    q2.options = assignDeep({}, commonQuantizerOpts, q2.options);
+    const q = typeof quantizer === "string" ? { name: quantizer, options: {} } : quantizer;
+    q.options = assignDeep({}, commonQuantizerOpts, q.options);
     return assignDeep(
       {},
       {
-        quantizer: q2,
+        quantizer: q,
         generators,
         filters
       },
@@ -4340,8 +4340,8 @@ Is it scaring you off?`,
      * Sets `opts.quality` to `q`.
      * @returns this `Builder` instance.
      */
-    quality(q2) {
-      this._opts.quality = q2;
+    quality(q) {
+      this._opts.quality = q;
       return this;
     }
     /**
@@ -4422,7 +4422,7 @@ Is it scaring you off?`,
       return {
         filters: filters.map((f5) => createTask(this.filter, f5)),
         quantizer: createTask(this.quantizer, quantizer),
-        generators: generators.map((g3) => createTask(this.generator, g3))
+        generators: generators.map((g2) => createTask(this.generator, g2))
       };
       function createTask(stage, o5) {
         let name;
@@ -4478,15 +4478,15 @@ Is it scaring you off?`,
   };
 
   // node_modules/@vibrant/color/dist/esm/converter.js
-  function rgbToHex(r5, g3, b4) {
-    return "#" + ((1 << 24) + (r5 << 16) + (g3 << 8) + b4).toString(16).slice(1, 7);
+  function rgbToHex(r5, g2, b3) {
+    return "#" + ((1 << 24) + (r5 << 16) + (g2 << 8) + b3).toString(16).slice(1, 7);
   }
-  function rgbToHsl(r5, g3, b4) {
+  function rgbToHsl(r5, g2, b3) {
     r5 /= 255;
-    g3 /= 255;
-    b4 /= 255;
-    const max = Math.max(r5, g3, b4);
-    const min = Math.min(r5, g3, b4);
+    g2 /= 255;
+    b3 /= 255;
+    const max = Math.max(r5, g2, b3);
+    const min = Math.min(r5, g2, b3);
     let h4 = 0;
     let s4 = 0;
     const l4 = (max + min) / 2;
@@ -4495,13 +4495,13 @@ Is it scaring you off?`,
       s4 = l4 > 0.5 ? d3 / (2 - max - min) : d3 / (max + min);
       switch (max) {
         case r5:
-          h4 = (g3 - b4) / d3 + (g3 < b4 ? 6 : 0);
+          h4 = (g2 - b3) / d3 + (g2 < b3 ? 6 : 0);
           break;
-        case g3:
-          h4 = (b4 - r5) / d3 + 2;
+        case g2:
+          h4 = (b3 - r5) / d3 + 2;
           break;
-        case b4:
-          h4 = (r5 - g3) / d3 + 4;
+        case b3:
+          h4 = (r5 - g2) / d3 + 4;
           break;
       }
       h4 /= 6;
@@ -4510,34 +4510,34 @@ Is it scaring you off?`,
   }
   function hslToRgb(h4, s4, l4) {
     let r5;
-    let g3;
-    let b4;
-    function hue2rgb(p4, q2, t5) {
+    let g2;
+    let b3;
+    function hue2rgb(p4, q, t5) {
       if (t5 < 0) t5 += 1;
       if (t5 > 1) t5 -= 1;
-      if (t5 < 1 / 6) return p4 + (q2 - p4) * 6 * t5;
-      if (t5 < 1 / 2) return q2;
-      if (t5 < 2 / 3) return p4 + (q2 - p4) * (2 / 3 - t5) * 6;
+      if (t5 < 1 / 6) return p4 + (q - p4) * 6 * t5;
+      if (t5 < 1 / 2) return q;
+      if (t5 < 2 / 3) return p4 + (q - p4) * (2 / 3 - t5) * 6;
       return p4;
     }
     if (s4 === 0) {
-      r5 = g3 = b4 = l4;
+      r5 = g2 = b3 = l4;
     } else {
-      const q2 = l4 < 0.5 ? l4 * (1 + s4) : l4 + s4 - l4 * s4;
-      const p4 = 2 * l4 - q2;
-      r5 = hue2rgb(p4, q2, h4 + 1 / 3);
-      g3 = hue2rgb(p4, q2, h4);
-      b4 = hue2rgb(p4, q2, h4 - 1 / 3);
+      const q = l4 < 0.5 ? l4 * (1 + s4) : l4 + s4 - l4 * s4;
+      const p4 = 2 * l4 - q;
+      r5 = hue2rgb(p4, q, h4 + 1 / 3);
+      g2 = hue2rgb(p4, q, h4);
+      b3 = hue2rgb(p4, q, h4 - 1 / 3);
     }
-    return [r5 * 255, g3 * 255, b4 * 255];
+    return [r5 * 255, g2 * 255, b3 * 255];
   }
 
   // node_modules/@vibrant/color/dist/esm/index.js
   var Swatch = class _Swatch {
     static applyFilters(colors, filters) {
-      return filters.length > 0 ? colors.filter(({ r: r5, g: g3, b: b4 }) => {
+      return filters.length > 0 ? colors.filter(({ r: r5, g: g2, b: b3 }) => {
         for (let j2 = 0; j2 < filters.length; j2++) {
-          if (!filters[j2]?.(r5, g3, b4, 255)) return false;
+          if (!filters[j2]?.(r5, g2, b3, 255)) return false;
         }
         return true;
       }) : colors;
@@ -4578,8 +4578,8 @@ Is it scaring you off?`,
      */
     get hsl() {
       if (!this._hsl) {
-        const [r5, g3, b4] = this._rgb;
-        this._hsl = rgbToHsl(r5, g3, b4);
+        const [r5, g2, b3] = this._rgb;
+        this._hsl = rgbToHsl(r5, g2, b3);
       }
       return this._hsl;
     }
@@ -4588,8 +4588,8 @@ Is it scaring you off?`,
      */
     get hex() {
       if (!this._hex) {
-        const [r5, g3, b4] = this._rgb;
-        this._hex = rgbToHex(r5, g3, b4);
+        const [r5, g2, b3] = this._rgb;
+        this._hex = rgbToHex(r5, g2, b3);
       }
       return this._hex;
     }
@@ -4723,12 +4723,12 @@ Is it scaring you off?`,
   var SIGBITS = 5;
   var RSHIFT = 8 - SIGBITS;
   var VBox = class _VBox {
-    constructor(r1, r22, g1, g22, b1, b22, histogram) {
+    constructor(r1, r22, g1, g2, b1, b22, histogram) {
       this.histogram = histogram;
       this._volume = -1;
       this._avg = null;
       this._count = -1;
-      this.dimension = { r1, r2: r22, g1, g2: g22, b1, b2: b22 };
+      this.dimension = { r1, r2: r22, g1, g2, b1, b2: b22 };
     }
     static build(pixels) {
       const h4 = new Histogram(pixels, { sigBits: SIGBITS });
@@ -4741,20 +4741,20 @@ Is it scaring you off?`,
     }
     volume() {
       if (this._volume < 0) {
-        const { r1, r2: r22, g1, g2: g22, b1, b2: b22 } = this.dimension;
-        this._volume = (r22 - r1 + 1) * (g22 - g1 + 1) * (b22 - b1 + 1);
+        const { r1, r2: r22, g1, g2, b1, b2: b22 } = this.dimension;
+        this._volume = (r22 - r1 + 1) * (g2 - g1 + 1) * (b22 - b1 + 1);
       }
       return this._volume;
     }
     count() {
       if (this._count < 0) {
         const { hist, getColorIndex } = this.histogram;
-        const { r1, r2: r22, g1, g2: g22, b1, b2: b22 } = this.dimension;
+        const { r1, r2: r22, g1, g2, b1, b2: b22 } = this.dimension;
         let c5 = 0;
         for (let r5 = r1; r5 <= r22; r5++) {
-          for (let g3 = g1; g3 <= g22; g3++) {
-            for (let b4 = b1; b4 <= b22; b4++) {
-              const index = getColorIndex(r5, g3, b4);
+          for (let g3 = g1; g3 <= g2; g3++) {
+            for (let b3 = b1; b3 <= b22; b3++) {
+              const index = getColorIndex(r5, g3, b3);
               if (!hist[index]) {
                 continue;
               }
@@ -4768,13 +4768,13 @@ Is it scaring you off?`,
     }
     clone() {
       const { histogram } = this;
-      const { r1, r2: r22, g1, g2: g22, b1, b2: b22 } = this.dimension;
-      return new _VBox(r1, r22, g1, g22, b1, b22, histogram);
+      const { r1, r2: r22, g1, g2, b1, b2: b22 } = this.dimension;
+      return new _VBox(r1, r22, g1, g2, b1, b22, histogram);
     }
     avg() {
       if (!this._avg) {
         const { hist, getColorIndex } = this.histogram;
-        const { r1, r2: r22, g1, g2: g22, b1, b2: b22 } = this.dimension;
+        const { r1, r2: r22, g1, g2, b1, b2: b22 } = this.dimension;
         let ntot = 0;
         const mult = 1 << 8 - SIGBITS;
         let rsum;
@@ -4782,15 +4782,15 @@ Is it scaring you off?`,
         let bsum;
         rsum = gsum = bsum = 0;
         for (let r5 = r1; r5 <= r22; r5++) {
-          for (let g3 = g1; g3 <= g22; g3++) {
-            for (let b4 = b1; b4 <= b22; b4++) {
-              const index = getColorIndex(r5, g3, b4);
+          for (let g3 = g1; g3 <= g2; g3++) {
+            for (let b3 = b1; b3 <= b22; b3++) {
+              const index = getColorIndex(r5, g3, b3);
               const h4 = hist[index];
               if (!h4) continue;
               ntot += h4;
               rsum += h4 * (r5 + 0.5) * mult;
               gsum += h4 * (g3 + 0.5) * mult;
-              bsum += h4 * (b4 + 0.5) * mult;
+              bsum += h4 * (b3 + 0.5) * mult;
             }
           }
         }
@@ -4799,7 +4799,7 @@ Is it scaring you off?`,
         } else {
           this._avg = [
             ~~(mult * (r1 + r22 + 1) / 2),
-            ~~(mult * (g1 + g22 + 1) / 2),
+            ~~(mult * (g1 + g2 + 1) / 2),
             ~~(mult * (b1 + b22 + 1) / 2)
           ];
         }
@@ -4807,21 +4807,21 @@ Is it scaring you off?`,
       return this._avg;
     }
     contains(rgb) {
-      let [r5, g3, b4] = rgb;
+      let [r5, g2, b3] = rgb;
       const { r1, r2: r22, g1, g2: g22, b1, b2: b22 } = this.dimension;
       r5 >>= RSHIFT;
-      g3 >>= RSHIFT;
-      b4 >>= RSHIFT;
-      return r5 >= r1 && r5 <= r22 && g3 >= g1 && g3 <= g22 && b4 >= b1 && b4 <= b22;
+      g2 >>= RSHIFT;
+      b3 >>= RSHIFT;
+      return r5 >= r1 && r5 <= r22 && g2 >= g1 && g2 <= g22 && b3 >= b1 && b3 <= b22;
     }
     split() {
       const { hist, getColorIndex } = this.histogram;
-      const { r1, r2: r22, g1, g2: g22, b1, b2: b22 } = this.dimension;
+      const { r1, r2: r22, g1, g2, b1, b2: b22 } = this.dimension;
       const count = this.count();
       if (!count) return [];
       if (count === 1) return [this.clone()];
       const rw = r22 - r1 + 1;
-      const gw = g22 - g1 + 1;
+      const gw = g2 - g1 + 1;
       const bw = b22 - b1 + 1;
       const maxw = Math.max(rw, gw, bw);
       let accSum = null;
@@ -4834,9 +4834,9 @@ Is it scaring you off?`,
         accSum = new Uint32Array(r22 + 1);
         for (let r5 = r1; r5 <= r22; r5++) {
           sum = 0;
-          for (let g3 = g1; g3 <= g22; g3++) {
-            for (let b4 = b1; b4 <= b22; b4++) {
-              const index = getColorIndex(r5, g3, b4);
+          for (let g3 = g1; g3 <= g2; g3++) {
+            for (let b3 = b1; b3 <= b22; b3++) {
+              const index = getColorIndex(r5, g3, b3);
               if (!hist[index]) continue;
               sum += hist[index];
             }
@@ -4846,12 +4846,12 @@ Is it scaring you off?`,
         }
       } else if (maxw === gw) {
         maxd = "g";
-        accSum = new Uint32Array(g22 + 1);
-        for (let g3 = g1; g3 <= g22; g3++) {
+        accSum = new Uint32Array(g2 + 1);
+        for (let g3 = g1; g3 <= g2; g3++) {
           sum = 0;
           for (let r5 = r1; r5 <= r22; r5++) {
-            for (let b4 = b1; b4 <= b22; b4++) {
-              const index = getColorIndex(r5, g3, b4);
+            for (let b3 = b1; b3 <= b22; b3++) {
+              const index = getColorIndex(r5, g3, b3);
               if (!hist[index]) continue;
               sum += hist[index];
             }
@@ -4862,17 +4862,17 @@ Is it scaring you off?`,
       } else {
         maxd = "b";
         accSum = new Uint32Array(b22 + 1);
-        for (let b4 = b1; b4 <= b22; b4++) {
+        for (let b3 = b1; b3 <= b22; b3++) {
           sum = 0;
           for (let r5 = r1; r5 <= r22; r5++) {
-            for (let g3 = g1; g3 <= g22; g3++) {
-              const index = getColorIndex(r5, g3, b4);
+            for (let g3 = g1; g3 <= g2; g3++) {
+              const index = getColorIndex(r5, g3, b3);
               if (!hist[index]) continue;
               sum += hist[index];
             }
           }
           total += sum;
-          accSum[b4] = total;
+          accSum[b3] = total;
         }
       }
       let splitPoint = -1;
@@ -4973,11 +4973,11 @@ Is it scaring you off?`,
     }
     const vbox = VBox.build(pixels);
     vbox.histogram.colorCount;
-    const pq = new PQueue((a5, b4) => a5.count() - b4.count());
+    const pq = new PQueue((a5, b3) => a5.count() - b3.count());
     pq.push(vbox);
     _splitBoxes(pq, fractByPopulations * opts.colorCount);
     const pq2 = new PQueue(
-      (a5, b4) => a5.count() * a5.volume() - b4.count() * b4.volume()
+      (a5, b3) => a5.count() * a5.volume() - b3.count() * b3.volume()
     );
     pq2.contents = pq.contents;
     _splitBoxes(pq2, opts.colorCount - pq2.size());
@@ -4988,7 +4988,7 @@ Is it scaring you off?`,
     while (pq.size()) {
       const v3 = pq.pop();
       const color = v3.avg();
-      const [r5, g3, b4] = color;
+      const [r5, g2, b3] = color;
       swatches.push(new Swatch(color, v3.count()));
     }
     return swatches;
@@ -5211,195 +5211,173 @@ Is it scaring you off?`,
   // node_modules/node-vibrant/dist/esm/pipeline/index.js
   var pipeline = new BasicPipeline().filter.register(
     "default",
-    (r5, g3, b4, a5) => a5 >= 125 && !(r5 > 250 && g3 > 250 && b4 > 250)
+    (r5, g2, b3, a5) => a5 >= 125 && !(r5 > 250 && g2 > 250 && b3 > 250)
   ).quantizer.register("mmcq", MMCQ).generator.register("default", DefaultGenerator);
 
   // node_modules/node-vibrant/dist/esm/browser.js
   Vibrant.use(pipeline);
 
   // node_modules/colord/index.mjs
-  for (r2 = { grad: 0.9, turn: 360, rad: 360 / (2 * Math.PI) }, t2 = function(r5) {
+  var r2 = { grad: 0.9, turn: 360, rad: 360 / (2 * Math.PI) };
+  var t2 = function(r5) {
     return "string" == typeof r5 ? r5.length > 0 : "number" == typeof r5;
-  }, n = function(r5, t5, n4) {
+  };
+  var n = function(r5, t5, n4) {
     return void 0 === t5 && (t5 = 0), void 0 === n4 && (n4 = Math.pow(10, t5)), Math.round(n4 * r5) / n4 + 0;
-  }, e2 = function(r5) {
-    var t5 = Math.round(100 * r5) / 100;
-    return Math.round(255 * t5) === 255 * r5 ? t5 : Math.round(1e3 * r5) / 1e3;
-  }, u = function(r5, t5, n4) {
+  };
+  var e2 = function(r5, t5, n4) {
     return void 0 === t5 && (t5 = 0), void 0 === n4 && (n4 = 1), r5 > n4 ? n4 : r5 > t5 ? r5 : t5;
-  }, o2 = function(r5) {
-    return (r5 = isFinite(r5) ? r5 % 360 : 0) < 0 ? r5 + 360 : r5;
-  }, a2 = function(r5, t5) {
-    return void 0 === t5 && (t5 = 0), n(t5 ? r5 : r5 + 1e-9, t5) % 360;
-  }, i2 = function(r5) {
-    return { r: u(r5.r, 0, 255), g: u(r5.g, 0, 255), b: u(r5.b, 0, 255), a: u(r5.a) };
-  }, d = function(r5) {
-    return { r: n(r5.r), g: n(r5.g), b: n(r5.b), a: e2(r5.a) };
-  }, s2 = /^#([0-9a-f]{3,8})$/i, h = function(r5, t5) {
-    var n4 = r5.charCodeAt(t5);
-    return (15 & n4) + 9 * (n4 >> 6);
-  }, f2 = function(r5, t5) {
-    return h(r5, t5) << 4 | h(r5, t5 + 1);
-  }, b = [], l2 = 0; l2 < 256; l2++) b.push((l2 < 16 ? "0" : "") + l2.toString(16));
-  var r2;
-  var t2;
-  var n;
-  var e2;
-  var u;
-  var o2;
-  var a2;
-  var i2;
-  var d;
-  var s2;
-  var h;
-  var f2;
-  var b;
-  var l2;
-  var v = function(r5) {
-    return b[u(r5, 0, 255)];
   };
-  var c2 = function(r5) {
-    var t5 = r5.r, n4 = r5.g, e5 = r5.b, u4 = r5.a, o5 = Math.max(t5, n4, e5), a5 = o5 - Math.min(t5, n4, e5), i5 = a5 ? o5 === t5 ? (n4 - e5) / a5 : o5 === n4 ? 2 + (e5 - t5) / a5 : 4 + (t5 - n4) / a5 : 0;
-    return { h: 60 * (i5 < 0 ? i5 + 6 : i5), s: o5 ? a5 / o5 * 100 : 0, v: o5 / 255 * 100, a: u4 };
+  var u = function(r5) {
+    return (r5 = isFinite(r5) ? r5 % 360 : 0) > 0 ? r5 : r5 + 360;
   };
-  var g = function(r5) {
+  var a2 = function(r5) {
+    return { r: e2(r5.r, 0, 255), g: e2(r5.g, 0, 255), b: e2(r5.b, 0, 255), a: e2(r5.a) };
+  };
+  var o2 = function(r5) {
+    return { r: n(r5.r), g: n(r5.g), b: n(r5.b), a: n(r5.a, 3) };
+  };
+  var i2 = /^#([0-9a-f]{3,8})$/i;
+  var s2 = function(r5) {
+    var t5 = r5.toString(16);
+    return t5.length < 2 ? "0" + t5 : t5;
+  };
+  var h = function(r5) {
+    var t5 = r5.r, n4 = r5.g, e5 = r5.b, u4 = r5.a, a5 = Math.max(t5, n4, e5), o5 = a5 - Math.min(t5, n4, e5), i5 = o5 ? a5 === t5 ? (n4 - e5) / o5 : a5 === n4 ? 2 + (e5 - t5) / o5 : 4 + (t5 - n4) / o5 : 0;
+    return { h: 60 * (i5 < 0 ? i5 + 6 : i5), s: a5 ? o5 / a5 * 100 : 0, v: a5 / 255 * 100, a: u4 };
+  };
+  var b = function(r5) {
     var t5 = r5.h, n4 = r5.s, e5 = r5.v, u4 = r5.a;
     t5 = t5 / 360 * 6, n4 /= 100, e5 /= 100;
-    var o5 = Math.floor(t5), a5 = e5 * (1 - n4), i5 = e5 * (1 - (t5 - o5) * n4), d3 = e5 * (1 - (1 - t5 + o5) * n4), s4 = o5 % 6, h4 = function(r6) {
-      return Math.round(255e9 * r6) / 1e9 + 0;
-    };
-    return { r: h4([e5, i5, a5, a5, d3, e5][s4]), g: h4([d3, e5, e5, i5, a5, a5][s4]), b: h4([a5, a5, d3, e5, e5, i5][s4]), a: u4 };
+    var a5 = Math.floor(t5), o5 = e5 * (1 - n4), i5 = e5 * (1 - (t5 - a5) * n4), s4 = e5 * (1 - (1 - t5 + a5) * n4), h4 = a5 % 6;
+    return { r: 255 * [e5, i5, o5, o5, s4, e5][h4], g: 255 * [s4, e5, e5, i5, o5, o5][h4], b: 255 * [o5, o5, s4, e5, e5, i5][h4], a: u4 };
   };
-  var p = function(r5) {
-    return { h: o2(r5.h), s: u(r5.s, 0, 100), l: u(r5.l, 0, 100), a: u(r5.a) };
+  var g = function(r5) {
+    return { h: u(r5.h), s: e2(r5.s, 0, 100), l: e2(r5.l, 0, 100), a: e2(r5.a) };
   };
-  var m = function(r5) {
-    return { h: a2(r5.h), s: n(r5.s + 1e-9), l: n(r5.l), a: e2(r5.a) };
+  var d = function(r5) {
+    return { h: n(r5.h), s: n(r5.s), l: n(r5.l), a: n(r5.a, 3) };
   };
-  var y = function(r5) {
-    return g((n4 = (t5 = r5).s, { h: t5.h, s: (n4 *= ((e5 = t5.l) < 50 ? e5 : 100 - e5) / 100) > 0 ? 2 * n4 / (e5 + n4) * 100 : 0, v: e5 + n4, a: t5.a }));
+  var f2 = function(r5) {
+    return b((n4 = (t5 = r5).s, { h: t5.h, s: (n4 *= ((e5 = t5.l) < 50 ? e5 : 100 - e5) / 100) > 0 ? 2 * n4 / (e5 + n4) * 100 : 0, v: e5 + n4, a: t5.a }));
     var t5, n4, e5;
   };
-  var N = function(r5) {
-    return { h: (t5 = c2(r5)).h, s: (u4 = (200 - (n4 = t5.s)) * (e5 = t5.v) / 100) > 0 && u4 < 200 ? n4 * e5 / 100 / (u4 <= 100 ? u4 : 200 - u4) * 100 : 0, l: u4 / 2, a: t5.a };
+  var c2 = function(r5) {
+    return { h: (t5 = h(r5)).h, s: (u4 = (200 - (n4 = t5.s)) * (e5 = t5.v) / 100) > 0 && u4 < 200 ? n4 * e5 / 100 / (u4 <= 100 ? u4 : 200 - u4) * 100 : 0, l: u4 / 2, a: t5.a };
     var t5, n4, e5, u4;
   };
-  var M = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var x = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var H = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var $ = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var w = { string: [[function(r5) {
-    if (!s2.test(r5)) return null;
-    var t5 = r5.length;
-    return t5 <= 5 ? { r: 17 * h(r5, 1), g: 17 * h(r5, 2), b: 17 * h(r5, 3), a: 5 === t5 ? 17 * h(r5, 4) / 255 : 1 } : 7 === t5 || 9 === t5 ? { r: f2(r5, 1), g: f2(r5, 3), b: f2(r5, 5), a: 9 === t5 ? f2(r5, 7) / 255 : 1 } : null;
+  var l2 = /^hsla?\(\s*([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s*,\s*([+-]?\d*\.?\d+)%\s*,\s*([+-]?\d*\.?\d+)%\s*(?:,\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var p = /^hsla?\(\s*([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s+([+-]?\d*\.?\d+)%\s+([+-]?\d*\.?\d+)%\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var v = /^rgba?\(\s*([+-]?\d*\.?\d+)(%)?\s*,\s*([+-]?\d*\.?\d+)(%)?\s*,\s*([+-]?\d*\.?\d+)(%)?\s*(?:,\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var m = /^rgba?\(\s*([+-]?\d*\.?\d+)(%)?\s+([+-]?\d*\.?\d+)(%)?\s+([+-]?\d*\.?\d+)(%)?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var y = { string: [[function(r5) {
+    var t5 = i2.exec(r5);
+    return t5 ? (r5 = t5[1]).length <= 4 ? { r: parseInt(r5[0] + r5[0], 16), g: parseInt(r5[1] + r5[1], 16), b: parseInt(r5[2] + r5[2], 16), a: 4 === r5.length ? n(parseInt(r5[3] + r5[3], 16) / 255, 2) : 1 } : 6 === r5.length || 8 === r5.length ? { r: parseInt(r5.substr(0, 2), 16), g: parseInt(r5.substr(2, 2), 16), b: parseInt(r5.substr(4, 2), 16), a: 8 === r5.length ? n(parseInt(r5.substr(6, 2), 16) / 255, 2) : 1 } : null : null;
   }, "hex"], [function(r5) {
-    var t5 = H.exec(r5);
-    if (t5 && (t5[2] !== t5[4] || t5[4] !== t5[6])) return null;
-    var n4 = t5 || $.exec(r5);
-    return n4 ? i2({ r: Number(n4[1]) / (n4[2] ? 100 / 255 : 1), g: Number(n4[3]) / (n4[4] ? 100 / 255 : 1), b: Number(n4[5]) / (n4[6] ? 100 / 255 : 1), a: void 0 === n4[7] ? 1 : Number(n4[7]) / (n4[8] ? 100 : 1) }) : null;
+    var t5 = v.exec(r5) || m.exec(r5);
+    return t5 ? t5[2] !== t5[4] || t5[4] !== t5[6] ? null : a2({ r: Number(t5[1]) / (t5[2] ? 100 / 255 : 1), g: Number(t5[3]) / (t5[4] ? 100 / 255 : 1), b: Number(t5[5]) / (t5[6] ? 100 / 255 : 1), a: void 0 === t5[7] ? 1 : Number(t5[7]) / (t5[8] ? 100 : 1) }) : null;
   }, "rgb"], [function(t5) {
-    var n4 = M.exec(t5) || x.exec(t5);
+    var n4 = l2.exec(t5) || p.exec(t5);
     if (!n4) return null;
-    var e5, u4, o5 = p({ h: (e5 = n4[1], u4 = n4[2], void 0 === u4 && (u4 = "deg"), Number(e5) * (r2[u4.toLowerCase()] || 1)), s: Number(n4[3]), l: Number(n4[4]), a: void 0 === n4[5] ? 1 : Number(n4[5]) / (n4[6] ? 100 : 1) });
-    return y(o5);
+    var e5, u4, a5 = g({ h: (e5 = n4[1], u4 = n4[2], void 0 === u4 && (u4 = "deg"), Number(e5) * (r2[u4] || 1)), s: Number(n4[3]), l: Number(n4[4]), a: void 0 === n4[5] ? 1 : Number(n4[5]) / (n4[6] ? 100 : 1) });
+    return f2(a5);
   }, "hsl"]], object: [[function(r5) {
-    var n4 = r5.r, e5 = r5.g, u4 = r5.b, o5 = r5.a, a5 = void 0 === o5 ? 1 : o5;
-    return t2(n4) && t2(e5) && t2(u4) ? i2({ r: Number(n4), g: Number(e5), b: Number(u4), a: Number(a5) }) : null;
+    var n4 = r5.r, e5 = r5.g, u4 = r5.b, o5 = r5.a, i5 = void 0 === o5 ? 1 : o5;
+    return t2(n4) && t2(e5) && t2(u4) ? a2({ r: Number(n4), g: Number(e5), b: Number(u4), a: Number(i5) }) : null;
   }, "rgb"], [function(r5) {
-    var n4 = r5.h, e5 = r5.s, u4 = r5.l, o5 = r5.a, a5 = void 0 === o5 ? 1 : o5;
+    var n4 = r5.h, e5 = r5.s, u4 = r5.l, a5 = r5.a, o5 = void 0 === a5 ? 1 : a5;
     if (!t2(n4) || !t2(e5) || !t2(u4)) return null;
-    var i5 = p({ h: Number(n4), s: Number(e5), l: Number(u4), a: Number(a5) });
-    return y(i5);
+    var i5 = g({ h: Number(n4), s: Number(e5), l: Number(u4), a: Number(o5) });
+    return f2(i5);
   }, "hsl"], [function(r5) {
-    var n4 = r5.h, e5 = r5.s, a5 = r5.v, i5 = r5.a, d3 = void 0 === i5 ? 1 : i5;
-    if (!t2(n4) || !t2(e5) || !t2(a5)) return null;
-    var s4 = (function(r6) {
-      return { h: o2(r6.h), s: u(r6.s, 0, 100), v: u(r6.v, 0, 100), a: u(r6.a) };
-    })({ h: Number(n4), s: Number(e5), v: Number(a5), a: Number(d3) });
-    return g(s4);
+    var n4 = r5.h, a5 = r5.s, o5 = r5.v, i5 = r5.a, s4 = void 0 === i5 ? 1 : i5;
+    if (!t2(n4) || !t2(a5) || !t2(o5)) return null;
+    var h4 = (function(r6) {
+      return { h: u(r6.h), s: e2(r6.s, 0, 100), v: e2(r6.v, 0, 100), a: e2(r6.a) };
+    })({ h: Number(n4), s: Number(a5), v: Number(o5), a: Number(s4) });
+    return b(h4);
   }, "hsv"]] };
-  var j = function(r5, t5) {
+  var N = function(r5, t5) {
     for (var n4 = 0; n4 < t5.length; n4++) {
       var e5 = t5[n4][0](r5);
       if (e5) return [e5, t5[n4][1]];
     }
     return [null, void 0];
   };
-  var S = function(r5) {
-    return "string" == typeof r5 ? j(r5.trim(), w.string) : "object" == typeof r5 && null !== r5 ? j(r5, w.object) : [null, void 0];
+  var x = function(r5) {
+    return "string" == typeof r5 ? N(r5.trim(), y.string) : "object" == typeof r5 && null !== r5 ? N(r5, y.object) : [null, void 0];
   };
-  var C = function(r5, t5, n4) {
-    var e5 = N(r5);
-    return { h: e5.h, s: u(e5.s + t5 * (n4 ? e5.s : 100), 0, 100), l: e5.l, a: e5.a };
+  var M = function(r5, t5) {
+    var n4 = c2(r5);
+    return { h: n4.h, s: e2(n4.s + 100 * t5, 0, 100), l: n4.l, a: n4.a };
   };
-  var E = function(r5) {
+  var H = function(r5) {
     return (299 * r5.r + 587 * r5.g + 114 * r5.b) / 1e3 / 255;
   };
-  var L = function(r5, t5, n4) {
-    var e5 = N(r5);
-    return { h: e5.h, s: e5.s, l: u(e5.l + t5 * (n4 ? e5.l : 100), 0, 100), a: e5.a };
+  var $ = function(r5, t5) {
+    var n4 = c2(r5);
+    return { h: n4.h, s: n4.s, l: e2(n4.l + 100 * t5, 0, 100), a: n4.a };
   };
-  var R = (function() {
+  var j = (function() {
     function r5(r6) {
-      this.parsed = S(r6)[0], this.rgba = this.parsed || { r: 0, g: 0, b: 0, a: 1 };
+      this.parsed = x(r6)[0], this.rgba = this.parsed || { r: 0, g: 0, b: 0, a: 1 };
     }
     return r5.prototype.isValid = function() {
       return null !== this.parsed;
     }, r5.prototype.brightness = function() {
-      return n(E(this.rgba) + 1e-9, 2);
+      return n(H(this.rgba), 2);
     }, r5.prototype.isDark = function() {
-      return E(this.rgba) < 0.5;
+      return H(this.rgba) < 0.5;
     }, r5.prototype.isLight = function() {
-      return E(this.rgba) >= 0.5;
+      return H(this.rgba) >= 0.5;
     }, r5.prototype.toHex = function() {
-      return r6 = d(this.rgba), t5 = r6.r, e5 = r6.g, u4 = r6.b, a5 = (o5 = r6.a) < 1 ? v(n(255 * o5)) : "", "#" + v(t5) + v(e5) + v(u4) + a5;
-      var r6, t5, e5, u4, o5, a5;
+      return r6 = o2(this.rgba), t5 = r6.r, e5 = r6.g, u4 = r6.b, i5 = (a5 = r6.a) < 1 ? s2(n(255 * a5)) : "", "#" + s2(t5) + s2(e5) + s2(u4) + i5;
+      var r6, t5, e5, u4, a5, i5;
     }, r5.prototype.toRgb = function() {
-      return d(this.rgba);
+      return o2(this.rgba);
     }, r5.prototype.toRgbString = function() {
-      return r6 = d(this.rgba), t5 = r6.r, n4 = r6.g, e5 = r6.b, (u4 = r6.a) < 1 ? "rgba(" + t5 + ", " + n4 + ", " + e5 + ", " + u4 + ")" : "rgb(" + t5 + ", " + n4 + ", " + e5 + ")";
+      return r6 = o2(this.rgba), t5 = r6.r, n4 = r6.g, e5 = r6.b, (u4 = r6.a) < 1 ? "rgba(" + t5 + ", " + n4 + ", " + e5 + ", " + u4 + ")" : "rgb(" + t5 + ", " + n4 + ", " + e5 + ")";
       var r6, t5, n4, e5, u4;
     }, r5.prototype.toHsl = function() {
-      return m(N(this.rgba));
+      return d(c2(this.rgba));
     }, r5.prototype.toHslString = function() {
-      return r6 = m(N(this.rgba)), t5 = r6.h, n4 = r6.s, e5 = r6.l, (u4 = r6.a) < 1 ? "hsla(" + t5 + ", " + n4 + "%, " + e5 + "%, " + u4 + ")" : "hsl(" + t5 + ", " + n4 + "%, " + e5 + "%)";
+      return r6 = d(c2(this.rgba)), t5 = r6.h, n4 = r6.s, e5 = r6.l, (u4 = r6.a) < 1 ? "hsla(" + t5 + ", " + n4 + "%, " + e5 + "%, " + u4 + ")" : "hsl(" + t5 + ", " + n4 + "%, " + e5 + "%)";
       var r6, t5, n4, e5, u4;
     }, r5.prototype.toHsv = function() {
-      return r6 = c2(this.rgba), { h: a2(r6.h), s: n(r6.s + 1e-9), v: n(r6.v), a: e2(r6.a) };
+      return r6 = h(this.rgba), { h: n(r6.h), s: n(r6.s), v: n(r6.v), a: n(r6.a, 3) };
       var r6;
     }, r5.prototype.invert = function() {
-      return q({ r: 255 - (r6 = this.rgba).r, g: 255 - r6.g, b: 255 - r6.b, a: r6.a });
+      return w({ r: 255 - (r6 = this.rgba).r, g: 255 - r6.g, b: 255 - r6.b, a: r6.a });
       var r6;
-    }, r5.prototype.saturate = function(r6, t5) {
-      return void 0 === r6 && (r6 = 0.1), q(C(this.rgba, r6, null == t5 ? void 0 : t5.relative));
-    }, r5.prototype.desaturate = function(r6, t5) {
-      return void 0 === r6 && (r6 = 0.1), q(C(this.rgba, -r6, null == t5 ? void 0 : t5.relative));
+    }, r5.prototype.saturate = function(r6) {
+      return void 0 === r6 && (r6 = 0.1), w(M(this.rgba, r6));
+    }, r5.prototype.desaturate = function(r6) {
+      return void 0 === r6 && (r6 = 0.1), w(M(this.rgba, -r6));
     }, r5.prototype.grayscale = function() {
-      return q(C(this.rgba, -1));
-    }, r5.prototype.lighten = function(r6, t5) {
-      return void 0 === r6 && (r6 = 0.1), q(L(this.rgba, r6, null == t5 ? void 0 : t5.relative));
-    }, r5.prototype.darken = function(r6, t5) {
-      return void 0 === r6 && (r6 = 0.1), q(L(this.rgba, -r6, null == t5 ? void 0 : t5.relative));
+      return w(M(this.rgba, -1));
+    }, r5.prototype.lighten = function(r6) {
+      return void 0 === r6 && (r6 = 0.1), w($(this.rgba, r6));
+    }, r5.prototype.darken = function(r6) {
+      return void 0 === r6 && (r6 = 0.1), w($(this.rgba, -r6));
     }, r5.prototype.rotate = function(r6) {
-      return void 0 === r6 && (r6 = 15), this.hue(N(this.rgba).h + r6);
+      return void 0 === r6 && (r6 = 15), this.hue(this.hue() + r6);
     }, r5.prototype.alpha = function(r6) {
-      return "number" == typeof r6 ? q({ r: (t5 = this.rgba).r, g: t5.g, b: t5.b, a: r6 }) : e2(this.rgba.a);
+      return "number" == typeof r6 ? w({ r: (t5 = this.rgba).r, g: t5.g, b: t5.b, a: r6 }) : n(this.rgba.a, 3);
       var t5;
     }, r5.prototype.hue = function(r6) {
-      var t5 = N(this.rgba);
-      return "number" == typeof r6 ? q({ h: r6, s: t5.s, l: t5.l, a: t5.a }) : a2(t5.h);
+      var t5 = c2(this.rgba);
+      return "number" == typeof r6 ? w({ h: r6, s: t5.s, l: t5.l, a: t5.a }) : n(t5.h);
     }, r5.prototype.isEqual = function(r6) {
-      return this.toHex() === q(r6).toHex();
+      return this.toHex() === w(r6).toHex();
     }, r5;
   })();
-  var q = function(r5) {
-    return r5 instanceof R ? r5 : new R(r5);
+  var w = function(r5) {
+    return r5 instanceof j ? r5 : new j(r5);
   };
-  var A = [];
-  var D = function(r5) {
+  var S = [];
+  var k = function(r5) {
     r5.forEach(function(r6) {
-      var t5 = "function" == typeof r6 ? r6 : r6.default;
-      A.indexOf(t5) < 0 && (t5(R, w), A.push(t5));
+      S.indexOf(r6) < 0 && (r6(j, y), S.push(r6));
     });
   };
 
@@ -5418,71 +5396,68 @@ Is it scaring you off?`,
     var t5 = r5 / 255;
     return t5 < 0.04045 ? t5 / 12.92 : Math.pow((t5 + 0.055) / 1.055, 2.4);
   };
-  var e3 = function(r5) {
+  var h2 = function(r5) {
     return 255 * (r5 > 31308e-7 ? 1.055 * Math.pow(r5, 1 / 2.4) - 0.055 : 12.92 * r5);
   };
   var o3 = 96.422;
-  var h2 = 100;
+  var e3 = 100;
   var c3 = 82.521;
   var i3 = function(r5) {
     var t5, a5, u4 = { x: 0.9555766 * (t5 = r5).x + -0.0230393 * t5.y + 0.0631636 * t5.z, y: -0.0282895 * t5.x + 1.0099416 * t5.y + 0.0210077 * t5.z, z: 0.0122982 * t5.x + -0.020483 * t5.y + 1.3299098 * t5.z };
-    return a5 = { r: e3(0.032404542 * u4.x - 0.015371385 * u4.y - 4985314e-9 * u4.z), g: e3(-969266e-8 * u4.x + 0.018760108 * u4.y + 41556e-8 * u4.z), b: e3(556434e-9 * u4.x - 2040259e-9 * u4.y + 0.010572252 * u4.z), a: r5.a }, { r: n2(a5.r, 0, 255), g: n2(a5.g, 0, 255), b: n2(a5.b, 0, 255), a: n2(a5.a) };
+    return a5 = { r: h2(0.032404542 * u4.x - 0.015371385 * u4.y - 4985314e-9 * u4.z), g: h2(-969266e-8 * u4.x + 0.018760108 * u4.y + 41556e-8 * u4.z), b: h2(556434e-9 * u4.x - 2040259e-9 * u4.y + 0.010572252 * u4.z), a: r5.a }, { r: n2(a5.r, 0, 255), g: n2(a5.g, 0, 255), b: n2(a5.b, 0, 255), a: n2(a5.a) };
   };
-  var d2 = function(r5) {
-    var t5 = u2(r5.r), a5 = u2(r5.g), e5 = u2(r5.b);
+  var l3 = function(r5) {
+    var t5 = u2(r5.r), a5 = u2(r5.g), h4 = u2(r5.b);
     return (function(r6) {
-      return { x: n2(r6.x, 0, o3), y: n2(r6.y, 0, h2), z: n2(r6.z, 0, c3), a: n2(r6.a) };
+      return { x: n2(r6.x, 0, o3), y: n2(r6.y, 0, e3), z: n2(r6.z, 0, c3), a: n2(r6.a) };
     })((function(r6) {
       return { x: 1.0478112 * r6.x + 0.0228866 * r6.y + -0.050127 * r6.z, y: 0.0295424 * r6.x + 0.9904844 * r6.y + -0.0170491 * r6.z, z: -92345e-7 * r6.x + 0.0150436 * r6.y + 0.7521316 * r6.z, a: r6.a };
-    })({ x: 100 * (0.4124564 * t5 + 0.3575761 * a5 + 0.1804375 * e5), y: 100 * (0.2126729 * t5 + 0.7151522 * a5 + 0.072175 * e5), z: 100 * (0.0193339 * t5 + 0.119192 * a5 + 0.9503041 * e5), a: r5.a }));
+    })({ x: 100 * (0.4124564 * t5 + 0.3575761 * a5 + 0.1804375 * h4), y: 100 * (0.2126729 * t5 + 0.7151522 * a5 + 0.072175 * h4), z: 100 * (0.0193339 * t5 + 0.119192 * a5 + 0.9503041 * h4), a: r5.a }));
   };
-  var l3 = 216 / 24389;
+  var f3 = 216 / 24389;
   var b2 = 24389 / 27;
-  var f3 = function(r5) {
-    return { l: n2(r5.l, 0, 100), c: r5.c < 0 ? 0 : r5.c, h: (t5 = r5.h, (t5 = isFinite(t5) ? t5 % 360 : 0) < 0 ? t5 + 360 : t5), a: r5.a };
+  var d2 = function(r5) {
+    return { l: n2(r5.l, 0, 100), c: r5.c, h: (t5 = r5.h, (t5 = isFinite(t5) ? t5 % 360 : 0) > 0 ? t5 : t5 + 360), a: r5.a };
     var t5;
   };
-  var v2 = function(r5) {
-    return { l: a3(r5.l, 2), c: a3(r5.c, 2), h: (u4 = r5.h, e5 = 2, void 0 === e5 && (e5 = 0), a3(e5 ? u4 : u4 + 1e-9, e5) % 360), a: (t5 = r5.a, n4 = Math.round(100 * t5) / 100, Math.round(255 * n4) === 255 * t5 ? n4 : Math.round(1e3 * t5) / 1e3) };
-    var t5, n4, u4, e5;
-  };
-  var M2 = function(r5) {
-    var a5 = r5.l, n4 = r5.c, u4 = r5.h, e5 = r5.a, o5 = void 0 === e5 ? 1 : e5;
-    if (true === r5.ok || !t3(a5) || !t3(n4) || !t3(u4)) return null;
-    var h4 = f3({ l: Number(a5), c: Number(n4), h: Number(u4), a: Number(o5) });
-    return y2(h4);
-  };
   var p2 = function(r5) {
-    var t5 = (function(r6) {
-      var t6 = d2(r6), a5 = t6.x / o3, n5 = t6.y / h2, u5 = t6.z / c3;
-      a5 = a5 > l3 ? Math.cbrt(a5) : (b2 * a5 + 16) / 116, n5 = n5 > l3 ? Math.cbrt(n5) : (b2 * n5 + 16) / 116, u5 = u5 > l3 ? Math.cbrt(u5) : (b2 * u5 + 16) / 116;
-      var e6 = r6.r === r6.g && r6.g === r6.b;
-      return { l: 116 * n5 - 16, a: e6 ? 0 : 500 * (a5 - n5), b: e6 ? 0 : 200 * (n5 - u5), alpha: t6.a };
-    })(r5), n4 = a3(t5.a, 3), u4 = a3(t5.b, 3), e5 = Math.atan2(u4, n4) / Math.PI * 180;
-    return { l: t5.l, c: Math.sqrt(n4 * n4 + u4 * u4), h: e5 < 0 ? e5 + 360 : e5, a: t5.alpha };
+    return { l: a3(r5.l, 2), c: a3(r5.c, 2), h: a3(r5.h, 2), a: a3(r5.a, 3) };
+  };
+  var v2 = function(r5) {
+    var a5 = r5.l, n4 = r5.c, u4 = r5.h, h4 = r5.a, o5 = void 0 === h4 ? 1 : h4;
+    if (!t3(a5) || !t3(n4) || !t3(u4)) return null;
+    var e5 = d2({ l: Number(a5), c: Number(n4), h: Number(u4), a: Number(o5) });
+    return M2(e5);
   };
   var y2 = function(r5) {
-    return t5 = { l: r5.l, a: r5.c * Math.cos(r5.h * Math.PI / 180), b: r5.c * Math.sin(r5.h * Math.PI / 180), alpha: r5.a }, n4 = t5.a / 500 + (a5 = (t5.l + 16) / 116), u4 = a5 - t5.b / 200, e5 = i3({ x: (Math.pow(n4, 3) > l3 ? Math.pow(n4, 3) : (116 * n4 - 16) / b2) * o3, y: (t5.l > 8 ? Math.pow((t5.l + 16) / 116, 3) : t5.l / b2) * h2, z: (Math.pow(u4, 3) > l3 ? Math.pow(u4, 3) : (116 * u4 - 16) / b2) * c3, a: t5.alpha }), t5.a || t5.b || (e5.r = e5.b = e5.g), e5;
-    var t5, a5, n4, u4, e5;
+    var t5 = (function(r6) {
+      var t6 = l3(r6), a5 = t6.x / o3, n5 = t6.y / e3, u5 = t6.z / c3;
+      return a5 = a5 > f3 ? Math.cbrt(a5) : (b2 * a5 + 16) / 116, { l: 116 * (n5 = n5 > f3 ? Math.cbrt(n5) : (b2 * n5 + 16) / 116) - 16, a: 500 * (a5 - n5), b: 200 * (n5 - (u5 = u5 > f3 ? Math.cbrt(u5) : (b2 * u5 + 16) / 116)), alpha: t6.a };
+    })(r5), n4 = a3(t5.a, 3), u4 = a3(t5.b, 3), h4 = Math.atan2(u4, n4) / Math.PI * 180;
+    return { l: t5.l, c: Math.sqrt(n4 * n4 + u4 * u4), h: h4 < 0 ? h4 + 360 : h4, a: t5.alpha };
   };
-  var s3 = /^lch\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var x2 = function(t5) {
-    var a5 = s3.exec(t5);
+  var M2 = function(r5) {
+    return t5 = { l: r5.l, a: r5.c * Math.cos(r5.h * Math.PI / 180), b: r5.c * Math.sin(r5.h * Math.PI / 180), alpha: r5.a }, n4 = t5.a / 500 + (a5 = (t5.l + 16) / 116), u4 = a5 - t5.b / 200, i3({ x: (Math.pow(n4, 3) > f3 ? Math.pow(n4, 3) : (116 * n4 - 16) / b2) * o3, y: (t5.l > 8 ? Math.pow((t5.l + 16) / 116, 3) : t5.l / b2) * e3, z: (Math.pow(u4, 3) > f3 ? Math.pow(u4, 3) : (116 * u4 - 16) / b2) * c3, a: t5.alpha });
+    var t5, a5, n4, u4;
+  };
+  var x2 = /^lch\(\s*([+-]?\d*\.?\d+)%\s+([+-]?\d*\.?\d+)\s+([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var s3 = function(t5) {
+    var a5 = x2.exec(t5);
     if (!a5) return null;
-    var n4, u4, e5 = f3({ l: Number(a5[1]), c: Number(a5[2]) * (a5[3] ? 1.5 : 1), h: (n4 = a5[4], u4 = a5[5], void 0 === u4 && (u4 = "deg"), Number(n4) * (r3[u4.toLowerCase()] || 1)), a: void 0 === a5[6] ? 1 : Number(a5[6]) / (a5[7] ? 100 : 1) });
-    return y2(e5);
+    var n4, u4, h4 = d2({ l: Number(a5[1]), c: Number(a5[2]), h: (n4 = a5[3], u4 = a5[4], void 0 === u4 && (u4 = "deg"), Number(n4) * (r3[u4] || 1)), a: void 0 === a5[5] ? 1 : Number(a5[5]) / (a5[6] ? 100 : 1) });
+    return M2(h4);
   };
-  var g2 = function(r5, t5) {
+  function lch_default(r5, t5) {
     r5.prototype.toLch = function() {
-      return v2(p2(this.rgba));
+      return p2(y2(this.rgba));
     }, r5.prototype.toLchString = function() {
-      return r6 = v2(p2(this.rgba)), t6 = r6.l, a5 = r6.c, n4 = r6.h, (u4 = r6.a) < 1 ? "lch(" + t6 + "% " + a5 + " " + n4 + " / " + u4 + ")" : "lch(" + t6 + "% " + a5 + " " + n4 + ")";
+      return r6 = p2(y2(this.rgba)), t6 = r6.l, a5 = r6.c, n4 = r6.h, (u4 = r6.a) < 1 ? "lch(" + t6 + "% " + a5 + " " + n4 + " / " + u4 + ")" : "lch(" + t6 + "% " + a5 + " " + n4 + ")";
       var r6, t6, a5, n4, u4;
-    }, t5.string.push([x2, "lch"]), t5.object.push([M2, "lch"]);
-  };
+    }, t5.string.push([s3, "lch"]), t5.object.push([v2, "lch"]);
+  }
 
   // src/common/theme-file.ts
-  D([g2]);
+  k([lch_default]);
   var MAX_THEME_FILE_SIZE = 20 * 1024 * 1024;
   var defaultColors = {
     "--color-accent": "#4a9eff",
@@ -5493,7 +5468,7 @@ Is it scaring you off?`,
     "--color-base03": "#5a5a5a"
   };
   function isValidColor(value) {
-    return typeof value === "string" && value.length <= 100 && q(value).isValid();
+    return typeof value === "string" && value.length <= 100 && w(value).isValid();
   }
   function repairThemeColors(colors) {
     const result = {};
@@ -5501,8 +5476,8 @@ Is it scaring you off?`,
       const color = colors[key];
       result[key] = isValidColor(color) ? color : defaultColors[key];
     }
-    const text = q(result["--color-text"]);
-    const base00 = q(result["--color-base00"]);
+    const text = w(result["--color-text"]);
+    const base00 = w(result["--color-base00"]);
     const derived = {
       "--color-splashtext": text.toHex(),
       "--darken-background": base00.alpha(0.3).toHex(),
@@ -5548,74 +5523,62 @@ Is it scaring you off?`,
   }
 
   // node_modules/colord/plugins/mix.mjs
-  var r4 = function(r5, t5, a5) {
-    return void 0 === t5 && (t5 = 0), void 0 === a5 && (a5 = 1), r5 > a5 ? a5 : r5 > t5 ? r5 : t5;
+  var t4 = function(t5, a5, n4) {
+    return void 0 === a5 && (a5 = 0), void 0 === n4 && (n4 = 1), t5 > n4 ? n4 : t5 > a5 ? t5 : a5;
   };
-  var t4 = function(r5) {
-    var t5 = r5 / 255;
-    return t5 < 0.04045 ? t5 / 12.92 : Math.pow((t5 + 0.055) / 1.055, 2.4);
+  var a4 = function(t5) {
+    var a5 = t5 / 255;
+    return a5 < 0.04045 ? a5 / 12.92 : Math.pow((a5 + 0.055) / 1.055, 2.4);
   };
-  var a4 = function(r5) {
-    return 255 * (r5 > 31308e-7 ? 1.055 * Math.pow(r5, 1 / 2.4) - 0.055 : 12.92 * r5);
+  var n3 = function(t5) {
+    return 255 * (t5 > 31308e-7 ? 1.055 * Math.pow(t5, 1 / 2.4) - 0.055 : 12.92 * t5);
   };
-  var n3 = 96.422;
+  var r4 = 96.422;
   var o4 = 100;
   var u3 = 82.521;
-  var e4 = function(t5) {
-    var n4, o5, u4 = { x: 0.9555766 * (n4 = t5).x + -0.0230393 * n4.y + 0.0631636 * n4.z, y: -0.0282895 * n4.x + 1.0099416 * n4.y + 0.0210077 * n4.z, z: 0.0122982 * n4.x + -0.020483 * n4.y + 1.3299098 * n4.z };
-    return o5 = { r: a4(0.032404542 * u4.x - 0.015371385 * u4.y - 4985314e-9 * u4.z), g: a4(-969266e-8 * u4.x + 0.018760108 * u4.y + 41556e-8 * u4.z), b: a4(556434e-9 * u4.x - 2040259e-9 * u4.y + 0.010572252 * u4.z), a: t5.a }, { r: r4(o5.r, 0, 255), g: r4(o5.g, 0, 255), b: r4(o5.b, 0, 255), a: r4(o5.a) };
+  var e4 = function(a5) {
+    var r5, o5, u4 = { x: 0.9555766 * (r5 = a5).x + -0.0230393 * r5.y + 0.0631636 * r5.z, y: -0.0282895 * r5.x + 1.0099416 * r5.y + 0.0210077 * r5.z, z: 0.0122982 * r5.x + -0.020483 * r5.y + 1.3299098 * r5.z };
+    return o5 = { r: n3(0.032404542 * u4.x - 0.015371385 * u4.y - 4985314e-9 * u4.z), g: n3(-969266e-8 * u4.x + 0.018760108 * u4.y + 41556e-8 * u4.z), b: n3(556434e-9 * u4.x - 2040259e-9 * u4.y + 0.010572252 * u4.z), a: a5.a }, { r: t4(o5.r, 0, 255), g: t4(o5.g, 0, 255), b: t4(o5.b, 0, 255), a: t4(o5.a) };
   };
-  var i4 = function(a5) {
-    var e5 = t4(a5.r), i5 = t4(a5.g), f5 = t4(a5.b);
+  var i4 = function(n4) {
+    var e5 = a4(n4.r), i5 = a4(n4.g), p4 = a4(n4.b);
+    return (function(a5) {
+      return { x: t4(a5.x, 0, r4), y: t4(a5.y, 0, o4), z: t4(a5.z, 0, u3), a: t4(a5.a) };
+    })((function(t5) {
+      return { x: 1.0478112 * t5.x + 0.0228866 * t5.y + -0.050127 * t5.z, y: 0.0295424 * t5.x + 0.9904844 * t5.y + -0.0170491 * t5.z, z: -92345e-7 * t5.x + 0.0150436 * t5.y + 0.7521316 * t5.z, a: t5.a };
+    })({ x: 100 * (0.4124564 * e5 + 0.3575761 * i5 + 0.1804375 * p4), y: 100 * (0.2126729 * e5 + 0.7151522 * i5 + 0.072175 * p4), z: 100 * (0.0193339 * e5 + 0.119192 * i5 + 0.9503041 * p4), a: n4.a }));
+  };
+  var p3 = 216 / 24389;
+  var h3 = 24389 / 27;
+  var f4 = function(t5) {
+    var a5 = i4(t5), n4 = a5.x / r4, e5 = a5.y / o4, f5 = a5.z / u3;
+    return n4 = n4 > p3 ? Math.cbrt(n4) : (h3 * n4 + 16) / 116, { l: 116 * (e5 = e5 > p3 ? Math.cbrt(e5) : (h3 * e5 + 16) / 116) - 16, a: 500 * (n4 - e5), b: 200 * (e5 - (f5 = f5 > p3 ? Math.cbrt(f5) : (h3 * f5 + 16) / 116)), alpha: a5.a };
+  };
+  var c4 = function(a5, n4, i5) {
+    var c5, y3 = f4(a5), x3 = f4(n4);
     return (function(t5) {
-      return { x: r4(t5.x, 0, n3), y: r4(t5.y, 0, o4), z: r4(t5.z, 0, u3), a: r4(t5.a) };
-    })((function(r5) {
-      return { x: 1.0478112 * r5.x + 0.0228866 * r5.y + -0.050127 * r5.z, y: 0.0295424 * r5.x + 0.9904844 * r5.y + -0.0170491 * r5.z, z: -92345e-7 * r5.x + 0.0150436 * r5.y + 0.7521316 * r5.z, a: r5.a };
-    })({ x: 100 * (0.4124564 * e5 + 0.3575761 * i5 + 0.1804375 * f5), y: 100 * (0.2126729 * e5 + 0.7151522 * i5 + 0.072175 * f5), z: 100 * (0.0193339 * e5 + 0.119192 * i5 + 0.9503041 * f5), a: a5.a }));
+      var a6 = (t5.l + 16) / 116, n5 = t5.a / 500 + a6, i6 = a6 - t5.b / 200;
+      return e4({ x: (Math.pow(n5, 3) > p3 ? Math.pow(n5, 3) : (116 * n5 - 16) / h3) * r4, y: (t5.l > 8 ? Math.pow((t5.l + 16) / 116, 3) : t5.l / h3) * o4, z: (Math.pow(i6, 3) > p3 ? Math.pow(i6, 3) : (116 * i6 - 16) / h3) * u3, a: t5.alpha });
+    })({ l: t4((c5 = { l: y3.l * (1 - i5) + x3.l * i5, a: y3.a * (1 - i5) + x3.a * i5, b: y3.b * (1 - i5) + x3.b * i5, alpha: y3.alpha * (1 - i5) + x3.alpha * i5 }).l, 0, 400), a: c5.a, b: c5.b, alpha: t4(c5.alpha) });
   };
-  var f4 = 216 / 24389;
-  var b3 = 24389 / 27;
-  var h3 = function(r5) {
-    var t5 = i4(r5), a5 = t5.x / n3, e5 = t5.y / o4, h4 = t5.z / u3;
-    a5 = a5 > f4 ? Math.cbrt(a5) : (b3 * a5 + 16) / 116, e5 = e5 > f4 ? Math.cbrt(e5) : (b3 * e5 + 16) / 116, h4 = h4 > f4 ? Math.cbrt(h4) : (b3 * h4 + 16) / 116;
-    var p4 = r5.r === r5.g && r5.g === r5.b;
-    return { l: 116 * e5 - 16, a: p4 ? 0 : 500 * (a5 - e5), b: p4 ? 0 : 200 * (e5 - h4), alpha: t5.a };
-  };
-  var p3 = function(t5, a5, i5, p4) {
-    var c5 = function(r5, t6) {
-      return r5 + (t6 - r5) * i5;
-    };
-    if (0 === i5 || 1 === i5) return i5 ? a5 : t5;
-    if ("rgb" === p4 || t5.r === a5.r && t5.g === a5.g && t5.b === a5.b) {
-      var y3 = function(r5, t6) {
-        return Math.round(1e9 * c5(r5, t6)) / 1e9;
-      };
-      return { r: y3(t5.r, a5.r), g: y3(t5.g, a5.g), b: y3(t5.b, a5.b), a: c5(t5.a, a5.a) };
+  function mix_default(t5) {
+    function a5(t6, a6, n4) {
+      void 0 === n4 && (n4 = 5);
+      for (var r5 = [], o5 = 1 / (n4 - 1), u4 = 0; u4 <= n4 - 1; u4++) r5.push(t6.mix(a6, o5 * u4));
+      return r5;
     }
-    var x3, l4 = h3(t5), v3 = h3(a5);
-    return (function(r5) {
-      var t6 = (r5.l + 16) / 116, a6 = r5.a / 500 + t6, i6 = t6 - r5.b / 200, h4 = e4({ x: (Math.pow(a6, 3) > f4 ? Math.pow(a6, 3) : (116 * a6 - 16) / b3) * n3, y: (r5.l > 8 ? Math.pow((r5.l + 16) / 116, 3) : r5.l / b3) * o4, z: (Math.pow(i6, 3) > f4 ? Math.pow(i6, 3) : (116 * i6 - 16) / b3) * u3, a: r5.alpha });
-      return r5.a || r5.b || (h4.r = h4.b = h4.g), h4;
-    })((x3 = { l: c5(l4.l, v3.l), a: c5(l4.a, v3.a), b: c5(l4.b, v3.b), alpha: c5(l4.alpha, v3.alpha) }, { l: r4(x3.l, 0, 100), a: x3.a, b: x3.b, alpha: r4(x3.alpha) }));
-  };
-  var c4 = function(r5) {
-    function t5(r6, t6, a5, n4) {
-      void 0 === a5 && (a5 = 5);
-      for (var o5 = [], u4 = a5 > 1 ? 1 / (a5 - 1) : 0, e5 = 0; e5 <= a5 - 1; e5++) o5.push(r6.mix(t6, e5 === a5 - 1 && a5 > 1 ? 1 : u4 * e5, n4));
-      return o5;
-    }
-    r5.prototype.mix = function(t6, a5, n4) {
-      void 0 === a5 && (a5 = 0.5);
-      var o5 = t6 instanceof r5 ? t6 : new r5(t6), u4 = p3(this.toRgb(), o5.toRgb(), a5, n4);
-      return new r5(u4);
-    }, r5.prototype.tints = function(r6, a5) {
-      return t5(this, "#fff", r6, a5);
-    }, r5.prototype.shades = function(r6, a5) {
-      return t5(this, "#000", r6, a5);
-    }, r5.prototype.tones = function(r6, a5) {
-      return t5(this, "#808080", r6, a5);
+    t5.prototype.mix = function(a6, n4) {
+      void 0 === n4 && (n4 = 0.5);
+      var r5 = a6 instanceof t5 ? a6 : new t5(a6), o5 = c4(this.toRgb(), r5.toRgb(), n4);
+      return new t5(o5);
+    }, t5.prototype.tints = function(t6) {
+      return a5(this, "#fff", t6);
+    }, t5.prototype.shades = function(t6) {
+      return a5(this, "#000", t6);
+    }, t5.prototype.tones = function(t6) {
+      return a5(this, "#808080", t6);
     };
-  };
+  }
 
   // src/main-features/appearance/style-mode.ts
   var RELOAD_GUARD_KEY = "smpp-style-mode-reload";
@@ -6145,7 +6108,7 @@ Is it scaring you off?`,
     };
     visit(widget, false);
     const tops = found.map((card) => card.getBoundingClientRect().top);
-    const byTop = found.map((card, i5) => ({ card, top: tops[i5] ?? 0 })).sort((a5, b4) => a5.top - b4.top);
+    const byTop = found.map((card, i5) => ({ card, top: tops[i5] ?? 0 })).sort((a5, b3) => a5.top - b3.top);
     const seen = /* @__PURE__ */ new Set();
     const cards = [];
     for (const { card } of byTop) {
@@ -9076,7 +9039,6 @@ Is it scaring you off?`,
       widgetDiv.classList.add("smpp-widget");
       return widgetDiv;
     }
-    // Shown in edit mode on hover and keyboard focus, see core/widgets.css.
     #createRemoveButton() {
       const button2 = document.createElement("button");
       button2.type = "button";
@@ -10243,8 +10205,8 @@ Is it scaring you off?`,
       const y3 = Math.min(canvas.height - 1, Math.floor(ry * canvas.height));
       const half = Math.floor(SAMPLE_SIZE / 2);
       let r5 = 0;
-      let g3 = 0;
-      let b4 = 0;
+      let g2 = 0;
+      let b3 = 0;
       let count = 0;
       for (let sy = y3 - half; sy <= y3 + half; sy++) {
         if (sy < 0 || sy >= canvas.height) continue;
@@ -10252,15 +10214,15 @@ Is it scaring you off?`,
           if (sx < 0 || sx >= canvas.width) continue;
           const i5 = (sy * canvas.width + sx) * 4;
           r5 += pixels[i5] ?? 0;
-          g3 += pixels[i5 + 1] ?? 0;
-          b4 += pixels[i5 + 2] ?? 0;
+          g2 += pixels[i5 + 1] ?? 0;
+          b3 += pixels[i5 + 2] ?? 0;
           count++;
         }
       }
-      const hex = q({
+      const hex = w({
         r: Math.round(r5 / count),
-        g: Math.round(g3 / count),
-        b: Math.round(b4 / count)
+        g: Math.round(g2 / count),
+        b: Math.round(b3 / count)
       }).toHex();
       return { x: x3, y: y3, hex };
     }
@@ -10357,7 +10319,7 @@ Is it scaring you off?`,
   }
 
   // src/main-features/appearance/themes.ts
-  D([g2, c4]);
+  k([lch_default, mix_default]);
   var currentThemeName;
   var currentTheme;
   async function getTheme(name) {
@@ -10382,7 +10344,7 @@ Is it scaring you off?`,
     currentThemeName = themeName;
     const topNav = document.querySelector("nav.topnav");
     if (topNav) {
-      const schoolColor = q(getComputedStyle(topNav).backgroundColor);
+      const schoolColor = w(getComputedStyle(topNav).backgroundColor);
       if (schoolColor.isValid() && schoolColor.alpha() > 0) {
         document.documentElement.style.setProperty(
           "--color-accent",
@@ -10461,7 +10423,7 @@ Is it scaring you off?`,
     }
   };
   var ColorPicker = class {
-    currentColor = q("#72b6c0ff");
+    currentColor = w("#72b6c0ff");
     width;
     element = document.createElement("div");
     hueContainer = document.createElement("div");
@@ -10486,7 +10448,7 @@ Is it scaring you off?`,
       let hexInput = this.element.querySelector("input");
       if (hexInput) {
         if (isValidHexColor(hexInput.value)) {
-          this.currentColor = q(hexInput.value);
+          this.currentColor = w(hexInput.value);
         } else {
           hexInput.value = this.currentColor.toHex();
         }
@@ -10498,11 +10460,11 @@ Is it scaring you off?`,
       let hue = this.hueCursor.xPos * 3.6;
       let saturation = this.fieldCursor.xPos;
       let value = 100 - this.fieldCursor.yPos;
-      this.currentColor = q({ h: hue, s: saturation, v: value });
+      this.currentColor = w({ h: hue, s: saturation, v: value });
       await this.updateColorPicker();
     }
     async updateColorPicker() {
-      let maxSatColor = q({ h: this.hueCursor.xPos * 3.6, s: 100, v: 100 });
+      let maxSatColor = w({ h: this.hueCursor.xPos * 3.6, s: 100, v: 100 });
       this.element.style.setProperty("--max-sat", maxSatColor.toHex());
       this.element.style.setProperty(
         "--current-color",
@@ -10595,7 +10557,7 @@ Is it scaring you off?`,
             ).render();
           }
           if (!hex) return;
-          this.currentColor = q(hex);
+          this.currentColor = w(hex);
           this.updateFields();
           await this.updateColorPicker();
         });
@@ -11595,8 +11557,8 @@ Is it scaring you off?`,
   }
   function convertColorPalette(vibrantPalette) {
     function convertSwatchToColord(swatch) {
-      if (!swatch) return q("#000");
-      return q(swatch.hex);
+      if (!swatch) return w("#000");
+      return w(swatch.hex);
     }
     let colordPalette;
     colordPalette = {
@@ -11720,7 +11682,7 @@ Is it scaring you off?`,
       };
       document.addEventListener("mousedown", _docEventHandler);
       if (this.theme.cssProperties[name]) {
-        colorPicker.currentColor = q(this.theme.cssProperties[name]);
+        colorPicker.currentColor = w(this.theme.cssProperties[name]);
       }
       colorPicker.onChange = async () => {
         colorPreview.style.setProperty(
@@ -11746,17 +11708,17 @@ Is it scaring you off?`,
       });
       this.theme.displayName = this.displayNameInput.value;
       if (this.theme.cssProperties["--color-base00"] && this.theme.cssProperties["--color-base02"] && this.theme.cssProperties["--color-text"]) {
-        let base00 = q(this.theme.cssProperties["--color-base00"]);
+        let base00 = w(this.theme.cssProperties["--color-base00"]);
         let darkenColor;
         let splashColor;
         if (base00.brightness() > 0.5) {
-          darkenColor = q("rgba(228, 228, 228, 0.4)");
+          darkenColor = w("rgba(228, 228, 228, 0.4)");
           darkenColor = darkenColor.mix(this.theme.cssProperties["--color-base02"], 0.5).alpha(0.4);
         } else {
-          darkenColor = q("rgba(0,0,0,0.2)");
+          darkenColor = w("rgba(0,0,0,0.2)");
           darkenColor = darkenColor.mix(this.theme.cssProperties["--color-base00"], 0.5).alpha(0.3);
         }
-        splashColor = q(this.theme.cssProperties["--color-text"]);
+        splashColor = w(this.theme.cssProperties["--color-text"]);
         this.theme.cssProperties["--color-splashtext"] = splashColor.toHex();
         this.theme.cssProperties["--darken-background"] = darkenColor.toHex();
         this.theme.cssProperties["--color-homepage-sidebars-bg"] = darkenColor.alpha(0.1).toHex();
@@ -11884,7 +11846,7 @@ Is it scaring you off?`,
           accent = colordPalette.Muted;
           textcolor = colordPalette.LightMuted;
         }
-        darkenColor = q("rgba(0,0,0,0.2)").mix(base00.toHex(), 0.5).alpha(0.3);
+        darkenColor = w("rgba(0,0,0,0.2)").mix(base00.toHex(), 0.5).alpha(0.3);
       } else {
         if (choice.saturation) {
           base00 = colordPalette.LightVibrant.lighten(0.1);
@@ -11901,7 +11863,7 @@ Is it scaring you off?`,
           accent = colordPalette.Muted;
           textcolor = colordPalette.DarkMuted;
         }
-        darkenColor = q("rgba(228, 228, 228, 0.4)").mix(base02.toHex(), 0.5).alpha(0.4);
+        darkenColor = w("rgba(228, 228, 228, 0.4)").mix(base02.toHex(), 0.5).alpha(0.4);
       }
       this.theme = {
         displayName: this.theme.displayName,
@@ -14076,7 +14038,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       (entry) => !(liteMode && entry.template.category === "games")
     );
     const rank = (entry) => CATEGORY_ORDER.indexOf(entry.template.category ?? "everyday");
-    return entries.sort((a5, b4) => rank(a5) - rank(b4));
+    return entries.sort((a5, b3) => rank(a5) - rank(b3));
   }
   function normalizeSearchText(text) {
     return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -14126,7 +14088,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
       if (score > 0) scored.push({ entry, score });
     }
-    return scored.sort((a5, b4) => b4.score - a5.score).map(({ entry }) => entry);
+    return scored.sort((a5, b3) => b3.score - a5.score).map(({ entry }) => entry);
   }
 
   // src/widgets/widget-tray.ts
@@ -15297,10 +15259,10 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       if (ball.y > h4 + BALL_RADIUS) {
         this.stopGame();
       }
-      for (let b4 of this.bricks) {
-        if (b4.status === 1) {
-          if (ball.x > b4.x && ball.x < b4.x + BRICK_WIDTH && ball.y > b4.y && ball.y < b4.y + BRICK_HEIGHT) {
-            b4.status = 0;
+      for (let b3 of this.bricks) {
+        if (b3.status === 1) {
+          if (ball.x > b3.x && ball.x < b3.x + BRICK_WIDTH && ball.y > b3.y && ball.y < b3.y + BRICK_HEIGHT) {
+            b3.status = 0;
             ball.dy *= -1;
             this.score++;
             break;
@@ -15322,9 +15284,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       ctx.arc(ball.x, ball.y, BALL_RADIUS, 0, 2 * Math.PI);
       ctx.fill();
       ctx.fillStyle = themeColor("--color-accent");
-      for (let b4 of this.bricks) {
-        if (b4.status === 1) {
-          drawRoundedRect(ctx, b4.x, b4.y, BRICK_WIDTH, BRICK_HEIGHT, 5);
+      for (let b3 of this.bricks) {
+        if (b3.status === 1) {
+          drawRoundedRect(ctx, b3.x, b3.y, BRICK_WIDTH, BRICK_HEIGHT, 5);
           ctx.fill();
         }
       }
@@ -15748,39 +15710,39 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         this.rightY += diff;
       }
       this.rightY = Math.max(0, Math.min(h4 - PONG_PADDLE_HEIGHT, this.rightY));
-      let b4 = this.ball;
-      b4.x += b4.dx * dt;
-      b4.y += b4.dy * dt;
-      if (b4.y < PONG_BALL_RADIUS || b4.y > h4 - PONG_BALL_RADIUS) {
-        b4.dy *= -1;
-        b4.y = Math.max(PONG_BALL_RADIUS, Math.min(h4 - PONG_BALL_RADIUS, b4.y));
+      let b3 = this.ball;
+      b3.x += b3.dx * dt;
+      b3.y += b3.dy * dt;
+      if (b3.y < PONG_BALL_RADIUS || b3.y > h4 - PONG_BALL_RADIUS) {
+        b3.dy *= -1;
+        b3.y = Math.max(PONG_BALL_RADIUS, Math.min(h4 - PONG_BALL_RADIUS, b3.y));
       }
-      if (b4.x < PONG_PADDLE_WIDTH + PONG_BALL_RADIUS && b4.y > this.leftY && b4.y < this.leftY + PONG_PADDLE_HEIGHT) {
-        b4.dx *= -1;
-        b4.x = PONG_PADDLE_WIDTH + PONG_BALL_RADIUS;
-        b4.dx *= SPEEDUP_FACTOR;
-        b4.dy *= SPEEDUP_FACTOR;
-        b4.dx = Math.sign(b4.dx) * Math.min(Math.abs(b4.dx), MAX_SPEED);
-        b4.dy = Math.sign(b4.dy) * Math.min(Math.abs(b4.dy), MAX_SPEED);
+      if (b3.x < PONG_PADDLE_WIDTH + PONG_BALL_RADIUS && b3.y > this.leftY && b3.y < this.leftY + PONG_PADDLE_HEIGHT) {
+        b3.dx *= -1;
+        b3.x = PONG_PADDLE_WIDTH + PONG_BALL_RADIUS;
+        b3.dx *= SPEEDUP_FACTOR;
+        b3.dy *= SPEEDUP_FACTOR;
+        b3.dx = Math.sign(b3.dx) * Math.min(Math.abs(b3.dx), MAX_SPEED);
+        b3.dy = Math.sign(b3.dy) * Math.min(Math.abs(b3.dy), MAX_SPEED);
         this.score++;
       }
-      if (b4.x > w2 - PONG_PADDLE_WIDTH - PONG_BALL_RADIUS && b4.y > this.rightY && b4.y < this.rightY + PONG_PADDLE_HEIGHT) {
-        b4.dx *= -1;
-        b4.x = w2 - PONG_PADDLE_WIDTH - PONG_BALL_RADIUS;
-        b4.dx *= SPEEDUP_FACTOR;
-        b4.dy *= SPEEDUP_FACTOR;
-        b4.dx = Math.sign(b4.dx) * Math.min(Math.abs(b4.dx), MAX_SPEED);
-        b4.dy = Math.sign(b4.dy) * Math.min(Math.abs(b4.dy), MAX_SPEED);
+      if (b3.x > w2 - PONG_PADDLE_WIDTH - PONG_BALL_RADIUS && b3.y > this.rightY && b3.y < this.rightY + PONG_PADDLE_HEIGHT) {
+        b3.dx *= -1;
+        b3.x = w2 - PONG_PADDLE_WIDTH - PONG_BALL_RADIUS;
+        b3.dx *= SPEEDUP_FACTOR;
+        b3.dy *= SPEEDUP_FACTOR;
+        b3.dx = Math.sign(b3.dx) * Math.min(Math.abs(b3.dx), MAX_SPEED);
+        b3.dy = Math.sign(b3.dy) * Math.min(Math.abs(b3.dy), MAX_SPEED);
       }
-      if (b4.x < -PONG_BALL_RADIUS) {
+      if (b3.x < -PONG_BALL_RADIUS) {
         this.stopGame();
       }
-      if (b4.x > w2 + PONG_BALL_RADIUS) {
+      if (b3.x > w2 + PONG_BALL_RADIUS) {
         this.onGameStart();
       }
       ctx.fillStyle = colorText;
       ctx.beginPath();
-      ctx.arc(b4.x, b4.y, PONG_BALL_RADIUS, 0, Math.PI * 2);
+      ctx.arc(b3.x, b3.y, PONG_BALL_RADIUS, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = colorAccent;
       drawRoundedRect(
@@ -15901,14 +15863,14 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     const background = themeColor5("--color-base01");
     const key = `${accent}|${background}`;
     if (pieceColorCache?.key === key) return pieceColorCache.colors;
-    const accentHsl = q(accent).toHsl();
+    const accentHsl = w(accent).toHsl();
     const saturation = Math.min(95, Math.max(60, accentHsl.s));
-    const baseLightness = q(background).isLight() ? 46 : 62;
+    const baseLightness = w(background).isLight() ? 46 : 62;
     const colors = Object.fromEntries(
       PIECE_TYPES.map((type, index) => {
         const hue = (accentHsl.h + index * 360 / PIECE_TYPES.length) % 360;
         const lightness = baseLightness + (index % 3 - 1) * 5;
-        return [type, q({ h: hue, s: saturation, l: lightness }).toHex()];
+        return [type, w({ h: hue, s: saturation, l: lightness }).toHex()];
       })
     );
     pieceColorCache = { key, colors };
@@ -16695,8 +16657,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
       return { x: ob.x, y: ob.y - 3, w: BIRD_W, h: BIRD_H };
     }
-    #collides(a5, b4) {
-      return a5.x < b4.x + b4.w && a5.x + a5.w > b4.x && a5.y < b4.y + b4.h && a5.y + a5.h > b4.y;
+    #collides(a5, b3) {
+      return a5.x < b3.x + b3.w && a5.x + a5.w > b3.x && a5.y < b3.y + b3.h && a5.y + a5.h > b3.y;
     }
     async onGameStart() {
       this.dinoY = this.#groundY();
@@ -16992,11 +16954,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     try {
       const stored = readStorage();
       stored[key] = { time: Date.now(), data };
-      const keys = Object.keys(stored).sort((a5, b4) => (stored[b4]?.time ?? 0) - (stored[a5]?.time ?? 0)).slice(0, STORED_WEEKS);
+      const keys = Object.keys(stored).sort((a5, b3) => (stored[b3]?.time ?? 0) - (stored[a5]?.time ?? 0)).slice(0, STORED_WEEKS);
       const trimmed = {};
-      for (const k of keys) {
-        const week = stored[k];
-        if (week) trimmed[k] = week;
+      for (const k2 of keys) {
+        const week = stored[k2];
+        if (week) trimmed[k2] = week;
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
     } catch {
@@ -17622,7 +17584,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         TasksContainer.appendChild(noDataContainerTextContainer);
       }
       data.sort(
-        (a5, b4) => new Date(a5.period.dateTimeFrom) - new Date(b4.period.dateTimeFrom)
+        (a5, b3) => new Date(a5.period.dateTimeFrom) - new Date(b3.period.dateTimeFrom)
       );
       let lastDate = "";
       if (data.length > settings.maxAssignments) {
@@ -18265,12 +18227,12 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         return;
       }
       let sortedDoorkomsten = delijnData.halteDoorkomsten[0].doorkomsten.sort(
-        (a5, b4) => {
+        (a5, b3) => {
           const timeA = new Date(
             a5["real-timeTijdstip"] || a5.dienstregelingTijdstip
           );
           const timeB = new Date(
-            b4["real-timeTijdstip"] || b4.dienstregelingTijdstip
+            b3["real-timeTijdstip"] || b3.dienstregelingTijdstip
           );
           return timeA - timeB;
         }
@@ -19097,7 +19059,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
         this.showMessage("Er zijn momenteel geen vertrekkende treinen.");
         return;
       }
-      departures.sort((a5, b4) => (a5.time || 0) - (b4.time || 0));
+      departures.sort((a5, b3) => (a5.time || 0) - (b3.time || 0));
       this.cachedDepartures = departures;
       this.displayedTrainCount = Number(this.settings.maxTrains) || 5;
       this.renderTrains(signal);
@@ -19185,7 +19147,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       );
       this.cachedDepartures = this.cachedDepartures.concat(uniqueNewDepartures);
       this.cachedDepartures.sort(
-        (a5, b4) => (a5.time || 0) - (b4.time || 0)
+        (a5, b3) => (a5.time || 0) - (b3.time || 0)
       );
       return true;
     }
@@ -19488,8 +19450,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   function duration(entry) {
     return entry.endMinute - entry.startMinute;
   }
-  function overlaps(a5, b4) {
-    return a5.startMinute < b4.endMinute && b4.startMinute < a5.endMinute;
+  function overlaps(a5, b3) {
+    return a5.startMinute < b3.endMinute && b3.startMinute < a5.endMinute;
   }
   function mergeKey(element) {
     const kind = KIND_BY_TYPE[element.plannedElementType] ?? "other";
@@ -19504,7 +19466,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   }
   function sortEntries(entries) {
     return entries.sort(
-      (a5, b4) => a5.startMinute - b4.startMinute || b4.endMinute - a5.endMinute || a5.title.localeCompare(b4.title)
+      (a5, b3) => a5.startMinute - b3.startMinute || b3.endMinute - a5.endMinute || a5.title.localeCompare(b3.title)
     );
   }
   function attachDeadlines(deadlines, timeline) {
@@ -19569,7 +19531,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       const multiDay = new Date(element.period.dateTimeFrom).toDateString() !== new Date(element.period.dateTimeTo).toDateString();
       return { entry, span: multiDay ? "days" : "day" };
     }).sort(
-      (a5, b4) => Number(b4.entry.kind === "free") - Number(a5.entry.kind === "free") || a5.entry.from.getTime() - b4.entry.from.getTime() || a5.entry.title.localeCompare(b4.entry.title)
+      (a5, b3) => Number(b3.entry.kind === "free") - Number(a5.entry.kind === "free") || a5.entry.from.getTime() - b3.entry.from.getTime() || a5.entry.title.localeCompare(b3.entry.title)
     );
     let timeline = sortEntries(
       [...groups.values()].map((group) => createEntry(group, dayStart))
@@ -19603,13 +19565,13 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     for (let i5 = 0; i5 < timeline.length; i5++) {
       const a5 = timeline[i5];
       for (let j2 = i5 + 1; j2 < timeline.length; j2++) {
-        const b4 = timeline[j2];
-        if (b4.startMinute >= a5.endMinute) break;
-        const overlap = a5.endMinute - b4.startMinute;
-        if (overlap > 0 && overlap <= TRIM_OVERLAP_MINUTES && b4.startMinute - a5.startMinute >= 2 * TRIM_OVERLAP_MINUTES && b4.endMinute > a5.endMinute) {
+        const b3 = timeline[j2];
+        if (b3.startMinute >= a5.endMinute) break;
+        const overlap = a5.endMinute - b3.startMinute;
+        if (overlap > 0 && overlap <= TRIM_OVERLAP_MINUTES && b3.startMinute - a5.startMinute >= 2 * TRIM_OVERLAP_MINUTES && b3.endMinute > a5.endMinute) {
           trimmedEnd.set(
             a5,
-            Math.min(trimmedEnd.get(a5) ?? a5.endMinute, b4.startMinute)
+            Math.min(trimmedEnd.get(a5) ?? a5.endMinute, b3.startMinute)
           );
         }
       }
@@ -20917,8 +20879,19 @@ ${code}`;
 
   // src/widgets/punten.ts
   var VOLDOENDE_GRENS = 50;
-  var GOED_BEZIG_GRENS = 70;
-  var UITSTEKEND_GRENS = 80;
+  var KRAP_GRENS = 60;
+  var GOED_GRENS = 70;
+  var nummer = new Intl.NumberFormat("nl-BE", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1
+  });
+  function formatProcent(waarde) {
+    return `${nummer.format(waarde)}%`;
+  }
+  function korteVakNaam(naam) {
+    const zonderCode = naam.replace(/^\s*[A-Z0-9]{2,}[A-Za-z0-9._]*\s*[-–:|]\s+/, "").replace(/^\s*\[[^\]]+\]\s*/, "").replace(/^\s*\([^)]+\)\s*/, "").trim();
+    return zonderCode || naam;
+  }
   var EVALUATIES_CACHE_KEY = "smpp-punten-evaluaties";
   var EVALUATIES_CACHE_TTL_MS = 5 * 6e4;
   function readCachedEvaluaties(schoolName) {
@@ -21020,17 +20993,24 @@ ${code}`;
         totaal += waarde;
         aantal += 1;
       }
-      const vakken2 = Array.from(perVak.values()).map((vak) => ({ name: vak.name, average: vak.total / vak.count })).sort((a5, b4) => a5.average - b4.average);
+      const vakken2 = Array.from(perVak.values()).map((vak) => ({
+        name: vak.name,
+        average: vak.total / vak.count,
+        count: vak.count
+      })).sort(
+        (a5, b3) => korteVakNaam(a5.name).localeCompare(korteVakNaam(b3.name), "nl-BE", {
+          sensitivity: "base"
+        })
+      );
       const overallAverage = aantal > 0 ? totaal / aantal : null;
-      return { vakken: vakken2, overallAverage };
+      return { vakken: vakken2, overallAverage, aantal };
     }
-    kleurVoorWaarde(waarde) {
-      if (waarde >= UITSTEKEND_GRENS) return "var(--color-green)";
-      if (waarde >= GOED_BEZIG_GRENS) return "var(--color-accent)";
-      if (waarde >= VOLDOENDE_GRENS) return "var(--color-orange)";
-      return "var(--color-red)";
+    niveauVoorWaarde(waarde) {
+      if (waarde < VOLDOENDE_GRENS) return "tekort";
+      if (waarde < KRAP_GRENS) return "krap";
+      if (waarde < GOED_GRENS) return "voldoende";
+      return "goed";
     }
-    // The widget's frame: title and an empty body.
     #build() {
       const container = document.createElement("div");
       container.classList.add("punten-widget");
@@ -21052,83 +21032,76 @@ ${code}`;
       this.loadPunten(body);
       return container;
     }
-    maakVakRij(vak, monochrome) {
+    maakVakRij(vak) {
       const row2 = document.createElement("div");
-      row2.classList.add("punten-vak-row");
+      row2.classList.add("punten-vak");
+      row2.dataset["niveau"] = this.niveauVoorWaarde(vak.average);
       const naam = document.createElement("span");
       naam.classList.add("punten-vak-name");
-      naam.innerText = vak.name;
-      naam.title = vak.name;
-      const barContainer = document.createElement("div");
-      barContainer.classList.add("punten-vak-bar-container");
-      const bar = document.createElement("div");
-      bar.classList.add("punten-vak-bar");
-      const clampedWidth = Math.max(0, Math.min(100, vak.average));
-      bar.style.width = `${clampedWidth}%`;
-      if (!monochrome) {
-        const barKleur = vak.average >= GOED_BEZIG_GRENS ? "#5cc951" : vak.average >= VOLDOENDE_GRENS ? "#ffd353" : "#e14448";
-        bar.style.setProperty("background-color", barKleur, "important");
-      }
-      barContainer.appendChild(bar);
+      naam.innerText = korteVakNaam(vak.name);
+      naam.title = `${vak.name} (${vak.count} ${vak.count === 1 ? "resultaat" : "resultaten"})`;
       const waarde = document.createElement("span");
       waarde.classList.add("punten-vak-value");
-      waarde.innerText = `${vak.average.toFixed(1)}%`;
-      if (!monochrome) {
-        waarde.style.color = this.kleurVoorWaarde(vak.average);
-      }
-      row2.append(naam, barContainer, waarde);
+      waarde.innerText = formatProcent(vak.average);
+      const track = document.createElement("div");
+      track.classList.add("punten-vak-track");
+      const fill = document.createElement("div");
+      fill.classList.add("punten-vak-fill");
+      fill.style.width = `${Math.min(100, Math.max(0, vak.average))}%`;
+      track.appendChild(fill);
+      row2.append(naam, track, waarde);
       return row2;
     }
-    // Shows the averages of `evaluaties` in `body`. Shared with the preview.
     renderPunten(body, evaluaties, monochrome) {
-      const { vakken: vakken2, overallAverage } = this.berekenGemiddeldes(evaluaties);
-      body.innerHTML = "";
+      const { vakken: vakken2, overallAverage, aantal } = this.berekenGemiddeldes(evaluaties);
+      body.classList.toggle("punten-body--monochrome", monochrome);
       if (overallAverage === null) {
         const geen = document.createElement("div");
         geen.classList.add("punten-geen-data");
         geen.innerText = "Nog geen resultaten gevonden.";
-        body.appendChild(geen);
+        body.replaceChildren(geen);
         return;
       }
-      const overallDiv = document.createElement("div");
-      overallDiv.classList.add("punten-overall");
+      const overall = document.createElement("div");
+      overall.classList.add("punten-overall");
+      overall.dataset["niveau"] = this.niveauVoorWaarde(overallAverage);
       const overallValue = document.createElement("div");
       overallValue.classList.add("punten-overall-value");
-      overallValue.innerText = `${overallAverage.toFixed(1)}%`;
-      if (!monochrome) {
-        overallValue.style.color = this.kleurVoorWaarde(overallAverage);
+      overallValue.innerText = formatProcent(overallAverage);
+      const overallMeta = document.createElement("div");
+      overallMeta.classList.add("punten-overall-meta");
+      const overallLabel = document.createElement("span");
+      overallLabel.classList.add("punten-overall-label");
+      overallLabel.innerText = `${aantal} ${aantal === 1 ? "resultaat" : "resultaten"}`;
+      overallMeta.appendChild(overallLabel);
+      const tekorten = vakken2.filter((v3) => v3.average < VOLDOENDE_GRENS).length;
+      const status = document.createElement("span");
+      status.classList.add("punten-overall-status");
+      if (tekorten > 0) {
+        status.classList.add("punten-overall-status--tekort");
+        status.innerText = `${tekorten} ${tekorten === 1 ? "tekort" : "tekorten"}`;
+      } else {
+        status.innerText = "Geen tekorten";
       }
-      overallDiv.appendChild(overallValue);
-      body.appendChild(overallDiv);
-      const groepen = [
-        {
-          titel: "Onvoldoende",
-          vakken: vakken2.filter((v3) => v3.average < VOLDOENDE_GRENS)
-        },
-        {
-          titel: "Kan beter",
-          vakken: vakken2.filter(
-            (v3) => v3.average >= VOLDOENDE_GRENS && v3.average < GOED_BEZIG_GRENS
-          )
-        },
-        {
-          titel: "Goed",
-          vakken: vakken2.filter((v3) => v3.average >= GOED_BEZIG_GRENS)
-        }
-      ];
-      for (const groep of groepen) {
-        if (groep.vakken.length === 0) continue;
-        const groepTitel = document.createElement("div");
-        groepTitel.classList.add("punten-groep-titel");
-        groepTitel.innerText = groep.titel;
-        body.appendChild(groepTitel);
+      overallMeta.appendChild(status);
+      overall.append(overallValue, overallMeta);
+      const children = [overall];
+      if (vakken2.length > 1) {
+        const lijstHeader = document.createElement("div");
+        lijstHeader.classList.add("punten-lijst-header");
+        const lijstTitel = document.createElement("span");
+        lijstTitel.classList.add("punten-lijst-titel");
+        lijstTitel.innerText = "Per vak";
+        lijstHeader.append(lijstTitel);
+        children.push(lijstHeader);
         const list2 = document.createElement("div");
         list2.classList.add("punten-vakken-list");
-        groep.vakken.forEach((vak) => {
-          list2.appendChild(this.maakVakRij(vak, monochrome));
-        });
-        body.appendChild(list2);
+        for (const vak of vakken2) {
+          list2.appendChild(this.maakVakRij(vak));
+        }
+        children.push(list2);
       }
+      body.replaceChildren(...children);
     }
     loadPunten(body) {
       const loading = document.createElement("div");
@@ -21137,14 +21110,16 @@ ${code}`;
       body.replaceChildren(loading);
       const monochrome = Boolean(this.settings.monochrome);
       this.fetchEvaluaties().then((evaluaties) => {
-        this.renderPunten(body, evaluaties, monochrome);
+        animateHeight(
+          body,
+          () => this.renderPunten(body, evaluaties, monochrome)
+        );
       }).catch((error) => {
         console.error("SMPP: Kon punten niet ophalen:", error);
-        body.innerHTML = "";
         const fout = document.createElement("div");
         fout.classList.add("punten-geen-data");
         fout.innerText = "Kon je punten niet ophalen.";
-        body.appendChild(fout);
+        animateHeight(body, () => body.replaceChildren(fout));
       });
     }
     createPreview() {
@@ -21153,10 +21128,13 @@ ${code}`;
         ["Wiskunde", 74],
         ["Wiskunde", 81],
         ["Nederlands", 68],
-        ["Frans", 55],
+        ["Nederlands", 72],
+        ["Frans: communicatie", 55],
         ["Geschiedenis", 88],
         ["Fysica", 46],
-        ["Fysica", 58]
+        ["Fysica", 51],
+        ["Lichamelijke opvoeding", 92],
+        ["Engels", 79]
       ];
       this.renderPunten(
         body,
@@ -21173,7 +21151,7 @@ ${code}`;
 
   // src/widgets/notes.ts
   var SAVE_DEBOUNCE_MS = 400;
-  var CONFIRM_RESET_MS = 3e3;
+  var UNDO_MS = 6e3;
   var NotesWidget = class extends WidgetBase {
     get displayName() {
       return "Notities";
@@ -21191,28 +21169,25 @@ ${code}`;
       return widgetNotesIcon;
     }
     #saveTimeout;
-    #confirmTimeout;
+    #undoTimeout;
+    #pendingText = null;
     defaultSettings() {
       return { text: "" };
     }
     #scheduleSave(text) {
       clearTimeout(this.#saveTimeout);
+      this.#pendingText = text;
       this.#saveTimeout = setTimeout(() => {
-        this.setSetting("text", text);
+        this.#flushSave();
       }, SAVE_DEBOUNCE_MS);
     }
-    #download(text) {
-      const date = /* @__PURE__ */ new Date();
-      const dateText = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
-      const blob = new Blob([text], { type: "text/plain" });
-      const url = URL.createObjectURL(blob);
-      const a5 = document.createElement("a");
-      a5.href = url;
-      a5.download = `notities-${dateText}.txt`;
-      a5.click();
-      URL.revokeObjectURL(url);
+    #flushSave() {
+      clearTimeout(this.#saveTimeout);
+      if (this.#pendingText === null) return;
+      const text = this.#pendingText;
+      this.#pendingText = null;
+      this.setSetting("text", text);
     }
-    // The widget's markup, shared by the widget and its preview.
     #build(text) {
       const container = document.createElement("div");
       container.classList.add("notes-widget");
@@ -21223,60 +21198,101 @@ ${code}`;
       title.classList.add("notes-title", "smpp-widget-title");
       title.innerText = this.displayName;
       header.appendChild(title);
-      const buttons = document.createElement("div");
-      buttons.classList.add("notes-buttons");
-      header.appendChild(buttons);
-      const newButton = document.createElement("button");
-      newButton.type = "button";
-      newButton.classList.add(
-        "smpp-widget-button",
-        "notes-button",
-        "notes-new-button"
-      );
-      newButton.innerText = "Nieuw";
-      buttons.appendChild(newButton);
-      const downloadButton = document.createElement("button");
-      downloadButton.type = "button";
-      downloadButton.classList.add("smpp-widget-button", "notes-button");
-      downloadButton.innerText = "Download";
-      buttons.appendChild(downloadButton);
+      const clearButton = document.createElement("button");
+      clearButton.type = "button";
+      clearButton.classList.add("notes-action");
+      clearButton.innerText = "Wissen";
+      clearButton.hidden = text.length === 0;
+      header.appendChild(clearButton);
       const textarea = document.createElement("textarea");
-      textarea.classList.add("smpp-widget-input", "notes-textarea");
-      textarea.placeholder = "Typ hier je notities...";
+      textarea.classList.add("notes-textarea");
+      textarea.placeholder = "Schrijf hier iets...";
       textarea.spellcheck = false;
       textarea.value = text;
-      container.appendChild(textarea);
-      return { container, newButton, downloadButton, textarea };
+      const surface = document.createElement("div");
+      surface.classList.add("notes-surface");
+      surface.appendChild(textarea);
+      container.appendChild(surface);
+      return { container, clearButton, textarea };
     }
     async createContent() {
-      const { container, newButton, downloadButton, textarea } = this.#build(
+      const { container, clearButton, textarea } = this.#build(
         await this.getSetting("text")
       );
+      let undoText = null;
+      const showClear = () => {
+        clearTimeout(this.#undoTimeout);
+        undoText = null;
+        clearButton.innerText = "Wissen";
+        clearButton.classList.remove("notes-action--undo");
+        clearButton.hidden = textarea.value.length === 0;
+      };
       textarea.addEventListener("input", () => {
         this.#scheduleSave(textarea.value);
+        showClear();
       });
-      downloadButton.addEventListener("click", () => {
-        this.#download(textarea.value);
+      textarea.addEventListener("click", (event) => {
+        if (textarea.selectionStart !== textarea.value.length) return;
+        const lineHeight = parseFloat(getComputedStyle(textarea).lineHeight);
+        if (!lineHeight) return;
+        const rect = textarea.getBoundingClientRect();
+        const clickedLine = Math.floor(
+          (event.clientY - rect.top + textarea.scrollTop) / lineHeight
+        );
+        const usedLines = this.#contentLines(textarea, lineHeight);
+        const missing = clickedLine - usedLines + 1;
+        if (missing <= 0) return;
+        textarea.setRangeText(
+          "\n".repeat(missing),
+          textarea.value.length,
+          textarea.value.length,
+          "end"
+        );
+        this.#scheduleSave(textarea.value);
+        showClear();
       });
-      newButton.addEventListener("click", () => {
-        if (!newButton.classList.contains("notes-confirm")) {
-          newButton.classList.add("notes-confirm");
-          newButton.innerText = "Zeker?";
-          this.#confirmTimeout = setTimeout(() => {
-            newButton.classList.remove("notes-confirm");
-            newButton.innerText = "Nieuw";
-          }, CONFIRM_RESET_MS);
+      textarea.addEventListener("blur", () => {
+        const trimmed = textarea.value.replace(/\s+$/, "");
+        if (trimmed !== textarea.value) {
+          textarea.value = trimmed;
+          this.#scheduleSave(trimmed);
+          showClear();
+        }
+        this.#flushSave();
+      });
+      clearButton.addEventListener("click", () => {
+        if (undoText !== null) {
+          textarea.value = undoText;
+          this.#scheduleSave(undoText);
+          this.#flushSave();
+          showClear();
+          textarea.focus();
+          textarea.setSelectionRange(undoText.length, undoText.length);
           return;
         }
-        clearTimeout(this.#confirmTimeout);
-        newButton.classList.remove("notes-confirm");
-        newButton.innerText = "Nieuw";
+        undoText = textarea.value;
         textarea.value = "";
-        clearTimeout(this.#saveTimeout);
-        this.setSetting("text", "");
-        textarea.focus();
+        this.#scheduleSave("");
+        this.#flushSave();
+        clearButton.innerText = "Ongedaan maken";
+        clearButton.classList.add("notes-action--undo");
+        this.#undoTimeout = setTimeout(showClear, UNDO_MS);
       });
       return container;
+    }
+    #contentLines(textarea, lineHeight) {
+      const { height, minHeight } = textarea.style;
+      const fieldSizing = textarea.style.getPropertyValue("field-sizing");
+      const scrollTop = textarea.scrollTop;
+      textarea.style.setProperty("field-sizing", "fixed");
+      textarea.style.minHeight = "0";
+      textarea.style.height = "0";
+      const lines = Math.max(1, Math.round(textarea.scrollHeight / lineHeight));
+      textarea.style.height = height;
+      textarea.style.minHeight = minHeight;
+      textarea.style.setProperty("field-sizing", fieldSizing);
+      textarea.scrollTop = scrollTop;
+      return lines;
     }
     createPreview() {
       return this.#build(
@@ -21284,8 +21300,9 @@ ${code}`;
       ).container;
     }
     async onRemove() {
+      clearTimeout(this.#undoTimeout);
       clearTimeout(this.#saveTimeout);
-      clearTimeout(this.#confirmTimeout);
+      this.#pendingText = null;
     }
   };
   registerWidget(new NotesWidget());
@@ -21324,7 +21341,7 @@ ${code}`;
   }
   async function lessonsOn(day, host, user) {
     const elements = await getPlannerDay(host, user, day);
-    return layoutDay(elements, day).cards.map((card) => card.entry).filter((entry) => entry.kind === "lesson" || entry.kind === "placeholder").sort((a5, b4) => a5.from.getTime() - b4.from.getTime());
+    return layoutDay(elements, day).cards.map((card) => card.entry).filter((entry) => entry.kind === "lesson" || entry.kind === "placeholder").sort((a5, b3) => a5.from.getTime() - b3.from.getTime());
   }
   async function findSchedule(host, user) {
     const now = /* @__PURE__ */ new Date();
@@ -21498,7 +21515,7 @@ ${code}`;
       const today = startOfDay(/* @__PURE__ */ new Date());
       const now = new Date(today);
       now.setHours(9, 40, 0, 0);
-      const lessons = layoutDay(samplePlannerDay(today), today).cards.map((card) => card.entry).sort((a5, b4) => a5.from.getTime() - b4.from.getTime());
+      const lessons = layoutDay(samplePlannerDay(today), today).cards.map((card) => card.entry).sort((a5, b3) => a5.from.getTime() - b3.from.getTime());
       const current = lessons.find(
         (entry) => entry.from <= now && now < entry.to
       );
@@ -21521,6 +21538,64 @@ ${code}`;
   var DAY_MS = 1e3 * 60 * 60 * 24;
   var HOUR_MS = 1e3 * 60 * 60;
   var MINUTE_MS = 1e3 * 60;
+  var pencilIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>`;
+  function plural(count, one, many) {
+    return count === 1 ? one : many;
+  }
+  function splitRemaining(diff) {
+    const days = Math.floor(diff / DAY_MS);
+    const hours = Math.floor(diff % DAY_MS / HOUR_MS);
+    const minutes = Math.floor(diff % HOUR_MS / MINUTE_MS);
+    const seconds = Math.floor(diff % MINUTE_MS / 1e3);
+    const pad = (n4) => String(n4).padStart(2, "0");
+    if (days > 0) {
+      return {
+        value: String(days),
+        unit: plural(days, "dag", "dagen"),
+        rest: `${hours} u ${pad(minutes)} min ${pad(seconds)} s`
+      };
+    }
+    if (hours > 0) {
+      return {
+        value: String(hours),
+        unit: "uur",
+        rest: `${pad(minutes)} min ${pad(seconds)} s`
+      };
+    }
+    if (minutes > 0) {
+      return {
+        value: String(minutes),
+        unit: plural(minutes, "minuut", "minuten"),
+        rest: `${pad(seconds)} s`
+      };
+    }
+    return {
+      value: String(seconds),
+      unit: plural(seconds, "seconde", "seconden"),
+      rest: ""
+    };
+  }
+  function formatTarget(target) {
+    const options = {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    };
+    if (target.getFullYear() !== (/* @__PURE__ */ new Date()).getFullYear()) {
+      options.year = "numeric";
+    }
+    const date = target.toLocaleDateString("nl-BE", options);
+    if (target.getHours() === 0 && target.getMinutes() === 0) return date;
+    const time = target.toLocaleTimeString("nl-BE", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+    return `${date} om ${time}`;
+  }
+  function splitDateValue(value) {
+    const [date = "", time = ""] = value.split("T");
+    return { date, time: time.slice(0, 5) };
+  }
   var CountdownWidget = class extends WidgetBase {
     get displayName() {
       return "Aftellen";
@@ -21539,6 +21614,7 @@ ${code}`;
     }
     #root = null;
     #tickInterval;
+    #editing = false;
     defaultSettings() {
       return { date: "", label: "" };
     }
@@ -21548,112 +21624,150 @@ ${code}`;
         this.#tickInterval = void 0;
       }
     }
+    #createField(labelText, input2) {
+      const field = document.createElement("label");
+      field.classList.add("countdown-field");
+      const label = document.createElement("span");
+      label.classList.add("countdown-field-label");
+      label.textContent = labelText;
+      input2.classList.add("smpp-widget-input", "countdown-input");
+      field.append(label, input2);
+      return field;
+    }
     #renderSetup() {
       this.#stopTicking();
       const root = this.#root;
-      if (!root) {
-        return;
-      }
+      if (!root) return;
       root.replaceChildren();
+      root.classList.remove("is-done");
+      const hasTarget = !!this.settings.date;
+      const current = splitDateValue(this.settings.date);
       const title = document.createElement("div");
       title.classList.add("countdown-title", "smpp-widget-title");
-      title.innerText = this.displayName;
-      root.appendChild(title);
-      const hint = document.createElement("div");
-      hint.classList.add("countdown-hint");
-      hint.innerText = "Pick a moment to count down to:";
-      root.appendChild(hint);
-      const dateInput = document.createElement("input");
-      dateInput.type = "datetime-local";
-      dateInput.classList.add("countdown-input");
-      root.appendChild(dateInput);
+      title.textContent = this.displayName;
       const labelInput = document.createElement("input");
       labelInput.type = "text";
-      labelInput.classList.add("countdown-input");
-      labelInput.placeholder = "Label (optional)";
+      labelInput.placeholder = "Bijvoorbeeld kerstvakantie";
       labelInput.spellcheck = false;
+      labelInput.maxLength = 40;
       labelInput.value = this.settings.label;
-      root.appendChild(labelInput);
-      const startButton = document.createElement("button");
-      startButton.classList.add("countdown-button");
-      startButton.innerText = "Start countdown";
-      startButton.addEventListener("click", () => {
-        void this.#saveTarget(dateInput.value, labelInput.value.trim());
-      });
-      root.appendChild(startButton);
-      const onEnter = (event) => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          void this.#saveTarget(dateInput.value, labelInput.value.trim());
+      const dateInput = document.createElement("input");
+      dateInput.type = "date";
+      dateInput.value = current.date;
+      const timeInput = document.createElement("input");
+      timeInput.type = "time";
+      timeInput.value = current.time === "00:00" ? "" : current.time;
+      const when = document.createElement("div");
+      when.classList.add("countdown-when");
+      when.append(
+        this.#createField("Datum", dateInput),
+        this.#createField("Uur", timeInput)
+      );
+      const error = document.createElement("div");
+      error.classList.add("countdown-error");
+      error.setAttribute("role", "alert");
+      const actions = document.createElement("div");
+      actions.classList.add("countdown-actions");
+      if (hasTarget) {
+        const cancel = document.createElement("button");
+        cancel.type = "button";
+        cancel.classList.add("smpp-widget-button", "countdown-action");
+        cancel.textContent = "Annuleren";
+        cancel.addEventListener("click", () => {
+          this.#editing = false;
+          this.#render();
+        });
+        actions.appendChild(cancel);
+      }
+      const save = document.createElement("button");
+      save.type = "button";
+      save.classList.add(
+        "smpp-widget-button",
+        "countdown-action",
+        "countdown-primary"
+      );
+      save.textContent = hasTarget ? "Opslaan" : "Start aftellen";
+      actions.appendChild(save);
+      const submit = () => {
+        if (!dateInput.value) {
+          error.textContent = "Kies een datum.";
+          dateInput.focus();
+          return;
         }
+        const value = `${dateInput.value}T${timeInput.value || "00:00"}`;
+        const target = new Date(value);
+        if (isNaN(target.getTime())) {
+          error.textContent = "Dat is geen geldige datum.";
+          return;
+        }
+        if (target.getTime() <= Date.now()) {
+          error.textContent = "Kies een moment in de toekomst.";
+          return;
+        }
+        this.#editing = false;
+        void this.#saveTarget(value, labelInput.value.trim());
       };
-      dateInput.addEventListener("keydown", onEnter);
-      labelInput.addEventListener("keydown", onEnter);
+      save.addEventListener("click", submit);
+      for (const input2 of [labelInput, dateInput, timeInput]) {
+        input2.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            submit();
+          }
+        });
+        input2.addEventListener("input", () => error.textContent = "");
+      }
+      root.append(
+        title,
+        this.#createField("Waarvoor tel je af?", labelInput),
+        when,
+        error,
+        actions
+      );
     }
-    #createUnit(label) {
-      const unit = document.createElement("div");
-      unit.classList.add("countdown-unit");
-      const value = document.createElement("div");
-      value.classList.add("countdown-unit-value");
-      value.innerText = "00";
-      unit.appendChild(value);
-      const unitLabel = document.createElement("div");
-      unitLabel.classList.add("countdown-unit-label");
-      unitLabel.innerText = label;
-      unit.appendChild(unitLabel);
-      return { element: unit, value };
-    }
-    // The countdown's markup in `root`, shared by the widget and its preview.
-    #buildCountdown(root, label) {
+    #buildCountdown(root, label, target) {
       root.replaceChildren();
       const header = document.createElement("div");
-      header.classList.add("countdown-header");
-      root.appendChild(header);
+      header.classList.add("smpp-widget-header", "countdown-header");
       const title = document.createElement("div");
       title.classList.add("countdown-title");
       if (!label) title.classList.add("smpp-widget-title");
-      title.innerText = label || this.displayName;
-      header.appendChild(title);
+      title.textContent = label || this.displayName;
       const editButton = document.createElement("button");
-      editButton.classList.add("countdown-edit-button");
-      editButton.innerText = "Edit";
-      editButton.title = "Change the countdown target";
-      header.appendChild(editButton);
-      const grid = document.createElement("div");
-      grid.classList.add("countdown-grid");
-      root.appendChild(grid);
-      const units = {
-        days: this.#createUnit("Days"),
-        hours: this.#createUnit("Hours"),
-        minutes: this.#createUnit("Minutes"),
-        seconds: this.#createUnit("Seconds")
-      };
-      grid.append(
-        units.days.element,
-        units.hours.element,
-        units.minutes.element,
-        units.seconds.element
-      );
-      const doneMessage = document.createElement("div");
-      doneMessage.classList.add("countdown-done-message");
-      doneMessage.innerText = "Time's up!";
-      root.appendChild(doneMessage);
+      editButton.type = "button";
+      editButton.classList.add("smpp-widget-button", "countdown-edit-button");
+      editButton.innerHTML = pencilIcon;
+      editButton.title = "Wijzigen";
+      editButton.setAttribute("aria-label", "Aftellen wijzigen");
+      header.append(title, editButton);
+      const hero = document.createElement("div");
+      hero.classList.add("countdown-hero");
+      const value = document.createElement("span");
+      value.classList.add("countdown-value");
+      const unit = document.createElement("span");
+      unit.classList.add("countdown-unit");
+      hero.append(value, unit);
+      const rest = document.createElement("div");
+      rest.classList.add("countdown-rest");
+      const footer = document.createElement("div");
+      footer.classList.add("countdown-target");
+      footer.textContent = formatTarget(target);
+      root.append(header, hero, rest, footer);
       const show = (diff) => {
-        if (diff <= 0) {
-          for (const unit of Object.values(units)) unit.value.innerText = "00";
-          doneMessage.classList.add("visible");
+        const done = diff <= 0;
+        root.classList.toggle("is-done", done);
+        if (done) {
+          value.textContent = "Het is zover!";
+          unit.textContent = "";
+          rest.textContent = "";
+          rest.hidden = true;
           return false;
         }
-        units.days.value.innerText = String(Math.floor(diff / DAY_MS));
-        units.hours.value.innerText = String(
-          Math.floor(diff % DAY_MS / HOUR_MS)
-        ).padStart(2, "0");
-        units.minutes.value.innerText = String(
-          Math.floor(diff % HOUR_MS / MINUTE_MS)
-        ).padStart(2, "0");
-        units.seconds.value.innerText = String(
-          Math.floor(diff % MINUTE_MS / 1e3)
-        ).padStart(2, "0");
+        const parts = splitRemaining(diff);
+        value.textContent = parts.value;
+        unit.textContent = parts.unit;
+        rest.textContent = parts.rest;
+        rest.hidden = !parts.rest;
         return true;
       };
       return { editButton, show };
@@ -21661,12 +21775,11 @@ ${code}`;
     #renderCountdown(target, label) {
       this.#stopTicking();
       const root = this.#root;
-      if (!root) {
-        return;
-      }
-      const { editButton, show } = this.#buildCountdown(root, label);
+      if (!root) return;
+      const { editButton, show } = this.#buildCountdown(root, label, target);
       editButton.addEventListener("click", () => {
-        void this.setSetting("date", "");
+        this.#editing = true;
+        this.#render();
       });
       const update = () => {
         if (!show(target.getTime() - Date.now())) this.#stopTicking();
@@ -21676,14 +21789,13 @@ ${code}`;
     }
     #render() {
       const dateValue = this.settings.date;
-      if (!dateValue) {
+      if (!dateValue || this.#editing) {
         this.#renderSetup();
         return;
       }
       const target = new Date(dateValue);
       if (isNaN(target.getTime())) {
-        this.#saveTarget("", this.settings.label);
-        this.#renderSetup();
+        void this.#saveTarget("", this.settings.label);
         return;
       }
       this.#renderCountdown(target, this.settings.label);
@@ -21702,8 +21814,10 @@ ${code}`;
     createPreview() {
       const root = document.createElement("div");
       root.classList.add("countdown-widget");
-      const { show } = this.#buildCountdown(root, "Examens");
-      show(12 * DAY_MS + 8 * HOUR_MS + 46 * MINUTE_MS + 32e3);
+      const target = new Date(Date.now() + 12 * DAY_MS);
+      target.setHours(16, 0, 0, 0);
+      const { show } = this.#buildCountdown(root, "Kerstvakantie", target);
+      show(target.getTime() - Date.now());
       return root;
     }
     async onSettingsChange() {
@@ -21716,6 +21830,33 @@ ${code}`;
   registerWidget(new CountdownWidget());
 
   // src/widgets/quicks.ts
+  var CONFIRM_DELETE_MS = 3e3;
+  var TILE_HUES = 6;
+  var quickIcon = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  var plusIcon = quickIcon(`<path d="M12 5v14M5 12h14"/>`);
+  var editIcon = quickIcon(
+    `<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>`
+  );
+  var trashIcon = quickIcon(
+    `<path d="M3 6h18"/><path d="M19 6l-1 14H6L5 6"/><path d="M8 6V4h8v2"/>`
+  );
+  function displayName(name) {
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  }
+  function hostOf(url) {
+    try {
+      return new URL(url).hostname.replace(/^www\./, "");
+    } catch {
+      return url;
+    }
+  }
+  function hueOf(name) {
+    let hash = 0;
+    for (const char of name) {
+      hash = hash * 31 + char.charCodeAt(0) | 0;
+    }
+    return Math.abs(hash) % TILE_HUES;
+  }
   var QuicksWidget = class extends WidgetBase {
     get displayName() {
       return "Quicks";
@@ -21732,10 +21873,13 @@ ${code}`;
     get icon() {
       return widgetLinkIcon;
     }
+    #container = null;
     #listEl = null;
     #formEl = null;
     #nameInput = null;
     #urlInput = null;
+    #saveButton = null;
+    #editing = null;
     #onStorageChanged = (changes, area) => {
       if (area !== "local" || !changes.settingsData) {
         return;
@@ -21747,50 +21891,127 @@ ${code}`;
       this.#renderList();
     }
     #renderList() {
-      if (this.#listEl) this.#fillList(this.#listEl, getQuicks(), true);
+      const list2 = this.#listEl;
+      const container = this.#container;
+      if (!list2 || !container) return;
+      animateHeight(container, () => this.#fillList(list2, getQuicks(), true));
     }
-    // The list rows, shared by the widget and its preview.
     #fillList(list2, items, interactive) {
       list2.replaceChildren();
       const quicks2 = [...items].sort(
-        (a5, b4) => a5.name.localeCompare(b4.name)
+        (a5, b3) => a5.name.localeCompare(b3.name)
       );
       if (quicks2.length === 0) {
-        const empty2 = document.createElement("div");
-        empty2.classList.add("quicks-empty");
-        empty2.innerText = "Geen quicks";
-        list2.appendChild(empty2);
+        list2.appendChild(this.#createEmpty(interactive));
         return;
       }
       for (const quick of quicks2) {
-        const item = document.createElement("div");
-        item.classList.add("quicks-item");
-        item.title = quick.url;
-        const label = document.createElement("span");
-        label.classList.add("quicks-item-name");
-        label.innerText = quick.name;
-        item.appendChild(label);
-        const deleteButton = document.createElement("button");
-        deleteButton.type = "button";
-        deleteButton.classList.add("quicks-delete-button");
-        deleteButton.title = "Quick verwijderen";
-        deleteButton.innerHTML = trashSvg;
-        item.appendChild(deleteButton);
-        if (interactive) {
-          item.addEventListener("click", () => {
-            openURL2(quick.url, true);
-          });
-          deleteButton.addEventListener("click", (event) => {
-            event.stopPropagation();
-            void this.#deleteQuick(quick.name);
-          });
-        }
-        list2.appendChild(item);
+        list2.appendChild(this.#createItem(quick, interactive));
       }
+    }
+    #createEmpty(interactive) {
+      const empty2 = document.createElement("div");
+      empty2.classList.add("quicks-empty");
+      const icon = document.createElement("div");
+      icon.classList.add("quicks-empty-icon");
+      icon.innerHTML = widgetLinkIcon;
+      empty2.appendChild(icon);
+      const title = document.createElement("div");
+      title.classList.add("quicks-empty-title");
+      title.innerText = "Nog geen quicks";
+      empty2.appendChild(title);
+      const hint = document.createElement("div");
+      hint.classList.add("quicks-empty-hint");
+      hint.innerText = "Bewaar links die je vaak gebruikt. Ze staan ook in het snelmenu.";
+      empty2.appendChild(hint);
+      if (interactive) {
+        const button2 = document.createElement("button");
+        button2.type = "button";
+        button2.classList.add("smpp-widget-button", "quicks-primary-button");
+        button2.innerHTML = plusIcon;
+        button2.append("Quick toevoegen");
+        button2.addEventListener("click", () => this.#openForm(null));
+        empty2.appendChild(button2);
+      }
+      return empty2;
+    }
+    #createItem(quick, interactive) {
+      const item = document.createElement("div");
+      item.classList.add("quicks-item");
+      const link2 = document.createElement("a");
+      link2.classList.add("quicks-link");
+      link2.draggable = false;
+      if (interactive) {
+        link2.href = quick.url;
+        link2.target = "_blank";
+        link2.rel = "noopener noreferrer";
+      }
+      link2.title = quick.url;
+      item.appendChild(link2);
+      const tile = document.createElement("span");
+      tile.classList.add("quicks-tile");
+      tile.dataset["hue"] = String(hueOf(quick.name));
+      tile.innerText = quick.name.charAt(0).toUpperCase();
+      link2.appendChild(tile);
+      const text = document.createElement("span");
+      text.classList.add("quicks-text");
+      link2.appendChild(text);
+      const name = document.createElement("span");
+      name.classList.add("quicks-name");
+      name.innerText = displayName(quick.name);
+      text.appendChild(name);
+      const host = document.createElement("span");
+      host.classList.add("quicks-host");
+      host.innerText = hostOf(quick.url);
+      text.appendChild(host);
+      const actions = document.createElement("div");
+      actions.classList.add("quicks-actions");
+      item.appendChild(actions);
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.classList.add("quicks-action");
+      editButton.title = "Bewerken";
+      editButton.setAttribute("aria-label", "Bewerken");
+      editButton.innerHTML = editIcon;
+      actions.appendChild(editButton);
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.classList.add("quicks-action", "quicks-action-delete");
+      deleteButton.title = "Verwijderen";
+      deleteButton.setAttribute("aria-label", "Verwijderen");
+      deleteButton.innerHTML = trashIcon;
+      actions.appendChild(deleteButton);
+      if (!interactive) return item;
+      editButton.addEventListener("click", () => this.#openForm(quick));
+      let confirmTimeout;
+      const resetDelete = () => {
+        item.classList.remove("quicks-item-confirming");
+        deleteButton.title = "Verwijderen";
+      };
+      deleteButton.addEventListener("click", () => {
+        if (!item.classList.contains("quicks-item-confirming")) {
+          item.classList.add("quicks-item-confirming");
+          deleteButton.title = "Klik nog eens om te verwijderen";
+          confirmTimeout = setTimeout(resetDelete, CONFIRM_DELETE_MS);
+          return;
+        }
+        clearTimeout(confirmTimeout);
+        void this.#deleteQuick(quick.name);
+      });
+      item.addEventListener("mouseleave", () => {
+        clearTimeout(confirmTimeout);
+        resetDelete();
+      });
+      return item;
     }
     async #deleteQuick(name) {
       await removeQuick(name);
+      if (this.#editing === name) this.#closeForm();
       this.#renderList();
+    }
+    #updateSaveState() {
+      if (!this.#saveButton || !this.#nameInput || !this.#urlInput) return;
+      this.#saveButton.disabled = !this.#nameInput.value.trim() || !this.#urlInput.value.trim();
     }
     async #submitQuick() {
       const nameInput = this.#nameInput;
@@ -21803,22 +22024,42 @@ ${code}`;
       if (!name || !url) {
         return;
       }
-      await addQuick(name, url);
-      nameInput.value = "";
-      urlInput.value = "";
-      this.#renderList();
-      this.#hideForm();
-    }
-    #showForm() {
-      if (this.#formEl) {
-        this.#formEl.classList.add("quicks-form-visible");
-        this.#nameInput?.focus();
+      const previous = this.#editing;
+      if (previous && previous !== name.toLowerCase()) {
+        await removeQuick(previous);
       }
+      await addQuick(name, url);
+      this.#closeForm();
+      this.#renderList();
     }
-    #hideForm() {
-      this.#formEl?.classList.remove("quicks-form-visible");
+    #openForm(quick) {
+      const form = this.#formEl;
+      const container = this.#container;
+      if (!form || !container || !this.#nameInput || !this.#urlInput) return;
+      this.#editing = quick ? quick.name : null;
+      this.#nameInput.value = quick ? displayName(quick.name) : "";
+      this.#urlInput.value = quick ? quick.url : "";
+      this.#updateSaveState();
+      if (this.#saveButton) {
+        this.#saveButton.innerText = quick ? "Opslaan" : "Toevoegen";
+      }
+      animateHeight(container, () => {
+        form.classList.add("quicks-form-visible");
+        container.classList.add("quicks-widget-form-open");
+      });
+      this.#nameInput.focus();
     }
-    // The widget's markup, shared by the widget and its preview.
+    #closeForm() {
+      const form = this.#formEl;
+      const container = this.#container;
+      this.#editing = null;
+      if (!form || !container || !form.classList.contains("quicks-form-visible"))
+        return;
+      animateHeight(container, () => {
+        form.classList.remove("quicks-form-visible");
+        container.classList.remove("quicks-widget-form-open");
+      });
+    }
     #build() {
       const container = document.createElement("div");
       container.classList.add("quicks-widget");
@@ -21832,32 +22073,44 @@ ${code}`;
       const addButton2 = document.createElement("button");
       addButton2.type = "button";
       addButton2.classList.add("smpp-widget-button", "quicks-add-button");
-      addButton2.innerText = "+";
+      addButton2.innerHTML = plusIcon;
+      addButton2.append("Nieuw");
       addButton2.title = "Quick toevoegen";
       header.appendChild(addButton2);
-      const list2 = document.createElement("div");
-      list2.classList.add("quicks-list");
-      container.appendChild(list2);
-      const form = document.createElement("div");
+      const form = document.createElement("form");
       form.classList.add("quicks-form");
+      form.noValidate = true;
       container.appendChild(form);
       const nameInput = document.createElement("input");
       nameInput.type = "text";
       nameInput.classList.add("smpp-widget-input", "quicks-input");
-      nameInput.placeholder = "Naam";
+      nameInput.placeholder = "Naam, bv. Classroom";
       nameInput.spellcheck = false;
+      nameInput.autocomplete = "off";
       form.appendChild(nameInput);
       const urlInput = document.createElement("input");
       urlInput.type = "text";
       urlInput.classList.add("smpp-widget-input", "quicks-input");
-      urlInput.placeholder = "URL";
+      urlInput.placeholder = "Link, bv. classroom.google.com";
       urlInput.spellcheck = false;
+      urlInput.autocomplete = "off";
       form.appendChild(urlInput);
+      const formButtons = document.createElement("div");
+      formButtons.classList.add("quicks-form-buttons");
+      form.appendChild(formButtons);
+      const cancelButton = document.createElement("button");
+      cancelButton.type = "button";
+      cancelButton.classList.add("smpp-widget-button", "quicks-cancel-button");
+      cancelButton.innerText = "Annuleren";
+      formButtons.appendChild(cancelButton);
       const saveButton = document.createElement("button");
-      saveButton.type = "button";
-      saveButton.classList.add("smpp-widget-button", "quicks-save-button");
+      saveButton.type = "submit";
+      saveButton.classList.add("smpp-widget-button", "quicks-primary-button");
       saveButton.innerText = "Toevoegen";
-      form.appendChild(saveButton);
+      formButtons.appendChild(saveButton);
+      const list2 = document.createElement("div");
+      list2.classList.add("quicks-list");
+      container.appendChild(list2);
       return {
         container,
         addButton: addButton2,
@@ -21865,6 +22118,7 @@ ${code}`;
         form,
         nameInput,
         urlInput,
+        cancelButton,
         saveButton
       };
     }
@@ -21877,31 +22131,37 @@ ${code}`;
         form,
         nameInput,
         urlInput,
+        cancelButton,
         saveButton
       } = this.#build();
+      this.#container = container;
       this.#listEl = list2;
       this.#formEl = form;
       this.#nameInput = nameInput;
       this.#urlInput = urlInput;
+      this.#saveButton = saveButton;
       addButton2.addEventListener("click", () => {
-        if (form.classList.contains("quicks-form-visible")) {
-          this.#hideForm();
+        if (form.classList.contains("quicks-form-visible") && !this.#editing) {
+          this.#closeForm();
         } else {
-          this.#showForm();
+          this.#openForm(null);
         }
       });
-      saveButton.addEventListener("click", () => {
+      cancelButton.addEventListener("click", () => this.#closeForm());
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
         void this.#submitQuick();
       });
-      const onEnter = (event) => {
-        if (event.key === "Enter") {
+      form.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
           event.preventDefault();
-          void this.#submitQuick();
+          event.stopPropagation();
+          this.#closeForm();
         }
-      };
-      nameInput.addEventListener("keydown", onEnter);
-      urlInput.addEventListener("keydown", onEnter);
-      this.#renderList();
+      });
+      nameInput.addEventListener("input", () => this.#updateSaveState());
+      urlInput.addEventListener("input", () => this.#updateSaveState());
+      this.#fillList(list2, getQuicks(), true);
       browser.storage.onChanged.addListener(this.#onStorageChanged);
       return container;
     }
@@ -21910,9 +22170,10 @@ ${code}`;
       this.#fillList(
         list2,
         [
-          { name: "Bibliotheek", url: "https://example.org/bibliotheek" },
-          { name: "Woordenboek", url: "https://example.org/woordenboek" },
-          { name: "Wiskunde-oefeningen", url: "https://example.org/wiskunde" }
+          { name: "bibliotheek", url: "https://www.example.org/bibliotheek" },
+          { name: "woordenboek", url: "https://woordenboek.example.be" },
+          { name: "wiskunde-oefeningen", url: "https://oefenen.example.com" },
+          { name: "classroom", url: "https://classroom.example.com" }
         ],
         false
       );
@@ -21920,19 +22181,27 @@ ${code}`;
     }
     async onRemove() {
       browser.storage.onChanged.removeListener(this.#onStorageChanged);
+      this.#container = null;
       this.#listEl = null;
       this.#formEl = null;
       this.#nameInput = null;
       this.#urlInput = null;
+      this.#saveButton = null;
+      this.#editing = null;
     }
   };
   registerWidget(new QuicksWidget());
 
   // src/widgets/photo-widget.ts
-  var CONFIRM_CLEAR_MS = 3e3;
-  var clearIconSvg = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M7 7L17 17M7 17L17 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`;
+  var photoIcon = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  var uploadIcon = photoIcon(
+    `<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>`
+  );
+  var editIcon2 = photoIcon(
+    `<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>`
+  );
+  var arrowIcon = photoIcon(`<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>`);
+  var spinnerIcon = photoIcon(`<path d="M21 12a9 9 0 1 1-6.22-8.56"/>`);
   var PhotoWidget = class extends WidgetBase {
     get displayName() {
       return "Foto";
@@ -21956,14 +22225,11 @@ ${code}`;
     #imageSelector;
     #imageUrl = null;
     #editing = false;
+    #busy = false;
     #renderToken = 0;
     constructor() {
       super();
       this.#imageSelector = new ImageSelector("photoWidget");
-      this.#imageSelector.onStore = () => {
-        this.#editing = false;
-        void this.#render();
-      };
     }
     defaultSettings() {
       return { showBorder: true };
@@ -21983,39 +22249,17 @@ ${code}`;
       }
       this.#imageUrl = null;
     }
-    async #render() {
-      const root = this.#root;
-      if (!root) {
-        return;
-      }
-      const token = ++this.#renderToken;
-      this.#revokeImageUrl();
+    async #loadImage() {
       let imageUrl = null;
-      if (!this.#editing) {
-        try {
-          const result = await getImageURL(
-            this.#imageId(),
-            async () => "",
-            false
-          );
-          if (result.type !== "default" && result.url) {
-            imageUrl = result.url;
-          }
-        } catch (error) {
-          console.error("Failed to load photo widget image:", error);
+      try {
+        const result = await getImageURL(this.#imageId(), async () => "", false);
+        if (result.type !== "default" && result.url) {
+          imageUrl = result.url;
         }
+      } catch (error) {
+        console.error("Failed to load photo widget image:", error);
       }
-      if (token !== this.#renderToken) {
-        if (imageUrl && imageUrl.startsWith("blob:")) {
-          URL.revokeObjectURL(imageUrl);
-        }
-        return;
-      }
-      if (!imageUrl) {
-        root.replaceChildren(this.#createUpload(this.#editing));
-        return;
-      }
-      this.#imageUrl = imageUrl;
+      if (!imageUrl) return null;
       const img = document.createElement("img");
       try {
         await new Promise((resolve, reject) => {
@@ -22024,111 +22268,196 @@ ${code}`;
           img.src = imageUrl;
         });
       } catch {
-        if (token !== this.#renderToken) {
-          return;
-        }
-        this.#revokeImageUrl();
-        root.replaceChildren(this.#createUpload(false));
-        return;
-      }
-      if (token !== this.#renderToken) {
-        return;
+        if (imageUrl.startsWith("blob:")) URL.revokeObjectURL(imageUrl);
+        return null;
       }
       if (img.naturalWidth && img.naturalHeight) {
         img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
       }
-      this.#showImage(root, img, true);
+      return img;
     }
-    // The photo with its buttons, shared by the widget and its preview.
+    async #render() {
+      const root = this.#root;
+      if (!root) {
+        return;
+      }
+      const token = ++this.#renderToken;
+      const img = this.#editing ? null : await this.#loadImage();
+      if (token !== this.#renderToken || !this.#root) {
+        if (img && img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+        return;
+      }
+      this.#revokeImageUrl();
+      animateHeight(root, () => {
+        if (img) {
+          this.#imageUrl = img.src;
+          this.#showImage(root, img, true);
+        } else {
+          root.replaceChildren(this.#createUpload(this.#editing, true));
+        }
+      });
+    }
     #showImage(root, img, interactive) {
       img.classList.add("photo-widget-image");
-      img.alt = "Photo";
+      img.alt = "";
+      img.draggable = false;
+      root.classList.remove("photo-widget-empty");
       root.replaceChildren(img, this.#createActions(interactive));
     }
-    #createUpload(showCancel) {
+    async #store(file) {
+      if (this.#busy) return;
+      this.#busy = true;
+      this.#root?.classList.add("photo-widget-busy");
+      try {
+        await this.#imageSelector.storeImage(file);
+      } finally {
+        this.#busy = false;
+        this.#root?.classList.remove("photo-widget-busy");
+      }
+      this.#editing = false;
+      await this.#render();
+    }
+    async #storeLink(link2) {
+      const value = link2.trim();
+      if (!value) return;
+      this.#imageSelector.linkInput.value = value;
+      await this.#store();
+    }
+    #createUpload(replacing, interactive) {
+      this.#root?.classList.add("photo-widget-empty");
       const wrapper = document.createElement("div");
       wrapper.classList.add("photo-widget-upload");
-      if (!showCancel) {
-        const icon = document.createElement("button");
-        icon.type = "button";
-        icon.classList.add("photo-widget-upload-icon");
-        icon.title = "Upload een foto";
-        icon.setAttribute("aria-label", "Upload een foto");
-        icon.innerHTML = imageInputSvg;
-        icon.addEventListener("click", () => {
-          this.#imageSelector.fileInput.click();
-        });
-        wrapper.appendChild(icon);
-      }
-      const hint = document.createElement("div");
-      hint.classList.add("photo-widget-upload-hint");
-      hint.innerText = showCancel ? "Kies een nieuwe foto" : "Upload een foto of plak een link";
-      wrapper.appendChild(hint);
-      wrapper.appendChild(this.#imageSelector.fullContainer);
-      if (showCancel) {
+      const zone = document.createElement("button");
+      zone.type = "button";
+      zone.classList.add("photo-widget-dropzone");
+      wrapper.appendChild(zone);
+      const icon = document.createElement("span");
+      icon.classList.add("photo-widget-dropzone-icon");
+      icon.innerHTML = uploadIcon;
+      zone.appendChild(icon);
+      const busyIcon = document.createElement("span");
+      busyIcon.classList.add(
+        "photo-widget-dropzone-icon",
+        "photo-widget-busy-icon"
+      );
+      busyIcon.innerHTML = spinnerIcon;
+      zone.appendChild(busyIcon);
+      const title = document.createElement("span");
+      title.classList.add("photo-widget-dropzone-title");
+      title.innerText = replacing ? "Kies een andere foto" : "Kies een foto";
+      zone.appendChild(title);
+      const hint = document.createElement("span");
+      hint.classList.add("photo-widget-dropzone-hint");
+      hint.innerText = "Klik om te bladeren of sleep een afbeelding hierheen";
+      zone.appendChild(hint);
+      const linkForm = document.createElement("form");
+      linkForm.classList.add("photo-widget-link");
+      linkForm.noValidate = true;
+      wrapper.appendChild(linkForm);
+      const linkInput = document.createElement("input");
+      linkInput.type = "text";
+      linkInput.classList.add("smpp-widget-input", "photo-widget-link-input");
+      linkInput.placeholder = "Link of plak";
+      linkInput.spellcheck = false;
+      linkInput.autocomplete = "off";
+      linkForm.appendChild(linkInput);
+      const linkButton = document.createElement("button");
+      linkButton.type = "submit";
+      linkButton.classList.add("smpp-widget-button", "photo-widget-link-button");
+      linkButton.title = "Link gebruiken";
+      linkButton.setAttribute("aria-label", "Link gebruiken");
+      linkButton.innerHTML = arrowIcon;
+      linkButton.disabled = true;
+      linkForm.appendChild(linkButton);
+      if (replacing) {
         const cancel = document.createElement("button");
         cancel.type = "button";
         cancel.classList.add("smpp-widget-button", "photo-widget-cancel");
         cancel.innerText = "Annuleren";
-        cancel.addEventListener("click", () => {
-          this.#editing = false;
-          void this.#render();
-        });
         wrapper.appendChild(cancel);
+        if (interactive) {
+          cancel.addEventListener("click", () => {
+            this.#editing = false;
+            void this.#render();
+          });
+        }
       }
+      if (!interactive) return wrapper;
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.accept = "image/*";
+      fileInput.hidden = true;
+      fileInput.tabIndex = -1;
+      wrapper.appendChild(fileInput);
+      zone.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files?.[0];
+        fileInput.value = "";
+        if (file) void this.#store(file);
+      });
+      zone.addEventListener("dragenter", (event) => {
+        event.preventDefault();
+        zone.classList.add("photo-widget-dropzone-over");
+      });
+      zone.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+      });
+      zone.addEventListener("dragleave", (event) => {
+        if (!zone.contains(event.relatedTarget)) {
+          zone.classList.remove("photo-widget-dropzone-over");
+        }
+      });
+      zone.addEventListener("drop", (event) => {
+        event.preventDefault();
+        zone.classList.remove("photo-widget-dropzone-over");
+        const file = event.dataTransfer?.files?.[0];
+        if (file) {
+          void this.#store(file);
+          return;
+        }
+        const link2 = event.dataTransfer?.getData("text/uri-list") ?? "";
+        const firstLink = link2.split("\n").find((line) => !line.startsWith("#"));
+        if (firstLink) void this.#storeLink(firstLink);
+      });
+      linkInput.addEventListener("input", () => {
+        linkButton.disabled = !linkInput.value.trim();
+      });
+      linkInput.addEventListener("paste", (event) => {
+        const items = event.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith("image/")) {
+            const file = item.getAsFile();
+            if (file) {
+              event.preventDefault();
+              void this.#store(file);
+              return;
+            }
+          }
+        }
+      });
+      linkForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        void this.#storeLink(linkInput.value);
+      });
       return wrapper;
     }
     #createActions(interactive) {
       const actions = document.createElement("div");
       actions.classList.add("photo-widget-actions");
-      const changeButton = document.createElement("button");
-      changeButton.type = "button";
-      changeButton.classList.add("photo-widget-action", "photo-widget-change");
-      changeButton.title = "Nieuwe foto";
-      changeButton.setAttribute("aria-label", "Nieuwe foto");
-      changeButton.innerHTML = imageInputSvg;
-      actions.appendChild(changeButton);
-      const clearButton = document.createElement("button");
-      clearButton.type = "button";
-      clearButton.classList.add("photo-widget-action", "photo-widget-clear");
-      clearButton.title = "Foto wissen";
-      clearButton.setAttribute("aria-label", "Foto wissen");
-      clearButton.innerHTML = clearIconSvg;
-      actions.appendChild(clearButton);
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.classList.add("photo-widget-action");
+      editButton.innerHTML = editIcon2;
+      editButton.append("Wijzigen");
+      actions.appendChild(editButton);
       if (!interactive) return actions;
-      changeButton.addEventListener("click", () => {
+      editButton.addEventListener("click", () => {
         this.#editing = true;
         void this.#render();
       });
-      let confirming = false;
-      let confirmTimeout;
-      const resetClearButton = () => {
-        confirming = false;
-        clearButton.classList.remove("confirming");
-        clearButton.title = "Foto wissen";
-        clearButton.innerHTML = clearIconSvg;
-      };
-      clearButton.addEventListener("click", () => {
-        if (!confirming) {
-          confirming = true;
-          clearButton.classList.add("confirming");
-          clearButton.title = "Klik nog eens om de foto te wissen";
-          clearButton.innerHTML = "Zeker?";
-          confirmTimeout = setTimeout(resetClearButton, CONFIRM_CLEAR_MS);
-          return;
-        }
-        clearTimeout(confirmTimeout);
-        resetClearButton();
-        void this.#clearImage();
-      });
       return actions;
-    }
-    async #clearImage() {
-      const selector = this.#imageSelector;
-      selector.linkInput.value = "";
-      selector.clearButton.classList.remove("active");
-      selector.fileInputButton.classList.remove("active");
-      await selector.storeImage();
     }
     get frameClasses() {
       return ["smpp-widget-photo"];
@@ -22139,10 +22468,15 @@ ${code}`;
       const root = document.createElement("div");
       root.classList.add("photo-widget");
       this.#root = root;
-      await this.#render();
+      const img = await this.#loadImage();
+      if (img) {
+        this.#imageUrl = img.src;
+        this.#showImage(root, img, true);
+      } else {
+        root.replaceChildren(this.#createUpload(false, true));
+      }
       return root;
     }
-    // One of the bundled theme pictures, so nothing is downloaded.
     createPreview() {
       const root = document.createElement("div");
       root.classList.add("photo-widget");
@@ -22159,6 +22493,11 @@ ${code}`;
       this.#root = null;
       this.#renderToken++;
       this.#revokeImageUrl();
+      if (this.returnsToTray) return;
+      const id = this.#imageId();
+      for (const imageId of [id, `compressed-${id}`]) {
+        await browser.runtime.sendMessage({ action: "removeImage", id: imageId });
+      }
     }
   };
   registerWidget(new PhotoWidget());
@@ -22203,9 +22542,9 @@ ${code}`;
           document.body.classList.remove("smpp-pomodoro-active");
           if (window !== window.top) return;
           void showPopup({
-            title: "Focus session complete",
-            message: "Great work! Your focus session has ended. All blocked features are available again.",
-            confirmText: "Done",
+            title: "Focussessie voltooid",
+            message: "Goed gedaan! Alles wat geblokkeerd was, is weer beschikbaar. Tijd voor een korte pauze.",
+            confirmText: "Ok\xE9",
             hideCancel: true
           });
         } else {
@@ -22258,6 +22597,36 @@ ${code}`;
       });
     }
   }
+  var RING_RADIUS = 54;
+  var RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+  var MIN_FOCUS_MINUTES = 1;
+  var MAX_FOCUS_MINUTES = 240;
+  var minusIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>`;
+  var plusIcon2 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
+  function breakMinutesFor(focusMinutes) {
+    if (focusMinutes < 5) return 1;
+    return Math.min(30, Math.max(5, Math.round(focusMinutes / 5)));
+  }
+  function formatClock(seconds) {
+    const total = Math.max(0, Math.ceil(seconds));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor(total % 3600 / 60);
+    const secs = total % 60;
+    const mm = String(minutes).padStart(hours > 0 ? 2 : 1, "0");
+    const ss = String(secs).padStart(2, "0");
+    return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
+  }
+  function formatTimeOfDay(time) {
+    return new Date(time).toLocaleTimeString("nl-BE", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+  function stepFocusMinutes(current, direction) {
+    const size = (direction > 0 ? current < 5 : current <= 5) ? 1 : (direction > 0 ? current < 60 : current <= 60) ? 5 : 15;
+    const snapped = direction > 0 ? Math.floor(current / size) * size + size : Math.ceil(current / size) * size - size;
+    return Math.min(MAX_FOCUS_MINUTES, Math.max(MIN_FOCUS_MINUTES, snapped));
+  }
   var PomodoroWidget = class extends WidgetBase {
     get displayName() {
       return "Pomodoro";
@@ -22269,248 +22638,288 @@ ${code}`;
       return "Een focustimer die afleiding blokkeert.";
     }
     get keywords() {
-      return ["focus", "studeren", "timer", "concentratie", "study"];
+      return ["focus", "studeren", "timer", "concentratie", "study", "pauze"];
     }
     get icon() {
       return widgetTimerIcon;
     }
-    timer = null;
-    timeLeft = 0;
-    totalTime = 0;
-    isRunning = false;
-    minutes = 50;
-    confirming = false;
-    display;
-    label;
-    startBtn;
-    ring;
-    circumference = 2 * Math.PI * 54;
+    #face = null;
+    #timer;
+    #confirming = false;
+    #view = {
+      phase: "focus",
+      running: false,
+      remaining: 50 * 60,
+      total: 50 * 60,
+      focusMinutes: 50,
+      endTime: null
+    };
     defaultSettings() {
       return { focusMinutes: 50, showStartWarning: true };
     }
-    // The widget's markup, shared by the widget and its preview.
-    #build() {
+    #buildFace() {
       const el4 = document.createElement("div");
       el4.className = "smpp-pomodoro";
       el4.innerHTML = `
-      <div class="smpp-widget-header pomo-header">
+      <div class="smpp-widget-header smpp-pomo-header">
         <div class="smpp-widget-title">${this.displayName}</div>
       </div>
       <div class="smpp-pomo-ring-wrap">
-        <svg class="smpp-pomo-ring" viewBox="0 0 120 120">
-          <circle class="smpp-pomo-ring-bg" cx="60" cy="60" r="54"/>
-          <circle class="smpp-pomo-ring-fg pomo-ring" cx="60" cy="60" r="54"/>
+        <svg class="smpp-pomo-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="smpp-pomo-ring-track" cx="60" cy="60" r="${RING_RADIUS}"/>
+          <circle class="smpp-pomo-ring-progress" cx="60" cy="60" r="${RING_RADIUS}"/>
         </svg>
         <div class="smpp-pomo-center">
-          <div class="smpp-pomo-timer pomo-timer">
-            <span class="pomo-seg">~50min</span>
-          </div>
-          <div class="smpp-pomo-label pomo-label">Focus</div>
+          <div class="smpp-pomo-time"></div>
+          <div class="smpp-pomo-phase"></div>
         </div>
       </div>
       <div class="smpp-pomo-controls">
-        <button type="button" class="smpp-widget-button smpp-pomo-btn pomo-start-btn">Start</button>
-      </div>`;
-      const ring = el4.querySelector(".pomo-ring");
-      ring.style.strokeDasharray = String(this.circumference);
-      ring.style.strokeDashoffset = "0";
-      return {
-        el: el4,
-        display: el4.querySelector(".pomo-seg"),
-        label: el4.querySelector(".pomo-label"),
-        startBtn: el4.querySelector(".pomo-start-btn"),
-        ring
+        <button type="button" class="smpp-widget-button smpp-pomo-icon-btn smpp-pomo-minus" aria-label="Korter" title="Korter">${minusIcon}</button>
+        <button type="button" class="smpp-widget-button smpp-pomo-primary smpp-pomo-start"></button>
+        <button type="button" class="smpp-widget-button smpp-pomo-icon-btn smpp-pomo-plus" aria-label="Langer" title="Langer">${plusIcon2}</button>
+        <button type="button" class="smpp-widget-button smpp-pomo-skip">Overslaan</button>
+        <button type="button" class="smpp-widget-button smpp-pomo-stop">Pauze stoppen</button>
+      </div>
+      <div class="smpp-pomo-note"></div>`;
+      const q = (selector) => el4.querySelector(selector);
+      const time = q(".smpp-pomo-time");
+      const phase = q(".smpp-pomo-phase");
+      const note = q(".smpp-pomo-note");
+      const progress = q(".smpp-pomo-ring-progress");
+      const minus = q(".smpp-pomo-minus");
+      const plus = q(".smpp-pomo-plus");
+      const start = q(".smpp-pomo-start");
+      const skip = q(".smpp-pomo-skip");
+      const stop2 = q(".smpp-pomo-stop");
+      progress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+      const update = (view) => {
+        const isFocus = view.phase === "focus";
+        el4.dataset["phase"] = view.phase;
+        el4.classList.toggle("is-running", view.running);
+        time.textContent = formatClock(view.remaining);
+        phase.textContent = isFocus ? "Focus" : "Pauze";
+        const fraction = view.running && view.total > 0 ? view.remaining / view.total : 1;
+        progress.style.strokeDashoffset = String(
+          RING_CIRCUMFERENCE * (1 - Math.min(1, Math.max(0, fraction)))
+        );
+        minus.hidden = !isFocus || view.running;
+        plus.hidden = !isFocus || view.running;
+        minus.disabled = view.focusMinutes <= MIN_FOCUS_MINUTES;
+        plus.disabled = view.focusMinutes >= MAX_FOCUS_MINUTES;
+        start.hidden = view.running;
+        start.textContent = isFocus ? "Start focus" : "Start pauze";
+        skip.hidden = isFocus || view.running;
+        stop2.hidden = isFocus || !view.running;
+        const until = view.endTime ? formatTimeOfDay(view.endTime) : "";
+        if (isFocus && view.running) {
+          note.textContent = `Afleiding geblokkeerd tot ${until}`;
+        } else if (isFocus) {
+          note.textContent = "";
+        } else if (view.running) {
+          note.textContent = `Pauze tot ${until}`;
+        } else {
+          note.textContent = "Goed gedaan, neem even rust";
+        }
       };
+      return { el: el4, minus, plus, start, skip, stop: stop2, update };
     }
     createPreview() {
-      return this.#build().el;
+      const face = this.#buildFace();
+      const remaining = 32 * 60 + 15;
+      face.update({
+        phase: "focus",
+        running: true,
+        remaining,
+        total: 50 * 60,
+        focusMinutes: 50,
+        endTime: Date.now() + remaining * 1e3
+      });
+      return face.el;
     }
     async createContent() {
-      const { el: el4, display, label, startBtn, ring } = this.#build();
-      this.display = display;
-      this.label = label;
-      this.startBtn = startBtn;
-      this.ring = ring;
-      this.minutes = await this.getSetting("focusMinutes");
-      this.render();
-      const { pomoEndTime, pomoTotal } = await chrome.storage.local.get([
+      const face = this.#buildFace();
+      this.#face = face;
+      const focusMinutes = Number(await this.getSetting("focusMinutes")) || 50;
+      this.#view.focusMinutes = Math.min(
+        MAX_FOCUS_MINUTES,
+        Math.max(1, Math.round(focusMinutes))
+      );
+      this.#showIdle("focus");
+      await this.#restore();
+      face.minus.addEventListener("click", () => void this.#adjust(-1));
+      face.plus.addEventListener("click", () => void this.#adjust(1));
+      face.start.addEventListener("click", () => {
+        if (this.#view.phase === "focus") void this.#startFocus();
+        else void this.#startBreak();
+      });
+      face.skip.addEventListener("click", () => this.#showIdle("focus"));
+      face.stop.addEventListener("click", () => void this.#stopBreak());
+      return face.el;
+    }
+    async onRemove() {
+      this.#stopTicking();
+    }
+    #render() {
+      this.#face?.update(this.#view);
+    }
+    #phaseSeconds(phase) {
+      const minutes = phase === "focus" ? this.#view.focusMinutes : breakMinutesFor(this.#view.focusMinutes);
+      return minutes * 60;
+    }
+    #showIdle(phase) {
+      this.#stopTicking();
+      const total = this.#phaseSeconds(phase);
+      this.#view = {
+        ...this.#view,
+        phase,
+        running: false,
+        remaining: total,
+        total,
+        endTime: null
+      };
+      this.#render();
+    }
+    #showRunning(phase, endTime, total) {
+      this.#view = {
+        ...this.#view,
+        phase,
+        running: true,
+        total,
+        endTime,
+        remaining: Math.max(0, (endTime - Date.now()) / 1e3)
+      };
+      if (phase === "focus") {
+        localStorage.setItem("pomoEndTime", String(endTime));
+        document.body.classList.add("smpp-pomodoro-active");
+      }
+      this.#render();
+      this.#startTicking();
+    }
+    async #restore() {
+      const { pomoEndTime, pomoTotal, pomoBreakEndTime, pomoBreakTotal } = await chrome.storage.local.get([
         "pomoEndTime",
-        "pomoTotal"
+        "pomoTotal",
+        "pomoBreakEndTime",
+        "pomoBreakTotal"
       ]);
       const now = Date.now();
       if (pomoEndTime && pomoEndTime > now) {
-        localStorage.setItem("pomoEndTime", String(pomoEndTime));
-        this.totalTime = pomoTotal || this.minutes * 60;
-        this.timeLeft = Math.round((pomoEndTime - now) / 1e3);
-        this.lockUI(true);
-        this.render();
-        this.tick();
-      } else {
-        localStorage.removeItem("pomoEndTime");
-        this.totalTime = this.minutes * 60;
-        this.timeLeft = this.totalTime;
-        this.render();
-        document.body.classList.remove("smpp-pomodoro-active");
+        this.#showRunning(
+          "focus",
+          pomoEndTime,
+          pomoTotal || this.#phaseSeconds("focus")
+        );
+        return;
       }
-      this.display.addEventListener("click", () => this.startEdit());
-      this.startBtn.addEventListener("click", () => this.start());
-      return el4;
+      localStorage.removeItem("pomoEndTime");
+      document.body.classList.remove("smpp-pomodoro-active");
+      if (pomoBreakEndTime && pomoBreakEndTime > now) {
+        this.#showRunning(
+          "break",
+          pomoBreakEndTime,
+          pomoBreakTotal || this.#phaseSeconds("break")
+        );
+      }
     }
-    startEdit() {
-      if (this.isRunning) return;
-      const hours = Math.floor(this.minutes / 60);
-      const minutes = this.minutes % 60;
-      const input2 = document.createElement("input");
-      input2.type = "text";
-      input2.maxLength = 5;
-      input2.value = `${hours}:${String(minutes).padStart(2, "0")}`;
-      input2.className = "pomo-edit-input";
-      input2.setAttribute("aria-label", "Focus session duration");
-      input2.style.width = "5ch";
-      input2.style.background = "transparent";
-      input2.style.border = "none";
-      input2.style.color = "inherit";
-      input2.style.font = "inherit";
-      input2.style.fontWeight = "800";
-      input2.style.textAlign = "center";
-      input2.style.outline = "none";
-      input2.style.padding = "0";
-      this.display.textContent = "";
-      this.display.appendChild(input2);
-      input2.focus();
-      input2.select();
-      const finish = async (save) => {
-        if (save) {
-          const raw = input2.value.trim();
-          const hm = raw.match(/^(\d{1,3})\s*[:h]\s*(\d{1,2})$/i);
-          const onlyMinutes = raw.match(/^(\d{1,3})$/);
-          let total = Number.NaN;
-          if (hm) {
-            total = Number(hm[1]) * 60 + Number(hm[2]);
-          } else if (onlyMinutes) {
-            total = Number(onlyMinutes[1]);
-          }
-          if (!Number.isNaN(total)) {
-            this.minutes = Math.max(1, Math.min(1440, total));
-            await this.setSetting("focusMinutes", this.minutes);
-            this.totalTime = this.minutes * 60;
-            this.timeLeft = this.totalTime;
-            this.render();
-          } else {
-            this.render();
-          }
-        } else {
-          this.render();
-        }
-      };
-      const onBlur = () => finish(true);
-      const onKeydown = (e5) => {
-        if (e5.key === "Enter") {
-          input2.removeEventListener("blur", onBlur);
-          finish(true);
-        } else if (e5.key === "Escape") {
-          input2.removeEventListener("blur", onBlur);
-          finish(false);
-        }
-      };
-      input2.addEventListener("blur", onBlur, { once: true });
-      input2.addEventListener("keydown", onKeydown);
+    async #adjust(direction) {
+      if (this.#view.running || this.#view.phase !== "focus") return;
+      const next = stepFocusMinutes(this.#view.focusMinutes, direction);
+      if (next === this.#view.focusMinutes) return;
+      this.#view.focusMinutes = next;
+      this.#showIdle("focus");
+      await this.setSetting("focusMinutes", next);
     }
-    async start() {
-      if (this.isRunning || this.confirming) return;
+    async #startFocus() {
+      if (this.#view.running || this.#confirming) return;
       const { pomoEndTime, pomoTotal } = await chrome.storage.local.get([
         "pomoEndTime",
         "pomoTotal"
       ]);
       if (pomoEndTime && pomoEndTime > Date.now()) {
-        this.totalTime = pomoTotal || this.minutes * 60;
-        this.timeLeft = Math.round((pomoEndTime - Date.now()) / 1e3);
-        this.lockUI(true);
-        this.render();
-        this.tick();
+        this.#showRunning(
+          "focus",
+          pomoEndTime,
+          pomoTotal || this.#phaseSeconds("focus")
+        );
         return;
       }
-      const showWarning2 = await this.getSetting("showStartWarning");
-      if (showWarning2) {
-        this.confirming = true;
+      if (await this.getSetting("showStartWarning")) {
+        this.#confirming = true;
         let result;
         try {
           result = await showPopup({
-            title: "Start focus session?",
-            message: "Starting the Pomodoro timer will block all games, chat, the quick menu, settings and other distractions until the session ends. You won't be able to open them while the timer is running.",
-            confirmText: "Start",
-            cancelText: "Cancel",
-            checkboxLabel: "Don't show this again"
+            title: "Focussessie starten?",
+            message: "Tijdens een focussessie zijn games, chat, het snelmenu, de instellingen en andere afleiding geblokkeerd tot de timer afloopt. Je kan de sessie niet vroegtijdig stoppen.",
+            confirmText: "Starten",
+            cancelText: "Annuleren",
+            checkboxLabel: "Niet meer tonen"
           });
         } finally {
-          this.confirming = false;
+          this.#confirming = false;
         }
         if (result.dontShowAgain) {
           await this.setSetting("showStartWarning", false);
         }
         if (!result.confirmed) return;
       }
-      const duration2 = this.minutes * 60;
-      const endTime = Date.now() + duration2 * 1e3;
+      const total = this.#phaseSeconds("focus");
+      const endTime = Date.now() + total * 1e3;
       localStorage.setItem("pomoEndTime", String(endTime));
+      await chrome.storage.local.remove(["pomoBreakEndTime", "pomoBreakTotal"]);
+      await chrome.storage.local.set({ pomoEndTime: endTime, pomoTotal: total });
+      this.#showRunning("focus", endTime, total);
+    }
+    async #startBreak() {
+      if (this.#view.running) return;
+      const total = this.#phaseSeconds("break");
+      const endTime = Date.now() + total * 1e3;
       await chrome.storage.local.set({
-        pomoEndTime: endTime,
-        pomoTotal: duration2
+        pomoBreakEndTime: endTime,
+        pomoBreakTotal: total
       });
-      this.totalTime = duration2;
-      this.timeLeft = duration2;
-      this.lockUI(true);
-      this.render();
-      this.tick();
+      this.#showRunning("break", endTime, total);
     }
-    lockUI(on) {
-      this.isRunning = on;
-      this.startBtn.disabled = on;
-      this.startBtn.textContent = on ? "Bezig..." : "Start";
-      this.label.textContent = on ? "Focus" : "Klaar";
-      this.display.classList.toggle("disabled", on);
-      document.body.classList.toggle("smpp-pomodoro-active", on);
+    async #stopBreak() {
+      await chrome.storage.local.remove(["pomoBreakEndTime", "pomoBreakTotal"]);
+      this.#showIdle("focus");
     }
-    tick() {
-      if (this.timer) clearInterval(this.timer);
-      this.timer = window.setInterval(async () => {
-        const { pomoEndTime } = await chrome.storage.local.get("pomoEndTime");
-        if (!pomoEndTime) {
-          localStorage.removeItem("pomoEndTime");
-          this.stop();
-          return;
-        }
-        this.timeLeft = Math.max(
-          0,
-          Math.round((pomoEndTime - Date.now()) / 1e3)
-        );
-        this.render();
-        if (this.timeLeft <= 0) {
-          this.stop();
-        }
-      }, 1e3);
-    }
-    stop() {
-      if (this.timer) {
-        clearInterval(this.timer);
-        this.timer = null;
+    #stopTicking() {
+      if (this.#timer !== void 0) {
+        window.clearInterval(this.#timer);
+        this.#timer = void 0;
       }
-      this.lockUI(false);
-      this.timeLeft = this.totalTime;
-      this.render();
     }
-    render() {
-      const totalMinutes = Math.max(0, Math.ceil(this.timeLeft / 60));
-      const hours = Math.floor(totalMinutes / 60);
-      const minutes = totalMinutes % 60;
-      const parts = [];
-      if (hours > 0) parts.push(`${hours}h`);
-      if (minutes > 0 || hours === 0) parts.push(`${minutes}min`);
-      this.display.textContent = `~${parts.join(" ")}`;
-      const progress = this.totalTime > 0 ? this.timeLeft / this.totalTime : 1;
-      this.ring.style.strokeDashoffset = String(
-        this.circumference * (1 - progress)
-      );
+    #startTicking() {
+      this.#stopTicking();
+      this.#timer = window.setInterval(() => void this.#tick(), 1e3);
+    }
+    async #tick() {
+      const phase = this.#view.phase;
+      const key = phase === "focus" ? "pomoEndTime" : "pomoBreakEndTime";
+      const stored = await chrome.storage.local.get(key);
+      const endTime = stored[key];
+      if (!endTime) {
+        const finished = phase === "focus" && this.#view.endTime !== null && this.#view.endTime <= Date.now() + 1500;
+        if (phase === "focus") {
+          localStorage.removeItem("pomoEndTime");
+          document.body.classList.remove("smpp-pomodoro-active");
+        }
+        this.#showIdle(finished ? "break" : "focus");
+        return;
+      }
+      this.#view.endTime = endTime;
+      this.#view.remaining = Math.max(0, (endTime - Date.now()) / 1e3);
+      this.#render();
+      if (this.#view.remaining > 0) return;
+      if (phase === "focus") {
+        localStorage.removeItem("pomoEndTime");
+        document.body.classList.remove("smpp-pomodoro-active");
+        this.#showIdle("break");
+      } else {
+        await chrome.storage.local.remove(["pomoBreakEndTime", "pomoBreakTotal"]);
+        this.#showIdle("focus");
+      }
     }
   };
   registerWidget(new PomodoroWidget());
@@ -22805,43 +23214,77 @@ ${code}`;
     }
   }
 
+  // src/main-features/updates/patch-notes.md
+  var patch_notes_default = "# 7.0.0\n\n## Smartschool-look\n\nKies in de instellingen voor de Smartschool-look: alle functies van Smartschool++, in de vertrouwde stijl van Smartschool.\n\n## Nieuwe widget-lade en zoekbalk\n\nWidgets toevoegen gaat nu via een lade onderaan met categorie\xEBn. Druk op W om meteen een widget te zoeken.\n\n## Widgets meerdere keren toevoegen\n\n## Nieuw: Quicks en Foto widgets\n\nQuicks bewaart je favoriete links, \xE9\xE9n klik en je bent er. Met Foto zet je je eigen afbeelding op je startpagina.\n\n## Vernieuwde planner\n\nDe planner-widget is volledig herschreven en volgt de kleuren van je thema. Taken open je in de planner en vink je af, met ongedaan maken.\n\n## Pomodoro, Punten, Notities en Aftellen in een nieuw jasje\n\nDuidelijkere opmaak en meer ruimte. Pomodoro krijgt pauzes, Punten toont al je vakken in \xE9\xE9n oogopslag en in Notities schrijf je meteen op de lijntjes.\n\n## Pipet en grain voor thema's\n\nKies in de thema-editor kleuren rechtstreeks uit je achtergrond, en geef je thema een subtiele grain.\n\n## Slimmer quickmenu\n\nHet quickmenu zoekt beter en je bladert er nu tot diep in je vakken.\n";
+
   // src/main-features/updates/updates.ts
-  var UPDATE_MESSAGES = [
-    {
-      id: "6.2.1-widget-tray",
-      version: "6.2.1",
-      date: "2026-12-23",
-      title: "Nieuwe widget-lade en zoekbalk",
-      body: "De widget-bag is vernieuwd: een lade onderaan met categorie\xEBn en een zoekbalk. Druk op W om widgets te zoeken."
-    },
-    {
-      id: "6.2.1-quicks",
-      version: "6.2.1",
-      date: "2026-12-23",
-      title: "Quicks widget",
-      body: "Sla je favoriete links op en open ze in een klik vanuit de Quicks widget."
-    },
-    {
-      id: "6.2.1-photo-widget",
-      version: "6.2.1",
-      date: "2026-12-23",
-      title: "Foto widget",
-      body: "Toon je eigen foto op je startpagina met de nieuwe Foto widget."
-    },
-    {
-      id: "6.2.1-pomodoro",
-      version: "6.2.1",
-      date: "2026-12-23",
-      title: "Vernieuwde Pomodoro",
-      body: "De Pomodoro widget heeft een nieuwe opmaak en meer instellingen gekregen."
-    }
-  ];
+  var chevronSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
+  var READ_FADE_DELAY = 1200;
+  var patchNotes = parsePatchNotes(patch_notes_default);
   var state2 = null;
+  var release = null;
+  var saveQueued = false;
+  function parsePatchNotes(source) {
+    let version = "";
+    const notes = [];
+    let current = null;
+    const flush = () => {
+      if (!current) return;
+      notes.push({
+        title: current.title,
+        body: current.lines.join(" ").replace(/\s+/g, " ").trim()
+      });
+      current = null;
+    };
+    for (const raw of source.split(/\r?\n/)) {
+      const line = raw.trim();
+      if (line.startsWith("## ")) {
+        flush();
+        current = { title: line.slice(3).trim(), lines: [] };
+      } else if (line.startsWith("# ")) {
+        flush();
+        version = line.slice(2).trim();
+      } else if (line && current) {
+        current.lines.push(line);
+      }
+    }
+    flush();
+    return { version, notes };
+  }
+  function releaseOf(version) {
+    if (!version) return null;
+    const [major, minor] = version.split(".");
+    if (!major) return null;
+    return major + "." + (minor ?? "0");
+  }
+  function asString(value) {
+    return typeof value === "string" ? value : null;
+  }
+  function normalizeState(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const stored = raw;
+    const legacy = !("seenRelease" in stored);
+    if (legacy) {
+      const lastSeen = releaseOf(asString(stored["lastSeenVersion"]));
+      return {
+        seenRelease: lastSeen,
+        readRelease: null,
+        splashRelease: releaseOf(asString(stored["splashVersion"])) ?? ("splashVersion" in stored ? null : lastSeen),
+        collapsed: stored["collapsed"] === true
+      };
+    }
+    return {
+      seenRelease: asString(stored["seenRelease"]),
+      readRelease: asString(stored["readRelease"]),
+      splashRelease: asString(stored["splashRelease"]),
+      collapsed: stored["collapsed"] === true
+    };
+  }
   async function loadState() {
     const stored = await browser.runtime.sendMessage({
       action: "getUpdateState"
     });
-    return stored ?? null;
+    return normalizeState(stored);
   }
   async function saveState() {
     if (!state2) return;
@@ -22850,24 +23293,101 @@ ${code}`;
       state: state2
     });
   }
-  function messagesForVersion(version) {
-    return UPDATE_MESSAGES.filter((message) => message.version === version);
+  function queueSave() {
+    if (saveQueued) return;
+    saveQueued = true;
+    queueMicrotask(() => {
+      saveQueued = false;
+      void saveState();
+    });
+  }
+  function hasCurrentNotes() {
+    return release !== null && patchNotes.notes.length > 0 && releaseOf(patchNotes.version) === release;
+  }
+  function isRead() {
+    return state2?.readRelease === release;
   }
   function countUnread() {
-    if (!state2) return 0;
-    return UPDATE_MESSAGES.filter(
-      (message) => !state2?.readIds.includes(message.id)
-    ).length;
+    if (!state2 || !hasCurrentNotes() || isRead()) return 0;
+    return patchNotes.notes.length;
   }
-  async function markRead(id) {
-    if (!state2 || state2.readIds.includes(id)) return;
-    state2.readIds = [...state2.readIds, id];
-    await saveState();
-    document.querySelectorAll(".smpp-updates-section").forEach((section) => renderSection(section));
+  function unreadLabel(count) {
+    return count === 1 ? "1 nieuw" : count + " nieuw";
+  }
+  function refreshCounters() {
+    const unread = countUnread();
+    document.querySelectorAll(".smpp-updates-count").forEach((count) => {
+      count.textContent = unreadLabel(unread);
+      count.hidden = unread === 0;
+    });
+    syncNotificationBadge();
+  }
+  function markRead(list2) {
+    if (!state2 || isRead()) return;
+    state2.readRelease = release;
+    queueSave();
+    refreshCounters();
+    window.setTimeout(() => {
+      list2.querySelectorAll(".smpp-update-entry.is-unread").forEach((entry) => entry.classList.remove("is-unread"));
+    }, READ_FADE_DELAY);
+  }
+  function observeRead(list2) {
+    if (isRead()) return;
+    const observer2 = new IntersectionObserver(
+      (records) => {
+        if (!records.some((record) => record.isIntersecting)) return;
+        observer2.disconnect();
+        markRead(list2);
+      },
+      { threshold: 0.3 }
+    );
+    observer2.observe(list2);
+  }
+  function createEntry2(note, unread) {
+    const entry = document.createElement("li");
+    entry.classList.add("smpp-update-entry");
+    if (unread) entry.classList.add("is-unread");
+    const dot = document.createElement("span");
+    dot.classList.add("smpp-update-dot");
+    dot.setAttribute("aria-hidden", "true");
+    const title = document.createElement("span");
+    title.classList.add("smpp-update-title");
+    title.textContent = note.title;
+    const body = document.createElement("p");
+    body.classList.add("smpp-update-body");
+    body.textContent = note.body;
+    entry.append(dot, title, body);
+    return entry;
+  }
+  function createList() {
+    const list2 = document.createElement("div");
+    list2.classList.add("smpp-updates-list");
+    const meta = document.createElement("p");
+    meta.classList.add("smpp-updates-version");
+    meta.textContent = "Versie " + patchNotes.version;
+    const unread = !isRead();
+    const entries = document.createElement("ul");
+    entries.classList.add("smpp-updates-entries");
+    for (const note of patchNotes.notes) {
+      entries.appendChild(createEntry2(note, unread));
+    }
+    list2.append(meta, entries);
+    observeRead(list2);
+    return list2;
+  }
+  function setCollapsed(section, toggle, list2, collapsed) {
+    animateHeight(section, () => {
+      section.classList.toggle("is-collapsed", collapsed);
+      list2.hidden = collapsed;
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+    });
   }
   function renderSection(section) {
-    const header = document.createElement("div");
-    header.classList.add("smpp-updates-header");
+    const collapsed = state2?.collapsed ?? false;
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.classList.add("smpp-updates-header");
+    toggle.title = "Updates in- of uitklappen";
     const logo = document.createElement("img");
     logo.classList.add("smpp-updates-logo");
     logo.src = getExtensionImage("icons/smpp/128.png");
@@ -22875,60 +23395,39 @@ ${code}`;
     const heading = document.createElement("span");
     heading.classList.add("smpp-updates-heading");
     heading.textContent = "Smartschool++";
-    header.appendChild(logo);
-    header.appendChild(heading);
     const unread = countUnread();
-    if (unread > 0) {
-      const badge = document.createElement("span");
-      badge.classList.add("smpp-updates-unread");
-      badge.textContent = String(unread);
-      header.appendChild(badge);
-    }
-    const list2 = document.createElement("div");
-    list2.classList.add("smpp-updates-list");
-    if (UPDATE_MESSAGES.length === 0) {
-      const empty2 = document.createElement("p");
-      empty2.classList.add("smpp-updates-empty");
-      empty2.textContent = "Geen updates.";
-      list2.appendChild(empty2);
-    }
-    for (const message of UPDATE_MESSAGES) {
-      const read = state2?.readIds.includes(message.id) ?? false;
-      const card = document.createElement("button");
-      card.type = "button";
-      card.classList.add("smpp-update-card");
-      card.classList.add(read ? "is-read" : "is-unread");
-      const top = document.createElement("div");
-      top.classList.add("smpp-update-card-top");
-      const dot = document.createElement("span");
-      dot.classList.add("smpp-update-dot");
-      const title = document.createElement("span");
-      title.classList.add("smpp-update-card-title");
-      title.textContent = message.title;
-      const version = document.createElement("span");
-      version.classList.add("smpp-update-card-version");
-      version.textContent = "v" + message.version;
-      top.appendChild(dot);
-      top.appendChild(title);
-      top.appendChild(version);
-      const body = document.createElement("span");
-      body.classList.add("smpp-update-card-body");
-      body.textContent = message.body;
-      card.appendChild(top);
-      card.appendChild(body);
-      card.addEventListener("click", () => {
-        void markRead(message.id);
-      });
-      list2.appendChild(card);
-    }
-    section.replaceChildren(header, list2);
+    const count = document.createElement("span");
+    count.classList.add("smpp-updates-count");
+    count.textContent = unreadLabel(unread);
+    count.hidden = unread === 0;
+    const chevron = document.createElement("span");
+    chevron.classList.add("smpp-updates-chevron");
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.innerHTML = chevronSvg;
+    toggle.append(logo, heading, count, chevron);
+    const list2 = createList();
+    list2.id = "smpp-updates-list";
+    toggle.setAttribute("aria-controls", list2.id);
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    list2.hidden = collapsed;
+    section.classList.toggle("is-collapsed", collapsed);
+    toggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (!state2) return;
+      state2.collapsed = !state2.collapsed;
+      queueSave();
+      setCollapsed(section, toggle, list2, state2.collapsed);
+    });
+    section.replaceChildren(toggle, list2);
   }
   function ensureSection() {
+    if (!hasCurrentNotes()) return;
     const menu = document.getElementById("notifsMenu");
     if (!menu) return;
     if (menu.querySelector(".smpp-updates-section")) return;
     const section = document.createElement("section");
     section.classList.add("smpp-updates-section");
+    section.setAttribute("aria-label", "Smartschool++ updates");
     renderSection(section);
     const list2 = menu.querySelector(".js-notifs-list");
     if (list2?.parentElement) {
@@ -22942,56 +23441,102 @@ ${code}`;
     }
     menu.prepend(section);
   }
+  function readSmartschoolCount(badge) {
+    if (badge.hidden) return 0;
+    const raw = badge.dataset["value"] ?? badge.textContent ?? "";
+    const value = parseInt(raw, 10);
+    return Number.isFinite(value) && value > 0 ? value : 0;
+  }
+  function syncNotificationBadge() {
+    const button2 = document.querySelector(".js-btn-notifs");
+    if (!button2) return;
+    const original = button2.querySelector(".js-badge-notifs");
+    const existing = button2.querySelector(".smpp-updates-badge");
+    const unread = countUnread();
+    if (!original || unread === 0) {
+      existing?.remove();
+      button2.classList.remove("smpp-notifs-combined");
+      return;
+    }
+    const total = readSmartschoolCount(original) + unread;
+    const text = total > 99 ? "99+" : String(total);
+    const label = total + " Ongelezen meldingen";
+    let badge = existing;
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.classList.add("topnav__badge", "smpp-updates-badge");
+      badge.setAttribute("role", "status");
+      badge.setAttribute("aria-live", "polite");
+      badge.style.position = getComputedStyle(original).position;
+      original.after(badge);
+    }
+    if (badge.textContent !== text) badge.textContent = text;
+    if (badge.getAttribute("aria-label") !== label) {
+      badge.setAttribute("aria-label", label);
+    }
+    if (!button2.classList.contains("smpp-notifs-combined")) {
+      button2.classList.add("smpp-notifs-combined");
+    }
+  }
   function startNotificationInjection() {
     ensureSection();
+    syncNotificationBadge();
     let frame2 = 0;
     const observer2 = new MutationObserver(() => {
       if (frame2) return;
       frame2 = requestAnimationFrame(() => {
         frame2 = 0;
         ensureSection();
+        syncNotificationBadge();
       });
     });
-    observer2.observe(document.body, { childList: true, subtree: true });
+    observer2.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-value", "hidden"]
+    });
   }
-  function showUpdateSplash(version, onContinue) {
+  function showUpdateSplash(onContinue) {
     if (document.querySelector(".smpp-updates-splash")) return;
     const overlay = document.createElement("div");
     overlay.classList.add("smpp-updates-splash");
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "smpp-updates-splash-title");
     const card = document.createElement("div");
     card.classList.add("smpp-updates-splash-card");
     const logo = document.createElement("img");
     logo.classList.add("smpp-updates-splash-logo");
     logo.src = getExtensionImage("icons/smpp/128.png");
-    logo.alt = "Smartschool++";
+    logo.alt = "";
     const title = document.createElement("h2");
+    title.id = "smpp-updates-splash-title";
     title.classList.add("smpp-updates-splash-title");
-    title.textContent = "Hey, er zijn nieuwe features!";
+    title.textContent = "Nieuw in Smartschool++";
     const text = document.createElement("p");
     text.classList.add("smpp-updates-splash-text");
-    text.textContent = "Smartschool++ is bijgewerkt naar versie " + version + ".";
+    text.textContent = "Versie " + patchNotes.version;
     const highlights = document.createElement("ul");
     highlights.classList.add("smpp-updates-splash-list");
-    for (const message of messagesForVersion(version)) {
+    for (const note of patchNotes.notes) {
       const item = document.createElement("li");
-      item.textContent = message.title;
+      const dot = document.createElement("span");
+      dot.classList.add("smpp-updates-splash-dot");
+      dot.setAttribute("aria-hidden", "true");
+      const label = document.createElement("span");
+      label.textContent = note.title;
+      item.append(dot, label);
       highlights.appendChild(item);
     }
     const hint = document.createElement("p");
     hint.classList.add("smpp-updates-splash-hint");
-    hint.textContent = "Je vindt alle updates later terug bij Meldingen, onder Smartschool++.";
+    hint.textContent = "Meer uitleg vind je bij je meldingen.";
     const button2 = document.createElement("button");
     button2.type = "button";
     button2.classList.add("smpp-updates-splash-button");
     button2.textContent = "Verdergaan";
-    card.appendChild(logo);
-    card.appendChild(title);
-    card.appendChild(text);
-    if (highlights.childElementCount > 0) card.appendChild(highlights);
-    card.appendChild(hint);
-    card.appendChild(button2);
+    card.append(logo, title, text, highlights, hint, button2);
     overlay.appendChild(card);
     document.body.appendChild(overlay);
     let closed = false;
@@ -23006,18 +23551,28 @@ ${code}`;
   }
   async function initUpdates(showSplash) {
     if (window !== window.top) return;
-    const version = browser.runtime.getManifest().version;
-    state2 = await loadState();
-    if (!state2) {
-      state2 = { lastSeenVersion: null, readIds: [] };
-    }
-    if (state2.lastSeenVersion === null) {
-      state2.lastSeenVersion = version;
+    release = releaseOf(browser.runtime.getManifest().version);
+    const loaded = await loadState();
+    if (!loaded) {
+      state2 = {
+        seenRelease: release,
+        readRelease: release,
+        splashRelease: release,
+        collapsed: false
+      };
       await saveState();
-    } else if (state2.lastSeenVersion !== version && showSplash) {
-      showUpdateSplash(version, () => {
+    } else {
+      state2 = loaded;
+      if (state2.seenRelease !== release) {
+        state2.seenRelease = release;
+        state2.collapsed = false;
+        await saveState();
+      }
+    }
+    if (showSplash && hasCurrentNotes() && state2.splashRelease !== release) {
+      showUpdateSplash(() => {
         if (!state2) return;
-        state2.lastSeenVersion = version;
+        state2.splashRelease = release;
         void saveState();
       });
     }

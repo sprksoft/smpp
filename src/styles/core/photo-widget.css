@@ -2,9 +2,6 @@
   padding: 0 !important;
 }
 
-/* The photo is rounded off here rather than by overflow: hidden on the
-   widget, so things drawn just outside the widget (the snow on top) aren't
-   cut off. */
 .smpp-widget.smpp-widget-photo > .photo-widget {
   border-radius: inherit;
   overflow: hidden;
@@ -25,17 +22,24 @@
   display: block;
   width: 100%;
   height: auto;
+  max-height: 32rem;
+  object-fit: cover;
 }
 
 .photo-widget-actions {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  inset: auto 0 0 0;
   display: flex;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.5rem 0.75rem 0.75rem;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-black) 55%, transparent),
+    transparent
+  );
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease-in-out;
 }
 
 .photo-widget:hover .photo-widget-actions,
@@ -49,80 +53,169 @@
 }
 
 .photo-widget-action {
-  box-sizing: border-box;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0.45rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999999px;
-  border: 2px solid var(--color-base03);
-  background-color: var(--color-base01);
+  gap: 0.4rem;
+  box-sizing: border-box;
+  height: 2.25rem;
+  padding: 0 0.85rem 0 0.7rem;
+  border: none;
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, var(--color-base01) 85%, transparent);
+  backdrop-filter: var(--small-blur);
   color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
 }
 
 .photo-widget-action svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  stroke: currentColor;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
 }
 
-.photo-widget-action:hover,
+.photo-widget-action:hover {
+  background-color: var(--color-base01);
+}
+
 .photo-widget-action:focus-visible {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.photo-widget-clear.confirming {
-  width: auto;
-  padding: 0 0.65rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border-color: var(--color-red);
-  color: var(--color-red);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .photo-widget-upload {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
   gap: 0.75rem;
   box-sizing: border-box;
-  min-height: 9rem;
-  padding: 1.25rem 1rem;
+  padding: 1.5rem;
 }
 
-.photo-widget-upload-icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: none;
+.photo-widget-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  box-sizing: border-box;
+  min-height: 10rem;
+  padding: 1.25rem 1rem;
+  border: 2px dashed color-mix(in srgb, var(--color-text) 25%, transparent);
+  border-radius: 1rem;
   background: none;
-  color: var(--color-accent);
+  color: var(--color-text);
+  font-family: inherit;
+  text-align: center;
   cursor: pointer;
 }
 
-.photo-widget-upload-icon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  stroke: currentColor;
+.photo-widget-dropzone:hover,
+.photo-widget-dropzone:focus-visible,
+.photo-widget-dropzone-over {
+  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  outline: none;
 }
 
-.photo-widget-upload-hint {
-  font-size: 0.95rem;
-  text-align: center;
-  opacity: 0.8;
+.photo-widget-dropzone-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.4rem;
+  border-radius: 1rem;
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-accent);
 }
 
-.photo-widget .full-file-input-container {
-  width: 100%;
+.photo-widget-dropzone-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.photo-widget-busy-icon,
+.photo-widget-busy .photo-widget-dropzone-icon:not(.photo-widget-busy-icon) {
+  display: none;
+}
+
+.photo-widget-busy .photo-widget-busy-icon {
+  display: flex;
+}
+
+.photo-widget-busy-icon svg {
+  animation: spin 0.9s linear infinite;
+}
+
+.photo-widget-busy .photo-widget-upload {
+  pointer-events: none;
+}
+
+.photo-widget-busy .photo-widget-link {
+  opacity: 0.5;
+}
+
+.photo-widget-dropzone-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.photo-widget-dropzone-hint {
+  max-width: 14rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  opacity: 0.65;
+}
+
+.photo-widget-link {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.photo-widget-link-input {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+}
+
+.photo-widget-link-button {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+}
+
+.photo-widget-link-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 .photo-widget-cancel {
-  padding: 0.35rem 0.9rem;
+  align-self: center;
+  border-color: transparent;
+  background: none;
+}
+
+.enableAnimations .photo-widget-actions {
+  transition: opacity 0.2s ease-in-out;
+}
+
+.enableAnimations .photo-widget-action {
+  transition:
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
+}
+
+.enableAnimations .photo-widget-dropzone {
+  transition:
+    border-color 0.2s ease-in-out,
+    background-color 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
 }

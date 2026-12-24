@@ -43,7 +43,7 @@
 .enableAnimations .calendar-prev,
 .enableAnimations .calendar-next {
   transition:
-    background-color 0.2s,
+    background-color 0.2s ease-in-out,
     scale 0.2s ease-in-out !important;
 }
 
@@ -78,7 +78,7 @@
   aspect-ratio: 1;
   background: transparent;
   border-radius: 0.75rem;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease-in-out;
   font-size: 14px;
   cursor: default;
 }

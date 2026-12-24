@@ -10,7 +10,7 @@
 
 .smpp-widget-title {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.25;
   color: var(--color-text);
@@ -32,9 +32,6 @@
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
 }
 
 .smpp-widget-button:hover {
@@ -55,13 +52,25 @@
 .smpp-widget-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 0.5rem 0.75rem;
-  border: none;
+  height: 2.75rem;
+  margin: 0 !important;
+  padding: 0 0.85rem !important;
+  border: 2px solid var(--color-base03) !important;
   border-radius: 0.75rem;
-  background-color: var(--darken-background);
+  background-color: var(--color-base01);
   color: var(--color-text);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  outline: none;
+}
+
+.glass .smpp-widget-input {
+  background-color: var(--darken-background);
+  backdrop-filter: var(--small-blur);
+}
+
+.enableAnimations .smpp-widget-input {
+  transition: border-color 0.2s ease-in-out;
 }
 
 .smpp-widget-input::placeholder {
@@ -69,8 +78,32 @@
   opacity: 0.5;
 }
 
-.smpp-widget-input:focus {
-  outline: 2px solid var(--color-accent);
+.smpp-widget-input:focus,
+.smpp-widget-input:focus-visible {
+  border-color: var(--color-accent) !important;
+  outline: none;
+}
+
+.smpp-widget-input::-webkit-calendar-picker-indicator {
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--color-text);
+  -webkit-mask: var(--smpp-picker-icon) center / contain no-repeat;
+  mask: var(--smpp-picker-icon) center / contain no-repeat;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.smpp-widget-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.smpp-widget-input[type="date"] {
+  --smpp-picker-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 11h18'/%3E%3C/svg%3E");
+}
+
+.smpp-widget-input[type="time"] {
+  --smpp-picker-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
 }
 
 .smpp-input-with-label {
@@ -119,4 +152,48 @@
   border: 2px solid var(--color-base02) !important;
   font-size: 1.2rem !important;
   width: 100% !important;
+}
+
+.enableAnimations .smpp-widget-button {
+  transition:
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
+}
+
+.enableAnimations .smpp-widget-input::-webkit-calendar-picker-indicator {
+  transition: opacity 0.2s ease-in-out;
+}
+
+:where(.enableAnimations)
+  :where(
+    .smpp-widget,
+    .smpp-tray,
+    .smpp-cmdbar,
+    .dmenu,
+    .base-window,
+    .smpp-popup,
+    .smpp-toast,
+    #quickSettings,
+    #settings-page,
+    .smpp-updates-section,
+    .smpp-updates-splash
+  )
+  :where(button, a, [role="button"], summary, select, input[type="button"]),
+:where(.enableAnimations)
+  :where(
+    #quickSettingsButton,
+    #quick-menu-button,
+    #smpp-widget-edit-mode-btn,
+    #global_chat_button,
+    .smpp-button
+  ) {
+  transition:
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    opacity 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out,
+    scale 0.2s ease-in-out;
 }

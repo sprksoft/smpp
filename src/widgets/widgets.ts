@@ -236,7 +236,6 @@ export class WidgetBase {
     return widgetDiv;
   }
 
-  // Shown in edit mode on hover and keyboard focus, see core/widgets.css.
   #createRemoveButton() {
     const button = document.createElement("button");
     button.type = "button";

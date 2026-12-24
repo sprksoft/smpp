@@ -61,9 +61,9 @@
 }
 
 .enableAnimations .game-button {
-  transition-property: border, font-weight !important;
-  transition-duration: 0.2s;
-  transition-timing-function: ease-in-out;
+  transition-property: border, font-weight, scale !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .game-slide-container {
@@ -96,7 +96,7 @@
 }
 
 .enableAnimations .game-slider {
-  transition: opacity 0.2s;
+  transition: opacity 0.2s ease-in-out;
 }
 
 .game-slider::-webkit-slider-thumb {

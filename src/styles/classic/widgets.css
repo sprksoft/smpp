@@ -376,52 +376,22 @@
   font-weight: 600;
 }
 
-.punten-vak-bar-container,
-.punten-vak-bar {
-  border-radius: 2px;
+.punten-overall-status {
+  border-radius: 0.375rem;
 }
 
-/* Notes */
-.notes-button {
-  border-radius: 0.5rem;
-}
-
-.notes-textarea {
-  border: 1px solid var(--color-base03);
-  border-radius: 0.5rem;
-}
-
-/* Countdown */
-.countdown-edit-button,
-.countdown-input,
-.countdown-button,
-.countdown-unit {
-  border-radius: 0.5rem;
-}
-
-.countdown-input,
-.countdown-button {
-  border: 1px solid var(--color-base03);
-}
-
-.countdown-unit-value,
-.countdown-done-message {
+.countdown-value,
+.smpp-pomo-time {
   font-weight: 600;
 }
 
-/* Pomodoro */
-.smpp-pomo-timer,
-.pomo-seg .pomo-edit-input {
-  font-weight: 600;
+.countdown-target {
+  border-top-width: 1px;
 }
 
-.smpp-pomo-btn {
-  border: 1px solid var(--color-base03);
-  border-radius: 0.5rem;
-}
-
-.pomo-seg {
-  border-radius: 0.5rem;
+.smpp-pomo-ring-track,
+.smpp-pomo-ring-progress {
+  stroke-width: 3;
 }
 
 /* Plant */
@@ -511,13 +481,15 @@ h2.assignments-title {
 }
 
 /* One type scale for all widgets, so titles, values and labels match:
-     widget title      1.2rem, semi-bold  (Punten, Notities, Countdown already)
+     widget title      1.2rem, semi-bold  (Countdown already)
      sub heading       1rem,   semi-bold
      body / controls   1rem
      labels            0.85rem
      big value         2rem - 2.5rem      (temperature, average, clock time)
 */
 h2.assignments-title,
+.smpp-widget-title,
+.countdown-title,
 .planner-header h3,
 .calendar-header h3,
 .weather-location-input,
@@ -542,12 +514,12 @@ h2.assignments-title,
 }
 
 .punten-overall-value {
-  font-size: 2rem;
+  font-size: 2.5rem;
 }
 
 .digital-time {
   font-size: 1.5rem;
-  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
 }
 
 .planner-header {
@@ -655,4 +627,15 @@ h2.assignments-title,
 
 .compact .top-weather-content-container {
   justify-content: center;
+}
+
+.photo-widget-action,
+.photo-widget-dropzone,
+.quicks-form,
+.quicks-tile {
+  border-radius: 0.5rem;
+}
+
+.quicks-item {
+  border-radius: 0.5rem;
 }

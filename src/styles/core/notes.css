@@ -1,34 +1,115 @@
 .notes-widget {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  height: 100%;
+  width: 100%;
+  color: var(--color-text);
 }
 
 .notes-header {
-  margin-bottom: 0;
+  min-height: 2rem;
+  margin-bottom: 0.5rem;
 }
 
-.notes-buttons {
-  display: flex;
-  gap: 0.4rem;
+.notes-title.smpp-widget-title {
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
-.notes-button {
-  padding: 0.35rem 0.75rem;
+.notes-action {
+  flex: none;
+  padding: 0.35rem 0.6rem;
+  margin-right: -0.4rem;
+  border: none;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.6;
+  cursor: pointer;
 }
 
-.notes-new-button.notes-confirm {
-  background-color: var(--color-red);
-  border-color: var(--color-red);
-  color: var(--color-base00);
+.notes-action[hidden] {
+  display: none;
+}
+
+.notes-action:hover {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  opacity: 1;
+}
+
+.notes-action:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+.notes-action--undo {
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  opacity: 1;
+}
+
+.enableAnimations .notes-action {
+  transition:
+    background-color 0.2s ease-in-out,
+    opacity 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
+}
+
+.notes-surface {
+  --notes-line: 1.75rem;
 }
 
 .notes-textarea {
-  flex: 1;
-  min-height: 180px;
-  resize: none;
-  padding: 0.75rem;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--notes-line) * 8);
+  max-height: calc(var(--notes-line) * 17);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--notes-line) - 1px),
+    color-mix(in srgb, var(--color-text) 10%, transparent)
+      calc(var(--notes-line) - 1px)
+  );
+  background-size: 100% var(--notes-line);
+  background-attachment: local;
+  color: var(--color-text);
+  font-family: inherit;
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: var(--notes-line);
+  resize: none;
+  field-sizing: content;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-base03) transparent;
+}
+
+.notes-widget .notes-textarea,
+.notes-widget .notes-textarea:hover,
+.notes-widget .notes-textarea:focus {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.notes-textarea:focus,
+.notes-textarea:focus-visible {
+  outline: none;
+}
+
+.notes-widget .notes-textarea::placeholder {
+  color: var(--color-text) !important;
+  opacity: 0.45 !important;
 }

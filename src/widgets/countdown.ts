@@ -5,6 +5,76 @@ const DAY_MS = 1000 * 60 * 60 * 24;
 const HOUR_MS = 1000 * 60 * 60;
 const MINUTE_MS = 1000 * 60;
 
+const pencilIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>`;
+
+interface CountdownParts {
+  value: string;
+  unit: string;
+  rest: string;
+}
+
+function plural(count: number, one: string, many: string) {
+  return count === 1 ? one : many;
+}
+
+function splitRemaining(diff: number): CountdownParts {
+  const days = Math.floor(diff / DAY_MS);
+  const hours = Math.floor((diff % DAY_MS) / HOUR_MS);
+  const minutes = Math.floor((diff % HOUR_MS) / MINUTE_MS);
+  const seconds = Math.floor((diff % MINUTE_MS) / 1000);
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  if (days > 0) {
+    return {
+      value: String(days),
+      unit: plural(days, "dag", "dagen"),
+      rest: `${hours} u ${pad(minutes)} min ${pad(seconds)} s`,
+    };
+  }
+  if (hours > 0) {
+    return {
+      value: String(hours),
+      unit: "uur",
+      rest: `${pad(minutes)} min ${pad(seconds)} s`,
+    };
+  }
+  if (minutes > 0) {
+    return {
+      value: String(minutes),
+      unit: plural(minutes, "minuut", "minuten"),
+      rest: `${pad(seconds)} s`,
+    };
+  }
+  return {
+    value: String(seconds),
+    unit: plural(seconds, "seconde", "seconden"),
+    rest: "",
+  };
+}
+
+function formatTarget(target: Date) {
+  const options: Intl.DateTimeFormatOptions = {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  };
+  if (target.getFullYear() !== new Date().getFullYear()) {
+    options.year = "numeric";
+  }
+  const date = target.toLocaleDateString("nl-BE", options);
+  if (target.getHours() === 0 && target.getMinutes() === 0) return date;
+  const time = target.toLocaleTimeString("nl-BE", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return `${date} om ${time}`;
+}
+
+function splitDateValue(value: string) {
+  const [date = "", time = ""] = value.split("T");
+  return { date, time: time.slice(0, 5) };
+}
+
 class CountdownWidget extends WidgetBase {
   override get displayName() {
     return "Aftellen";
@@ -28,6 +98,7 @@ class CountdownWidget extends WidgetBase {
 
   #root: HTMLElement | null = null;
   #tickInterval: ReturnType<typeof setInterval> | undefined;
+  #editing = false;
 
   override defaultSettings() {
     return { date: "", label: "" };
@@ -40,131 +111,173 @@ class CountdownWidget extends WidgetBase {
     }
   }
 
+  #createField(labelText: string, input: HTMLInputElement) {
+    const field = document.createElement("label");
+    field.classList.add("countdown-field");
+    const label = document.createElement("span");
+    label.classList.add("countdown-field-label");
+    label.textContent = labelText;
+    input.classList.add("smpp-widget-input", "countdown-input");
+    field.append(label, input);
+    return field;
+  }
+
   #renderSetup() {
     this.#stopTicking();
     const root = this.#root;
-    if (!root) {
-      return;
-    }
+    if (!root) return;
     root.replaceChildren();
+    root.classList.remove("is-done");
+
+    const hasTarget = !!this.settings.date;
+    const current = splitDateValue(this.settings.date);
 
     const title = document.createElement("div");
     title.classList.add("countdown-title", "smpp-widget-title");
-    title.innerText = this.displayName;
-    root.appendChild(title);
-
-    const hint = document.createElement("div");
-    hint.classList.add("countdown-hint");
-    hint.innerText = "Pick a moment to count down to:";
-    root.appendChild(hint);
-
-    const dateInput = document.createElement("input");
-    dateInput.type = "datetime-local";
-    dateInput.classList.add("countdown-input");
-    root.appendChild(dateInput);
+    title.textContent = this.displayName;
 
     const labelInput = document.createElement("input");
     labelInput.type = "text";
-    labelInput.classList.add("countdown-input");
-    labelInput.placeholder = "Label (optional)";
+    labelInput.placeholder = "Bijvoorbeeld kerstvakantie";
     labelInput.spellcheck = false;
+    labelInput.maxLength = 40;
     labelInput.value = this.settings.label;
-    root.appendChild(labelInput);
 
-    const startButton = document.createElement("button");
-    startButton.classList.add("countdown-button");
-    startButton.innerText = "Start countdown";
-    startButton.addEventListener("click", () => {
-      void this.#saveTarget(dateInput.value, labelInput.value.trim());
-    });
-    root.appendChild(startButton);
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.value = current.date;
 
-    const onEnter = (event: KeyboardEvent) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        void this.#saveTarget(dateInput.value, labelInput.value.trim());
+    const timeInput = document.createElement("input");
+    timeInput.type = "time";
+    timeInput.value = current.time === "00:00" ? "" : current.time;
+
+    const when = document.createElement("div");
+    when.classList.add("countdown-when");
+    when.append(
+      this.#createField("Datum", dateInput),
+      this.#createField("Uur", timeInput)
+    );
+
+    const error = document.createElement("div");
+    error.classList.add("countdown-error");
+    error.setAttribute("role", "alert");
+
+    const actions = document.createElement("div");
+    actions.classList.add("countdown-actions");
+
+    if (hasTarget) {
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.classList.add("smpp-widget-button", "countdown-action");
+      cancel.textContent = "Annuleren";
+      cancel.addEventListener("click", () => {
+        this.#editing = false;
+        this.#render();
+      });
+      actions.appendChild(cancel);
+    }
+
+    const save = document.createElement("button");
+    save.type = "button";
+    save.classList.add(
+      "smpp-widget-button",
+      "countdown-action",
+      "countdown-primary"
+    );
+    save.textContent = hasTarget ? "Opslaan" : "Start aftellen";
+    actions.appendChild(save);
+
+    const submit = () => {
+      if (!dateInput.value) {
+        error.textContent = "Kies een datum.";
+        dateInput.focus();
+        return;
       }
+      const value = `${dateInput.value}T${timeInput.value || "00:00"}`;
+      const target = new Date(value);
+      if (isNaN(target.getTime())) {
+        error.textContent = "Dat is geen geldige datum.";
+        return;
+      }
+      if (target.getTime() <= Date.now()) {
+        error.textContent = "Kies een moment in de toekomst.";
+        return;
+      }
+      this.#editing = false;
+      void this.#saveTarget(value, labelInput.value.trim());
     };
-    dateInput.addEventListener("keydown", onEnter);
-    labelInput.addEventListener("keydown", onEnter);
+
+    save.addEventListener("click", submit);
+    for (const input of [labelInput, dateInput, timeInput]) {
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          submit();
+        }
+      });
+      input.addEventListener("input", () => (error.textContent = ""));
+    }
+
+    root.append(
+      title,
+      this.#createField("Waarvoor tel je af?", labelInput),
+      when,
+      error,
+      actions
+    );
   }
 
-  #createUnit(label: string): { element: HTMLElement; value: HTMLElement } {
-    const unit = document.createElement("div");
-    unit.classList.add("countdown-unit");
-
-    const value = document.createElement("div");
-    value.classList.add("countdown-unit-value");
-    value.innerText = "00";
-    unit.appendChild(value);
-
-    const unitLabel = document.createElement("div");
-    unitLabel.classList.add("countdown-unit-label");
-    unitLabel.innerText = label;
-    unit.appendChild(unitLabel);
-
-    return { element: unit, value };
-  }
-
-  // The countdown's markup in `root`, shared by the widget and its preview.
-  #buildCountdown(root: HTMLElement, label: string) {
+  #buildCountdown(root: HTMLElement, label: string, target: Date) {
     root.replaceChildren();
 
     const header = document.createElement("div");
-    header.classList.add("countdown-header");
-    root.appendChild(header);
+    header.classList.add("smpp-widget-header", "countdown-header");
 
     const title = document.createElement("div");
     title.classList.add("countdown-title");
     if (!label) title.classList.add("smpp-widget-title");
-    title.innerText = label || this.displayName;
-    header.appendChild(title);
+    title.textContent = label || this.displayName;
 
     const editButton = document.createElement("button");
-    editButton.classList.add("countdown-edit-button");
-    editButton.innerText = "Edit";
-    editButton.title = "Change the countdown target";
-    header.appendChild(editButton);
+    editButton.type = "button";
+    editButton.classList.add("smpp-widget-button", "countdown-edit-button");
+    editButton.innerHTML = pencilIcon;
+    editButton.title = "Wijzigen";
+    editButton.setAttribute("aria-label", "Aftellen wijzigen");
+    header.append(title, editButton);
 
-    const grid = document.createElement("div");
-    grid.classList.add("countdown-grid");
-    root.appendChild(grid);
+    const hero = document.createElement("div");
+    hero.classList.add("countdown-hero");
+    const value = document.createElement("span");
+    value.classList.add("countdown-value");
+    const unit = document.createElement("span");
+    unit.classList.add("countdown-unit");
+    hero.append(value, unit);
 
-    const units = {
-      days: this.#createUnit("Days"),
-      hours: this.#createUnit("Hours"),
-      minutes: this.#createUnit("Minutes"),
-      seconds: this.#createUnit("Seconds"),
-    };
-    grid.append(
-      units.days.element,
-      units.hours.element,
-      units.minutes.element,
-      units.seconds.element
-    );
+    const rest = document.createElement("div");
+    rest.classList.add("countdown-rest");
 
-    const doneMessage = document.createElement("div");
-    doneMessage.classList.add("countdown-done-message");
-    doneMessage.innerText = "Time's up!";
-    root.appendChild(doneMessage);
+    const footer = document.createElement("div");
+    footer.classList.add("countdown-target");
+    footer.textContent = formatTarget(target);
 
-    // Shows `diff` milliseconds; returns false once the time is up.
+    root.append(header, hero, rest, footer);
+
     const show = (diff: number) => {
-      if (diff <= 0) {
-        for (const unit of Object.values(units)) unit.value.innerText = "00";
-        doneMessage.classList.add("visible");
+      const done = diff <= 0;
+      root.classList.toggle("is-done", done);
+      if (done) {
+        value.textContent = "Het is zover!";
+        unit.textContent = "";
+        rest.textContent = "";
+        rest.hidden = true;
         return false;
       }
-      units.days.value.innerText = String(Math.floor(diff / DAY_MS));
-      units.hours.value.innerText = String(
-        Math.floor((diff % DAY_MS) / HOUR_MS)
-      ).padStart(2, "0");
-      units.minutes.value.innerText = String(
-        Math.floor((diff % HOUR_MS) / MINUTE_MS)
-      ).padStart(2, "0");
-      units.seconds.value.innerText = String(
-        Math.floor((diff % MINUTE_MS) / 1000)
-      ).padStart(2, "0");
+      const parts = splitRemaining(diff);
+      value.textContent = parts.value;
+      unit.textContent = parts.unit;
+      rest.textContent = parts.rest;
+      rest.hidden = !parts.rest;
       return true;
     };
 
@@ -174,12 +287,11 @@ class CountdownWidget extends WidgetBase {
   #renderCountdown(target: Date, label: string) {
     this.#stopTicking();
     const root = this.#root;
-    if (!root) {
-      return;
-    }
-    const { editButton, show } = this.#buildCountdown(root, label);
+    if (!root) return;
+    const { editButton, show } = this.#buildCountdown(root, label, target);
     editButton.addEventListener("click", () => {
-      void this.setSetting("date", "");
+      this.#editing = true;
+      this.#render();
     });
 
     const update = () => {
@@ -192,15 +304,14 @@ class CountdownWidget extends WidgetBase {
 
   #render() {
     const dateValue: string = this.settings.date;
-    if (!dateValue) {
+    if (!dateValue || this.#editing) {
       this.#renderSetup();
       return;
     }
 
     const target = new Date(dateValue);
     if (isNaN(target.getTime())) {
-      this.#saveTarget("", this.settings.label);
-      this.#renderSetup();
+      void this.#saveTarget("", this.settings.label);
       return;
     }
 
@@ -223,8 +334,10 @@ class CountdownWidget extends WidgetBase {
   override createPreview() {
     const root = document.createElement("div");
     root.classList.add("countdown-widget");
-    const { show } = this.#buildCountdown(root, "Examens");
-    show(12 * DAY_MS + 8 * HOUR_MS + 46 * MINUTE_MS + 32_000);
+    const target = new Date(Date.now() + 12 * DAY_MS);
+    target.setHours(16, 0, 0, 0);
+    const { show } = this.#buildCountdown(root, "Kerstvakantie", target);
+    show(target.getTime() - Date.now());
     return root;
   }
 

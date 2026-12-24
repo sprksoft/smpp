@@ -2,6 +2,7 @@ import { widgetResultsIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { getSchoolName } from "../fixes-utils/utils.js";
 import { DEBUG, sendDebug } from "../common/utils.js";
+import { animateHeight } from "../main-features/appearance/height-animation.js";
 
 interface EvaluationCourse {
   name?: string | undefined;
@@ -18,10 +19,27 @@ interface VakTotaal {
   count: number;
 }
 
-const ONVOLDOENDE_GRENS = 0;
 const VOLDOENDE_GRENS = 50;
-const GOED_BEZIG_GRENS = 70;
-const UITSTEKEND_GRENS = 80;
+const KRAP_GRENS = 60;
+const GOED_GRENS = 70;
+
+const nummer = new Intl.NumberFormat("nl-BE", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+function formatProcent(waarde: number) {
+  return `${nummer.format(waarde)}%`;
+}
+
+function korteVakNaam(naam: string) {
+  const zonderCode = naam
+    .replace(/^\s*[A-Z0-9]{2,}[A-Za-z0-9._]*\s*[-–:|]\s+/, "")
+    .replace(/^\s*\[[^\]]+\]\s*/, "")
+    .replace(/^\s*\([^)]+\)\s*/, "")
+    .trim();
+  return zonderCode || naam;
+}
 
 // The evaluations call returns every result of the year, so keep a trimmed
 // copy for a few minutes instead of fetching it on every page load.
@@ -150,22 +168,29 @@ class PuntenWidget extends WidgetBase {
     }
 
     const vakken = Array.from(perVak.values())
-      .map((vak) => ({ name: vak.name, average: vak.total / vak.count }))
-      .sort((a, b) => a.average - b.average);
+      .map((vak) => ({
+        name: vak.name,
+        average: vak.total / vak.count,
+        count: vak.count,
+      }))
+      .sort((a, b) =>
+        korteVakNaam(a.name).localeCompare(korteVakNaam(b.name), "nl-BE", {
+          sensitivity: "base",
+        })
+      );
 
     const overallAverage = aantal > 0 ? totaal / aantal : null;
 
-    return { vakken, overallAverage };
+    return { vakken, overallAverage, aantal };
   }
 
-  kleurVoorWaarde(waarde: number): string {
-    if (waarde >= UITSTEKEND_GRENS) return "var(--color-green)";
-    if (waarde >= GOED_BEZIG_GRENS) return "var(--color-accent)";
-    if (waarde >= VOLDOENDE_GRENS) return "var(--color-orange)";
-    return "var(--color-red)";
+  niveauVoorWaarde(waarde: number) {
+    if (waarde < VOLDOENDE_GRENS) return "tekort";
+    if (waarde < KRAP_GRENS) return "krap";
+    if (waarde < GOED_GRENS) return "voldoende";
+    return "goed";
   }
 
-  // The widget's frame: title and an empty body.
   #build() {
     const container = document.createElement("div");
     container.classList.add("punten-widget");
@@ -194,111 +219,108 @@ class PuntenWidget extends WidgetBase {
     return container;
   }
 
-  maakVakRij(
-    vak: { name: string; average: number },
-    monochrome: boolean
-  ): HTMLElement {
+  maakVakRij(vak: {
+    name: string;
+    average: number;
+    count: number;
+  }): HTMLElement {
     const row = document.createElement("div");
-    row.classList.add("punten-vak-row");
+    row.classList.add("punten-vak");
+    row.dataset["niveau"] = this.niveauVoorWaarde(vak.average);
 
     const naam = document.createElement("span");
     naam.classList.add("punten-vak-name");
-    naam.innerText = vak.name;
-    naam.title = vak.name;
-
-    const barContainer = document.createElement("div");
-    barContainer.classList.add("punten-vak-bar-container");
-
-    const bar = document.createElement("div");
-    bar.classList.add("punten-vak-bar");
-    const clampedWidth = Math.max(0, Math.min(100, vak.average));
-    bar.style.width = `${clampedWidth}%`;
-    if (!monochrome) {
-      const barKleur =
-        vak.average >= GOED_BEZIG_GRENS
-          ? "#5cc951"
-          : vak.average >= VOLDOENDE_GRENS
-            ? "#ffd353"
-            : "#e14448";
-      bar.style.setProperty("background-color", barKleur, "important");
-    }
-    barContainer.appendChild(bar);
+    naam.innerText = korteVakNaam(vak.name);
+    naam.title = `${vak.name} (${vak.count} ${
+      vak.count === 1 ? "resultaat" : "resultaten"
+    })`;
 
     const waarde = document.createElement("span");
     waarde.classList.add("punten-vak-value");
-    waarde.innerText = `${vak.average.toFixed(1)}%`;
-    if (!monochrome) {
-      waarde.style.color = this.kleurVoorWaarde(vak.average);
-    }
+    waarde.innerText = formatProcent(vak.average);
 
-    row.append(naam, barContainer, waarde);
+    const track = document.createElement("div");
+    track.classList.add("punten-vak-track");
+
+    const fill = document.createElement("div");
+    fill.classList.add("punten-vak-fill");
+    fill.style.width = `${Math.min(100, Math.max(0, vak.average))}%`;
+    track.appendChild(fill);
+
+    row.append(naam, track, waarde);
     return row;
   }
 
-  // Shows the averages of `evaluaties` in `body`. Shared with the preview.
   renderPunten(
     body: HTMLElement,
     evaluaties: Evaluation[],
     monochrome: boolean
   ) {
-    const { vakken, overallAverage } = this.berekenGemiddeldes(evaluaties);
-    body.innerHTML = "";
+    const { vakken, overallAverage, aantal } =
+      this.berekenGemiddeldes(evaluaties);
+    body.classList.toggle("punten-body--monochrome", monochrome);
 
     if (overallAverage === null) {
       const geen = document.createElement("div");
       geen.classList.add("punten-geen-data");
       geen.innerText = "Nog geen resultaten gevonden.";
-      body.appendChild(geen);
+      body.replaceChildren(geen);
       return;
     }
 
-    const overallDiv = document.createElement("div");
-    overallDiv.classList.add("punten-overall");
+    const overall = document.createElement("div");
+    overall.classList.add("punten-overall");
+    overall.dataset["niveau"] = this.niveauVoorWaarde(overallAverage);
 
     const overallValue = document.createElement("div");
     overallValue.classList.add("punten-overall-value");
-    overallValue.innerText = `${overallAverage.toFixed(1)}%`;
-    if (!monochrome) {
-      overallValue.style.color = this.kleurVoorWaarde(overallAverage);
+    overallValue.innerText = formatProcent(overallAverage);
+
+    const overallMeta = document.createElement("div");
+    overallMeta.classList.add("punten-overall-meta");
+
+    const overallLabel = document.createElement("span");
+    overallLabel.classList.add("punten-overall-label");
+    overallLabel.innerText = `${aantal} ${
+      aantal === 1 ? "resultaat" : "resultaten"
+    }`;
+    overallMeta.appendChild(overallLabel);
+
+    const tekorten = vakken.filter((v) => v.average < VOLDOENDE_GRENS).length;
+    const status = document.createElement("span");
+    status.classList.add("punten-overall-status");
+    if (tekorten > 0) {
+      status.classList.add("punten-overall-status--tekort");
+      status.innerText = `${tekorten} ${tekorten === 1 ? "tekort" : "tekorten"}`;
+    } else {
+      status.innerText = "Geen tekorten";
     }
-    overallDiv.appendChild(overallValue);
+    overallMeta.appendChild(status);
 
-    body.appendChild(overallDiv);
+    overall.append(overallValue, overallMeta);
 
-    const groepen = [
-      {
-        titel: "Onvoldoende",
-        vakken: vakken.filter((v) => v.average < VOLDOENDE_GRENS),
-      },
-      {
-        titel: "Kan beter",
-        vakken: vakken.filter(
-          (v) => v.average >= VOLDOENDE_GRENS && v.average < GOED_BEZIG_GRENS
-        ),
-      },
-      {
-        titel: "Goed",
-        vakken: vakken.filter((v) => v.average >= GOED_BEZIG_GRENS),
-      },
-    ];
+    const children: HTMLElement[] = [overall];
 
-    for (const groep of groepen) {
-      if (groep.vakken.length === 0) continue;
+    if (vakken.length > 1) {
+      const lijstHeader = document.createElement("div");
+      lijstHeader.classList.add("punten-lijst-header");
 
-      const groepTitel = document.createElement("div");
-      groepTitel.classList.add("punten-groep-titel");
-      groepTitel.innerText = groep.titel;
-      body.appendChild(groepTitel);
+      const lijstTitel = document.createElement("span");
+      lijstTitel.classList.add("punten-lijst-titel");
+      lijstTitel.innerText = "Per vak";
+
+      lijstHeader.append(lijstTitel);
+      children.push(lijstHeader);
 
       const list = document.createElement("div");
       list.classList.add("punten-vakken-list");
-
-      groep.vakken.forEach((vak) => {
-        list.appendChild(this.maakVakRij(vak, monochrome));
-      });
-
-      body.appendChild(list);
+      for (const vak of vakken) {
+        list.appendChild(this.maakVakRij(vak));
+      }
+      children.push(list);
     }
+
+    body.replaceChildren(...children);
   }
 
   loadPunten(body: HTMLElement) {
@@ -310,15 +332,16 @@ class PuntenWidget extends WidgetBase {
 
     this.fetchEvaluaties()
       .then((evaluaties) => {
-        this.renderPunten(body, evaluaties, monochrome);
+        animateHeight(body, () =>
+          this.renderPunten(body, evaluaties, monochrome)
+        );
       })
       .catch((error) => {
         console.error("SMPP: Kon punten niet ophalen:", error);
-        body.innerHTML = "";
         const fout = document.createElement("div");
         fout.classList.add("punten-geen-data");
         fout.innerText = "Kon je punten niet ophalen.";
-        body.appendChild(fout);
+        animateHeight(body, () => body.replaceChildren(fout));
       });
   }
 
@@ -328,10 +351,13 @@ class PuntenWidget extends WidgetBase {
       ["Wiskunde", 74],
       ["Wiskunde", 81],
       ["Nederlands", 68],
-      ["Frans", 55],
+      ["Nederlands", 72],
+      ["Frans: communicatie", 55],
       ["Geschiedenis", 88],
       ["Fysica", 46],
-      ["Fysica", 58],
+      ["Fysica", 51],
+      ["Lichamelijke opvoeding", 92],
+      ["Engels", 79],
     ];
     this.renderPunten(
       body,

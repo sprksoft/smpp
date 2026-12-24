@@ -29,7 +29,9 @@
   cursor: not-allowed;
 }
 .enableAnimations .watering_button {
-  transition: ease-in-out;
+  transition:
+    ease-in-out,
+    scale 0.2s ease-in-out !important;
   transition-duration: 0.1s;
 }
 
@@ -127,9 +129,9 @@
 }
 
 .enableAnimations .removeplantButton {
-  transition-property: background-color, border-color;
-  transition-duration: 0.2s;
-  transition-timing-function: ease-in-out;
+  transition-property: background-color, border-color, scale !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .removeplantButton:hover {

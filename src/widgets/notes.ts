@@ -2,7 +2,7 @@ import { widgetNotesIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 
 const SAVE_DEBOUNCE_MS = 400;
-const CONFIRM_RESET_MS = 3000;
+const UNDO_MS = 6000;
 
 class NotesWidget extends WidgetBase {
   override get displayName() {
@@ -26,7 +26,8 @@ class NotesWidget extends WidgetBase {
   }
 
   #saveTimeout: ReturnType<typeof setTimeout> | undefined;
-  #confirmTimeout: ReturnType<typeof setTimeout> | undefined;
+  #undoTimeout: ReturnType<typeof setTimeout> | undefined;
+  #pendingText: string | null = null;
 
   override defaultSettings() {
     return { text: "" };
@@ -34,30 +35,20 @@ class NotesWidget extends WidgetBase {
 
   #scheduleSave(text: string) {
     clearTimeout(this.#saveTimeout);
+    this.#pendingText = text;
     this.#saveTimeout = setTimeout(() => {
-      this.setSetting("text", text);
+      this.#flushSave();
     }, SAVE_DEBOUNCE_MS);
   }
 
-  #download(text: string) {
-    const date = new Date();
-    const dateText =
-      date.getFullYear() +
-      "-" +
-      String(date.getMonth() + 1).padStart(2, "0") +
-      "-" +
-      String(date.getDate()).padStart(2, "0");
-
-    const blob = new Blob([text], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `notities-${dateText}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+  #flushSave() {
+    clearTimeout(this.#saveTimeout);
+    if (this.#pendingText === null) return;
+    const text = this.#pendingText;
+    this.#pendingText = null;
+    this.setSetting("text", text);
   }
 
-  // The widget's markup, shared by the widget and its preview.
   #build(text: string) {
     const container = document.createElement("div");
     container.classList.add("notes-widget");
@@ -71,71 +62,113 @@ class NotesWidget extends WidgetBase {
     title.innerText = this.displayName;
     header.appendChild(title);
 
-    const buttons = document.createElement("div");
-    buttons.classList.add("notes-buttons");
-    header.appendChild(buttons);
-
-    const newButton = document.createElement("button");
-    newButton.type = "button";
-    newButton.classList.add(
-      "smpp-widget-button",
-      "notes-button",
-      "notes-new-button"
-    );
-    newButton.innerText = "Nieuw";
-    buttons.appendChild(newButton);
-
-    const downloadButton = document.createElement("button");
-    downloadButton.type = "button";
-    downloadButton.classList.add("smpp-widget-button", "notes-button");
-    downloadButton.innerText = "Download";
-    buttons.appendChild(downloadButton);
+    const clearButton = document.createElement("button");
+    clearButton.type = "button";
+    clearButton.classList.add("notes-action");
+    clearButton.innerText = "Wissen";
+    clearButton.hidden = text.length === 0;
+    header.appendChild(clearButton);
 
     const textarea = document.createElement("textarea");
-    textarea.classList.add("smpp-widget-input", "notes-textarea");
-    textarea.placeholder = "Typ hier je notities...";
+    textarea.classList.add("notes-textarea");
+    textarea.placeholder = "Schrijf hier iets...";
     textarea.spellcheck = false;
     textarea.value = text;
-    container.appendChild(textarea);
+    const surface = document.createElement("div");
+    surface.classList.add("notes-surface");
+    surface.appendChild(textarea);
+    container.appendChild(surface);
 
-    return { container, newButton, downloadButton, textarea };
+    return { container, clearButton, textarea };
   }
 
   override async createContent() {
-    const { container, newButton, downloadButton, textarea } = this.#build(
+    const { container, clearButton, textarea } = this.#build(
       await this.getSetting("text")
     );
 
+    let undoText: string | null = null;
+
+    const showClear = () => {
+      clearTimeout(this.#undoTimeout);
+      undoText = null;
+      clearButton.innerText = "Wissen";
+      clearButton.classList.remove("notes-action--undo");
+      clearButton.hidden = textarea.value.length === 0;
+    };
+
     textarea.addEventListener("input", () => {
       this.#scheduleSave(textarea.value);
+      showClear();
     });
 
-    downloadButton.addEventListener("click", () => {
-      this.#download(textarea.value);
+    textarea.addEventListener("click", (event) => {
+      if (textarea.selectionStart !== textarea.value.length) return;
+      const lineHeight = parseFloat(getComputedStyle(textarea).lineHeight);
+      if (!lineHeight) return;
+      const rect = textarea.getBoundingClientRect();
+      const clickedLine = Math.floor(
+        (event.clientY - rect.top + textarea.scrollTop) / lineHeight
+      );
+      const usedLines = this.#contentLines(textarea, lineHeight);
+      const missing = clickedLine - usedLines + 1;
+      if (missing <= 0) return;
+      textarea.setRangeText(
+        "\n".repeat(missing),
+        textarea.value.length,
+        textarea.value.length,
+        "end"
+      );
+      this.#scheduleSave(textarea.value);
+      showClear();
     });
 
-    newButton.addEventListener("click", () => {
-      if (!newButton.classList.contains("notes-confirm")) {
-        newButton.classList.add("notes-confirm");
-        newButton.innerText = "Zeker?";
-        this.#confirmTimeout = setTimeout(() => {
-          newButton.classList.remove("notes-confirm");
-          newButton.innerText = "Nieuw";
-        }, CONFIRM_RESET_MS);
+    textarea.addEventListener("blur", () => {
+      const trimmed = textarea.value.replace(/\s+$/, "");
+      if (trimmed !== textarea.value) {
+        textarea.value = trimmed;
+        this.#scheduleSave(trimmed);
+        showClear();
+      }
+      this.#flushSave();
+    });
+
+    clearButton.addEventListener("click", () => {
+      if (undoText !== null) {
+        textarea.value = undoText;
+        this.#scheduleSave(undoText);
+        this.#flushSave();
+        showClear();
+        textarea.focus();
+        textarea.setSelectionRange(undoText.length, undoText.length);
         return;
       }
 
-      clearTimeout(this.#confirmTimeout);
-      newButton.classList.remove("notes-confirm");
-      newButton.innerText = "Nieuw";
-
+      undoText = textarea.value;
       textarea.value = "";
-      clearTimeout(this.#saveTimeout);
-      this.setSetting("text", "");
-      textarea.focus();
+      this.#scheduleSave("");
+      this.#flushSave();
+      clearButton.innerText = "Ongedaan maken";
+      clearButton.classList.add("notes-action--undo");
+      this.#undoTimeout = setTimeout(showClear, UNDO_MS);
     });
 
     return container;
+  }
+
+  #contentLines(textarea: HTMLTextAreaElement, lineHeight: number) {
+    const { height, minHeight } = textarea.style;
+    const fieldSizing = textarea.style.getPropertyValue("field-sizing");
+    const scrollTop = textarea.scrollTop;
+    textarea.style.setProperty("field-sizing", "fixed");
+    textarea.style.minHeight = "0";
+    textarea.style.height = "0";
+    const lines = Math.max(1, Math.round(textarea.scrollHeight / lineHeight));
+    textarea.style.height = height;
+    textarea.style.minHeight = minHeight;
+    textarea.style.setProperty("field-sizing", fieldSizing);
+    textarea.scrollTop = scrollTop;
+    return lines;
   }
 
   override createPreview() {
@@ -145,8 +178,9 @@ class NotesWidget extends WidgetBase {
   }
 
   override async onRemove() {
+    clearTimeout(this.#undoTimeout);
     clearTimeout(this.#saveTimeout);
-    clearTimeout(this.#confirmTimeout);
+    this.#pendingText = null;
   }
 }
 

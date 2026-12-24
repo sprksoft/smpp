@@ -84,10 +84,10 @@
       for (var h3 = 0; h3 < l4; h3++) {
         i5(s4, o4), o4 += 4, o4 += 4, o4 += 4, i5(s4, o4 += 4);
         c4 = i5(s4, o4 += 4);
-        var d3 = i5(s4, o4 += 4), A2 = r5(s4, o4 += 4), g3 = r5(s4, o4 + 2), p3 = r5(s4, o4 + 4);
+        var d3 = i5(s4, o4 += 4), A = r5(s4, o4 += 4), g2 = r5(s4, o4 + 2), p3 = r5(s4, o4 + 4);
         o4 += 6;
         var m2 = i5(s4, o4 += 8);
-        o4 += 4, o4 += A2 + g3 + p3, UZIP2._readLocal(s4, m2, a4, c4, d3, t4);
+        o4 += 4, o4 += A + g2 + p3, UZIP2._readLocal(s4, m2, a4, c4, d3, t4);
       }
       return a4;
     }, UZIP2._readLocal = function(e5, t4, r5, i5, o4, a4) {
@@ -104,8 +104,8 @@
         if (0 == l4) r5[h3] = new Uint8Array(d3.buffer.slice(t4, t4 + i5));
         else {
           if (8 != l4) throw "unknown compression method: " + l4;
-          var A2 = new Uint8Array(o4);
-          UZIP2.inflateRaw(d3, A2), r5[h3] = A2;
+          var A = new Uint8Array(o4);
+          UZIP2.inflateRaw(d3, A), r5[h3] = A;
         }
       }
     }, UZIP2.inflateRaw = function(e5, t4) {
@@ -133,16 +133,16 @@
       r5 += 22;
       var u3 = new Uint8Array(r5), h3 = 0, d3 = [];
       for (var s4 in a4) {
-        var A2 = a4[s4];
-        d3.push(h3), h3 = UZIP2._writeHeader(u3, h3, s4, A2, 0);
+        var A = a4[s4];
+        d3.push(h3), h3 = UZIP2._writeHeader(u3, h3, s4, A, 0);
       }
-      var g3 = 0, p3 = h3;
+      var g2 = 0, p3 = h3;
       for (var s4 in a4) {
-        A2 = a4[s4];
-        d3.push(h3), h3 = UZIP2._writeHeader(u3, h3, s4, A2, 1, d3[g3++]);
+        A = a4[s4];
+        d3.push(h3), h3 = UZIP2._writeHeader(u3, h3, s4, A, 1, d3[g2++]);
       }
       var m2 = h3 - p3;
-      return i5(u3, h3, 101010256), h3 += 4, o4(u3, h3 += 4, g3), o4(u3, h3 += 2, g3), i5(u3, h3 += 2, m2), i5(u3, h3 += 4, p3), h3 += 4, h3 += 2, u3.buffer;
+      return i5(u3, h3, 101010256), h3 += 4, o4(u3, h3 += 4, g2), o4(u3, h3 += 2, g2), i5(u3, h3 += 2, m2), i5(u3, h3 += 4, p3), h3 += 4, h3 += 2, u3.buffer;
     }, UZIP2._noNeed = function(e5) {
       var t4 = e5.split(".").pop().toLowerCase();
       return -1 != "png,jpg,jpeg,zip".indexOf(t4);
@@ -223,24 +223,24 @@
         }
         return c4 >>> 3;
       }
-      var d3 = a4.lits, A2 = a4.strt, g3 = a4.prev, p3 = 0, m2 = 0, w2 = 0, v3 = 0, b3 = 0, y3 = 0;
-      for (h3 > 2 && (A2[y3 = UZIP2.F._hash(e5, 0)] = 0), l4 = 0; l4 < h3; l4++) {
+      var d3 = a4.lits, A = a4.strt, g2 = a4.prev, p3 = 0, m2 = 0, w2 = 0, v3 = 0, b3 = 0, y3 = 0;
+      for (h3 > 2 && (A[y3 = UZIP2.F._hash(e5, 0)] = 0), l4 = 0; l4 < h3; l4++) {
         if (b3 = y3, l4 + 1 < h3 - 2) {
           y3 = UZIP2.F._hash(e5, l4 + 1);
-          var E2 = l4 + 1 & 32767;
-          g3[E2] = A2[y3], A2[y3] = E2;
+          var E = l4 + 1 & 32767;
+          g2[E] = A[y3], A[y3] = E;
         }
         if (u3 <= l4) {
           (p3 > 14e3 || m2 > 26697) && h3 - l4 > 100 && (u3 < l4 && (d3[p3] = l4 - u3, p3 += 2, u3 = l4), c4 = UZIP2.F._writeBlock(l4 == h3 - 1 || u3 == h3 ? 1 : 0, d3, p3, v3, e5, w2, l4 - w2, t4, c4), p3 = m2 = v3 = 0, w2 = l4);
           var F = 0;
-          l4 < h3 - 2 && (F = UZIP2.F._bestMatch(e5, l4, g3, b3, Math.min(o4[2], h3 - l4), o4[3]));
+          l4 < h3 - 2 && (F = UZIP2.F._bestMatch(e5, l4, g2, b3, Math.min(o4[2], h3 - l4), o4[3]));
           var _ = F >>> 16, B = 65535 & F;
           if (0 != F) {
             B = 65535 & F;
             var U = s4(_ = F >>> 16, a4.of0);
             a4.lhst[257 + U]++;
-            var C2 = s4(B, a4.df0);
-            a4.dhst[C2]++, v3 += a4.exb[U] + a4.dxb[C2], d3[p3] = _ << 23 | l4 - u3, d3[p3 + 1] = B << 16 | U << 8 | C2, p3 += 2, u3 = l4 + _;
+            var C = s4(B, a4.df0);
+            a4.dhst[C]++, v3 += a4.exb[U] + a4.dxb[C], d3[p3] = _ << 23 | l4 - u3, d3[p3 + 1] = B << 16 | U << 8 | C, p3 += 2, u3 = l4 + _;
           } else a4.lhst[e5[l4]]++;
           m2++;
         }
@@ -256,9 +256,9 @@
           if (d3 > c4) {
             if (u3 = l4, (c4 = d3) >= o4) break;
             l4 + 2 < d3 && (d3 = l4 + 2);
-            for (var A2 = 0, g3 = 0; g3 < d3 - 2; g3++) {
-              var p3 = t4 - l4 + g3 + 32768 & 32767, m2 = p3 - r5[p3] + 32768 & 32767;
-              m2 > A2 && (A2 = m2, f4 = p3);
+            for (var A = 0, g2 = 0; g2 < d3 - 2; g2++) {
+              var p3 = t4 - l4 + g2 + 32768 & 32767, m2 = p3 - r5[p3] + 32768 & 32767;
+              m2 > A && (A = m2, f4 = p3);
             }
           }
         }
@@ -273,32 +273,32 @@
     }, UZIP2.F._hash = function(e5, t4) {
       return (e5[t4] << 8 | e5[t4 + 1]) + (e5[t4 + 2] << 4) & 65535;
     }, UZIP2.saved = 0, UZIP2.F._writeBlock = function(e5, t4, r5, i5, o4, a4, s4, f4, l4) {
-      var c4, u3, h3, d3, A2, g3, p3, m2, w2, v3 = UZIP2.F.U, b3 = UZIP2.F._putsF, y3 = UZIP2.F._putsE;
-      v3.lhst[256]++, u3 = (c4 = UZIP2.F.getTrees())[0], h3 = c4[1], d3 = c4[2], A2 = c4[3], g3 = c4[4], p3 = c4[5], m2 = c4[6], w2 = c4[7];
-      var E2 = 32 + (0 == (l4 + 3 & 7) ? 0 : 8 - (l4 + 3 & 7)) + (s4 << 3), F = i5 + UZIP2.F.contSize(v3.fltree, v3.lhst) + UZIP2.F.contSize(v3.fdtree, v3.dhst), _ = i5 + UZIP2.F.contSize(v3.ltree, v3.lhst) + UZIP2.F.contSize(v3.dtree, v3.dhst);
+      var c4, u3, h3, d3, A, g2, p3, m2, w2, v3 = UZIP2.F.U, b3 = UZIP2.F._putsF, y3 = UZIP2.F._putsE;
+      v3.lhst[256]++, u3 = (c4 = UZIP2.F.getTrees())[0], h3 = c4[1], d3 = c4[2], A = c4[3], g2 = c4[4], p3 = c4[5], m2 = c4[6], w2 = c4[7];
+      var E = 32 + (0 == (l4 + 3 & 7) ? 0 : 8 - (l4 + 3 & 7)) + (s4 << 3), F = i5 + UZIP2.F.contSize(v3.fltree, v3.lhst) + UZIP2.F.contSize(v3.fdtree, v3.dhst), _ = i5 + UZIP2.F.contSize(v3.ltree, v3.lhst) + UZIP2.F.contSize(v3.dtree, v3.dhst);
       _ += 14 + 3 * p3 + UZIP2.F.contSize(v3.itree, v3.ihst) + (2 * v3.ihst[16] + 3 * v3.ihst[17] + 7 * v3.ihst[18]);
       for (var B = 0; B < 286; B++) v3.lhst[B] = 0;
       for (B = 0; B < 30; B++) v3.dhst[B] = 0;
       for (B = 0; B < 19; B++) v3.ihst[B] = 0;
-      var U = E2 < F && E2 < _ ? 0 : F < _ ? 1 : 2;
+      var U = E < F && E < _ ? 0 : F < _ ? 1 : 2;
       if (b3(f4, l4, e5), b3(f4, l4 + 1, U), l4 += 3, 0 == U) {
         for (; 0 != (7 & l4); ) l4++;
         l4 = UZIP2.F._copyExact(o4, a4, s4, f4, l4);
       } else {
-        var C2, I;
-        if (1 == U && (C2 = v3.fltree, I = v3.fdtree), 2 == U) {
-          UZIP2.F.makeCodes(v3.ltree, u3), UZIP2.F.revCodes(v3.ltree, u3), UZIP2.F.makeCodes(v3.dtree, h3), UZIP2.F.revCodes(v3.dtree, h3), UZIP2.F.makeCodes(v3.itree, d3), UZIP2.F.revCodes(v3.itree, d3), C2 = v3.ltree, I = v3.dtree, y3(f4, l4, A2 - 257), y3(f4, l4 += 5, g3 - 1), y3(f4, l4 += 5, p3 - 4), l4 += 4;
+        var C, I;
+        if (1 == U && (C = v3.fltree, I = v3.fdtree), 2 == U) {
+          UZIP2.F.makeCodes(v3.ltree, u3), UZIP2.F.revCodes(v3.ltree, u3), UZIP2.F.makeCodes(v3.dtree, h3), UZIP2.F.revCodes(v3.dtree, h3), UZIP2.F.makeCodes(v3.itree, d3), UZIP2.F.revCodes(v3.itree, d3), C = v3.ltree, I = v3.dtree, y3(f4, l4, A - 257), y3(f4, l4 += 5, g2 - 1), y3(f4, l4 += 5, p3 - 4), l4 += 4;
           for (var Q = 0; Q < p3; Q++) y3(f4, l4 + 3 * Q, v3.itree[1 + (v3.ordr[Q] << 1)]);
           l4 += 3 * p3, l4 = UZIP2.F._codeTiny(m2, v3.itree, f4, l4), l4 = UZIP2.F._codeTiny(w2, v3.itree, f4, l4);
         }
         for (var M3 = a4, x3 = 0; x3 < r5; x3 += 2) {
-          for (var S2 = t4[x3], R2 = S2 >>> 23, T = M3 + (8388607 & S2); M3 < T; ) l4 = UZIP2.F._writeLit(o4[M3++], C2, f4, l4);
-          if (0 != R2) {
-            var O = t4[x3 + 1], P = O >> 16, H2 = O >> 8 & 255, L2 = 255 & O;
-            y3(f4, l4 = UZIP2.F._writeLit(257 + H2, C2, f4, l4), R2 - v3.of0[H2]), l4 += v3.exb[H2], b3(f4, l4 = UZIP2.F._writeLit(L2, I, f4, l4), P - v3.df0[L2]), l4 += v3.dxb[L2], M3 += R2;
+          for (var S2 = t4[x3], R = S2 >>> 23, T = M3 + (8388607 & S2); M3 < T; ) l4 = UZIP2.F._writeLit(o4[M3++], C, f4, l4);
+          if (0 != R) {
+            var O = t4[x3 + 1], P = O >> 16, H2 = O >> 8 & 255, L = 255 & O;
+            y3(f4, l4 = UZIP2.F._writeLit(257 + H2, C, f4, l4), R - v3.of0[H2]), l4 += v3.exb[H2], b3(f4, l4 = UZIP2.F._writeLit(L, I, f4, l4), P - v3.df0[L]), l4 += v3.dxb[L], M3 += R;
           }
         }
-        l4 = UZIP2.F._writeLit(256, C2, f4, l4);
+        l4 = UZIP2.F._writeLit(256, C, f4, l4);
       }
       return l4;
     }, UZIP2.F._copyExact = function(e5, t4, r5, i5, o4) {
@@ -354,9 +354,9 @@
       i5.sort((function(e6, t5) {
         return e6.f - t5.f;
       }));
-      var u3 = i5[0], h3 = i5[1], d3 = 0, A2 = 1, g3 = 2;
-      for (i5[0] = { lit: -1, f: u3.f + h3.f, l: u3, r: h3, d: 0 }; A2 != f4 - 1; ) u3 = d3 != A2 && (g3 == f4 || i5[d3].f < i5[g3].f) ? i5[d3++] : i5[g3++], h3 = d3 != A2 && (g3 == f4 || i5[d3].f < i5[g3].f) ? i5[d3++] : i5[g3++], i5[A2++] = { lit: -1, f: u3.f + h3.f, l: u3, r: h3 };
-      var p3 = UZIP2.F.setDepth(i5[A2 - 1], 0);
+      var u3 = i5[0], h3 = i5[1], d3 = 0, A = 1, g2 = 2;
+      for (i5[0] = { lit: -1, f: u3.f + h3.f, l: u3, r: h3, d: 0 }; A != f4 - 1; ) u3 = d3 != A && (g2 == f4 || i5[d3].f < i5[g2].f) ? i5[d3++] : i5[g2++], h3 = d3 != A && (g2 == f4 || i5[d3].f < i5[g2].f) ? i5[d3++] : i5[g2++], i5[A++] = { lit: -1, f: u3.f + h3.f, l: u3, r: h3 };
+      var p3 = UZIP2.F.setDepth(i5[A - 1], 0);
       for (p3 > r5 && (UZIP2.F.restrictDepth(l4, r5, p3), p3 = r5), s4 = 0; s4 < f4; s4++) t4[1 + (l4[s4].lit << 1)] = l4[s4].d;
       return p3;
     }, UZIP2.F.setDepth = function(e5, t4) {
@@ -384,8 +384,8 @@
       if (3 == e5[0] && 0 == e5[1]) return t4 || new r5(0);
       var i5 = UZIP2.F, o4 = i5._bitsF, a4 = i5._bitsE, s4 = i5._decodeTiny, f4 = i5.makeCodes, l4 = i5.codes2map, c4 = i5._get17, u3 = i5.U, h3 = null == t4;
       h3 && (t4 = new r5(e5.length >>> 2 << 3));
-      for (var d3, A2, g3 = 0, p3 = 0, m2 = 0, w2 = 0, v3 = 0, b3 = 0, y3 = 0, E2 = 0, F = 0; 0 == g3; ) if (g3 = o4(e5, F, 1), p3 = o4(e5, F + 1, 2), F += 3, 0 != p3) {
-        if (h3 && (t4 = UZIP2.F._check(t4, E2 + (1 << 17))), 1 == p3 && (d3 = u3.flmap, A2 = u3.fdmap, b3 = 511, y3 = 31), 2 == p3) {
+      for (var d3, A, g2 = 0, p3 = 0, m2 = 0, w2 = 0, v3 = 0, b3 = 0, y3 = 0, E = 0, F = 0; 0 == g2; ) if (g2 = o4(e5, F, 1), p3 = o4(e5, F + 1, 2), F += 3, 0 != p3) {
+        if (h3 && (t4 = UZIP2.F._check(t4, E + (1 << 17))), 1 == p3 && (d3 = u3.flmap, A = u3.fdmap, b3 = 511, y3 = 31), 2 == p3) {
           m2 = a4(e5, F, 5) + 257, w2 = a4(e5, F + 5, 5) + 1, v3 = a4(e5, F + 10, 4) + 4, F += 14;
           for (var _ = 0; _ < 38; _ += 2) u3.itree[_] = 0, u3.itree[_ + 1] = 0;
           var B = 1;
@@ -393,37 +393,37 @@
             var U = a4(e5, F + 3 * _, 3);
             u3.itree[1 + (u3.ordr[_] << 1)] = U, U > B && (B = U);
           }
-          F += 3 * v3, f4(u3.itree, B), l4(u3.itree, B, u3.imap), d3 = u3.lmap, A2 = u3.dmap, F = s4(u3.imap, (1 << B) - 1, m2 + w2, e5, F, u3.ttree);
-          var C2 = i5._copyOut(u3.ttree, 0, m2, u3.ltree);
-          b3 = (1 << C2) - 1;
+          F += 3 * v3, f4(u3.itree, B), l4(u3.itree, B, u3.imap), d3 = u3.lmap, A = u3.dmap, F = s4(u3.imap, (1 << B) - 1, m2 + w2, e5, F, u3.ttree);
+          var C = i5._copyOut(u3.ttree, 0, m2, u3.ltree);
+          b3 = (1 << C) - 1;
           var I = i5._copyOut(u3.ttree, m2, w2, u3.dtree);
-          y3 = (1 << I) - 1, f4(u3.ltree, C2), l4(u3.ltree, C2, d3), f4(u3.dtree, I), l4(u3.dtree, I, A2);
+          y3 = (1 << I) - 1, f4(u3.ltree, C), l4(u3.ltree, C, d3), f4(u3.dtree, I), l4(u3.dtree, I, A);
         }
         for (; ; ) {
           var Q = d3[c4(e5, F) & b3];
           F += 15 & Q;
           var M3 = Q >>> 4;
-          if (M3 >>> 8 == 0) t4[E2++] = M3;
+          if (M3 >>> 8 == 0) t4[E++] = M3;
           else {
             if (256 == M3) break;
-            var x3 = E2 + M3 - 254;
+            var x3 = E + M3 - 254;
             if (M3 > 264) {
               var S2 = u3.ldef[M3 - 257];
-              x3 = E2 + (S2 >>> 3) + a4(e5, F, 7 & S2), F += 7 & S2;
+              x3 = E + (S2 >>> 3) + a4(e5, F, 7 & S2), F += 7 & S2;
             }
-            var R2 = A2[c4(e5, F) & y3];
-            F += 15 & R2;
-            var T = R2 >>> 4, O = u3.ddef[T], P = (O >>> 4) + o4(e5, F, 15 & O);
-            for (F += 15 & O, h3 && (t4 = UZIP2.F._check(t4, E2 + (1 << 17))); E2 < x3; ) t4[E2] = t4[E2++ - P], t4[E2] = t4[E2++ - P], t4[E2] = t4[E2++ - P], t4[E2] = t4[E2++ - P];
-            E2 = x3;
+            var R = A[c4(e5, F) & y3];
+            F += 15 & R;
+            var T = R >>> 4, O = u3.ddef[T], P = (O >>> 4) + o4(e5, F, 15 & O);
+            for (F += 15 & O, h3 && (t4 = UZIP2.F._check(t4, E + (1 << 17))); E < x3; ) t4[E] = t4[E++ - P], t4[E] = t4[E++ - P], t4[E] = t4[E++ - P], t4[E] = t4[E++ - P];
+            E = x3;
           }
         }
       } else {
         0 != (7 & F) && (F += 8 - (7 & F));
-        var H2 = 4 + (F >>> 3), L2 = e5[H2 - 4] | e5[H2 - 3] << 8;
-        h3 && (t4 = UZIP2.F._check(t4, E2 + L2)), t4.set(new r5(e5.buffer, e5.byteOffset + H2, L2), E2), F = H2 + L2 << 3, E2 += L2;
+        var H2 = 4 + (F >>> 3), L = e5[H2 - 4] | e5[H2 - 3] << 8;
+        h3 && (t4 = UZIP2.F._check(t4, E + L)), t4.set(new r5(e5.buffer, e5.byteOffset + H2, L), E), F = H2 + L << 3, E += L;
       }
-      return t4.length == E2 ? t4 : t4.slice(0, E2);
+      return t4.length == E ? t4 : t4.slice(0, E);
     }, UZIP2.F._check = function(e5, t4) {
       var r5 = e5.length;
       if (t4 <= r5) return e5;
@@ -438,7 +438,7 @@
         else {
           var h3 = 0, d3 = 0;
           16 == u3 ? (d3 = 3 + s4(i5, o4, 2), o4 += 2, h3 = a4[l4 - 1]) : 17 == u3 ? (d3 = 3 + s4(i5, o4, 3), o4 += 3) : 18 == u3 && (d3 = 11 + s4(i5, o4, 7), o4 += 7);
-          for (var A2 = l4 + d3; l4 < A2; ) a4[l4] = h3, l4++;
+          for (var A = l4 + d3; l4 < A; ) a4[l4] = h3, l4++;
         }
       }
       return o4;
@@ -525,64 +525,64 @@
       const a4 = r4 * i4, s4 = _getBPP(o4), f4 = Math.ceil(r4 * s4 / 8), l4 = new Uint8Array(4 * a4), c4 = new Uint32Array(l4.buffer), { ctype: u3 } = o4, { depth: h3 } = o4, d3 = e4.readUshort;
       if (6 == u3) {
         const e5 = a4 << 2;
-        if (8 == h3) for (var A2 = 0; A2 < e5; A2 += 4) l4[A2] = t5[A2], l4[A2 + 1] = t5[A2 + 1], l4[A2 + 2] = t5[A2 + 2], l4[A2 + 3] = t5[A2 + 3];
-        if (16 == h3) for (A2 = 0; A2 < e5; A2++) l4[A2] = t5[A2 << 1];
+        if (8 == h3) for (var A = 0; A < e5; A += 4) l4[A] = t5[A], l4[A + 1] = t5[A + 1], l4[A + 2] = t5[A + 2], l4[A + 3] = t5[A + 3];
+        if (16 == h3) for (A = 0; A < e5; A++) l4[A] = t5[A << 1];
       } else if (2 == u3) {
         const e5 = o4.tabs.tRNS;
         if (null == e5) {
-          if (8 == h3) for (A2 = 0; A2 < a4; A2++) {
-            var g3 = 3 * A2;
-            c4[A2] = 255 << 24 | t5[g3 + 2] << 16 | t5[g3 + 1] << 8 | t5[g3];
+          if (8 == h3) for (A = 0; A < a4; A++) {
+            var g2 = 3 * A;
+            c4[A] = 255 << 24 | t5[g2 + 2] << 16 | t5[g2 + 1] << 8 | t5[g2];
           }
-          if (16 == h3) for (A2 = 0; A2 < a4; A2++) {
-            g3 = 6 * A2;
-            c4[A2] = 255 << 24 | t5[g3 + 4] << 16 | t5[g3 + 2] << 8 | t5[g3];
+          if (16 == h3) for (A = 0; A < a4; A++) {
+            g2 = 6 * A;
+            c4[A] = 255 << 24 | t5[g2 + 4] << 16 | t5[g2 + 2] << 8 | t5[g2];
           }
         } else {
           var p3 = e5[0];
           const r5 = e5[1], i5 = e5[2];
-          if (8 == h3) for (A2 = 0; A2 < a4; A2++) {
-            var m2 = A2 << 2;
-            g3 = 3 * A2;
-            c4[A2] = 255 << 24 | t5[g3 + 2] << 16 | t5[g3 + 1] << 8 | t5[g3], t5[g3] == p3 && t5[g3 + 1] == r5 && t5[g3 + 2] == i5 && (l4[m2 + 3] = 0);
+          if (8 == h3) for (A = 0; A < a4; A++) {
+            var m2 = A << 2;
+            g2 = 3 * A;
+            c4[A] = 255 << 24 | t5[g2 + 2] << 16 | t5[g2 + 1] << 8 | t5[g2], t5[g2] == p3 && t5[g2 + 1] == r5 && t5[g2 + 2] == i5 && (l4[m2 + 3] = 0);
           }
-          if (16 == h3) for (A2 = 0; A2 < a4; A2++) {
-            m2 = A2 << 2, g3 = 6 * A2;
-            c4[A2] = 255 << 24 | t5[g3 + 4] << 16 | t5[g3 + 2] << 8 | t5[g3], d3(t5, g3) == p3 && d3(t5, g3 + 2) == r5 && d3(t5, g3 + 4) == i5 && (l4[m2 + 3] = 0);
+          if (16 == h3) for (A = 0; A < a4; A++) {
+            m2 = A << 2, g2 = 6 * A;
+            c4[A] = 255 << 24 | t5[g2 + 4] << 16 | t5[g2 + 2] << 8 | t5[g2], d3(t5, g2) == p3 && d3(t5, g2 + 2) == r5 && d3(t5, g2 + 4) == i5 && (l4[m2 + 3] = 0);
           }
         }
       } else if (3 == u3) {
         const e5 = o4.tabs.PLTE, s5 = o4.tabs.tRNS, c5 = s5 ? s5.length : 0;
         if (1 == h3) for (var w2 = 0; w2 < i4; w2++) {
           var v3 = w2 * f4, b3 = w2 * r4;
-          for (A2 = 0; A2 < r4; A2++) {
-            m2 = b3 + A2 << 2;
-            var y3 = 3 * (E2 = t5[v3 + (A2 >> 3)] >> 7 - ((7 & A2) << 0) & 1);
-            l4[m2] = e5[y3], l4[m2 + 1] = e5[y3 + 1], l4[m2 + 2] = e5[y3 + 2], l4[m2 + 3] = E2 < c5 ? s5[E2] : 255;
+          for (A = 0; A < r4; A++) {
+            m2 = b3 + A << 2;
+            var y3 = 3 * (E = t5[v3 + (A >> 3)] >> 7 - ((7 & A) << 0) & 1);
+            l4[m2] = e5[y3], l4[m2 + 1] = e5[y3 + 1], l4[m2 + 2] = e5[y3 + 2], l4[m2 + 3] = E < c5 ? s5[E] : 255;
           }
         }
-        if (2 == h3) for (w2 = 0; w2 < i4; w2++) for (v3 = w2 * f4, b3 = w2 * r4, A2 = 0; A2 < r4; A2++) {
-          m2 = b3 + A2 << 2, y3 = 3 * (E2 = t5[v3 + (A2 >> 2)] >> 6 - ((3 & A2) << 1) & 3);
-          l4[m2] = e5[y3], l4[m2 + 1] = e5[y3 + 1], l4[m2 + 2] = e5[y3 + 2], l4[m2 + 3] = E2 < c5 ? s5[E2] : 255;
+        if (2 == h3) for (w2 = 0; w2 < i4; w2++) for (v3 = w2 * f4, b3 = w2 * r4, A = 0; A < r4; A++) {
+          m2 = b3 + A << 2, y3 = 3 * (E = t5[v3 + (A >> 2)] >> 6 - ((3 & A) << 1) & 3);
+          l4[m2] = e5[y3], l4[m2 + 1] = e5[y3 + 1], l4[m2 + 2] = e5[y3 + 2], l4[m2 + 3] = E < c5 ? s5[E] : 255;
         }
-        if (4 == h3) for (w2 = 0; w2 < i4; w2++) for (v3 = w2 * f4, b3 = w2 * r4, A2 = 0; A2 < r4; A2++) {
-          m2 = b3 + A2 << 2, y3 = 3 * (E2 = t5[v3 + (A2 >> 1)] >> 4 - ((1 & A2) << 2) & 15);
-          l4[m2] = e5[y3], l4[m2 + 1] = e5[y3 + 1], l4[m2 + 2] = e5[y3 + 2], l4[m2 + 3] = E2 < c5 ? s5[E2] : 255;
+        if (4 == h3) for (w2 = 0; w2 < i4; w2++) for (v3 = w2 * f4, b3 = w2 * r4, A = 0; A < r4; A++) {
+          m2 = b3 + A << 2, y3 = 3 * (E = t5[v3 + (A >> 1)] >> 4 - ((1 & A) << 2) & 15);
+          l4[m2] = e5[y3], l4[m2 + 1] = e5[y3 + 1], l4[m2 + 2] = e5[y3 + 2], l4[m2 + 3] = E < c5 ? s5[E] : 255;
         }
-        if (8 == h3) for (A2 = 0; A2 < a4; A2++) {
-          var E2;
-          m2 = A2 << 2, y3 = 3 * (E2 = t5[A2]);
-          l4[m2] = e5[y3], l4[m2 + 1] = e5[y3 + 1], l4[m2 + 2] = e5[y3 + 2], l4[m2 + 3] = E2 < c5 ? s5[E2] : 255;
+        if (8 == h3) for (A = 0; A < a4; A++) {
+          var E;
+          m2 = A << 2, y3 = 3 * (E = t5[A]);
+          l4[m2] = e5[y3], l4[m2 + 1] = e5[y3 + 1], l4[m2 + 2] = e5[y3 + 2], l4[m2 + 3] = E < c5 ? s5[E] : 255;
         }
       } else if (4 == u3) {
-        if (8 == h3) for (A2 = 0; A2 < a4; A2++) {
-          m2 = A2 << 2;
-          var F = t5[_ = A2 << 1];
+        if (8 == h3) for (A = 0; A < a4; A++) {
+          m2 = A << 2;
+          var F = t5[_ = A << 1];
           l4[m2] = F, l4[m2 + 1] = F, l4[m2 + 2] = F, l4[m2 + 3] = t5[_ + 1];
         }
-        if (16 == h3) for (A2 = 0; A2 < a4; A2++) {
+        if (16 == h3) for (A = 0; A < a4; A++) {
           var _;
-          m2 = A2 << 2, F = t5[_ = A2 << 2];
+          m2 = A << 2, F = t5[_ = A << 2];
           l4[m2] = F, l4[m2 + 1] = F, l4[m2 + 2] = F, l4[m2 + 3] = t5[_ + 2];
         }
       } else if (0 == u3) for (p3 = o4.tabs.tRNS ? o4.tabs.tRNS : -1, w2 = 0; w2 < i4; w2++) {
@@ -616,23 +616,23 @@
         const r5 = t5.width, i5 = t5.height, o5 = _getBPP(t5), a5 = o5 >> 3, s5 = Math.ceil(r5 * o5 / 8), f5 = new Uint8Array(i5 * s5);
         let l4 = 0;
         const c4 = [0, 0, 4, 0, 2, 0, 1], u3 = [0, 4, 0, 2, 0, 1, 0], h3 = [8, 8, 8, 4, 4, 2, 2], d3 = [8, 8, 4, 4, 2, 2, 1];
-        let A2 = 0;
-        for (; A2 < 7; ) {
-          const p3 = h3[A2], m2 = d3[A2];
-          let w2 = 0, v3 = 0, b3 = c4[A2];
+        let A = 0;
+        for (; A < 7; ) {
+          const p3 = h3[A], m2 = d3[A];
+          let w2 = 0, v3 = 0, b3 = c4[A];
           for (; b3 < i5; ) b3 += p3, v3++;
-          let y3 = u3[A2];
+          let y3 = u3[A];
           for (; y3 < r5; ) y3 += m2, w2++;
-          const E2 = Math.ceil(w2 * o5 / 8);
+          const E = Math.ceil(w2 * o5 / 8);
           _filterZero(e6, t5, l4, w2, v3);
-          let F = 0, _ = c4[A2];
+          let F = 0, _ = c4[A];
           for (; _ < i5; ) {
-            let t6 = u3[A2], i6 = l4 + F * E2 << 3;
+            let t6 = u3[A], i6 = l4 + F * E << 3;
             for (; t6 < r5; ) {
-              var g3;
-              if (1 == o5) g3 = (g3 = e6[i6 >> 3]) >> 7 - (7 & i6) & 1, f5[_ * s5 + (t6 >> 3)] |= g3 << 7 - ((7 & t6) << 0);
-              if (2 == o5) g3 = (g3 = e6[i6 >> 3]) >> 6 - (7 & i6) & 3, f5[_ * s5 + (t6 >> 2)] |= g3 << 6 - ((3 & t6) << 1);
-              if (4 == o5) g3 = (g3 = e6[i6 >> 3]) >> 4 - (7 & i6) & 15, f5[_ * s5 + (t6 >> 1)] |= g3 << 4 - ((1 & t6) << 2);
+              var g2;
+              if (1 == o5) g2 = (g2 = e6[i6 >> 3]) >> 7 - (7 & i6) & 1, f5[_ * s5 + (t6 >> 3)] |= g2 << 7 - ((7 & t6) << 0);
+              if (2 == o5) g2 = (g2 = e6[i6 >> 3]) >> 6 - (7 & i6) & 3, f5[_ * s5 + (t6 >> 2)] |= g2 << 6 - ((3 & t6) << 1);
+              if (4 == o5) g2 = (g2 = e6[i6 >> 3]) >> 4 - (7 & i6) & 15, f5[_ * s5 + (t6 >> 1)] |= g2 << 4 - ((1 & t6) << 2);
               if (o5 >= 8) {
                 const r6 = _ * s5 + t6 * a5;
                 for (let t7 = 0; t7 < a5; t7++) f5[r6 + t7] = e6[(i6 >> 3) + t7];
@@ -641,7 +641,7 @@
             }
             F++, _ += p3;
           }
-          w2 * v3 != 0 && (l4 += v3 * (1 + E2)), A2 += 1;
+          w2 * v3 != 0 && (l4 += v3 * (1 + E)), A += 1;
         }
         return f5;
       })(r4, e5)), r4;
@@ -653,51 +653,51 @@
       const e5 = { H: {} };
       return e5.H.N = function(t5, r4) {
         const i4 = Uint8Array;
-        let o4, a4, s4 = 0, f4 = 0, l4 = 0, c4 = 0, u3 = 0, h3 = 0, d3 = 0, A2 = 0, g3 = 0;
+        let o4, a4, s4 = 0, f4 = 0, l4 = 0, c4 = 0, u3 = 0, h3 = 0, d3 = 0, A = 0, g2 = 0;
         if (3 == t5[0] && 0 == t5[1]) return r4 || new i4(0);
-        const p3 = e5.H, m2 = p3.b, w2 = p3.e, v3 = p3.R, b3 = p3.n, y3 = p3.A, E2 = p3.Z, F = p3.m, _ = null == r4;
-        for (_ && (r4 = new i4(t5.length >>> 2 << 5)); 0 == s4; ) if (s4 = m2(t5, g3, 1), f4 = m2(t5, g3 + 1, 2), g3 += 3, 0 != f4) {
-          if (_ && (r4 = e5.H.W(r4, A2 + (1 << 17))), 1 == f4 && (o4 = F.J, a4 = F.h, h3 = 511, d3 = 31), 2 == f4) {
-            l4 = w2(t5, g3, 5) + 257, c4 = w2(t5, g3 + 5, 5) + 1, u3 = w2(t5, g3 + 10, 4) + 4, g3 += 14;
+        const p3 = e5.H, m2 = p3.b, w2 = p3.e, v3 = p3.R, b3 = p3.n, y3 = p3.A, E = p3.Z, F = p3.m, _ = null == r4;
+        for (_ && (r4 = new i4(t5.length >>> 2 << 5)); 0 == s4; ) if (s4 = m2(t5, g2, 1), f4 = m2(t5, g2 + 1, 2), g2 += 3, 0 != f4) {
+          if (_ && (r4 = e5.H.W(r4, A + (1 << 17))), 1 == f4 && (o4 = F.J, a4 = F.h, h3 = 511, d3 = 31), 2 == f4) {
+            l4 = w2(t5, g2, 5) + 257, c4 = w2(t5, g2 + 5, 5) + 1, u3 = w2(t5, g2 + 10, 4) + 4, g2 += 14;
             let e6 = 1;
             for (var B = 0; B < 38; B += 2) F.Q[B] = 0, F.Q[B + 1] = 0;
             for (B = 0; B < u3; B++) {
-              const r6 = w2(t5, g3 + 3 * B, 3);
+              const r6 = w2(t5, g2 + 3 * B, 3);
               F.Q[1 + (F.X[B] << 1)] = r6, r6 > e6 && (e6 = r6);
             }
-            g3 += 3 * u3, b3(F.Q, e6), y3(F.Q, e6, F.u), o4 = F.w, a4 = F.d, g3 = v3(F.u, (1 << e6) - 1, l4 + c4, t5, g3, F.v);
+            g2 += 3 * u3, b3(F.Q, e6), y3(F.Q, e6, F.u), o4 = F.w, a4 = F.d, g2 = v3(F.u, (1 << e6) - 1, l4 + c4, t5, g2, F.v);
             const r5 = p3.V(F.v, 0, l4, F.C);
             h3 = (1 << r5) - 1;
             const i5 = p3.V(F.v, l4, c4, F.D);
             d3 = (1 << i5) - 1, b3(F.C, r5), y3(F.C, r5, o4), b3(F.D, i5), y3(F.D, i5, a4);
           }
           for (; ; ) {
-            const e6 = o4[E2(t5, g3) & h3];
-            g3 += 15 & e6;
+            const e6 = o4[E(t5, g2) & h3];
+            g2 += 15 & e6;
             const i5 = e6 >>> 4;
-            if (i5 >>> 8 == 0) r4[A2++] = i5;
+            if (i5 >>> 8 == 0) r4[A++] = i5;
             else {
               if (256 == i5) break;
               {
-                let e7 = A2 + i5 - 254;
+                let e7 = A + i5 - 254;
                 if (i5 > 264) {
                   const r5 = F.q[i5 - 257];
-                  e7 = A2 + (r5 >>> 3) + w2(t5, g3, 7 & r5), g3 += 7 & r5;
+                  e7 = A + (r5 >>> 3) + w2(t5, g2, 7 & r5), g2 += 7 & r5;
                 }
-                const o5 = a4[E2(t5, g3) & d3];
-                g3 += 15 & o5;
-                const s5 = o5 >>> 4, f5 = F.c[s5], l5 = (f5 >>> 4) + m2(t5, g3, 15 & f5);
-                for (g3 += 15 & f5; A2 < e7; ) r4[A2] = r4[A2++ - l5], r4[A2] = r4[A2++ - l5], r4[A2] = r4[A2++ - l5], r4[A2] = r4[A2++ - l5];
-                A2 = e7;
+                const o5 = a4[E(t5, g2) & d3];
+                g2 += 15 & o5;
+                const s5 = o5 >>> 4, f5 = F.c[s5], l5 = (f5 >>> 4) + m2(t5, g2, 15 & f5);
+                for (g2 += 15 & f5; A < e7; ) r4[A] = r4[A++ - l5], r4[A] = r4[A++ - l5], r4[A] = r4[A++ - l5], r4[A] = r4[A++ - l5];
+                A = e7;
               }
             }
           }
         } else {
-          0 != (7 & g3) && (g3 += 8 - (7 & g3));
-          const o5 = 4 + (g3 >>> 3), a5 = t5[o5 - 4] | t5[o5 - 3] << 8;
-          _ && (r4 = e5.H.W(r4, A2 + a5)), r4.set(new i4(t5.buffer, t5.byteOffset + o5, a5), A2), g3 = o5 + a5 << 3, A2 += a5;
+          0 != (7 & g2) && (g2 += 8 - (7 & g2));
+          const o5 = 4 + (g2 >>> 3), a5 = t5[o5 - 4] | t5[o5 - 3] << 8;
+          _ && (r4 = e5.H.W(r4, A + a5)), r4.set(new i4(t5.buffer, t5.byteOffset + o5, a5), A), g2 = o5 + a5 << 3, A += a5;
         }
-        return r4.length == A2 ? r4 : r4.slice(0, A2);
+        return r4.length == A ? r4 : r4.slice(0, A);
       }, e5.H.W = function(e6, t5) {
         const r4 = e6.length;
         if (t5 <= r4) return e6;
@@ -822,16 +822,16 @@
       let h3 = 0, d3 = 0;
       for (let r5 = 0; r5 < u3; r5++) for (let a5 = 0; a5 < c4; a5++) if (s4 >= 0 && f4 >= 0 ? (h3 = r5 * t5 + a5 << 2, d3 = (f4 + r5) * o4 + s4 + a5 << 2) : (h3 = (-f4 + r5) * t5 - s4 + a5 << 2, d3 = r5 * o4 + a5 << 2), 0 == l4) i4[d3] = e5[h3], i4[d3 + 1] = e5[h3 + 1], i4[d3 + 2] = e5[h3 + 2], i4[d3 + 3] = e5[h3 + 3];
       else if (1 == l4) {
-        var A2 = e5[h3 + 3] * (1 / 255), g3 = e5[h3] * A2, p3 = e5[h3 + 1] * A2, m2 = e5[h3 + 2] * A2, w2 = i4[d3 + 3] * (1 / 255), v3 = i4[d3] * w2, b3 = i4[d3 + 1] * w2, y3 = i4[d3 + 2] * w2;
-        const t6 = 1 - A2, r6 = A2 + w2 * t6, o5 = 0 == r6 ? 0 : 1 / r6;
-        i4[d3 + 3] = 255 * r6, i4[d3 + 0] = (g3 + v3 * t6) * o5, i4[d3 + 1] = (p3 + b3 * t6) * o5, i4[d3 + 2] = (m2 + y3 * t6) * o5;
+        var A = e5[h3 + 3] * (1 / 255), g2 = e5[h3] * A, p3 = e5[h3 + 1] * A, m2 = e5[h3 + 2] * A, w2 = i4[d3 + 3] * (1 / 255), v3 = i4[d3] * w2, b3 = i4[d3 + 1] * w2, y3 = i4[d3 + 2] * w2;
+        const t6 = 1 - A, r6 = A + w2 * t6, o5 = 0 == r6 ? 0 : 1 / r6;
+        i4[d3 + 3] = 255 * r6, i4[d3 + 0] = (g2 + v3 * t6) * o5, i4[d3 + 1] = (p3 + b3 * t6) * o5, i4[d3 + 2] = (m2 + y3 * t6) * o5;
       } else if (2 == l4) {
-        A2 = e5[h3 + 3], g3 = e5[h3], p3 = e5[h3 + 1], m2 = e5[h3 + 2], w2 = i4[d3 + 3], v3 = i4[d3], b3 = i4[d3 + 1], y3 = i4[d3 + 2];
-        A2 == w2 && g3 == v3 && p3 == b3 && m2 == y3 ? (i4[d3] = 0, i4[d3 + 1] = 0, i4[d3 + 2] = 0, i4[d3 + 3] = 0) : (i4[d3] = g3, i4[d3 + 1] = p3, i4[d3 + 2] = m2, i4[d3 + 3] = A2);
+        A = e5[h3 + 3], g2 = e5[h3], p3 = e5[h3 + 1], m2 = e5[h3 + 2], w2 = i4[d3 + 3], v3 = i4[d3], b3 = i4[d3 + 1], y3 = i4[d3 + 2];
+        A == w2 && g2 == v3 && p3 == b3 && m2 == y3 ? (i4[d3] = 0, i4[d3 + 1] = 0, i4[d3 + 2] = 0, i4[d3 + 3] = 0) : (i4[d3] = g2, i4[d3 + 1] = p3, i4[d3 + 2] = m2, i4[d3 + 3] = A);
       } else if (3 == l4) {
-        A2 = e5[h3 + 3], g3 = e5[h3], p3 = e5[h3 + 1], m2 = e5[h3 + 2], w2 = i4[d3 + 3], v3 = i4[d3], b3 = i4[d3 + 1], y3 = i4[d3 + 2];
-        if (A2 == w2 && g3 == v3 && p3 == b3 && m2 == y3) continue;
-        if (A2 < 220 && w2 > 20) return false;
+        A = e5[h3 + 3], g2 = e5[h3], p3 = e5[h3 + 1], m2 = e5[h3 + 2], w2 = i4[d3 + 3], v3 = i4[d3], b3 = i4[d3 + 1], y3 = i4[d3 + 2];
+        if (A == w2 && g2 == v3 && p3 == b3 && m2 == y3) continue;
+        if (A < 220 && w2 > 20) return false;
       }
       return true;
     }
@@ -840,8 +840,8 @@
       let o4 = 8;
       const a4 = e4, s4 = a4.readUshort, f4 = a4.readUint, l4 = { tabs: {}, frames: [] }, c4 = new Uint8Array(i4.length);
       let u3, h3 = 0, d3 = 0;
-      const A2 = [137, 80, 78, 71, 13, 10, 26, 10];
-      for (var g3 = 0; g3 < 8; g3++) if (i4[g3] != A2[g3]) throw "The input is not a PNG file!";
+      const A = [137, 80, 78, 71, 13, 10, 26, 10];
+      for (var g2 = 0; g2 < 8; g2++) if (i4[g2] != A[g2]) throw "The input is not a PNG file!";
       for (; o4 < i4.length; ) {
         const e5 = a4.readUint(i4, o4);
         o4 += 4;
@@ -860,23 +860,23 @@
           l4.tabs[r5] = f5;
         } else if ("CgBI" == r5) l4.tabs[r5] = i4.slice(o4, o4 + 4);
         else if ("IDAT" == r5) {
-          for (g3 = 0; g3 < e5; g3++) c4[h3 + g3] = i4[o4 + g3];
+          for (g2 = 0; g2 < e5; g2++) c4[h3 + g2] = i4[o4 + g2];
           h3 += e5;
         } else if ("acTL" == r5) l4.tabs[r5] = { num_frames: f4(i4, o4), num_plays: f4(i4, o4 + 4) }, u3 = new Uint8Array(i4.length);
         else if ("fcTL" == r5) {
-          if (0 != d3) (E2 = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u3.slice(0, d3), E2.rect.width, E2.rect.height), d3 = 0;
+          if (0 != d3) (E = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u3.slice(0, d3), E.rect.width, E.rect.height), d3 = 0;
           const e6 = { x: f4(i4, o4 + 12), y: f4(i4, o4 + 16), width: f4(i4, o4 + 4), height: f4(i4, o4 + 8) };
           let t5 = s4(i4, o4 + 22);
           t5 = s4(i4, o4 + 20) / (0 == t5 ? 100 : t5);
           const r6 = { rect: e6, delay: Math.round(1e3 * t5), dispose: i4[o4 + 24], blend: i4[o4 + 25] };
           l4.frames.push(r6);
         } else if ("fdAT" == r5) {
-          for (g3 = 0; g3 < e5 - 4; g3++) u3[d3 + g3] = i4[o4 + g3 + 4];
+          for (g2 = 0; g2 < e5 - 4; g2++) u3[d3 + g2] = i4[o4 + g2 + 4];
           d3 += e5 - 4;
         } else if ("pHYs" == r5) l4.tabs[r5] = [a4.readUint(i4, o4), a4.readUint(i4, o4 + 4), i4[o4 + 8]];
         else if ("cHRM" == r5) {
           l4.tabs[r5] = [];
-          for (g3 = 0; g3 < 8; g3++) l4.tabs[r5].push(a4.readUint(i4, o4 + 4 * g3));
+          for (g2 = 0; g2 < 8; g2++) l4.tabs[r5].push(a4.readUint(i4, o4 + 4 * g2));
         } else if ("tEXt" == r5 || "zTXt" == r5) {
           null == l4.tabs[r5] && (l4.tabs[r5] = {});
           var m2 = a4.nextZero(i4, o4), w2 = a4.readASCII(i4, o4, m2 - o4), v3 = o4 + e5 - m2 - 1;
@@ -905,7 +905,7 @@
         else if ("hIST" == r5) {
           const e6 = l4.tabs.PLTE.length / 3;
           l4.tabs[r5] = [];
-          for (g3 = 0; g3 < e6; g3++) l4.tabs[r5].push(s4(i4, o4 + 2 * g3));
+          for (g2 = 0; g2 < e6; g2++) l4.tabs[r5].push(s4(i4, o4 + 2 * g2));
         } else if ("tRNS" == r5) 3 == l4.ctype ? l4.tabs[r5] = a4.readBytes(i4, o4, e5) : 0 == l4.ctype ? l4.tabs[r5] = s4(i4, o4) : 2 == l4.ctype && (l4.tabs[r5] = [s4(i4, o4), s4(i4, o4 + 2), s4(i4, o4 + 4)]);
         else if ("gAMA" == r5) l4.tabs[r5] = a4.readUint(i4, o4) / 1e5;
         else if ("sRGB" == r5) l4.tabs[r5] = i4[o4];
@@ -913,8 +913,8 @@
         else if ("IEND" == r5) break;
         o4 += e5, a4.readUint(i4, o4), o4 += 4;
       }
-      var E2;
-      return 0 != d3 && ((E2 = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u3.slice(0, d3), E2.rect.width, E2.rect.height)), l4.data = _decompress(l4, c4, l4.width, l4.height), delete l4.compress, delete l4.interlace, delete l4.filter, l4;
+      var E;
+      return 0 != d3 && ((E = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u3.slice(0, d3), E.rect.width, E.rect.height)), l4.data = _decompress(l4, c4, l4.width, l4.height), delete l4.compress, delete l4.interlace, delete l4.filter, l4;
     }, toRGBA8: function toRGBA8(e5) {
       const t5 = e5.width, r4 = e5.height;
       if (null == e5.tabs.acTL) return [decodeImage(e5.data, t5, r4, e5).buffer];
@@ -922,10 +922,10 @@
       null == e5.frames[0].data && (e5.frames[0].data = e5.data);
       const o4 = t5 * r4 * 4, a4 = new Uint8Array(o4), s4 = new Uint8Array(o4), f4 = new Uint8Array(o4);
       for (let c4 = 0; c4 < e5.frames.length; c4++) {
-        const u3 = e5.frames[c4], h3 = u3.rect.x, d3 = u3.rect.y, A2 = u3.rect.width, g3 = u3.rect.height, p3 = decodeImage(u3.data, A2, g3, e5);
+        const u3 = e5.frames[c4], h3 = u3.rect.x, d3 = u3.rect.y, A = u3.rect.width, g2 = u3.rect.height, p3 = decodeImage(u3.data, A, g2, e5);
         if (0 != c4) for (var l4 = 0; l4 < o4; l4++) f4[l4] = a4[l4];
-        if (0 == u3.blend ? _copyTile(p3, A2, g3, a4, t5, r4, h3, d3, 0) : 1 == u3.blend && _copyTile(p3, A2, g3, a4, t5, r4, h3, d3, 1), i4.push(a4.buffer.slice(0)), 0 == u3.dispose) ;
-        else if (1 == u3.dispose) _copyTile(s4, A2, g3, a4, t5, r4, h3, d3, 0);
+        if (0 == u3.blend ? _copyTile(p3, A, g2, a4, t5, r4, h3, d3, 0) : 1 == u3.blend && _copyTile(p3, A, g2, a4, t5, r4, h3, d3, 1), i4.push(a4.buffer.slice(0)), 0 == u3.dispose) ;
+        else if (1 == u3.dispose) _copyTile(s4, A, g2, a4, t5, r4, h3, d3, 0);
         else if (2 == u3.dispose) for (l4 = 0; l4 < o4; l4++) a4[l4] = f4[l4];
       }
       return i4;
@@ -951,7 +951,7 @@
     function N2(e5) {
       return Math.max(0, Math.min(255, e5));
     }
-    function D2(e5, t5) {
+    function D(e5, t5) {
       const r5 = e5[0] - t5[0], i5 = e5[1] - t5[1], o5 = e5[2] - t5[2], a4 = e5[3] - t5[3];
       return r5 * r5 + i5 * i5 + o5 * o5 + a4 * a4;
     }
@@ -965,16 +965,16 @@
       for (c4 = 0; c4 < f4; c4++) {
         let e6 = 4294967295;
         for (var u3 = 0, h3 = 0; h3 < f4; h3++) {
-          var d3 = D2(l4[c4], l4[h3]);
+          var d3 = D(l4[c4], l4[h3]);
           h3 != c4 && d3 < e6 && (e6 = d3, u3 = h3);
         }
       }
-      const A2 = new Uint32Array(o5.buffer), g3 = new Int16Array(t5 * r5 * 4), p3 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+      const A = new Uint32Array(o5.buffer), g2 = new Int16Array(t5 * r5 * 4), p3 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
       for (c4 = 0; c4 < p3.length; c4++) p3[c4] = 255 * ((p3[c4] + 0.5) / 16 - 0.5);
       for (let o6 = 0; o6 < r5; o6++) for (let w2 = 0; w2 < t5; w2++) {
         var m2;
         c4 = 4 * (o6 * t5 + w2);
-        if (2 != s4) m2 = [N2(e5[c4] + g3[c4]), N2(e5[c4 + 1] + g3[c4 + 1]), N2(e5[c4 + 2] + g3[c4 + 2]), N2(e5[c4 + 3] + g3[c4 + 3])];
+        if (2 != s4) m2 = [N2(e5[c4] + g2[c4]), N2(e5[c4 + 1] + g2[c4 + 1]), N2(e5[c4 + 2] + g2[c4 + 2]), N2(e5[c4 + 3] + g2[c4 + 3])];
         else {
           d3 = p3[4 * (3 & o6) + (3 & w2)];
           m2 = [N2(e5[c4] + d3), N2(e5[c4 + 1] + d3), N2(e5[c4 + 2] + d3), N2(e5[c4 + 3] + d3)];
@@ -982,11 +982,11 @@
         u3 = 0;
         let v3 = 16777215;
         for (h3 = 0; h3 < f4; h3++) {
-          const e6 = D2(m2, l4[h3]);
+          const e6 = D(m2, l4[h3]);
           e6 < v3 && (v3 = e6, u3 = h3);
         }
         const b3 = l4[u3], y3 = [m2[0] - b3[0], m2[1] - b3[1], m2[2] - b3[2], m2[3] - b3[3]];
-        1 == s4 && (w2 != t5 - 1 && addErr(y3, g3, c4 + 4, 7), o6 != r5 - 1 && (0 != w2 && addErr(y3, g3, c4 + 4 * t5 - 4, 3), addErr(y3, g3, c4 + 4 * t5, 5), w2 != t5 - 1 && addErr(y3, g3, c4 + 4 * t5 + 4, 1))), a4[c4 >> 2] = u3, A2[c4 >> 2] = i5[u3];
+        1 == s4 && (w2 != t5 - 1 && addErr(y3, g2, c4 + 4, 7), o6 != r5 - 1 && (0 != w2 && addErr(y3, g2, c4 + 4 * t5 - 4, 3), addErr(y3, g2, c4 + 4 * t5, 5), w2 != t5 - 1 && addErr(y3, g2, c4 + 4 * t5 + 4, 1))), a4[c4 >> 2] = u3, A[c4 >> 2] = i5[u3];
       }
     }
     function _main(e5, r5, o5, a4, s4) {
@@ -994,10 +994,10 @@
       const { crc: f4 } = i4, l4 = t4.writeUint, c4 = t4.writeUshort, u3 = t4.writeASCII;
       let h3 = 8;
       const d3 = e5.frames.length > 1;
-      let A2, g3 = false, p3 = 33 + (d3 ? 20 : 0);
-      if (null != s4.sRGB && (p3 += 13), null != s4.pHYs && (p3 += 21), null != s4.iCCP && (A2 = pako.deflate(s4.iCCP), p3 += 21 + A2.length + 4), 3 == e5.ctype) {
-        for (var m2 = e5.plte.length, w2 = 0; w2 < m2; w2++) e5.plte[w2] >>> 24 != 255 && (g3 = true);
-        p3 += 8 + 3 * m2 + 4 + (g3 ? 8 + 1 * m2 + 4 : 0);
+      let A, g2 = false, p3 = 33 + (d3 ? 20 : 0);
+      if (null != s4.sRGB && (p3 += 13), null != s4.pHYs && (p3 += 21), null != s4.iCCP && (A = pako.deflate(s4.iCCP), p3 += 21 + A.length + 4), 3 == e5.ctype) {
+        for (var m2 = e5.plte.length, w2 = 0; w2 < m2; w2++) e5.plte[w2] >>> 24 != 255 && (g2 = true);
+        p3 += 8 + 3 * m2 + 4 + (g2 ? 8 + 1 * m2 + 4 : 0);
       }
       for (var v3 = 0; v3 < e5.frames.length; v3++) {
         d3 && (p3 += 38), p3 += (F = e5.frames[v3]).cimg.length + 12, 0 != v3 && (p3 += 4);
@@ -1006,8 +1006,8 @@
       const b3 = new Uint8Array(p3), y3 = [137, 80, 78, 71, 13, 10, 26, 10];
       for (w2 = 0; w2 < 8; w2++) b3[w2] = y3[w2];
       if (l4(b3, h3, 13), h3 += 4, u3(b3, h3, "IHDR"), h3 += 4, l4(b3, h3, r5), h3 += 4, l4(b3, h3, o5), h3 += 4, b3[h3] = e5.depth, h3++, b3[h3] = e5.ctype, h3++, b3[h3] = 0, h3++, b3[h3] = 0, h3++, b3[h3] = 0, h3++, l4(b3, h3, f4(b3, h3 - 17, 17)), h3 += 4, null != s4.sRGB && (l4(b3, h3, 1), h3 += 4, u3(b3, h3, "sRGB"), h3 += 4, b3[h3] = s4.sRGB, h3++, l4(b3, h3, f4(b3, h3 - 5, 5)), h3 += 4), null != s4.iCCP) {
-        const e6 = 13 + A2.length;
-        l4(b3, h3, e6), h3 += 4, u3(b3, h3, "iCCP"), h3 += 4, u3(b3, h3, "ICC profile"), h3 += 11, h3 += 2, b3.set(A2, h3), h3 += A2.length, l4(b3, h3, f4(b3, h3 - (e6 + 4), e6 + 4)), h3 += 4;
+        const e6 = 13 + A.length;
+        l4(b3, h3, e6), h3 += 4, u3(b3, h3, "iCCP"), h3 += 4, u3(b3, h3, "ICC profile"), h3 += 11, h3 += 2, b3.set(A, h3), h3 += A.length, l4(b3, h3, f4(b3, h3 - (e6 + 4), e6 + 4)), h3 += 4;
       }
       if (null != s4.pHYs && (l4(b3, h3, 9), h3 += 4, u3(b3, h3, "pHYs"), h3 += 4, l4(b3, h3, s4.pHYs[0]), h3 += 4, l4(b3, h3, s4.pHYs[1]), h3 += 4, b3[h3] = s4.pHYs[2], h3++, l4(b3, h3, f4(b3, h3 - 13, 13)), h3 += 4), d3 && (l4(b3, h3, 8), h3 += 4, u3(b3, h3, "acTL"), h3 += 4, l4(b3, h3, e5.frames.length), h3 += 4, l4(b3, h3, null != s4.loop ? s4.loop : 0), h3 += 4, l4(b3, h3, f4(b3, h3 - 12, 12)), h3 += 4), 3 == e5.ctype) {
         l4(b3, h3, 3 * (m2 = e5.plte.length)), h3 += 4, u3(b3, h3, "PLTE"), h3 += 4;
@@ -1015,20 +1015,20 @@
           const t5 = 3 * w2, r6 = e5.plte[w2], i5 = 255 & r6, o6 = r6 >>> 8 & 255, a5 = r6 >>> 16 & 255;
           b3[h3 + t5 + 0] = i5, b3[h3 + t5 + 1] = o6, b3[h3 + t5 + 2] = a5;
         }
-        if (h3 += 3 * m2, l4(b3, h3, f4(b3, h3 - 3 * m2 - 4, 3 * m2 + 4)), h3 += 4, g3) {
+        if (h3 += 3 * m2, l4(b3, h3, f4(b3, h3 - 3 * m2 - 4, 3 * m2 + 4)), h3 += 4, g2) {
           l4(b3, h3, m2), h3 += 4, u3(b3, h3, "tRNS"), h3 += 4;
           for (w2 = 0; w2 < m2; w2++) b3[h3 + w2] = e5.plte[w2] >>> 24 & 255;
           h3 += m2, l4(b3, h3, f4(b3, h3 - m2 - 4, m2 + 4)), h3 += 4;
         }
       }
-      let E2 = 0;
+      let E = 0;
       for (v3 = 0; v3 < e5.frames.length; v3++) {
         var F = e5.frames[v3];
-        d3 && (l4(b3, h3, 26), h3 += 4, u3(b3, h3, "fcTL"), h3 += 4, l4(b3, h3, E2++), h3 += 4, l4(b3, h3, F.rect.width), h3 += 4, l4(b3, h3, F.rect.height), h3 += 4, l4(b3, h3, F.rect.x), h3 += 4, l4(b3, h3, F.rect.y), h3 += 4, c4(b3, h3, a4[v3]), h3 += 2, c4(b3, h3, 1e3), h3 += 2, b3[h3] = F.dispose, h3++, b3[h3] = F.blend, h3++, l4(b3, h3, f4(b3, h3 - 30, 30)), h3 += 4);
+        d3 && (l4(b3, h3, 26), h3 += 4, u3(b3, h3, "fcTL"), h3 += 4, l4(b3, h3, E++), h3 += 4, l4(b3, h3, F.rect.width), h3 += 4, l4(b3, h3, F.rect.height), h3 += 4, l4(b3, h3, F.rect.x), h3 += 4, l4(b3, h3, F.rect.y), h3 += 4, c4(b3, h3, a4[v3]), h3 += 2, c4(b3, h3, 1e3), h3 += 2, b3[h3] = F.dispose, h3++, b3[h3] = F.blend, h3++, l4(b3, h3, f4(b3, h3 - 30, 30)), h3 += 4);
         const t5 = F.cimg;
         l4(b3, h3, (m2 = t5.length) + (0 == v3 ? 0 : 4)), h3 += 4;
         const r6 = h3;
-        u3(b3, h3, 0 == v3 ? "IDAT" : "fdAT"), h3 += 4, 0 != v3 && (l4(b3, h3, E2++), h3 += 4), b3.set(t5, h3), h3 += m2, l4(b3, h3, f4(b3, r6, h3 - r6)), h3 += 4;
+        u3(b3, h3, 0 == v3 ? "IDAT" : "fdAT"), h3 += 4, 0 != v3 && (l4(b3, h3, E++), h3 += 4), b3.set(t5, h3), h3 += m2, l4(b3, h3, f4(b3, r6, h3 - r6)), h3 += 4;
       }
       return l4(b3, h3, 0), h3 += 4, u3(b3, h3, "IEND"), h3 += 4, l4(b3, h3, f4(b3, h3 - 4, 4)), h3 += 4, b3.buffer;
     }
@@ -1042,48 +1042,48 @@
     }
     function compress2(t5, r5, i5, o5, a4) {
       const s4 = a4[0], f4 = a4[1], l4 = a4[2], c4 = a4[3], u3 = a4[4], h3 = a4[5];
-      let d3 = 6, A2 = 8, g3 = 255;
+      let d3 = 6, A = 8, g2 = 255;
       for (var p3 = 0; p3 < t5.length; p3++) {
         const e5 = new Uint8Array(t5[p3]);
-        for (var m2 = e5.length, w2 = 0; w2 < m2; w2 += 4) g3 &= e5[w2 + 3];
+        for (var m2 = e5.length, w2 = 0; w2 < m2; w2 += 4) g2 &= e5[w2 + 3];
       }
-      const v3 = 255 != g3, b3 = (function framize(t6, r6, i6, o6, a5, s5) {
+      const v3 = 255 != g2, b3 = (function framize(t6, r6, i6, o6, a5, s5) {
         const f5 = [];
         for (var l5 = 0; l5 < t6.length; l5++) {
-          const h5 = new Uint8Array(t6[l5]), A4 = new Uint32Array(h5.buffer);
+          const h5 = new Uint8Array(t6[l5]), A3 = new Uint32Array(h5.buffer);
           var c5;
-          let g4 = 0, p4 = 0, m3 = r6, w3 = i6, v4 = o6 ? 1 : 0;
+          let g3 = 0, p4 = 0, m3 = r6, w3 = i6, v4 = o6 ? 1 : 0;
           if (0 != l5) {
             const b4 = s5 || o6 || 1 == l5 || 0 != f5[l5 - 2].dispose ? 1 : 2;
-            let y4 = 0, E3 = 1e9;
+            let y4 = 0, E2 = 1e9;
             for (let e5 = 0; e5 < b4; e5++) {
               var u4 = new Uint8Array(t6[l5 - 1 - e5]);
               const o7 = new Uint32Array(t6[l5 - 1 - e5]);
               let s6 = r6, f6 = i6, c6 = -1, h6 = -1;
               for (let e6 = 0; e6 < i6; e6++) for (let t7 = 0; t7 < r6; t7++) {
-                A4[d4 = e6 * r6 + t7] != o7[d4] && (t7 < s6 && (s6 = t7), t7 > c6 && (c6 = t7), e6 < f6 && (f6 = e6), e6 > h6 && (h6 = e6));
+                A3[d4 = e6 * r6 + t7] != o7[d4] && (t7 < s6 && (s6 = t7), t7 > c6 && (c6 = t7), e6 < f6 && (f6 = e6), e6 > h6 && (h6 = e6));
               }
               -1 == c6 && (s6 = f6 = c6 = h6 = 0), a5 && (1 == (1 & s6) && s6--, 1 == (1 & f6) && f6--);
               const v5 = (c6 - s6 + 1) * (h6 - f6 + 1);
-              v5 < E3 && (E3 = v5, y4 = e5, g4 = s6, p4 = f6, m3 = c6 - s6 + 1, w3 = h6 - f6 + 1);
+              v5 < E2 && (E2 = v5, y4 = e5, g3 = s6, p4 = f6, m3 = c6 - s6 + 1, w3 = h6 - f6 + 1);
             }
             u4 = new Uint8Array(t6[l5 - 1 - y4]);
-            1 == y4 && (f5[l5 - 1].dispose = 2), c5 = new Uint8Array(m3 * w3 * 4), e4(u4, r6, i6, c5, m3, w3, -g4, -p4, 0), v4 = e4(h5, r6, i6, c5, m3, w3, -g4, -p4, 3) ? 1 : 0, 1 == v4 ? _prepareDiff(h5, r6, i6, c5, { x: g4, y: p4, width: m3, height: w3 }) : e4(h5, r6, i6, c5, m3, w3, -g4, -p4, 0);
+            1 == y4 && (f5[l5 - 1].dispose = 2), c5 = new Uint8Array(m3 * w3 * 4), e4(u4, r6, i6, c5, m3, w3, -g3, -p4, 0), v4 = e4(h5, r6, i6, c5, m3, w3, -g3, -p4, 3) ? 1 : 0, 1 == v4 ? _prepareDiff(h5, r6, i6, c5, { x: g3, y: p4, width: m3, height: w3 }) : e4(h5, r6, i6, c5, m3, w3, -g3, -p4, 0);
           } else c5 = h5.slice(0);
-          f5.push({ rect: { x: g4, y: p4, width: m3, height: w3 }, img: c5, blend: v4, dispose: 0 });
+          f5.push({ rect: { x: g3, y: p4, width: m3, height: w3 }, img: c5, blend: v4, dispose: 0 });
         }
         if (o6) for (l5 = 0; l5 < f5.length; l5++) {
-          if (1 == (A3 = f5[l5]).blend) continue;
-          const e5 = A3.rect, o7 = f5[l5 - 1].rect, s6 = Math.min(e5.x, o7.x), c6 = Math.min(e5.y, o7.y), u5 = { x: s6, y: c6, width: Math.max(e5.x + e5.width, o7.x + o7.width) - s6, height: Math.max(e5.y + e5.height, o7.y + o7.height) - c6 };
+          if (1 == (A2 = f5[l5]).blend) continue;
+          const e5 = A2.rect, o7 = f5[l5 - 1].rect, s6 = Math.min(e5.x, o7.x), c6 = Math.min(e5.y, o7.y), u5 = { x: s6, y: c6, width: Math.max(e5.x + e5.width, o7.x + o7.width) - s6, height: Math.max(e5.y + e5.height, o7.y + o7.height) - c6 };
           f5[l5 - 1].dispose = 1, l5 - 1 != 0 && _updateFrame(t6, r6, i6, f5, l5 - 1, u5, a5), _updateFrame(t6, r6, i6, f5, l5, u5, a5);
         }
         let h4 = 0;
         if (1 != t6.length) for (var d4 = 0; d4 < f5.length; d4++) {
-          var A3;
-          h4 += (A3 = f5[d4]).rect.width * A3.rect.height;
+          var A2;
+          h4 += (A2 = f5[d4]).rect.width * A2.rect.height;
         }
         return f5;
-      })(t5, r5, i5, s4, f4, l4), y3 = {}, E2 = [], F = [];
+      })(t5, r5, i5, s4, f4, l4), y3 = {}, E = [], F = [];
       if (0 != o5) {
         const e5 = [];
         for (w2 = 0; w2 < b3.length; w2++) e5.push(b3[w2].img.buffer);
@@ -1103,14 +1103,14 @@
           }
           return i7.buffer;
         })(e5), r6 = quantize(t6, o5);
-        for (w2 = 0; w2 < r6.plte.length; w2++) E2.push(r6.plte[w2].est.rgba);
+        for (w2 = 0; w2 < r6.plte.length; w2++) E.push(r6.plte[w2].est.rgba);
         let i6 = 0;
         for (w2 = 0; w2 < b3.length; w2++) {
           const e6 = (B = b3[w2]).img.length;
           var _ = new Uint8Array(r6.inds.buffer, i6 >> 2, e6 >> 2);
           F.push(_);
           const t7 = new Uint8Array(r6.abuf, i6, e6);
-          h3 && dither(B.img, B.rect.width, B.rect.height, E2, t7, _), B.img.set(t7), i6 += e6;
+          h3 && dither(B.img, B.rect.width, B.rect.height, E, t7, _), B.img.set(t7), i6 += e6;
         }
       } else for (p3 = 0; p3 < b3.length; p3++) {
         var B = b3[p3];
@@ -1124,13 +1124,13 @@
           else if (w2 > U && t6 == e5[w2 - U]) _[w2] = _[w2 - U];
           else {
             let e6 = y3[t6];
-            if (null == e6 && (y3[t6] = e6 = E2.length, E2.push(t6), E2.length >= 300)) break;
+            if (null == e6 && (y3[t6] = e6 = E.length, E.push(t6), E.length >= 300)) break;
             _[w2] = e6;
           }
         }
       }
-      const C2 = E2.length;
-      C2 <= 256 && 0 == u3 && (A2 = C2 <= 2 ? 1 : C2 <= 4 ? 2 : C2 <= 16 ? 4 : 8, A2 = Math.max(A2, c4));
+      const C = E.length;
+      C <= 256 && 0 == u3 && (A = C <= 2 ? 1 : C <= 4 ? 2 : C <= 16 ? 4 : 8, A = Math.max(A, c4));
       for (p3 = 0; p3 < b3.length; p3++) {
         (B = b3[p3]).rect.x, B.rect.y;
         U = B.rect.width;
@@ -1138,17 +1138,17 @@
         let t6 = B.img;
         new Uint32Array(t6.buffer);
         let r6 = 4 * U, i6 = 4;
-        if (C2 <= 256 && 0 == u3) {
-          r6 = Math.ceil(A2 * U / 8);
+        if (C <= 256 && 0 == u3) {
+          r6 = Math.ceil(A * U / 8);
           var I = new Uint8Array(r6 * e5);
           const o6 = F[p3];
           for (let t7 = 0; t7 < e5; t7++) {
             w2 = t7 * r6;
             const e6 = t7 * U;
-            if (8 == A2) for (var Q = 0; Q < U; Q++) I[w2 + Q] = o6[e6 + Q];
-            else if (4 == A2) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 1)] |= o6[e6 + Q] << 4 - 4 * (1 & Q);
-            else if (2 == A2) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 2)] |= o6[e6 + Q] << 6 - 2 * (3 & Q);
-            else if (1 == A2) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 3)] |= o6[e6 + Q] << 7 - 1 * (7 & Q);
+            if (8 == A) for (var Q = 0; Q < U; Q++) I[w2 + Q] = o6[e6 + Q];
+            else if (4 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 1)] |= o6[e6 + Q] << 4 - 4 * (1 & Q);
+            else if (2 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 2)] |= o6[e6 + Q] << 6 - 2 * (3 & Q);
+            else if (1 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 3)] |= o6[e6 + Q] << 7 - 1 * (7 & Q);
           }
           t6 = I, d3 = 3, i6 = 1;
         } else if (0 == v3 && 1 == b3.length) {
@@ -1162,18 +1162,18 @@
         }
         B.img = t6, B.bpl = r6, B.bpp = i6;
       }
-      return { ctype: d3, depth: A2, plte: E2, frames: b3 };
+      return { ctype: d3, depth: A, plte: E, frames: b3 };
     }
     function _updateFrame(t5, r5, i5, o5, a4, s4, f4) {
-      const l4 = Uint8Array, c4 = Uint32Array, u3 = new l4(t5[a4 - 1]), h3 = new c4(t5[a4 - 1]), d3 = a4 + 1 < t5.length ? new l4(t5[a4 + 1]) : null, A2 = new l4(t5[a4]), g3 = new c4(A2.buffer);
+      const l4 = Uint8Array, c4 = Uint32Array, u3 = new l4(t5[a4 - 1]), h3 = new c4(t5[a4 - 1]), d3 = a4 + 1 < t5.length ? new l4(t5[a4 + 1]) : null, A = new l4(t5[a4]), g2 = new c4(A.buffer);
       let p3 = r5, m2 = i5, w2 = -1, v3 = -1;
       for (let e5 = 0; e5 < s4.height; e5++) for (let t6 = 0; t6 < s4.width; t6++) {
-        const i6 = s4.x + t6, f5 = s4.y + e5, l5 = f5 * r5 + i6, c5 = g3[l5];
+        const i6 = s4.x + t6, f5 = s4.y + e5, l5 = f5 * r5 + i6, c5 = g2[l5];
         0 == c5 || 0 == o5[a4 - 1].dispose && h3[l5] == c5 && (null == d3 || 0 != d3[4 * l5 + 3]) || (i6 < p3 && (p3 = i6), i6 > w2 && (w2 = i6), f5 < m2 && (m2 = f5), f5 > v3 && (v3 = f5));
       }
       -1 == w2 && (p3 = m2 = w2 = v3 = 0), f4 && (1 == (1 & p3) && p3--, 1 == (1 & m2) && m2--), s4 = { x: p3, y: m2, width: w2 - p3 + 1, height: v3 - m2 + 1 };
       const b3 = o5[a4];
-      b3.rect = s4, b3.blend = 1, b3.img = new Uint8Array(s4.width * s4.height * 4), 0 == o5[a4 - 1].dispose ? (e4(u3, r5, i5, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0), _prepareDiff(A2, r5, i5, b3.img, s4)) : e4(A2, r5, i5, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0);
+      b3.rect = s4, b3.blend = 1, b3.img = new Uint8Array(s4.width * s4.height * 4), 0 == o5[a4 - 1].dispose ? (e4(u3, r5, i5, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0), _prepareDiff(A, r5, i5, b3.img, s4)) : e4(A, r5, i5, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0);
     }
     function _prepareDiff(t5, r5, i5, o5, a4) {
       e4(t5, r5, i5, o5, a4.width, a4.height, -a4.x, -a4.y, 2);
@@ -1187,8 +1187,8 @@
         for (let a5 = 0; a5 < t5; a5++) _filterLine(o5, e5, a5, i5, r5, c4[h3]);
         f4.push(u3.deflate(o5, l4));
       }
-      let d3, A2 = 1e9;
-      for (h3 = 0; h3 < f4.length; h3++) f4[h3].length < A2 && (d3 = h3, A2 = f4[h3].length);
+      let d3, A = 1e9;
+      for (h3 = 0; h3 < f4.length; h3++) f4[h3].length < A && (d3 = h3, A = f4[h3].length);
       return f4[d3];
     }
     function _filterLine(e5, t5, i5, o5, a4, s4) {
@@ -1220,11 +1220,11 @@
       const r5 = new Uint8Array(e5), i5 = r5.slice(0), o5 = new Uint32Array(i5.buffer), a4 = getKDtree(i5, t5), s4 = a4[0], f4 = a4[1], l4 = r5.length, c4 = new Uint8Array(l4 >> 2);
       let u3;
       if (r5.length < 2e7) for (var h3 = 0; h3 < l4; h3 += 4) {
-        u3 = getNearest(s4, d3 = r5[h3] * (1 / 255), A2 = r5[h3 + 1] * (1 / 255), g3 = r5[h3 + 2] * (1 / 255), p3 = r5[h3 + 3] * (1 / 255)), c4[h3 >> 2] = u3.ind, o5[h3 >> 2] = u3.est.rgba;
+        u3 = getNearest(s4, d3 = r5[h3] * (1 / 255), A = r5[h3 + 1] * (1 / 255), g2 = r5[h3 + 2] * (1 / 255), p3 = r5[h3 + 3] * (1 / 255)), c4[h3 >> 2] = u3.ind, o5[h3 >> 2] = u3.est.rgba;
       }
       else for (h3 = 0; h3 < l4; h3 += 4) {
-        var d3 = r5[h3] * (1 / 255), A2 = r5[h3 + 1] * (1 / 255), g3 = r5[h3 + 2] * (1 / 255), p3 = r5[h3 + 3] * (1 / 255);
-        for (u3 = s4; u3.left; ) u3 = planeDst(u3.est, d3, A2, g3, p3) <= 0 ? u3.left : u3.right;
+        var d3 = r5[h3] * (1 / 255), A = r5[h3 + 1] * (1 / 255), g2 = r5[h3 + 2] * (1 / 255), p3 = r5[h3 + 3] * (1 / 255);
+        for (u3 = s4; u3.left; ) u3 = planeDst(u3.est, d3, A, g2, p3) <= 0 ? u3.left : u3.right;
         c4[h3 >> 2] = u3.ind, o5[h3 >> 2] = u3.est.rgba;
       }
       return { abuf: i5.buffer, inds: c4, plte: f4 };
@@ -1296,10 +1296,10 @@
     }
     function estats(e5) {
       const { R: t5 } = e5, { m: r5 } = e5, { N: i5 } = e5, a4 = r5[0], s4 = r5[1], f4 = r5[2], l4 = r5[3], c4 = 0 == i5 ? 0 : 1 / i5, u3 = [t5[0] - a4 * a4 * c4, t5[1] - a4 * s4 * c4, t5[2] - a4 * f4 * c4, t5[3] - a4 * l4 * c4, t5[4] - s4 * a4 * c4, t5[5] - s4 * s4 * c4, t5[6] - s4 * f4 * c4, t5[7] - s4 * l4 * c4, t5[8] - f4 * a4 * c4, t5[9] - f4 * s4 * c4, t5[10] - f4 * f4 * c4, t5[11] - f4 * l4 * c4, t5[12] - l4 * a4 * c4, t5[13] - l4 * s4 * c4, t5[14] - l4 * f4 * c4, t5[15] - l4 * l4 * c4], h3 = u3, d3 = o4;
-      let A2 = [Math.random(), Math.random(), Math.random(), Math.random()], g3 = 0, p3 = 0;
-      if (0 != i5) for (let e6 = 0; e6 < 16 && (A2 = d3.multVec(h3, A2), p3 = Math.sqrt(d3.dot(A2, A2)), A2 = d3.sml(1 / p3, A2), !(0 != e6 && Math.abs(p3 - g3) < 1e-9)); e6++) g3 = p3;
+      let A = [Math.random(), Math.random(), Math.random(), Math.random()], g2 = 0, p3 = 0;
+      if (0 != i5) for (let e6 = 0; e6 < 16 && (A = d3.multVec(h3, A), p3 = Math.sqrt(d3.dot(A, A)), A = d3.sml(1 / p3, A), !(0 != e6 && Math.abs(p3 - g2) < 1e-9)); e6++) g2 = p3;
       const m2 = [a4 * c4, s4 * c4, f4 * c4, l4 * c4];
-      return { Cov: u3, q: m2, e: A2, L: g3, eMq255: d3.dot(d3.sml(255, m2), A2), eMq: d3.dot(A2, m2), rgba: (Math.round(255 * m2[3]) << 24 | Math.round(255 * m2[2]) << 16 | Math.round(255 * m2[1]) << 8 | Math.round(255 * m2[0]) << 0) >>> 0 };
+      return { Cov: u3, q: m2, e: A, L: g2, eMq255: d3.dot(d3.sml(255, m2), A), eMq: d3.dot(A, m2), rgba: (Math.round(255 * m2[3]) << 24 | Math.round(255 * m2[2]) << 16 | Math.round(255 * m2[1]) << 8 | Math.round(255 * m2[0]) << 0) >>> 0 };
     }
     var o4 = { multVec: (e5, t5) => [e5[0] * t5[0] + e5[1] * t5[1] + e5[2] * t5[2] + e5[3] * t5[3], e5[4] * t5[0] + e5[5] * t5[1] + e5[6] * t5[2] + e5[7] * t5[3], e5[8] * t5[0] + e5[9] * t5[1] + e5[10] * t5[2] + e5[11] * t5[3], e5[12] * t5[0] + e5[13] * t5[1] + e5[14] * t5[2] + e5[15] * t5[3]], dot: (e5, t5) => e5[0] * t5[0] + e5[1] * t5[1] + e5[2] * t5[2] + e5[3] * t5[3], sml: (e5, t5) => [e5 * t5[0], e5 * t5[1], e5 * t5[2], e5 * t5[3]] };
     UPNG.encode = function encode(e5, t5, r5, i5, o5, a4, s4) {
@@ -1313,8 +1313,8 @@
     }, UPNG.encode.compress = compress2, UPNG.encode.dither = dither, UPNG.quantize = quantize, UPNG.quantize.getKDtree = getKDtree, UPNG.quantize.getNearest = getNearest;
   })();
   var r = { toArrayBuffer(e4, t4) {
-    const i4 = e4.width, o4 = e4.height, a4 = i4 << 2, s4 = e4.getContext("2d").getImageData(0, 0, i4, o4), f4 = new Uint32Array(s4.data.buffer), l4 = (32 * i4 + 31) / 32 << 2, c4 = l4 * o4, u3 = 122 + c4, h3 = new ArrayBuffer(u3), d3 = new DataView(h3), A2 = 1 << 20;
-    let g3, p3, m2, w2, v3 = A2, b3 = 0, y3 = 0, E2 = 0;
+    const i4 = e4.width, o4 = e4.height, a4 = i4 << 2, s4 = e4.getContext("2d").getImageData(0, 0, i4, o4), f4 = new Uint32Array(s4.data.buffer), l4 = (32 * i4 + 31) / 32 << 2, c4 = l4 * o4, u3 = 122 + c4, h3 = new ArrayBuffer(u3), d3 = new DataView(h3), A = 1 << 20;
+    let g2, p3, m2, w2, v3 = A, b3 = 0, y3 = 0, E = 0;
     function set16(e5) {
       d3.setUint16(y3, e5, true), y3 += 2;
     }
@@ -1326,10 +1326,10 @@
     }
     set16(19778), set32(u3), seek(4), set32(122), set32(108), set32(i4), set32(-o4 >>> 0), set16(1), set16(32), set32(3), set32(c4), set32(2835), set32(2835), seek(8), set32(16711680), set32(65280), set32(255), set32(4278190080), set32(1466527264), (function convert() {
       for (; b3 < o4 && v3 > 0; ) {
-        for (w2 = 122 + b3 * l4, g3 = 0; g3 < a4; ) v3--, p3 = f4[E2++], m2 = p3 >>> 24, d3.setUint32(w2 + g3, p3 << 8 | m2), g3 += 4;
+        for (w2 = 122 + b3 * l4, g2 = 0; g2 < a4; ) v3--, p3 = f4[E++], m2 = p3 >>> 24, d3.setUint32(w2 + g2, p3 << 8 | m2), g2 += 4;
         b3++;
       }
-      E2 < f4.length ? (v3 = A2, setTimeout(convert, r._dly)) : t4(h3);
+      E < f4.length ? (v3 = A, setTimeout(convert, r._dly)) : t4(h3);
     })();
   }, toBlob(e4, t4) {
     this.toArrayBuffer(e4, ((e5) => {
@@ -1597,7 +1597,7 @@
   }
   function compress(e4, t4, r4 = 0) {
     return new Promise((function(i4, o4) {
-      let a4, s4, f4, l4, c4, u3, h3, d3, A2, g3, p3, m2, w2, v3, b3, y3, E2, F, _, B;
+      let a4, s4, f4, l4, c4, u3, h3, d3, A, g2, p3, m2, w2, v3, b3, y3, E, F, _, B;
       function incProgress(e5 = 5) {
         if (t4.signal && t4.signal.aborted) throw t4.signal.reason;
         a4 += e5, t4.onProgress(Math.min(a4, 100));
@@ -1625,15 +1625,15 @@
             try {
               return u3 = r6, incProgress(), isAutoOrientationInBrowser().then(function(r7) {
                 try {
-                  return h3 = r7 ? c4 : followExifOrientation(c4, u3), incProgress(), d3 = t4.initialQuality || 1, A2 = t4.fileType || e4.type, canvasToFile(h3, A2, e4.name, e4.lastModified, d3).then(function(r8) {
+                  return h3 = r7 ? c4 : followExifOrientation(c4, u3), incProgress(), d3 = t4.initialQuality || 1, A = t4.fileType || e4.type, canvasToFile(h3, A, e4.name, e4.lastModified, d3).then(function(r8) {
                     try {
                       {
                         let $Loop_3 = function() {
                           if (s4-- && (b3 > f4 || b3 > w2)) {
                             let t5, r9;
-                            return t5 = B ? 0.95 * _.width : _.width, r9 = B ? 0.95 * _.height : _.height, [E2, F] = getNewCanvasAndCtx(t5, r9), F.drawImage(_, 0, 0, t5, r9), d3 *= "image/png" === A2 ? 0.85 : 0.95, canvasToFile(E2, A2, e4.name, e4.lastModified, d3).then((function(e5) {
+                            return t5 = B ? 0.95 * _.width : _.width, r9 = B ? 0.95 * _.height : _.height, [E, F] = getNewCanvasAndCtx(t5, r9), F.drawImage(_, 0, 0, t5, r9), d3 *= "image/png" === A ? 0.85 : 0.95, canvasToFile(E, A, e4.name, e4.lastModified, d3).then((function(e5) {
                               try {
-                                return y3 = e5, cleanupCanvasMemory(_), _ = E2, b3 = y3.size, setProgress(Math.min(99, Math.floor((v3 - b3) / (v3 - f4) * 100))), $Loop_3;
+                                return y3 = e5, cleanupCanvasMemory(_), _ = E, b3 = y3.size, setProgress(Math.min(99, Math.floor((v3 - b3) / (v3 - f4) * 100))), $Loop_3;
                               } catch (e6) {
                                 return o4(e6);
                               }
@@ -1641,11 +1641,11 @@
                           }
                           return [1];
                         }, $Loop_3_exit = function() {
-                          return cleanupCanvasMemory(_), cleanupCanvasMemory(E2), cleanupCanvasMemory(c4), cleanupCanvasMemory(h3), cleanupCanvasMemory(l4), setProgress(100), i4(y3);
+                          return cleanupCanvasMemory(_), cleanupCanvasMemory(E), cleanupCanvasMemory(c4), cleanupCanvasMemory(h3), cleanupCanvasMemory(l4), setProgress(100), i4(y3);
                         };
-                        if (g3 = r8, incProgress(), p3 = g3.size > f4, m2 = g3.size > e4.size, !p3 && !m2) return setProgress(100), i4(g3);
+                        if (g2 = r8, incProgress(), p3 = g2.size > f4, m2 = g2.size > e4.size, !p3 && !m2) return setProgress(100), i4(g2);
                         var a5;
-                        return w2 = e4.size, v3 = g3.size, b3 = v3, _ = h3, B = !t4.alwaysKeepResolution && p3, (a5 = function(e5) {
+                        return w2 = e4.size, v3 = g2.size, b3 = v3, _ = h3, B = !t4.alwaysKeepResolution && p3, (a5 = function(e5) {
                           for (; e5; ) {
                             if (e5.then) return void e5.then(a5, o4);
                             try {
@@ -1867,188 +1867,166 @@
   }
 
   // node_modules/colord/index.mjs
-  for (r2 = { grad: 0.9, turn: 360, rad: 360 / (2 * Math.PI) }, t2 = function(r4) {
+  var r2 = { grad: 0.9, turn: 360, rad: 360 / (2 * Math.PI) };
+  var t2 = function(r4) {
     return "string" == typeof r4 ? r4.length > 0 : "number" == typeof r4;
-  }, n = function(r4, t4, n3) {
+  };
+  var n = function(r4, t4, n3) {
     return void 0 === t4 && (t4 = 0), void 0 === n3 && (n3 = Math.pow(10, t4)), Math.round(n3 * r4) / n3 + 0;
-  }, e2 = function(r4) {
-    var t4 = Math.round(100 * r4) / 100;
-    return Math.round(255 * t4) === 255 * r4 ? t4 : Math.round(1e3 * r4) / 1e3;
-  }, u = function(r4, t4, n3) {
+  };
+  var e2 = function(r4, t4, n3) {
     return void 0 === t4 && (t4 = 0), void 0 === n3 && (n3 = 1), r4 > n3 ? n3 : r4 > t4 ? r4 : t4;
-  }, o2 = function(r4) {
-    return (r4 = isFinite(r4) ? r4 % 360 : 0) < 0 ? r4 + 360 : r4;
-  }, a2 = function(r4, t4) {
-    return void 0 === t4 && (t4 = 0), n(t4 ? r4 : r4 + 1e-9, t4) % 360;
-  }, i2 = function(r4) {
-    return { r: u(r4.r, 0, 255), g: u(r4.g, 0, 255), b: u(r4.b, 0, 255), a: u(r4.a) };
-  }, d = function(r4) {
-    return { r: n(r4.r), g: n(r4.g), b: n(r4.b), a: e2(r4.a) };
-  }, s2 = /^#([0-9a-f]{3,8})$/i, h = function(r4, t4) {
-    var n3 = r4.charCodeAt(t4);
-    return (15 & n3) + 9 * (n3 >> 6);
-  }, f2 = function(r4, t4) {
-    return h(r4, t4) << 4 | h(r4, t4 + 1);
-  }, b = [], l2 = 0; l2 < 256; l2++) b.push((l2 < 16 ? "0" : "") + l2.toString(16));
-  var r2;
-  var t2;
-  var n;
-  var e2;
-  var u;
-  var o2;
-  var a2;
-  var i2;
-  var d;
-  var s2;
-  var h;
-  var f2;
-  var b;
-  var l2;
-  var v = function(r4) {
-    return b[u(r4, 0, 255)];
   };
-  var c2 = function(r4) {
-    var t4 = r4.r, n3 = r4.g, e4 = r4.b, u3 = r4.a, o4 = Math.max(t4, n3, e4), a4 = o4 - Math.min(t4, n3, e4), i4 = a4 ? o4 === t4 ? (n3 - e4) / a4 : o4 === n3 ? 2 + (e4 - t4) / a4 : 4 + (t4 - n3) / a4 : 0;
-    return { h: 60 * (i4 < 0 ? i4 + 6 : i4), s: o4 ? a4 / o4 * 100 : 0, v: o4 / 255 * 100, a: u3 };
+  var u = function(r4) {
+    return (r4 = isFinite(r4) ? r4 % 360 : 0) > 0 ? r4 : r4 + 360;
   };
-  var g = function(r4) {
+  var a2 = function(r4) {
+    return { r: e2(r4.r, 0, 255), g: e2(r4.g, 0, 255), b: e2(r4.b, 0, 255), a: e2(r4.a) };
+  };
+  var o2 = function(r4) {
+    return { r: n(r4.r), g: n(r4.g), b: n(r4.b), a: n(r4.a, 3) };
+  };
+  var i2 = /^#([0-9a-f]{3,8})$/i;
+  var s2 = function(r4) {
+    var t4 = r4.toString(16);
+    return t4.length < 2 ? "0" + t4 : t4;
+  };
+  var h = function(r4) {
+    var t4 = r4.r, n3 = r4.g, e4 = r4.b, u3 = r4.a, a4 = Math.max(t4, n3, e4), o4 = a4 - Math.min(t4, n3, e4), i4 = o4 ? a4 === t4 ? (n3 - e4) / o4 : a4 === n3 ? 2 + (e4 - t4) / o4 : 4 + (t4 - n3) / o4 : 0;
+    return { h: 60 * (i4 < 0 ? i4 + 6 : i4), s: a4 ? o4 / a4 * 100 : 0, v: a4 / 255 * 100, a: u3 };
+  };
+  var b = function(r4) {
     var t4 = r4.h, n3 = r4.s, e4 = r4.v, u3 = r4.a;
     t4 = t4 / 360 * 6, n3 /= 100, e4 /= 100;
-    var o4 = Math.floor(t4), a4 = e4 * (1 - n3), i4 = e4 * (1 - (t4 - o4) * n3), d3 = e4 * (1 - (1 - t4 + o4) * n3), s4 = o4 % 6, h3 = function(r5) {
-      return Math.round(255e9 * r5) / 1e9 + 0;
-    };
-    return { r: h3([e4, i4, a4, a4, d3, e4][s4]), g: h3([d3, e4, e4, i4, a4, a4][s4]), b: h3([a4, a4, d3, e4, e4, i4][s4]), a: u3 };
+    var a4 = Math.floor(t4), o4 = e4 * (1 - n3), i4 = e4 * (1 - (t4 - a4) * n3), s4 = e4 * (1 - (1 - t4 + a4) * n3), h3 = a4 % 6;
+    return { r: 255 * [e4, i4, o4, o4, s4, e4][h3], g: 255 * [s4, e4, e4, i4, o4, o4][h3], b: 255 * [o4, o4, s4, e4, e4, i4][h3], a: u3 };
   };
-  var p = function(r4) {
-    return { h: o2(r4.h), s: u(r4.s, 0, 100), l: u(r4.l, 0, 100), a: u(r4.a) };
+  var g = function(r4) {
+    return { h: u(r4.h), s: e2(r4.s, 0, 100), l: e2(r4.l, 0, 100), a: e2(r4.a) };
   };
-  var m = function(r4) {
-    return { h: a2(r4.h), s: n(r4.s + 1e-9), l: n(r4.l), a: e2(r4.a) };
+  var d = function(r4) {
+    return { h: n(r4.h), s: n(r4.s), l: n(r4.l), a: n(r4.a, 3) };
   };
-  var y = function(r4) {
-    return g((n3 = (t4 = r4).s, { h: t4.h, s: (n3 *= ((e4 = t4.l) < 50 ? e4 : 100 - e4) / 100) > 0 ? 2 * n3 / (e4 + n3) * 100 : 0, v: e4 + n3, a: t4.a }));
+  var f2 = function(r4) {
+    return b((n3 = (t4 = r4).s, { h: t4.h, s: (n3 *= ((e4 = t4.l) < 50 ? e4 : 100 - e4) / 100) > 0 ? 2 * n3 / (e4 + n3) * 100 : 0, v: e4 + n3, a: t4.a }));
     var t4, n3, e4;
   };
-  var N = function(r4) {
-    return { h: (t4 = c2(r4)).h, s: (u3 = (200 - (n3 = t4.s)) * (e4 = t4.v) / 100) > 0 && u3 < 200 ? n3 * e4 / 100 / (u3 <= 100 ? u3 : 200 - u3) * 100 : 0, l: u3 / 2, a: t4.a };
+  var c2 = function(r4) {
+    return { h: (t4 = h(r4)).h, s: (u3 = (200 - (n3 = t4.s)) * (e4 = t4.v) / 100) > 0 && u3 < 200 ? n3 * e4 / 100 / (u3 <= 100 ? u3 : 200 - u3) * 100 : 0, l: u3 / 2, a: t4.a };
     var t4, n3, e4, u3;
   };
-  var M = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var x = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var H = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var $ = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var w = { string: [[function(r4) {
-    if (!s2.test(r4)) return null;
-    var t4 = r4.length;
-    return t4 <= 5 ? { r: 17 * h(r4, 1), g: 17 * h(r4, 2), b: 17 * h(r4, 3), a: 5 === t4 ? 17 * h(r4, 4) / 255 : 1 } : 7 === t4 || 9 === t4 ? { r: f2(r4, 1), g: f2(r4, 3), b: f2(r4, 5), a: 9 === t4 ? f2(r4, 7) / 255 : 1 } : null;
+  var l2 = /^hsla?\(\s*([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s*,\s*([+-]?\d*\.?\d+)%\s*,\s*([+-]?\d*\.?\d+)%\s*(?:,\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var p = /^hsla?\(\s*([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s+([+-]?\d*\.?\d+)%\s+([+-]?\d*\.?\d+)%\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var v = /^rgba?\(\s*([+-]?\d*\.?\d+)(%)?\s*,\s*([+-]?\d*\.?\d+)(%)?\s*,\s*([+-]?\d*\.?\d+)(%)?\s*(?:,\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var m = /^rgba?\(\s*([+-]?\d*\.?\d+)(%)?\s+([+-]?\d*\.?\d+)(%)?\s+([+-]?\d*\.?\d+)(%)?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var y = { string: [[function(r4) {
+    var t4 = i2.exec(r4);
+    return t4 ? (r4 = t4[1]).length <= 4 ? { r: parseInt(r4[0] + r4[0], 16), g: parseInt(r4[1] + r4[1], 16), b: parseInt(r4[2] + r4[2], 16), a: 4 === r4.length ? n(parseInt(r4[3] + r4[3], 16) / 255, 2) : 1 } : 6 === r4.length || 8 === r4.length ? { r: parseInt(r4.substr(0, 2), 16), g: parseInt(r4.substr(2, 2), 16), b: parseInt(r4.substr(4, 2), 16), a: 8 === r4.length ? n(parseInt(r4.substr(6, 2), 16) / 255, 2) : 1 } : null : null;
   }, "hex"], [function(r4) {
-    var t4 = H.exec(r4);
-    if (t4 && (t4[2] !== t4[4] || t4[4] !== t4[6])) return null;
-    var n3 = t4 || $.exec(r4);
-    return n3 ? i2({ r: Number(n3[1]) / (n3[2] ? 100 / 255 : 1), g: Number(n3[3]) / (n3[4] ? 100 / 255 : 1), b: Number(n3[5]) / (n3[6] ? 100 / 255 : 1), a: void 0 === n3[7] ? 1 : Number(n3[7]) / (n3[8] ? 100 : 1) }) : null;
+    var t4 = v.exec(r4) || m.exec(r4);
+    return t4 ? t4[2] !== t4[4] || t4[4] !== t4[6] ? null : a2({ r: Number(t4[1]) / (t4[2] ? 100 / 255 : 1), g: Number(t4[3]) / (t4[4] ? 100 / 255 : 1), b: Number(t4[5]) / (t4[6] ? 100 / 255 : 1), a: void 0 === t4[7] ? 1 : Number(t4[7]) / (t4[8] ? 100 : 1) }) : null;
   }, "rgb"], [function(t4) {
-    var n3 = M.exec(t4) || x.exec(t4);
+    var n3 = l2.exec(t4) || p.exec(t4);
     if (!n3) return null;
-    var e4, u3, o4 = p({ h: (e4 = n3[1], u3 = n3[2], void 0 === u3 && (u3 = "deg"), Number(e4) * (r2[u3.toLowerCase()] || 1)), s: Number(n3[3]), l: Number(n3[4]), a: void 0 === n3[5] ? 1 : Number(n3[5]) / (n3[6] ? 100 : 1) });
-    return y(o4);
+    var e4, u3, a4 = g({ h: (e4 = n3[1], u3 = n3[2], void 0 === u3 && (u3 = "deg"), Number(e4) * (r2[u3] || 1)), s: Number(n3[3]), l: Number(n3[4]), a: void 0 === n3[5] ? 1 : Number(n3[5]) / (n3[6] ? 100 : 1) });
+    return f2(a4);
   }, "hsl"]], object: [[function(r4) {
-    var n3 = r4.r, e4 = r4.g, u3 = r4.b, o4 = r4.a, a4 = void 0 === o4 ? 1 : o4;
-    return t2(n3) && t2(e4) && t2(u3) ? i2({ r: Number(n3), g: Number(e4), b: Number(u3), a: Number(a4) }) : null;
+    var n3 = r4.r, e4 = r4.g, u3 = r4.b, o4 = r4.a, i4 = void 0 === o4 ? 1 : o4;
+    return t2(n3) && t2(e4) && t2(u3) ? a2({ r: Number(n3), g: Number(e4), b: Number(u3), a: Number(i4) }) : null;
   }, "rgb"], [function(r4) {
-    var n3 = r4.h, e4 = r4.s, u3 = r4.l, o4 = r4.a, a4 = void 0 === o4 ? 1 : o4;
+    var n3 = r4.h, e4 = r4.s, u3 = r4.l, a4 = r4.a, o4 = void 0 === a4 ? 1 : a4;
     if (!t2(n3) || !t2(e4) || !t2(u3)) return null;
-    var i4 = p({ h: Number(n3), s: Number(e4), l: Number(u3), a: Number(a4) });
-    return y(i4);
+    var i4 = g({ h: Number(n3), s: Number(e4), l: Number(u3), a: Number(o4) });
+    return f2(i4);
   }, "hsl"], [function(r4) {
-    var n3 = r4.h, e4 = r4.s, a4 = r4.v, i4 = r4.a, d3 = void 0 === i4 ? 1 : i4;
-    if (!t2(n3) || !t2(e4) || !t2(a4)) return null;
-    var s4 = (function(r5) {
-      return { h: o2(r5.h), s: u(r5.s, 0, 100), v: u(r5.v, 0, 100), a: u(r5.a) };
-    })({ h: Number(n3), s: Number(e4), v: Number(a4), a: Number(d3) });
-    return g(s4);
+    var n3 = r4.h, a4 = r4.s, o4 = r4.v, i4 = r4.a, s4 = void 0 === i4 ? 1 : i4;
+    if (!t2(n3) || !t2(a4) || !t2(o4)) return null;
+    var h3 = (function(r5) {
+      return { h: u(r5.h), s: e2(r5.s, 0, 100), v: e2(r5.v, 0, 100), a: e2(r5.a) };
+    })({ h: Number(n3), s: Number(a4), v: Number(o4), a: Number(s4) });
+    return b(h3);
   }, "hsv"]] };
-  var j = function(r4, t4) {
+  var N = function(r4, t4) {
     for (var n3 = 0; n3 < t4.length; n3++) {
       var e4 = t4[n3][0](r4);
       if (e4) return [e4, t4[n3][1]];
     }
     return [null, void 0];
   };
-  var S = function(r4) {
-    return "string" == typeof r4 ? j(r4.trim(), w.string) : "object" == typeof r4 && null !== r4 ? j(r4, w.object) : [null, void 0];
+  var x = function(r4) {
+    return "string" == typeof r4 ? N(r4.trim(), y.string) : "object" == typeof r4 && null !== r4 ? N(r4, y.object) : [null, void 0];
   };
-  var C = function(r4, t4, n3) {
-    var e4 = N(r4);
-    return { h: e4.h, s: u(e4.s + t4 * (n3 ? e4.s : 100), 0, 100), l: e4.l, a: e4.a };
+  var M = function(r4, t4) {
+    var n3 = c2(r4);
+    return { h: n3.h, s: e2(n3.s + 100 * t4, 0, 100), l: n3.l, a: n3.a };
   };
-  var E = function(r4) {
+  var H = function(r4) {
     return (299 * r4.r + 587 * r4.g + 114 * r4.b) / 1e3 / 255;
   };
-  var L = function(r4, t4, n3) {
-    var e4 = N(r4);
-    return { h: e4.h, s: e4.s, l: u(e4.l + t4 * (n3 ? e4.l : 100), 0, 100), a: e4.a };
+  var $ = function(r4, t4) {
+    var n3 = c2(r4);
+    return { h: n3.h, s: n3.s, l: e2(n3.l + 100 * t4, 0, 100), a: n3.a };
   };
-  var R = (function() {
+  var j = (function() {
     function r4(r5) {
-      this.parsed = S(r5)[0], this.rgba = this.parsed || { r: 0, g: 0, b: 0, a: 1 };
+      this.parsed = x(r5)[0], this.rgba = this.parsed || { r: 0, g: 0, b: 0, a: 1 };
     }
     return r4.prototype.isValid = function() {
       return null !== this.parsed;
     }, r4.prototype.brightness = function() {
-      return n(E(this.rgba) + 1e-9, 2);
+      return n(H(this.rgba), 2);
     }, r4.prototype.isDark = function() {
-      return E(this.rgba) < 0.5;
+      return H(this.rgba) < 0.5;
     }, r4.prototype.isLight = function() {
-      return E(this.rgba) >= 0.5;
+      return H(this.rgba) >= 0.5;
     }, r4.prototype.toHex = function() {
-      return r5 = d(this.rgba), t4 = r5.r, e4 = r5.g, u3 = r5.b, a4 = (o4 = r5.a) < 1 ? v(n(255 * o4)) : "", "#" + v(t4) + v(e4) + v(u3) + a4;
-      var r5, t4, e4, u3, o4, a4;
+      return r5 = o2(this.rgba), t4 = r5.r, e4 = r5.g, u3 = r5.b, i4 = (a4 = r5.a) < 1 ? s2(n(255 * a4)) : "", "#" + s2(t4) + s2(e4) + s2(u3) + i4;
+      var r5, t4, e4, u3, a4, i4;
     }, r4.prototype.toRgb = function() {
-      return d(this.rgba);
+      return o2(this.rgba);
     }, r4.prototype.toRgbString = function() {
-      return r5 = d(this.rgba), t4 = r5.r, n3 = r5.g, e4 = r5.b, (u3 = r5.a) < 1 ? "rgba(" + t4 + ", " + n3 + ", " + e4 + ", " + u3 + ")" : "rgb(" + t4 + ", " + n3 + ", " + e4 + ")";
+      return r5 = o2(this.rgba), t4 = r5.r, n3 = r5.g, e4 = r5.b, (u3 = r5.a) < 1 ? "rgba(" + t4 + ", " + n3 + ", " + e4 + ", " + u3 + ")" : "rgb(" + t4 + ", " + n3 + ", " + e4 + ")";
       var r5, t4, n3, e4, u3;
     }, r4.prototype.toHsl = function() {
-      return m(N(this.rgba));
+      return d(c2(this.rgba));
     }, r4.prototype.toHslString = function() {
-      return r5 = m(N(this.rgba)), t4 = r5.h, n3 = r5.s, e4 = r5.l, (u3 = r5.a) < 1 ? "hsla(" + t4 + ", " + n3 + "%, " + e4 + "%, " + u3 + ")" : "hsl(" + t4 + ", " + n3 + "%, " + e4 + "%)";
+      return r5 = d(c2(this.rgba)), t4 = r5.h, n3 = r5.s, e4 = r5.l, (u3 = r5.a) < 1 ? "hsla(" + t4 + ", " + n3 + "%, " + e4 + "%, " + u3 + ")" : "hsl(" + t4 + ", " + n3 + "%, " + e4 + "%)";
       var r5, t4, n3, e4, u3;
     }, r4.prototype.toHsv = function() {
-      return r5 = c2(this.rgba), { h: a2(r5.h), s: n(r5.s + 1e-9), v: n(r5.v), a: e2(r5.a) };
+      return r5 = h(this.rgba), { h: n(r5.h), s: n(r5.s), v: n(r5.v), a: n(r5.a, 3) };
       var r5;
     }, r4.prototype.invert = function() {
-      return q({ r: 255 - (r5 = this.rgba).r, g: 255 - r5.g, b: 255 - r5.b, a: r5.a });
+      return w({ r: 255 - (r5 = this.rgba).r, g: 255 - r5.g, b: 255 - r5.b, a: r5.a });
       var r5;
-    }, r4.prototype.saturate = function(r5, t4) {
-      return void 0 === r5 && (r5 = 0.1), q(C(this.rgba, r5, null == t4 ? void 0 : t4.relative));
-    }, r4.prototype.desaturate = function(r5, t4) {
-      return void 0 === r5 && (r5 = 0.1), q(C(this.rgba, -r5, null == t4 ? void 0 : t4.relative));
+    }, r4.prototype.saturate = function(r5) {
+      return void 0 === r5 && (r5 = 0.1), w(M(this.rgba, r5));
+    }, r4.prototype.desaturate = function(r5) {
+      return void 0 === r5 && (r5 = 0.1), w(M(this.rgba, -r5));
     }, r4.prototype.grayscale = function() {
-      return q(C(this.rgba, -1));
-    }, r4.prototype.lighten = function(r5, t4) {
-      return void 0 === r5 && (r5 = 0.1), q(L(this.rgba, r5, null == t4 ? void 0 : t4.relative));
-    }, r4.prototype.darken = function(r5, t4) {
-      return void 0 === r5 && (r5 = 0.1), q(L(this.rgba, -r5, null == t4 ? void 0 : t4.relative));
+      return w(M(this.rgba, -1));
+    }, r4.prototype.lighten = function(r5) {
+      return void 0 === r5 && (r5 = 0.1), w($(this.rgba, r5));
+    }, r4.prototype.darken = function(r5) {
+      return void 0 === r5 && (r5 = 0.1), w($(this.rgba, -r5));
     }, r4.prototype.rotate = function(r5) {
-      return void 0 === r5 && (r5 = 15), this.hue(N(this.rgba).h + r5);
+      return void 0 === r5 && (r5 = 15), this.hue(this.hue() + r5);
     }, r4.prototype.alpha = function(r5) {
-      return "number" == typeof r5 ? q({ r: (t4 = this.rgba).r, g: t4.g, b: t4.b, a: r5 }) : e2(this.rgba.a);
+      return "number" == typeof r5 ? w({ r: (t4 = this.rgba).r, g: t4.g, b: t4.b, a: r5 }) : n(this.rgba.a, 3);
       var t4;
     }, r4.prototype.hue = function(r5) {
-      var t4 = N(this.rgba);
-      return "number" == typeof r5 ? q({ h: r5, s: t4.s, l: t4.l, a: t4.a }) : a2(t4.h);
+      var t4 = c2(this.rgba);
+      return "number" == typeof r5 ? w({ h: r5, s: t4.s, l: t4.l, a: t4.a }) : n(t4.h);
     }, r4.prototype.isEqual = function(r5) {
-      return this.toHex() === q(r5).toHex();
+      return this.toHex() === w(r5).toHex();
     }, r4;
   })();
-  var q = function(r4) {
-    return r4 instanceof R ? r4 : new R(r4);
+  var w = function(r4) {
+    return r4 instanceof j ? r4 : new j(r4);
   };
-  var A = [];
-  var D = function(r4) {
+  var S = [];
+  var k = function(r4) {
     r4.forEach(function(r5) {
-      var t4 = "function" == typeof r5 ? r5 : r5.default;
-      A.indexOf(t4) < 0 && (t4(R, w), A.push(t4));
+      S.indexOf(r5) < 0 && (r5(j, y), S.push(r5));
     });
   };
 
@@ -2067,71 +2045,68 @@
     var t4 = r4 / 255;
     return t4 < 0.04045 ? t4 / 12.92 : Math.pow((t4 + 0.055) / 1.055, 2.4);
   };
-  var e3 = function(r4) {
+  var h2 = function(r4) {
     return 255 * (r4 > 31308e-7 ? 1.055 * Math.pow(r4, 1 / 2.4) - 0.055 : 12.92 * r4);
   };
   var o3 = 96.422;
-  var h2 = 100;
+  var e3 = 100;
   var c3 = 82.521;
   var i3 = function(r4) {
     var t4, a4, u3 = { x: 0.9555766 * (t4 = r4).x + -0.0230393 * t4.y + 0.0631636 * t4.z, y: -0.0282895 * t4.x + 1.0099416 * t4.y + 0.0210077 * t4.z, z: 0.0122982 * t4.x + -0.020483 * t4.y + 1.3299098 * t4.z };
-    return a4 = { r: e3(0.032404542 * u3.x - 0.015371385 * u3.y - 4985314e-9 * u3.z), g: e3(-969266e-8 * u3.x + 0.018760108 * u3.y + 41556e-8 * u3.z), b: e3(556434e-9 * u3.x - 2040259e-9 * u3.y + 0.010572252 * u3.z), a: r4.a }, { r: n2(a4.r, 0, 255), g: n2(a4.g, 0, 255), b: n2(a4.b, 0, 255), a: n2(a4.a) };
+    return a4 = { r: h2(0.032404542 * u3.x - 0.015371385 * u3.y - 4985314e-9 * u3.z), g: h2(-969266e-8 * u3.x + 0.018760108 * u3.y + 41556e-8 * u3.z), b: h2(556434e-9 * u3.x - 2040259e-9 * u3.y + 0.010572252 * u3.z), a: r4.a }, { r: n2(a4.r, 0, 255), g: n2(a4.g, 0, 255), b: n2(a4.b, 0, 255), a: n2(a4.a) };
   };
-  var d2 = function(r4) {
-    var t4 = u2(r4.r), a4 = u2(r4.g), e4 = u2(r4.b);
+  var l3 = function(r4) {
+    var t4 = u2(r4.r), a4 = u2(r4.g), h3 = u2(r4.b);
     return (function(r5) {
-      return { x: n2(r5.x, 0, o3), y: n2(r5.y, 0, h2), z: n2(r5.z, 0, c3), a: n2(r5.a) };
+      return { x: n2(r5.x, 0, o3), y: n2(r5.y, 0, e3), z: n2(r5.z, 0, c3), a: n2(r5.a) };
     })((function(r5) {
       return { x: 1.0478112 * r5.x + 0.0228866 * r5.y + -0.050127 * r5.z, y: 0.0295424 * r5.x + 0.9904844 * r5.y + -0.0170491 * r5.z, z: -92345e-7 * r5.x + 0.0150436 * r5.y + 0.7521316 * r5.z, a: r5.a };
-    })({ x: 100 * (0.4124564 * t4 + 0.3575761 * a4 + 0.1804375 * e4), y: 100 * (0.2126729 * t4 + 0.7151522 * a4 + 0.072175 * e4), z: 100 * (0.0193339 * t4 + 0.119192 * a4 + 0.9503041 * e4), a: r4.a }));
+    })({ x: 100 * (0.4124564 * t4 + 0.3575761 * a4 + 0.1804375 * h3), y: 100 * (0.2126729 * t4 + 0.7151522 * a4 + 0.072175 * h3), z: 100 * (0.0193339 * t4 + 0.119192 * a4 + 0.9503041 * h3), a: r4.a }));
   };
-  var l3 = 216 / 24389;
+  var f3 = 216 / 24389;
   var b2 = 24389 / 27;
-  var f3 = function(r4) {
-    return { l: n2(r4.l, 0, 100), c: r4.c < 0 ? 0 : r4.c, h: (t4 = r4.h, (t4 = isFinite(t4) ? t4 % 360 : 0) < 0 ? t4 + 360 : t4), a: r4.a };
+  var d2 = function(r4) {
+    return { l: n2(r4.l, 0, 100), c: r4.c, h: (t4 = r4.h, (t4 = isFinite(t4) ? t4 % 360 : 0) > 0 ? t4 : t4 + 360), a: r4.a };
     var t4;
   };
-  var v2 = function(r4) {
-    return { l: a3(r4.l, 2), c: a3(r4.c, 2), h: (u3 = r4.h, e4 = 2, void 0 === e4 && (e4 = 0), a3(e4 ? u3 : u3 + 1e-9, e4) % 360), a: (t4 = r4.a, n3 = Math.round(100 * t4) / 100, Math.round(255 * n3) === 255 * t4 ? n3 : Math.round(1e3 * t4) / 1e3) };
-    var t4, n3, u3, e4;
-  };
-  var M2 = function(r4) {
-    var a4 = r4.l, n3 = r4.c, u3 = r4.h, e4 = r4.a, o4 = void 0 === e4 ? 1 : e4;
-    if (true === r4.ok || !t3(a4) || !t3(n3) || !t3(u3)) return null;
-    var h3 = f3({ l: Number(a4), c: Number(n3), h: Number(u3), a: Number(o4) });
-    return y2(h3);
-  };
   var p2 = function(r4) {
-    var t4 = (function(r5) {
-      var t5 = d2(r5), a4 = t5.x / o3, n4 = t5.y / h2, u4 = t5.z / c3;
-      a4 = a4 > l3 ? Math.cbrt(a4) : (b2 * a4 + 16) / 116, n4 = n4 > l3 ? Math.cbrt(n4) : (b2 * n4 + 16) / 116, u4 = u4 > l3 ? Math.cbrt(u4) : (b2 * u4 + 16) / 116;
-      var e5 = r5.r === r5.g && r5.g === r5.b;
-      return { l: 116 * n4 - 16, a: e5 ? 0 : 500 * (a4 - n4), b: e5 ? 0 : 200 * (n4 - u4), alpha: t5.a };
-    })(r4), n3 = a3(t4.a, 3), u3 = a3(t4.b, 3), e4 = Math.atan2(u3, n3) / Math.PI * 180;
-    return { l: t4.l, c: Math.sqrt(n3 * n3 + u3 * u3), h: e4 < 0 ? e4 + 360 : e4, a: t4.alpha };
+    return { l: a3(r4.l, 2), c: a3(r4.c, 2), h: a3(r4.h, 2), a: a3(r4.a, 3) };
+  };
+  var v2 = function(r4) {
+    var a4 = r4.l, n3 = r4.c, u3 = r4.h, h3 = r4.a, o4 = void 0 === h3 ? 1 : h3;
+    if (!t3(a4) || !t3(n3) || !t3(u3)) return null;
+    var e4 = d2({ l: Number(a4), c: Number(n3), h: Number(u3), a: Number(o4) });
+    return M2(e4);
   };
   var y2 = function(r4) {
-    return t4 = { l: r4.l, a: r4.c * Math.cos(r4.h * Math.PI / 180), b: r4.c * Math.sin(r4.h * Math.PI / 180), alpha: r4.a }, n3 = t4.a / 500 + (a4 = (t4.l + 16) / 116), u3 = a4 - t4.b / 200, e4 = i3({ x: (Math.pow(n3, 3) > l3 ? Math.pow(n3, 3) : (116 * n3 - 16) / b2) * o3, y: (t4.l > 8 ? Math.pow((t4.l + 16) / 116, 3) : t4.l / b2) * h2, z: (Math.pow(u3, 3) > l3 ? Math.pow(u3, 3) : (116 * u3 - 16) / b2) * c3, a: t4.alpha }), t4.a || t4.b || (e4.r = e4.b = e4.g), e4;
-    var t4, a4, n3, u3, e4;
+    var t4 = (function(r5) {
+      var t5 = l3(r5), a4 = t5.x / o3, n4 = t5.y / e3, u4 = t5.z / c3;
+      return a4 = a4 > f3 ? Math.cbrt(a4) : (b2 * a4 + 16) / 116, { l: 116 * (n4 = n4 > f3 ? Math.cbrt(n4) : (b2 * n4 + 16) / 116) - 16, a: 500 * (a4 - n4), b: 200 * (n4 - (u4 = u4 > f3 ? Math.cbrt(u4) : (b2 * u4 + 16) / 116)), alpha: t5.a };
+    })(r4), n3 = a3(t4.a, 3), u3 = a3(t4.b, 3), h3 = Math.atan2(u3, n3) / Math.PI * 180;
+    return { l: t4.l, c: Math.sqrt(n3 * n3 + u3 * u3), h: h3 < 0 ? h3 + 360 : h3, a: t4.alpha };
   };
-  var s3 = /^lch\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
-  var x2 = function(t4) {
-    var a4 = s3.exec(t4);
+  var M2 = function(r4) {
+    return t4 = { l: r4.l, a: r4.c * Math.cos(r4.h * Math.PI / 180), b: r4.c * Math.sin(r4.h * Math.PI / 180), alpha: r4.a }, n3 = t4.a / 500 + (a4 = (t4.l + 16) / 116), u3 = a4 - t4.b / 200, i3({ x: (Math.pow(n3, 3) > f3 ? Math.pow(n3, 3) : (116 * n3 - 16) / b2) * o3, y: (t4.l > 8 ? Math.pow((t4.l + 16) / 116, 3) : t4.l / b2) * e3, z: (Math.pow(u3, 3) > f3 ? Math.pow(u3, 3) : (116 * u3 - 16) / b2) * c3, a: t4.alpha });
+    var t4, a4, n3, u3;
+  };
+  var x2 = /^lch\(\s*([+-]?\d*\.?\d+)%\s+([+-]?\d*\.?\d+)\s+([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
+  var s3 = function(t4) {
+    var a4 = x2.exec(t4);
     if (!a4) return null;
-    var n3, u3, e4 = f3({ l: Number(a4[1]), c: Number(a4[2]) * (a4[3] ? 1.5 : 1), h: (n3 = a4[4], u3 = a4[5], void 0 === u3 && (u3 = "deg"), Number(n3) * (r3[u3.toLowerCase()] || 1)), a: void 0 === a4[6] ? 1 : Number(a4[6]) / (a4[7] ? 100 : 1) });
-    return y2(e4);
+    var n3, u3, h3 = d2({ l: Number(a4[1]), c: Number(a4[2]), h: (n3 = a4[3], u3 = a4[4], void 0 === u3 && (u3 = "deg"), Number(n3) * (r3[u3] || 1)), a: void 0 === a4[5] ? 1 : Number(a4[5]) / (a4[6] ? 100 : 1) });
+    return M2(h3);
   };
-  var g2 = function(r4, t4) {
+  function lch_default(r4, t4) {
     r4.prototype.toLch = function() {
-      return v2(p2(this.rgba));
+      return p2(y2(this.rgba));
     }, r4.prototype.toLchString = function() {
-      return r5 = v2(p2(this.rgba)), t5 = r5.l, a4 = r5.c, n3 = r5.h, (u3 = r5.a) < 1 ? "lch(" + t5 + "% " + a4 + " " + n3 + " / " + u3 + ")" : "lch(" + t5 + "% " + a4 + " " + n3 + ")";
+      return r5 = p2(y2(this.rgba)), t5 = r5.l, a4 = r5.c, n3 = r5.h, (u3 = r5.a) < 1 ? "lch(" + t5 + "% " + a4 + " " + n3 + " / " + u3 + ")" : "lch(" + t5 + "% " + a4 + " " + n3 + ")";
       var r5, t5, a4, n3, u3;
-    }, t4.string.push([x2, "lch"]), t4.object.push([M2, "lch"]);
-  };
+    }, t4.string.push([s3, "lch"]), t4.object.push([v2, "lch"]);
+  }
 
   // src/common/theme-file.ts
-  D([g2]);
+  k([lch_default]);
   var MAX_THEME_FILE_SIZE = 20 * 1024 * 1024;
   var defaultColors = {
     "--color-accent": "#4a9eff",
@@ -2142,7 +2117,7 @@
     "--color-base03": "#5a5a5a"
   };
   function isValidColor(value) {
-    return typeof value === "string" && value.length <= 100 && q(value).isValid();
+    return typeof value === "string" && value.length <= 100 && w(value).isValid();
   }
   function repairThemeColors(colors) {
     const result = {};
@@ -2150,8 +2125,8 @@
       const color = colors[key];
       result[key] = isValidColor(color) ? color : defaultColors[key];
     }
-    const text = q(result["--color-text"]);
-    const base00 = q(result["--color-base00"]);
+    const text = w(result["--color-text"]);
+    const base00 = w(result["--color-base00"]);
     const derived = {
       "--color-splashtext": text.toHex(),
       "--darken-background": base00.alpha(0.3).toHex(),
@@ -2883,6 +2858,10 @@
         const image = await getImage(message.id);
         sendResponse(image || null);
         console.log(`Image with id:${message.id} sent.`);
+      }
+      if (message.action === "removeImage") {
+        await removeImage(message.id);
+        sendResponse({ success: true });
       }
       if (message.action === "getBase64") {
         const base64 = await getBase642(message.link);

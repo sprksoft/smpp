@@ -38,7 +38,7 @@
 .enableAnimations .smpp-eyedropper-overlay {
   animation: smppEyedropperFade 0.3s ease-out;
   transition:
-    background-color 0.25s ease-in,
+    background-color 0.2s ease-in-out,
     backdrop-filter 0.25s ease-in;
 }
 

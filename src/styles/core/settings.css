@@ -50,9 +50,10 @@
 }
 
 .enableAnimations .settings-category-button-js {
-  transition-property: background-color, border-color, transform, font-weight;
-  transition-duration: 0.15s;
-  transition-timing-function: ease-in-out;
+  transition-property:
+    background-color, border-color, transform, font-weight, scale !important;
+  transition-duration: 0.15s !important;
+  transition-timing-function: ease-in-out !important;
 }
 .enableAnimations .settings-category-button-js:hover {
   scale: 1.01;
@@ -167,7 +168,7 @@
 
 .enableAnimations .settings-page-slider {
   transition:
-    opacity 0.2s,
+    opacity 0.2s ease-in-out,
     border-color 0.2s ease-in-out;
 }
 .settings-page-weather-overlay-container
@@ -309,7 +310,7 @@ label.settings-page-image-button-wrapper:has(input:checked) {
   transition:
     transform 0.2s,
     filter 0.2s,
-    outline 0.2s;
+    outline 0.2s ease-in-out;
 }
 
 .settings-page-theme-title {
@@ -486,7 +487,7 @@ label.settings-page-image-button-wrapper:has(input:checked) {
 
 .enableAnimations
   input.settings-page-keybinding-input[type="text"]:not(.aaaaaa):read-only {
-  transition: opacity 0.1s ease-in-out !important;
+  transition: opacity 0.2s ease-in-out !important;
 }
 
 input.settings-page-keybinding-input[type="text"]:not(.aaaaaa):read-only {
@@ -571,9 +572,10 @@ input.settings-page-keybinding-input[type="text"]:not(
 }
 
 .enableAnimations .settings-page-reset-button {
-  transition-property: border-color, background-color, transform;
-  transition-duration: 0.15s;
-  transition-timing-function: ease-in-out;
+  transition-property:
+    border-color, background-color, transform, scale !important;
+  transition-duration: 0.15s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .settings-page-reset-button:hover {
@@ -661,9 +663,9 @@ input.settings-page-keybinding-input[type="text"]:not(
 
 .enableAnimations .reset-popup-cancel,
 .enableAnimations .reset-popup-confirm {
-  transition-property: color, background-color, transform;
-  transition-duration: 0.15s;
-  transition-timing-function: ease-in-out;
+  transition-property: color, background-color, transform, scale !important;
+  transition-duration: 0.15s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .reset-popup-cancel {
@@ -751,7 +753,7 @@ input.settings-page-keybinding-input[type="text"]:not(
     scale 0.1s ease-in-out,
     border-color 0.2s ease-in-out,
     background 0.2s ease-in-out,
-    opacity 0.1s ease-out;
+    opacity 0.2s ease-in-out !important;
 }
 
 .keybind-unbind-button {
@@ -951,9 +953,10 @@ input.settings-page-keybinding-input[type="text"]:not(
 }
 
 .enableAnimations .copy-hex-button {
-  transition-property: border-color, background-color, transform, stroke;
-  transition-duration: 0.15s;
-  transition-timing-function: ease-in-out;
+  transition-property:
+    border-color, background-color, transform, stroke, scale !important;
+  transition-duration: 0.15s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .copy-hex-button:hover {
@@ -1006,11 +1009,12 @@ input.settings-page-keybinding-input[type="text"]:not(
 
 .enableAnimations .bottom-container-button {
   transition:
-    border-color 0.15s ease-in-out,
-    background-color 0.15s ease-in-out,
+    border-color 0.2s ease-in-out,
+    background-color 0.2s ease-in-out,
     transform 0.15s ease-in-out,
-    stroke 0.15s ease-in-out,
-    opacity 0.15s ease-in-out 0.15s;
+    stroke 0.2s ease-in-out,
+    opacity 0.15s ease-in-out 0.15s,
+    scale 0.2s ease-in-out !important;
 }
 
 .bottom-container-button:hover {
@@ -1340,9 +1344,10 @@ button.remove-custom-theme > svg {
 }
 
 .enableAnimations button.remove-custom-theme {
-  transition-property: border-color, background-color, transform, stroke;
-  transition-duration: 0.15s;
-  transition-timing-function: ease-in-out;
+  transition-property:
+    border-color, background-color, transform, stroke, scale !important;
+  transition-duration: 0.15s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 button.remove-custom-theme:hover {
@@ -1386,9 +1391,10 @@ button.open-theme-editor-button {
 }
 
 .enableAnimations button.open-theme-editor-button {
-  transition-property: border-color, background-color, transform, stroke;
-  transition-duration: 0.15s;
-  transition-timing-function: ease-in-out;
+  transition-property:
+    border-color, background-color, transform, stroke, scale !important;
+  transition-duration: 0.15s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 button.open-theme-editor-button:hover {
@@ -1468,7 +1474,8 @@ button.open-theme-editor-button:hover {
 }
 
 .enableAnimations .generate-theme-control {
-  transition-property: border-color, background-color, transform !important;
+  transition-property:
+    border-color, background-color, transform, scale !important;
   transition-duration: 0.15s !important;
   transition-timing-function: ease-in-out !important;
 }
@@ -1724,7 +1731,7 @@ button.open-theme-editor-button:hover {
 .enableAnimations .compact-theme-option-text {
   transition-property: border-color, background;
   transition-duration: 0.2s;
-  transition-timing-function: ease-out;
+  transition-timing-function: ease-in-out;
 }
 
 .enableAnimations .compact-theme-option {

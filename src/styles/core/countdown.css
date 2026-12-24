@@ -1,122 +1,135 @@
 .countdown-widget {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.75rem;
+  color: var(--color-text);
 }
 
 .countdown-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  margin-bottom: 0;
 }
 
 .countdown-title {
-  font-size: 1.2rem;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.5rem;
   font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .countdown-edit-button {
-  background-color: var(--color-base01);
-  color: var(--color-text);
-  border: none;
-  border-radius: 8px;
-  padding: 4px 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
 }
 
-.countdown-edit-button:hover {
-  background-color: var(--color-base02);
+.countdown-edit-button svg {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
-.countdown-hint {
-  font-size: 0.95rem;
-  color: var(--color-text);
-  opacity: 0.6;
-}
-
-.countdown-input {
-  width: 100%;
-  box-sizing: border-box;
-  background-color: var(--darken-background);
-  color: var(--color-text);
-  border: none;
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-family: inherit;
-  font-size: 1rem;
-}
-
-.countdown-input:focus {
-  outline: 2px solid var(--color-accent);
-}
-
-.countdown-button {
-  background-color: var(--color-base01);
-  color: var(--color-text);
-  border: none;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.countdown-button:hover {
-  background-color: var(--color-base02);
-}
-
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.countdown-unit {
+.countdown-hero {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  overflow: hidden;
-  background-color: var(--darken-background);
-  border-radius: 10px;
-  padding: 10px 4px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
 }
 
-.countdown-unit-value {
-  max-width: 100%;
-  font-size: 1.5rem;
-  font-weight: 800;
+.countdown-value {
+  font-size: 3.5rem;
+  font-weight: 700;
   line-height: 1;
-  white-space: nowrap;
-  color: var(--color-text);
   font-variant-numeric: tabular-nums;
 }
 
-.countdown-unit-label {
-  max-width: 100%;
-  font-size: 0.7rem;
+.countdown-unit {
+  font-size: 1.35rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  text-align: center;
-  overflow-wrap: anywhere;
-  color: var(--color-text);
+  opacity: 0.75;
+}
+
+.countdown-rest {
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.countdown-rest[hidden] {
+  display: none;
+}
+
+.countdown-target {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--color-base03);
+  font-size: 0.95rem;
   opacity: 0.7;
 }
 
-.countdown-done-message {
-  display: none;
-  text-align: center;
-  font-size: 1rem;
-  font-weight: 800;
+.countdown-target::first-letter {
+  text-transform: uppercase;
+}
+
+.countdown-widget.is-done .countdown-value {
+  font-size: 2rem;
   color: var(--color-accent);
 }
 
-.countdown-done-message.visible {
-  display: block;
+.countdown-field {
+  display: flex;
+  margin: 0 !important;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.countdown-field-label {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.countdown-input {
+  height: 2.75rem;
+  font-size: 1rem;
+}
+
+.countdown-when {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 0.5rem;
+}
+
+.countdown-error {
+  font-size: 0.9rem;
+  color: var(--color-red);
+}
+
+.countdown-error:empty {
+  display: none;
+}
+
+.countdown-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.countdown-action {
+  flex: 1;
+  height: 2.75rem;
+  font-size: 1rem;
+}
+
+.countdown-primary {
+  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.countdown-primary:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 32%, transparent);
 }

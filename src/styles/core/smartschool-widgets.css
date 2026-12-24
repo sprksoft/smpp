@@ -42,9 +42,7 @@ h2.assignments-title {
 
 .task-metadata {
   margin-top: 2px;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   line-height: 1.35;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
   opacity: 0.7;
 }

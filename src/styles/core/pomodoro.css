@@ -1,45 +1,56 @@
 .smpp-pomodoro {
+  --pomo-color: var(--color-accent);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 0;
-  gap: 0.75rem;
-  font-family: inherit;
-  color: inherit;
+  gap: 1rem;
   width: 100%;
   box-sizing: border-box;
+  color: var(--color-text);
 }
 
-.pomo-header {
-  width: 100%;
+.smpp-pomodoro[data-phase="break"] {
+  --pomo-color: var(--color-green);
+}
+
+.smpp-pomo-header {
+  align-self: stretch;
   margin-bottom: 0;
+}
+
+.smpp-tray-tile-preview .smpp-pomo-header {
+  display: none;
 }
 
 .smpp-pomo-ring-wrap {
   position: relative;
-  width: 170px;
-  height: 170px;
+  width: 12.5rem;
+  height: 12.5rem;
 }
 
 .smpp-pomo-ring {
-  width: 170px;
-  height: 170px;
+  display: block;
+  width: 100%;
+  height: 100%;
   transform: rotate(-90deg);
 }
 
-.smpp-pomo-ring-bg {
+.smpp-pomo-ring-track,
+.smpp-pomo-ring-progress {
   fill: none;
-  stroke: var(--color-base03);
-  stroke-width: 5;
+  stroke-width: 4;
 }
 
-.smpp-pomo-ring-fg {
-  fill: none;
-  stroke: var(--color-accent, currentColor);
-  stroke-width: 5;
+.smpp-pomo-ring-track {
+  stroke: var(--color-base03);
+}
+
+.smpp-pomo-ring-progress {
+  stroke: var(--pomo-color);
   stroke-linecap: round;
-  transition: stroke-dashoffset 1s linear;
+  transition:
+    stroke-dashoffset 1s linear,
+    stroke 0.2s ease-in-out;
 }
 
 .smpp-pomo-center {
@@ -49,73 +60,105 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
 }
 
-.smpp-pomo-timer {
-  font-size: 1.9rem;
-  font-weight: 800;
+.smpp-pomo-time {
+  font-size: 2.75rem;
+  font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: inherit;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0;
   white-space: nowrap;
 }
 
-.smpp-pomo-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-top: 0.35rem;
-  opacity: 0.6;
-  color: inherit;
+.smpp-pomo-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.smpp-pomo-phase::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--pomo-color);
+}
+
+.smpp-pomodoro.is-running .smpp-pomo-phase::before {
+  animation: smpp-pomo-pulse 2s ease-in-out infinite;
+}
+
+@keyframes smpp-pomo-pulse {
+  50% {
+    opacity: 0.3;
+  }
 }
 
 .smpp-pomo-controls {
-  width: 100%;
   display: flex;
+  align-items: stretch;
   justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
 }
 
-.smpp-pomo-btn {
-  width: 100%;
-  max-width: 12rem;
-  height: 2.5rem;
+.smpp-pomo-controls:not(:has(> button:not([hidden]))) {
+  display: none;
+}
+
+.smpp-pomo-controls > button {
+  height: 2.75rem;
   font-size: 1rem;
 }
 
-.pomo-seg {
-  cursor: pointer;
-  user-select: none;
-  transition:
-    background 0.15s,
-    color 0.15s;
-  border-radius: 0.5rem;
-  padding: 0 0.15rem;
+.smpp-pomo-controls > button[hidden] {
+  display: none;
 }
-.pomo-seg:hover:not(.disabled) {
-  background-color: var(--color-base02);
-}
-.pomo-seg.disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-.pomo-seg .pomo-edit-input {
-  width: 5ch;
-  background: transparent;
-  border: none;
-  color: inherit;
-  font: inherit;
-  font-weight: 800;
-  text-align: center;
-  outline: none;
+
+.smpp-pomo-icon-btn {
+  flex: 0 0 2.75rem;
   padding: 0;
 }
 
-.smpp-tray-tile-preview .pomo-header {
+.smpp-pomo-icon-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.smpp-pomo-primary,
+.smpp-pomo-skip,
+.smpp-pomo-stop {
+  flex: 1;
+}
+
+.smpp-pomo-primary {
+  border-color: var(--pomo-color);
+  background-color: color-mix(in srgb, var(--pomo-color) 20%, transparent);
+}
+
+.smpp-pomo-primary:hover {
+  border-color: var(--pomo-color);
+  background-color: color-mix(in srgb, var(--pomo-color) 32%, transparent);
+}
+
+.smpp-pomo-note {
+  font-size: 0.9rem;
+  text-align: center;
+  opacity: 0.65;
+}
+
+.smpp-pomo-note:empty {
   display: none;
+}
+
+body:not(.enableAnimations) .smpp-pomo-ring-progress,
+body:not(.enableAnimations) .smpp-pomo-phase::before {
+  transition: none;
+  animation: none !important;
 }
 
 body.smpp-pomodoro-active .smpp-tray,
@@ -135,7 +178,8 @@ body.smpp-pomodoro-active .smpp-widget.smpp-game-widget {
   user-select: none !important;
   transition:
     filter 0.3s,
-    opacity 0.3s !important;
+    opacity 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
 }
 
 body.smpp-pomodoro-active #settings-window,

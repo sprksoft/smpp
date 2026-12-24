@@ -64,7 +64,7 @@
   margin-right: auto;
   padding: 0.3rem 0.6rem;
   border-radius: 0.75rem;
-  transition: opacity 0.15s ease-in-out;
+  transition: opacity 0.2s ease-in-out;
 }
 
 .smpp-popup-check:hover {
@@ -93,8 +93,8 @@
 
 .enableAnimations .smpp-popup-check input {
   transition:
-    background-color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out,
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
     background-size 0.2s cubic-bezier(0.01, 1.13, 0.32, 0.96);
 }
 
@@ -145,9 +145,10 @@
 }
 
 .enableAnimations .smpp-popup-btn {
-  transition-property: color, background-color, border-color, transform;
-  transition-duration: 0.15s;
-  transition-timing-function: ease-in-out;
+  transition-property:
+    color, background-color, border-color, transform, scale !important;
+  transition-duration: 0.15s !important;
+  transition-timing-function: ease-in-out !important;
 }
 
 .smpp-popup-btn:active {

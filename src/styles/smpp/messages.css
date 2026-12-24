@@ -1037,7 +1037,13 @@ a.menu-type.menu-linkbutton.smsc-linkbutton {
 }
 
 .enableAnimations button {
-  transition: scale 0.2s ease-in-out !important;
+  transition:
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    opacity 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
 }
 
 button:active {

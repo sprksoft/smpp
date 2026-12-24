@@ -15,7 +15,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "build": "esbuild src/index.ts src/background-scripts/index.ts smpp=src/styles/entry-smpp.css classic=src/styles/entry-classic.css --bundle --external:*.png --external:*.svg --external:\"\" --outbase=src --outdir=./extension && tsc"
+    "build": "esbuild src/index.ts src/background-scripts/index.ts smpp=src/styles/entry-smpp.css classic=src/styles/entry-classic.css --bundle --loader:.md=text --external:*.png --external:*.svg --external:\"\" --outbase=src --outdir=./extension && tsc"
   },
   "devDependencies": {
     "@types/colorthief": "^2.6.0",

@@ -2,106 +2,299 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  width: 100%;
+  color: var(--color-text);
 }
 
 .quicks-header {
   margin-bottom: 0;
 }
 
+.quicks-widget .smpp-widget-button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+
 .quicks-add-button {
-  width: 1.9rem;
-  height: 1.9rem;
-  padding: 0;
-  font-size: 1.1rem;
-  line-height: 1;
+  padding-left: 0.65rem;
+}
+
+.quicks-widget-form-open .quicks-add-button {
+  visibility: hidden;
 }
 
 .quicks-list {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.15rem;
+  margin: 0 -0.5rem;
 }
 
 .quicks-item {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  border-radius: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  background-color: color-mix(in srgb, var(--color-text) 7%, transparent);
-  color: var(--color-text);
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
+  border-radius: 1rem;
 }
 
-.quicks-item:hover {
-  background-color: color-mix(in srgb, var(--color-text) 13%, transparent);
+.quicks-item:hover,
+.quicks-item:focus-within {
+  background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
 }
 
-.quicks-item-name {
+.quicks-link {
+  flex: 1;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: inherit;
+  color: inherit !important;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+
+.quicks-link:hover,
+.quicks-link:focus,
+.quicks-link * {
+  text-decoration: none !important;
+}
+
+.quicks-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.smpp-widget-edit-mode .quicks-link {
+  pointer-events: none;
+}
+
+.quicks-tile {
+  --quick-color: var(--color-accent);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, var(--quick-color) 22%, transparent);
+  color: color-mix(in srgb, var(--quick-color) 65%, var(--color-text));
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.quicks-tile[data-hue="1"] {
+  --quick-color: var(--color-blue);
+}
+
+.quicks-tile[data-hue="2"] {
+  --quick-color: var(--color-green);
+}
+
+.quicks-tile[data-hue="3"] {
+  --quick-color: var(--color-orange);
+}
+
+.quicks-tile[data-hue="4"] {
+  --quick-color: var(--color-red);
+}
+
+.quicks-tile[data-hue="5"] {
+  --quick-color: var(--color-yellow);
+}
+
+.quicks-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.quicks-name,
+.quicks-host {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.quicks-delete-button {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0;
-  opacity: 0;
-  background: none;
-  color: var(--color-text);
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition:
-    opacity 0.15s ease,
-    background-color 0.15s ease,
-    color 0.15s ease;
+.quicks-name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
-.quicks-item:hover .quicks-delete-button,
-.quicks-delete-button:focus-visible {
+.quicks-host {
+  font-size: 0.8rem;
+  line-height: 1.25;
+  opacity: 0.6;
+}
+
+.quicks-actions {
+  flex: none;
+  display: flex;
+  gap: 0.15rem;
+  padding-right: 0.4rem;
+  opacity: 0;
+}
+
+.quicks-item:hover .quicks-actions,
+.quicks-item:focus-within .quicks-actions,
+.quicks-item-confirming .quicks-actions {
   opacity: 1;
 }
 
-.quicks-delete-button:hover {
+.smpp-widget-edit-mode .quicks-actions {
+  display: none;
+}
+
+.quicks-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.65rem;
+  background: none;
+  color: var(--color-text);
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.quicks-action svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.quicks-action:hover,
+.quicks-action:focus-visible {
+  opacity: 1;
+  background-color: color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.quicks-action:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.quicks-action-delete:hover,
+.quicks-action-delete:focus-visible {
   color: var(--color-red);
   background-color: color-mix(in srgb, var(--color-red) 15%, transparent);
 }
 
-.quicks-delete-button svg {
-  width: 1rem;
-  height: 1rem;
-  stroke: currentColor;
+.quicks-item-confirming .quicks-action-delete {
+  opacity: 1;
+  color: var(--color-base01);
+  background-color: var(--color-red);
+}
+
+.quicks-item-confirming .quicks-action-delete:hover {
+  color: var(--color-base01);
+  background-color: color-mix(in srgb, var(--color-red) 85%, transparent);
 }
 
 .quicks-empty {
-  padding: 0.25rem 0;
-  font-size: 0.9rem;
-  color: var(--color-text);
-  opacity: 0.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.5rem 0.5rem;
+  text-align: center;
+}
+
+.quicks-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.25rem;
+  border-radius: 1rem;
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-accent);
+}
+
+.quicks-empty-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.quicks-empty-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.quicks-empty-hint {
+  max-width: 15rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  opacity: 0.65;
+}
+
+.quicks-empty .quicks-primary-button {
+  margin-top: 0.5rem;
 }
 
 .quicks-form {
   display: none;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
 }
 
 .quicks-form.quicks-form-visible {
   display: flex;
 }
 
-.quicks-save-button {
-  padding: 0.45rem 0.75rem;
+.quicks-input {
+  height: 2.5rem;
+}
+
+.quicks-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.quicks-form-buttons .smpp-widget-button {
+  height: 2.25rem;
+}
+
+.quicks-cancel-button {
+  border-color: transparent;
+  background: none;
+}
+
+.quicks-primary-button {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-base01);
+}
+
+.quicks-primary-button:hover {
+  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 85%, transparent);
+}
+
+.enableAnimations .quicks-item {
+  transition: background-color 0.2s ease-in-out;
+}
+
+.enableAnimations .quicks-actions {
+  transition: opacity 0.2s ease-in-out;
+}
+
+.enableAnimations .quicks-action {
+  transition:
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    opacity 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
 }

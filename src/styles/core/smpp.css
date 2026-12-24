@@ -47,7 +47,7 @@
 
 .enableAnimations .smpp-file-input-button {
   transition:
-    opacity 0.3s,
+    opacity 0.2s ease-in-out,
     filter 0.3s,
     border-color ease-in-out 0.3s !important;
 }

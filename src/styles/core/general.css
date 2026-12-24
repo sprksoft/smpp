@@ -10,7 +10,7 @@
 }
 
 .enableAnimations .popupinput {
-  transition: border-color 0.3s !important;
+  transition: border-color 0.2s ease-in-out !important;
 }
 
 /* The switch - the box around the slider */
@@ -191,8 +191,8 @@ input:checked + .slider:before {
 
 .enableAnimations .main-slider {
   transition:
-    opacity 0.2s,
-    border-color 0.2s !important;
+    opacity 0.2s ease-in-out,
+    border-color 0.2s ease-in-out !important;
 }
 
 .main-slider::-webkit-slider-thumb {
@@ -261,7 +261,9 @@ input:checked + .slider:before {
 }
 
 .enableAnimations .bigdiscordbutton:hover {
-  transition: ease-in !important;
+  transition:
+    ease-in,
+    scale 0.2s ease-in-out !important;
   transition-duration: 0.1s !important;
 }
 
@@ -286,7 +288,7 @@ input:checked + .slider:before {
 }
 
 .enableAnimations .color-label {
-  transition: opacity 0.1s ease-in;
+  transition: opacity 0.2s ease-in-out;
 }
 
 .color-picker-container:hover .color-label {
@@ -360,7 +362,7 @@ input#background-blur-amount-slider {
 }
 
 .enableAnimations .base-window {
-  transition: border-color 0.3s;
+  transition: border-color 0.2s ease-in-out;
 }
 
 @keyframes popIn {
@@ -406,9 +408,9 @@ input#background-blur-amount-slider {
 }
 
 .enableAnimations .window-button svg {
-  transition-property: background, transform, border-color;
-  transition-duration: 0.2s;
-  transition-timing-function: cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  transition-property: background, transform, border-color, scale !important;
+  transition-duration: 0.2s !important;
+  transition-timing-function: cubic-bezier(0.18, 0.89, 0.32, 1.28) !important;
 }
 
 .enableAnimations .window-button:hover svg {

@@ -89,7 +89,7 @@ html {
   border-radius: 4rem;
 }
 .enableAnimations .smpp-news-editor {
-  transition: background-color 0.3s;
+  transition: background-color 0.2s ease-in-out;
 }
 .smpp-news-container.show-news .smpp-news-editor {
   background-color: var(--darken-background);
@@ -318,7 +318,7 @@ body.smpp-widget-dragging-something
 
 .enableAnimations .topnav {
   transition:
-    opacity 0.3s ease-in-out,
+    opacity 0.2s ease-in-out,
     filter 0.3s ease-in-out !important;
 }
 
@@ -355,7 +355,6 @@ body.smpp-tray-collapsed {
   height: calc(100% - 6rem - var(--smpp-tray-space, 0px));
 }
 
-/* Remove button: edit mode only, on hover or keyboard focus. */
 .smpp-widget-remove {
   display: none;
 }
@@ -368,38 +367,42 @@ body.smpp-tray-collapsed {
 
 .smpp-widget-edit-mode .smpp-widget > .smpp-widget-remove {
   position: absolute;
-  top: -0.75rem;
-  right: -0.75rem;
+  top: 0.625rem;
+  right: 0.625rem;
   z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: 2px solid var(--color-base03);
   border-radius: 50%;
   background-color: var(--color-base01);
-  box-shadow: 0 2px 8px var(--color-shadow);
+  color: var(--color-red);
+  box-shadow: 0 4px 14px var(--color-shadow);
   cursor: pointer;
-  opacity: 0;
-  /* Edit mode turns off pointer events on everything inside a widget. */
   pointer-events: auto;
 }
 
 .smpp-widget-remove svg {
-  width: 1.2rem;
-  height: 1.2rem;
-  stroke: var(--color-red);
+  width: 1.3rem;
+  height: 1.3rem;
+  stroke: currentColor;
 }
 
-.smpp-widget-edit-mode .smpp-widget:hover > .smpp-widget-remove,
-.smpp-widget-edit-mode .smpp-widget > .smpp-widget-remove:focus-visible {
-  opacity: 1;
+.smpp-widget-edit-mode .smpp-widget > .smpp-widget-remove:hover {
+  border-color: var(--color-red);
+  background-color: color-mix(
+    in srgb,
+    var(--color-red) 16%,
+    var(--color-base01)
+  );
+  transform: scale(1.08);
 }
 
-.smpp-widget-remove:hover {
-  background-color: var(--color-base02);
+.smpp-widget-edit-mode .smpp-widget > .smpp-widget-remove:active {
+  transform: scale(0.94);
 }
 
 .smpp-widget-remove:focus-visible {
@@ -408,7 +411,8 @@ body.smpp-tray-collapsed {
 }
 
 .smpp-widget-dragging-something .smpp-widget > .smpp-widget-remove {
-  opacity: 0 !important;
+  opacity: 0;
+  transform: scale(0.8);
   pointer-events: none;
 }
 
@@ -416,10 +420,25 @@ body.smpp-tray-collapsed {
   display: none;
 }
 
-.enableAnimations .smpp-widget-remove {
+.enableAnimations .smpp-widget-edit-mode .smpp-widget > .smpp-widget-remove {
+  animation: smppWidgetRemoveIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
   transition:
-    opacity 0.15s ease,
-    background-color 0.15s ease;
+    opacity 0.2s ease-in-out,
+    transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
+}
+
+@keyframes smppWidgetRemoveIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* A widget that was just added, for a moment. */
@@ -570,7 +589,8 @@ svg .pencil {
     transition: none !important;
   }
   .smpp-widget.smpp-widget-delete,
-  .smpp-widget.smpp-widget-highlight {
+  .smpp-widget.smpp-widget-highlight,
+  .smpp-widget-remove {
     animation: none !important;
   }
 }

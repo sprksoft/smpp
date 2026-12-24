@@ -1,14 +1,20 @@
 import { widgetImageIcon } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 import { ImageSelector, getImageURL } from "../main-features/modules/images.js";
-import { imageInputSvg } from "../fixes-utils/svgs.js";
-import { getExtensionImage } from "../common/utils.js";
+import { browser, getExtensionImage } from "../common/utils.js";
+import { animateHeight } from "../main-features/appearance/height-animation.js";
 
-const CONFIRM_CLEAR_MS = 3000;
+const photoIcon = (body: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
-const clearIconSvg = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M7 7L17 17M7 17L17 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`;
+const uploadIcon = photoIcon(
+  `<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>`
+);
+const editIcon = photoIcon(
+  `<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>`
+);
+const arrowIcon = photoIcon(`<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>`);
+const spinnerIcon = photoIcon(`<path d="M21 12a9 9 0 1 1-6.22-8.56"/>`);
 
 class PhotoWidget extends WidgetBase {
   override get displayName() {
@@ -39,15 +45,12 @@ class PhotoWidget extends WidgetBase {
   #imageSelector: ImageSelector;
   #imageUrl: string | null = null;
   #editing = false;
+  #busy = false;
   #renderToken = 0;
 
   constructor() {
     super();
     this.#imageSelector = new ImageSelector("photoWidget");
-    this.#imageSelector.onStore = () => {
-      this.#editing = false;
-      void this.#render();
-    };
   }
 
   override defaultSettings() {
@@ -72,42 +75,18 @@ class PhotoWidget extends WidgetBase {
     this.#imageUrl = null;
   }
 
-  async #render() {
-    const root = this.#root;
-    if (!root) {
-      return;
-    }
-    const token = ++this.#renderToken;
-    this.#revokeImageUrl();
-
+  async #loadImage(): Promise<HTMLImageElement | null> {
     let imageUrl: string | null = null;
-    if (!this.#editing) {
-      try {
-        const result = await getImageURL(
-          this.#imageId(),
-          async () => "",
-          false
-        );
-        if (result.type !== "default" && result.url) {
-          imageUrl = result.url;
-        }
-      } catch (error) {
-        console.error("Failed to load photo widget image:", error);
+    try {
+      const result = await getImageURL(this.#imageId(), async () => "", false);
+      if (result.type !== "default" && result.url) {
+        imageUrl = result.url;
       }
+    } catch (error) {
+      console.error("Failed to load photo widget image:", error);
     }
-    if (token !== this.#renderToken) {
-      if (imageUrl && imageUrl.startsWith("blob:")) {
-        URL.revokeObjectURL(imageUrl);
-      }
-      return;
-    }
+    if (!imageUrl) return null;
 
-    if (!imageUrl) {
-      root.replaceChildren(this.#createUpload(this.#editing));
-      return;
-    }
-
-    this.#imageUrl = imageUrl;
     const img = document.createElement("img");
     try {
       await new Promise<void>((resolve, reject) => {
@@ -116,66 +95,200 @@ class PhotoWidget extends WidgetBase {
         img.src = imageUrl;
       });
     } catch {
-      if (token !== this.#renderToken) {
-        return;
-      }
-      this.#revokeImageUrl();
-      root.replaceChildren(this.#createUpload(false));
-      return;
-    }
-    if (token !== this.#renderToken) {
-      return;
+      if (imageUrl.startsWith("blob:")) URL.revokeObjectURL(imageUrl);
+      return null;
     }
     if (img.naturalWidth && img.naturalHeight) {
       img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
     }
-    this.#showImage(root, img, true);
+    return img;
   }
 
-  // The photo with its buttons, shared by the widget and its preview.
+  async #render() {
+    const root = this.#root;
+    if (!root) {
+      return;
+    }
+    const token = ++this.#renderToken;
+    const img = this.#editing ? null : await this.#loadImage();
+    if (token !== this.#renderToken || !this.#root) {
+      if (img && img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+      return;
+    }
+
+    this.#revokeImageUrl();
+    animateHeight(root, () => {
+      if (img) {
+        this.#imageUrl = img.src;
+        this.#showImage(root, img, true);
+      } else {
+        root.replaceChildren(this.#createUpload(this.#editing, true));
+      }
+    });
+  }
+
   #showImage(root: HTMLElement, img: HTMLImageElement, interactive: boolean) {
     img.classList.add("photo-widget-image");
-    img.alt = "Photo";
+    img.alt = "";
+    img.draggable = false;
+    root.classList.remove("photo-widget-empty");
     root.replaceChildren(img, this.#createActions(interactive));
   }
 
-  #createUpload(showCancel: boolean) {
+  async #store(file?: File) {
+    if (this.#busy) return;
+    this.#busy = true;
+    this.#root?.classList.add("photo-widget-busy");
+    try {
+      await this.#imageSelector.storeImage(file);
+    } finally {
+      this.#busy = false;
+      this.#root?.classList.remove("photo-widget-busy");
+    }
+    this.#editing = false;
+    await this.#render();
+  }
+
+  async #storeLink(link: string) {
+    const value = link.trim();
+    if (!value) return;
+    this.#imageSelector.linkInput.value = value;
+    await this.#store();
+  }
+
+  #createUpload(replacing: boolean, interactive: boolean) {
+    this.#root?.classList.add("photo-widget-empty");
+
     const wrapper = document.createElement("div");
     wrapper.classList.add("photo-widget-upload");
 
-    if (!showCancel) {
-      const icon = document.createElement("button");
-      icon.type = "button";
-      icon.classList.add("photo-widget-upload-icon");
-      icon.title = "Upload een foto";
-      icon.setAttribute("aria-label", "Upload een foto");
-      icon.innerHTML = imageInputSvg;
-      icon.addEventListener("click", () => {
-        this.#imageSelector.fileInput.click();
-      });
-      wrapper.appendChild(icon);
-    }
+    const zone = document.createElement("button");
+    zone.type = "button";
+    zone.classList.add("photo-widget-dropzone");
+    wrapper.appendChild(zone);
 
-    const hint = document.createElement("div");
-    hint.classList.add("photo-widget-upload-hint");
-    hint.innerText = showCancel
-      ? "Kies een nieuwe foto"
-      : "Upload een foto of plak een link";
-    wrapper.appendChild(hint);
+    const icon = document.createElement("span");
+    icon.classList.add("photo-widget-dropzone-icon");
+    icon.innerHTML = uploadIcon;
+    zone.appendChild(icon);
 
-    wrapper.appendChild(this.#imageSelector.fullContainer);
+    const busyIcon = document.createElement("span");
+    busyIcon.classList.add(
+      "photo-widget-dropzone-icon",
+      "photo-widget-busy-icon"
+    );
+    busyIcon.innerHTML = spinnerIcon;
+    zone.appendChild(busyIcon);
 
-    if (showCancel) {
+    const title = document.createElement("span");
+    title.classList.add("photo-widget-dropzone-title");
+    title.innerText = replacing ? "Kies een andere foto" : "Kies een foto";
+    zone.appendChild(title);
+
+    const hint = document.createElement("span");
+    hint.classList.add("photo-widget-dropzone-hint");
+    hint.innerText = "Klik om te bladeren of sleep een afbeelding hierheen";
+    zone.appendChild(hint);
+
+    const linkForm = document.createElement("form");
+    linkForm.classList.add("photo-widget-link");
+    linkForm.noValidate = true;
+    wrapper.appendChild(linkForm);
+
+    const linkInput = document.createElement("input");
+    linkInput.type = "text";
+    linkInput.classList.add("smpp-widget-input", "photo-widget-link-input");
+    linkInput.placeholder = "Link of plak";
+    linkInput.spellcheck = false;
+    linkInput.autocomplete = "off";
+    linkForm.appendChild(linkInput);
+
+    const linkButton = document.createElement("button");
+    linkButton.type = "submit";
+    linkButton.classList.add("smpp-widget-button", "photo-widget-link-button");
+    linkButton.title = "Link gebruiken";
+    linkButton.setAttribute("aria-label", "Link gebruiken");
+    linkButton.innerHTML = arrowIcon;
+    linkButton.disabled = true;
+    linkForm.appendChild(linkButton);
+
+    if (replacing) {
       const cancel = document.createElement("button");
       cancel.type = "button";
       cancel.classList.add("smpp-widget-button", "photo-widget-cancel");
       cancel.innerText = "Annuleren";
-      cancel.addEventListener("click", () => {
-        this.#editing = false;
-        void this.#render();
-      });
       wrapper.appendChild(cancel);
+      if (interactive) {
+        cancel.addEventListener("click", () => {
+          this.#editing = false;
+          void this.#render();
+        });
+      }
     }
+
+    if (!interactive) return wrapper;
+
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "image/*";
+    fileInput.hidden = true;
+    fileInput.tabIndex = -1;
+    wrapper.appendChild(fileInput);
+
+    zone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files?.[0];
+      fileInput.value = "";
+      if (file) void this.#store(file);
+    });
+
+    zone.addEventListener("dragenter", (event) => {
+      event.preventDefault();
+      zone.classList.add("photo-widget-dropzone-over");
+    });
+    zone.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+    });
+    zone.addEventListener("dragleave", (event) => {
+      if (!zone.contains(event.relatedTarget as Node | null)) {
+        zone.classList.remove("photo-widget-dropzone-over");
+      }
+    });
+    zone.addEventListener("drop", (event) => {
+      event.preventDefault();
+      zone.classList.remove("photo-widget-dropzone-over");
+      const file = event.dataTransfer?.files?.[0];
+      if (file) {
+        void this.#store(file);
+        return;
+      }
+      const link = event.dataTransfer?.getData("text/uri-list") ?? "";
+      const firstLink = link.split("\n").find((line) => !line.startsWith("#"));
+      if (firstLink) void this.#storeLink(firstLink);
+    });
+
+    linkInput.addEventListener("input", () => {
+      linkButton.disabled = !linkInput.value.trim();
+    });
+    linkInput.addEventListener("paste", (event) => {
+      const items = event.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) {
+            event.preventDefault();
+            void this.#store(file);
+            return;
+          }
+        }
+      }
+    });
+    linkForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      void this.#storeLink(linkInput.value);
+    });
 
     return wrapper;
   }
@@ -184,59 +297,20 @@ class PhotoWidget extends WidgetBase {
     const actions = document.createElement("div");
     actions.classList.add("photo-widget-actions");
 
-    const changeButton = document.createElement("button");
-    changeButton.type = "button";
-    changeButton.classList.add("photo-widget-action", "photo-widget-change");
-    changeButton.title = "Nieuwe foto";
-    changeButton.setAttribute("aria-label", "Nieuwe foto");
-    changeButton.innerHTML = imageInputSvg;
-    actions.appendChild(changeButton);
-
-    const clearButton = document.createElement("button");
-    clearButton.type = "button";
-    clearButton.classList.add("photo-widget-action", "photo-widget-clear");
-    clearButton.title = "Foto wissen";
-    clearButton.setAttribute("aria-label", "Foto wissen");
-    clearButton.innerHTML = clearIconSvg;
-    actions.appendChild(clearButton);
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.classList.add("photo-widget-action");
+    editButton.innerHTML = editIcon;
+    editButton.append("Wijzigen");
+    actions.appendChild(editButton);
     if (!interactive) return actions;
 
-    changeButton.addEventListener("click", () => {
+    editButton.addEventListener("click", () => {
       this.#editing = true;
       void this.#render();
     });
 
-    let confirming = false;
-    let confirmTimeout: ReturnType<typeof setTimeout> | undefined;
-    const resetClearButton = () => {
-      confirming = false;
-      clearButton.classList.remove("confirming");
-      clearButton.title = "Foto wissen";
-      clearButton.innerHTML = clearIconSvg;
-    };
-    clearButton.addEventListener("click", () => {
-      if (!confirming) {
-        confirming = true;
-        clearButton.classList.add("confirming");
-        clearButton.title = "Klik nog eens om de foto te wissen";
-        clearButton.innerHTML = "Zeker?";
-        confirmTimeout = setTimeout(resetClearButton, CONFIRM_CLEAR_MS);
-        return;
-      }
-      clearTimeout(confirmTimeout);
-      resetClearButton();
-      void this.#clearImage();
-    });
-
     return actions;
-  }
-
-  async #clearImage() {
-    const selector = this.#imageSelector;
-    selector.linkInput.value = "";
-    selector.clearButton.classList.remove("active");
-    selector.fileInputButton.classList.remove("active");
-    await selector.storeImage();
   }
 
   override get frameClasses() {
@@ -250,11 +324,16 @@ class PhotoWidget extends WidgetBase {
     const root = document.createElement("div");
     root.classList.add("photo-widget");
     this.#root = root;
-    await this.#render();
+    const img = await this.#loadImage();
+    if (img) {
+      this.#imageUrl = img.src;
+      this.#showImage(root, img, true);
+    } else {
+      root.replaceChildren(this.#createUpload(false, true));
+    }
     return root;
   }
 
-  // One of the bundled theme pictures, so nothing is downloaded.
   override createPreview() {
     const root = document.createElement("div");
     root.classList.add("photo-widget");
@@ -273,6 +352,11 @@ class PhotoWidget extends WidgetBase {
     this.#root = null;
     this.#renderToken++;
     this.#revokeImageUrl();
+    if (this.returnsToTray) return;
+    const id = this.#imageId();
+    for (const imageId of [id, `compressed-${id}`]) {
+      await browser.runtime.sendMessage({ action: "removeImage", id: imageId });
+    }
   }
 }
 

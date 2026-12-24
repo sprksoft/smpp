@@ -50,10 +50,10 @@ export function initPomodoroBlock(): void {
         // Every frame runs this at the same moment, only the page shows it.
         if (window !== window.top) return;
         void showPopup({
-          title: "Focus session complete",
+          title: "Focussessie voltooid",
           message:
-            "Great work! Your focus session has ended. All blocked features are available again.",
-          confirmText: "Done",
+            "Goed gedaan! Alles wat geblokkeerd was, is weer beschikbaar. Tijd voor een korte pauze.",
+          confirmText: "Oké",
           hideCancel: true,
         });
       } else {
@@ -123,6 +123,70 @@ export function initPomodoroBlock(): void {
   }
 }
 
+type PomodoroPhase = "focus" | "break";
+
+interface PomodoroView {
+  phase: PomodoroPhase;
+  running: boolean;
+  remaining: number;
+  total: number;
+  focusMinutes: number;
+  endTime: number | null;
+}
+
+interface PomodoroFace {
+  el: HTMLElement;
+  minus: HTMLButtonElement;
+  plus: HTMLButtonElement;
+  start: HTMLButtonElement;
+  skip: HTMLButtonElement;
+  stop: HTMLButtonElement;
+  update: (view: PomodoroView) => void;
+}
+
+const RING_RADIUS = 54;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const MIN_FOCUS_MINUTES = 1;
+const MAX_FOCUS_MINUTES = 240;
+
+const minusIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>`;
+const plusIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
+
+function breakMinutesFor(focusMinutes: number): number {
+  if (focusMinutes < 5) return 1;
+  return Math.min(30, Math.max(5, Math.round(focusMinutes / 5)));
+}
+
+function formatClock(seconds: number): string {
+  const total = Math.max(0, Math.ceil(seconds));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const secs = total % 60;
+  const mm = String(minutes).padStart(hours > 0 ? 2 : 1, "0");
+  const ss = String(secs).padStart(2, "0");
+  return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+function formatTimeOfDay(time: number): string {
+  return new Date(time).toLocaleTimeString("nl-BE", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function stepFocusMinutes(current: number, direction: 1 | -1): number {
+  const size = (direction > 0 ? current < 5 : current <= 5)
+    ? 1
+    : (direction > 0 ? current < 60 : current <= 60)
+      ? 5
+      : 15;
+  const snapped =
+    direction > 0
+      ? Math.floor(current / size) * size + size
+      : Math.ceil(current / size) * size - size;
+  return Math.min(MAX_FOCUS_MINUTES, Math.max(MIN_FOCUS_MINUTES, snapped));
+}
+
 export class PomodoroWidget extends WidgetBase {
   override get displayName() {
     return "Pomodoro";
@@ -137,293 +201,333 @@ export class PomodoroWidget extends WidgetBase {
   }
 
   override get keywords() {
-    return ["focus", "studeren", "timer", "concentratie", "study"];
+    return ["focus", "studeren", "timer", "concentratie", "study", "pauze"];
   }
 
   override get icon() {
     return widgetTimerIcon;
   }
 
-  private timer: number | null = null;
-  private timeLeft = 0;
-  private totalTime = 0;
-  private isRunning = false;
-  private minutes = 50;
-  private confirming = false;
-  private display!: HTMLElement;
-  private label!: HTMLElement;
-  private startBtn!: HTMLButtonElement;
-  private ring!: SVGCircleElement;
-  private circumference = 2 * Math.PI * 54;
+  #face: PomodoroFace | null = null;
+  #timer: number | undefined;
+  #confirming = false;
+  #view: PomodoroView = {
+    phase: "focus",
+    running: false,
+    remaining: 50 * 60,
+    total: 50 * 60,
+    focusMinutes: 50,
+    endTime: null,
+  };
 
   override defaultSettings() {
     return { focusMinutes: 50, showStartWarning: true };
   }
 
-  // The widget's markup, shared by the widget and its preview.
-  #build() {
+  #buildFace(): PomodoroFace {
     const el = document.createElement("div");
     el.className = "smpp-pomodoro";
     el.innerHTML = `
-      <div class="smpp-widget-header pomo-header">
+      <div class="smpp-widget-header smpp-pomo-header">
         <div class="smpp-widget-title">${this.displayName}</div>
       </div>
       <div class="smpp-pomo-ring-wrap">
-        <svg class="smpp-pomo-ring" viewBox="0 0 120 120">
-          <circle class="smpp-pomo-ring-bg" cx="60" cy="60" r="54"/>
-          <circle class="smpp-pomo-ring-fg pomo-ring" cx="60" cy="60" r="54"/>
+        <svg class="smpp-pomo-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="smpp-pomo-ring-track" cx="60" cy="60" r="${RING_RADIUS}"/>
+          <circle class="smpp-pomo-ring-progress" cx="60" cy="60" r="${RING_RADIUS}"/>
         </svg>
         <div class="smpp-pomo-center">
-          <div class="smpp-pomo-timer pomo-timer">
-            <span class="pomo-seg">~50min</span>
-          </div>
-          <div class="smpp-pomo-label pomo-label">Focus</div>
+          <div class="smpp-pomo-time"></div>
+          <div class="smpp-pomo-phase"></div>
         </div>
       </div>
       <div class="smpp-pomo-controls">
-        <button type="button" class="smpp-widget-button smpp-pomo-btn pomo-start-btn">Start</button>
-      </div>`;
-    const ring = el.querySelector<SVGCircleElement>(".pomo-ring")!;
-    ring.style.strokeDasharray = String(this.circumference);
-    ring.style.strokeDashoffset = "0";
-    return {
-      el,
-      display: el.querySelector<HTMLElement>(".pomo-seg")!,
-      label: el.querySelector<HTMLElement>(".pomo-label")!,
-      startBtn: el.querySelector<HTMLButtonElement>(".pomo-start-btn")!,
-      ring,
+        <button type="button" class="smpp-widget-button smpp-pomo-icon-btn smpp-pomo-minus" aria-label="Korter" title="Korter">${minusIcon}</button>
+        <button type="button" class="smpp-widget-button smpp-pomo-primary smpp-pomo-start"></button>
+        <button type="button" class="smpp-widget-button smpp-pomo-icon-btn smpp-pomo-plus" aria-label="Langer" title="Langer">${plusIcon}</button>
+        <button type="button" class="smpp-widget-button smpp-pomo-skip">Overslaan</button>
+        <button type="button" class="smpp-widget-button smpp-pomo-stop">Pauze stoppen</button>
+      </div>
+      <div class="smpp-pomo-note"></div>`;
+
+    const q = <T extends Element>(selector: string) =>
+      el.querySelector<T>(selector)!;
+    const time = q<HTMLElement>(".smpp-pomo-time");
+    const phase = q<HTMLElement>(".smpp-pomo-phase");
+    const note = q<HTMLElement>(".smpp-pomo-note");
+    const progress = q<SVGCircleElement>(".smpp-pomo-ring-progress");
+    const minus = q<HTMLButtonElement>(".smpp-pomo-minus");
+    const plus = q<HTMLButtonElement>(".smpp-pomo-plus");
+    const start = q<HTMLButtonElement>(".smpp-pomo-start");
+    const skip = q<HTMLButtonElement>(".smpp-pomo-skip");
+    const stop = q<HTMLButtonElement>(".smpp-pomo-stop");
+    progress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+
+    const update = (view: PomodoroView) => {
+      const isFocus = view.phase === "focus";
+      el.dataset["phase"] = view.phase;
+      el.classList.toggle("is-running", view.running);
+
+      time.textContent = formatClock(view.remaining);
+      phase.textContent = isFocus ? "Focus" : "Pauze";
+
+      const fraction =
+        view.running && view.total > 0 ? view.remaining / view.total : 1;
+      progress.style.strokeDashoffset = String(
+        RING_CIRCUMFERENCE * (1 - Math.min(1, Math.max(0, fraction)))
+      );
+
+      minus.hidden = !isFocus || view.running;
+      plus.hidden = !isFocus || view.running;
+      minus.disabled = view.focusMinutes <= MIN_FOCUS_MINUTES;
+      plus.disabled = view.focusMinutes >= MAX_FOCUS_MINUTES;
+      start.hidden = view.running;
+      start.textContent = isFocus ? "Start focus" : "Start pauze";
+      skip.hidden = isFocus || view.running;
+      stop.hidden = isFocus || !view.running;
+
+      const until = view.endTime ? formatTimeOfDay(view.endTime) : "";
+      if (isFocus && view.running) {
+        note.textContent = `Afleiding geblokkeerd tot ${until}`;
+      } else if (isFocus) {
+        note.textContent = "";
+      } else if (view.running) {
+        note.textContent = `Pauze tot ${until}`;
+      } else {
+        note.textContent = "Goed gedaan, neem even rust";
+      }
     };
+
+    return { el, minus, plus, start, skip, stop, update };
   }
 
   override createPreview() {
-    return this.#build().el;
+    const face = this.#buildFace();
+    const remaining = 32 * 60 + 15;
+    face.update({
+      phase: "focus",
+      running: true,
+      remaining,
+      total: 50 * 60,
+      focusMinutes: 50,
+      endTime: Date.now() + remaining * 1000,
+    });
+    return face.el;
   }
 
   override async createContent(): Promise<HTMLElement> {
-    const { el, display, label, startBtn, ring } = this.#build();
-    this.display = display;
-    this.label = label;
-    this.startBtn = startBtn;
-    this.ring = ring;
+    const face = this.#buildFace();
+    this.#face = face;
 
-    this.minutes = await this.getSetting("focusMinutes");
-    this.render();
+    const focusMinutes = Number(await this.getSetting("focusMinutes")) || 50;
+    this.#view.focusMinutes = Math.min(
+      MAX_FOCUS_MINUTES,
+      Math.max(1, Math.round(focusMinutes))
+    );
+    this.#showIdle("focus");
+    await this.#restore();
 
-    const { pomoEndTime, pomoTotal } = await chrome.storage.local.get([
-      "pomoEndTime",
-      "pomoTotal",
-    ]);
+    face.minus.addEventListener("click", () => void this.#adjust(-1));
+    face.plus.addEventListener("click", () => void this.#adjust(1));
+    face.start.addEventListener("click", () => {
+      if (this.#view.phase === "focus") void this.#startFocus();
+      else void this.#startBreak();
+    });
+    face.skip.addEventListener("click", () => this.#showIdle("focus"));
+    face.stop.addEventListener("click", () => void this.#stopBreak());
 
-    const now = Date.now();
+    return face.el;
+  }
 
-    if (pomoEndTime && pomoEndTime > now) {
-      localStorage.setItem("pomoEndTime", String(pomoEndTime));
-      this.totalTime = pomoTotal || this.minutes * 60;
-      this.timeLeft = Math.round((pomoEndTime - now) / 1000);
-      this.lockUI(true);
-      this.render();
-      this.tick();
-    } else {
-      localStorage.removeItem("pomoEndTime");
-      this.totalTime = this.minutes * 60;
-      this.timeLeft = this.totalTime;
-      this.render();
-      document.body.classList.remove("smpp-pomodoro-active");
+  override async onRemove() {
+    this.#stopTicking();
+  }
+
+  #render() {
+    this.#face?.update(this.#view);
+  }
+
+  #phaseSeconds(phase: PomodoroPhase) {
+    const minutes =
+      phase === "focus"
+        ? this.#view.focusMinutes
+        : breakMinutesFor(this.#view.focusMinutes);
+    return minutes * 60;
+  }
+
+  #showIdle(phase: PomodoroPhase) {
+    this.#stopTicking();
+    const total = this.#phaseSeconds(phase);
+    this.#view = {
+      ...this.#view,
+      phase,
+      running: false,
+      remaining: total,
+      total,
+      endTime: null,
+    };
+    this.#render();
+  }
+
+  #showRunning(phase: PomodoroPhase, endTime: number, total: number) {
+    this.#view = {
+      ...this.#view,
+      phase,
+      running: true,
+      total,
+      endTime,
+      remaining: Math.max(0, (endTime - Date.now()) / 1000),
+    };
+    if (phase === "focus") {
+      localStorage.setItem("pomoEndTime", String(endTime));
+      document.body.classList.add("smpp-pomodoro-active");
     }
-
-    this.display.addEventListener("click", () => this.startEdit());
-    this.startBtn.addEventListener("click", () => this.start());
-
-    return el;
+    this.#render();
+    this.#startTicking();
   }
 
-  private startEdit(): void {
-    if (this.isRunning) return;
-
-    const hours = Math.floor(this.minutes / 60);
-    const minutes = this.minutes % 60;
-
-    const input = document.createElement("input");
-    input.type = "text";
-    input.maxLength = 5;
-    input.value = `${hours}:${String(minutes).padStart(2, "0")}`;
-    input.className = "pomo-edit-input";
-    input.setAttribute("aria-label", "Focus session duration");
-    input.style.width = "5ch";
-    input.style.background = "transparent";
-    input.style.border = "none";
-    input.style.color = "inherit";
-    input.style.font = "inherit";
-    input.style.fontWeight = "800";
-    input.style.textAlign = "center";
-    input.style.outline = "none";
-    input.style.padding = "0";
-
-    this.display.textContent = "";
-    this.display.appendChild(input);
-    input.focus();
-    input.select();
-
-    const finish = async (save: boolean) => {
-      if (save) {
-        // Accepteert "1:30", "1h30" of enkel minuten ("90")
-        const raw = input.value.trim();
-        const hm = raw.match(/^(\d{1,3})\s*[:h]\s*(\d{1,2})$/i);
-        const onlyMinutes = raw.match(/^(\d{1,3})$/);
-        let total = Number.NaN;
-        if (hm) {
-          total = Number(hm[1]) * 60 + Number(hm[2]);
-        } else if (onlyMinutes) {
-          total = Number(onlyMinutes[1]);
-        }
-
-        if (!Number.isNaN(total)) {
-          this.minutes = Math.max(1, Math.min(1440, total));
-          await this.setSetting("focusMinutes", this.minutes);
-          this.totalTime = this.minutes * 60;
-          this.timeLeft = this.totalTime;
-          this.render();
-        } else {
-          this.render();
-        }
-      } else {
-        this.render();
-      }
-    };
-
-    const onBlur = () => finish(true);
-    const onKeydown = (e: KeyboardEvent) => {
-      if (e.key === "Enter") {
-        input.removeEventListener("blur", onBlur);
-        finish(true);
-      } else if (e.key === "Escape") {
-        input.removeEventListener("blur", onBlur);
-        finish(false);
-      }
-    };
-
-    input.addEventListener("blur", onBlur, { once: true });
-    input.addEventListener("keydown", onKeydown);
+  async #restore() {
+    const { pomoEndTime, pomoTotal, pomoBreakEndTime, pomoBreakTotal } =
+      await chrome.storage.local.get([
+        "pomoEndTime",
+        "pomoTotal",
+        "pomoBreakEndTime",
+        "pomoBreakTotal",
+      ]);
+    const now = Date.now();
+    if (pomoEndTime && pomoEndTime > now) {
+      this.#showRunning(
+        "focus",
+        pomoEndTime,
+        pomoTotal || this.#phaseSeconds("focus")
+      );
+      return;
+    }
+    localStorage.removeItem("pomoEndTime");
+    document.body.classList.remove("smpp-pomodoro-active");
+    if (pomoBreakEndTime && pomoBreakEndTime > now) {
+      this.#showRunning(
+        "break",
+        pomoBreakEndTime,
+        pomoBreakTotal || this.#phaseSeconds("break")
+      );
+    }
   }
 
-  private async start() {
-    if (this.isRunning || this.confirming) return;
+  async #adjust(direction: 1 | -1) {
+    if (this.#view.running || this.#view.phase !== "focus") return;
+    const next = stepFocusMinutes(this.#view.focusMinutes, direction);
+    if (next === this.#view.focusMinutes) return;
+    this.#view.focusMinutes = next;
+    this.#showIdle("focus");
+    await this.setSetting("focusMinutes", next);
+  }
+
+  async #startFocus() {
+    if (this.#view.running || this.#confirming) return;
 
     const { pomoEndTime, pomoTotal } = await chrome.storage.local.get([
       "pomoEndTime",
       "pomoTotal",
     ]);
     if (pomoEndTime && pomoEndTime > Date.now()) {
-      this.totalTime = pomoTotal || this.minutes * 60;
-      this.timeLeft = Math.round((pomoEndTime - Date.now()) / 1000);
-      this.lockUI(true);
-      this.render();
-      this.tick();
+      this.#showRunning(
+        "focus",
+        pomoEndTime,
+        pomoTotal || this.#phaseSeconds("focus")
+      );
       return;
     }
 
-    const showWarning = await this.getSetting("showStartWarning");
-    if (showWarning) {
-      this.confirming = true;
+    if (await this.getSetting("showStartWarning")) {
+      this.#confirming = true;
       let result;
       try {
         result = await showPopup({
-          title: "Start focus session?",
+          title: "Focussessie starten?",
           message:
-            "Starting the Pomodoro timer will block all games, chat, the quick menu, settings and other distractions until the session ends. You won't be able to open them while the timer is running.",
-          confirmText: "Start",
-          cancelText: "Cancel",
-          checkboxLabel: "Don't show this again",
+            "Tijdens een focussessie zijn games, chat, het snelmenu, de instellingen en andere afleiding geblokkeerd tot de timer afloopt. Je kan de sessie niet vroegtijdig stoppen.",
+          confirmText: "Starten",
+          cancelText: "Annuleren",
+          checkboxLabel: "Niet meer tonen",
         });
       } finally {
-        this.confirming = false;
+        this.#confirming = false;
       }
-
       if (result.dontShowAgain) {
         await this.setSetting("showStartWarning", false);
       }
       if (!result.confirmed) return;
     }
 
-    const duration = this.minutes * 60;
-    const endTime = Date.now() + duration * 1000;
-
+    const total = this.#phaseSeconds("focus");
+    const endTime = Date.now() + total * 1000;
     localStorage.setItem("pomoEndTime", String(endTime));
+    await chrome.storage.local.remove(["pomoBreakEndTime", "pomoBreakTotal"]);
+    await chrome.storage.local.set({ pomoEndTime: endTime, pomoTotal: total });
+    this.#showRunning("focus", endTime, total);
+  }
+
+  async #startBreak() {
+    if (this.#view.running) return;
+    const total = this.#phaseSeconds("break");
+    const endTime = Date.now() + total * 1000;
     await chrome.storage.local.set({
-      pomoEndTime: endTime,
-      pomoTotal: duration,
+      pomoBreakEndTime: endTime,
+      pomoBreakTotal: total,
     });
-
-    this.totalTime = duration;
-    this.timeLeft = duration;
-    this.lockUI(true);
-    this.render();
-    this.tick();
+    this.#showRunning("break", endTime, total);
   }
 
-  private lockUI(on: boolean) {
-    this.isRunning = on;
-    this.startBtn.disabled = on;
-    this.startBtn.textContent = on ? "Bezig..." : "Start";
-    this.label.textContent = on ? "Focus" : "Klaar";
-    this.display.classList.toggle("disabled", on);
-    document.body.classList.toggle("smpp-pomodoro-active", on);
+  async #stopBreak() {
+    await chrome.storage.local.remove(["pomoBreakEndTime", "pomoBreakTotal"]);
+    this.#showIdle("focus");
   }
 
-  private tick() {
-    if (this.timer) clearInterval(this.timer);
+  #stopTicking() {
+    if (this.#timer !== undefined) {
+      window.clearInterval(this.#timer);
+      this.#timer = undefined;
+    }
+  }
 
-    this.timer = window.setInterval(async () => {
-      const { pomoEndTime } = await chrome.storage.local.get("pomoEndTime");
+  #startTicking() {
+    this.#stopTicking();
+    this.#timer = window.setInterval(() => void this.#tick(), 1000);
+  }
 
-      if (!pomoEndTime) {
+  async #tick() {
+    const phase = this.#view.phase;
+    const key = phase === "focus" ? "pomoEndTime" : "pomoBreakEndTime";
+    const stored = await chrome.storage.local.get(key);
+    const endTime: number | undefined = stored[key];
+
+    if (!endTime) {
+      const finished =
+        phase === "focus" &&
+        this.#view.endTime !== null &&
+        this.#view.endTime <= Date.now() + 1500;
+      if (phase === "focus") {
         localStorage.removeItem("pomoEndTime");
-        this.stop();
-        return;
+        document.body.classList.remove("smpp-pomodoro-active");
       }
-
-      this.timeLeft = Math.max(
-        0,
-        Math.round((pomoEndTime - Date.now()) / 1000)
-      );
-
-      this.render();
-
-      if (this.timeLeft <= 0) {
-        this.stop();
-      }
-    }, 1000);
-  }
-
-  private stop() {
-    if (this.timer) {
-      clearInterval(this.timer);
-      this.timer = null;
+      this.#showIdle(finished ? "break" : "focus");
+      return;
     }
 
-    this.lockUI(false);
-    // Geen 0:00 op het scherm: val terug op de volledige duur.
-    this.timeLeft = this.totalTime;
-    this.render();
-  }
+    this.#view.endTime = endTime;
+    this.#view.remaining = Math.max(0, (endTime - Date.now()) / 1000);
+    this.#render();
 
-  private render() {
-    // Naar boven afgerond, zodat er nooit "0:00" / "0min" getoond wordt
-    // zolang er nog tijd over is.
-    const totalMinutes = Math.max(0, Math.ceil(this.timeLeft / 60));
-    const hours = Math.floor(totalMinutes / 60);
-    const minutes = totalMinutes % 60;
-
-    const parts: string[] = [];
-    if (hours > 0) parts.push(`${hours}h`);
-    if (minutes > 0 || hours === 0) parts.push(`${minutes}min`);
-
-    this.display.textContent = `~${parts.join(" ")}`;
-
-    const progress = this.totalTime > 0 ? this.timeLeft / this.totalTime : 1;
-    this.ring.style.strokeDashoffset = String(
-      this.circumference * (1 - progress)
-    );
+    if (this.#view.remaining > 0) return;
+    if (phase === "focus") {
+      localStorage.removeItem("pomoEndTime");
+      document.body.classList.remove("smpp-pomodoro-active");
+      this.#showIdle("break");
+    } else {
+      await chrome.storage.local.remove(["pomoBreakEndTime", "pomoBreakTotal"]);
+      this.#showIdle("focus");
+    }
   }
 }
 

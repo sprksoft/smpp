@@ -303,7 +303,7 @@ html {
 }
 
 .enableAnimations .dmenu-itemlist {
-  transition: opacity 0.15s ease;
+  transition: opacity 0.2s ease-in-out;
 }
 
 .dmenu-itemlist {
@@ -353,8 +353,8 @@ html {
 
 .enableAnimations .dmenu-row {
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out;
 }
 
 .dmenu-pointer .dmenu-row:hover {
@@ -420,7 +420,6 @@ html {
   color: var(--color-text);
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
   opacity: 0.8;
 }
 
@@ -482,8 +481,8 @@ html {
 .enableAnimations .dmenu-row-enter {
   transition:
     transform 0.15s ease,
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out;
 }
 
 .dmenu-pointer .dmenu-row-container:hover .dmenu-row-enter {
@@ -560,8 +559,9 @@ html {
 .enableAnimations .dmenu-favorite-button {
   transition:
     transform 0.15s ease,
-    color 0.15s ease,
-    opacity 0.15s ease;
+    color 0.2s ease-in-out,
+    opacity 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
 }
 
 .dmenu-favorite-button:hover {

@@ -176,7 +176,7 @@
 
 .enableAnimations .delijnSearchButton {
   transition-property:
-    background-color, border-color, transform, animation, origin;
+    background-color, border-color, transform, animation, origin, scale !important;
   transition-duration: 0.2s !important;
   transition-timing-function: ease-in-out !important;
 }
@@ -262,7 +262,8 @@
 
 .enableAnimations .showMoreHaltesButton {
   animation: delijnCardAppear 0.3s ease-in-out 0ms 1;
-  transition-property: background-color, border-color, font-weight, scale;
+  transition-property:
+    background-color, border-color, font-weight, scale !important;
   transition-duration: 0.2s !important;
   transition-timing-function: ease-in-out !important;
 }

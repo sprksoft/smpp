@@ -10,7 +10,7 @@
   padding: 0.5rem 0.5rem 0.5rem 0.4rem;
   border-radius: 0.75rem;
   overflow: visible;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.2s ease-in-out;
 }
 
 .assignment__item:hover {
@@ -40,18 +40,12 @@
   color: var(--color-accent);
   cursor: pointer;
   opacity: 0;
-  transition:
-    opacity 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
 }
 
 /* the check "draws" itself in when the button itself is hovered */
 .assignment__check polyline {
   stroke-dasharray: 24;
   stroke-dashoffset: 24;
-  transition: stroke-dashoffset 0.2s ease;
 }
 
 .assignment__item:hover .assignment__check,
@@ -108,11 +102,9 @@
   padding: 0.1rem 0.45rem;
   border-radius: 0.4rem;
   color: color-mix(in srgb, var(--countdown-color) 70%, transparent);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  font-weight: 600;
   line-height: 1.4;
-  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
@@ -151,7 +143,6 @@
   border-radius: 0.5rem;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.02em;
 }
 
 .wrapperdiv:not(.wrapperdiv--monochrome) {
@@ -170,4 +161,19 @@
   margin-top: 1rem;
   font-size: 1.2em;
   color: var(--color-text);
+}
+
+.enableAnimations .assignment__check {
+  transition:
+    opacity 0.2s ease-in-out,
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
+}
+
+.enableAnimations .assignment__check polyline {
+  transition:
+    stroke-dashoffset 0.2s ease,
+    scale 0.2s ease-in-out !important;
 }

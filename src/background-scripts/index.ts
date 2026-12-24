@@ -5,6 +5,7 @@ import {
   getCustomThemeData,
   setImage,
   getImage,
+  removeImage,
   getBase64,
   getFileData,
   migrateImagesV6,
@@ -138,6 +139,10 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
       const image = await getImage(message.id);
       sendResponse(image || null);
       console.log(`Image with id:${message.id} sent.`);
+    }
+    if (message.action === "removeImage") {
+      await removeImage(message.id);
+      sendResponse({ success: true });
     }
     if (message.action === "getBase64") {
       const base64 = await getBase64(message.link);

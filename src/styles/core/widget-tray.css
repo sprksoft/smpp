@@ -359,8 +359,8 @@
 .enableAnimations .smpp-tray {
   transition:
     height 0.4s cubic-bezier(0, 0.87, 0, 1.11),
-    border-color 0.15s ease,
-    color 0.15s ease;
+    border-color 0.2s ease-in-out,
+    color 0.2s ease-in-out;
 }
 
 .enableAnimations .smpp-tray-tab,
@@ -368,9 +368,10 @@
 .enableAnimations .smpp-tray-icon-button,
 .enableAnimations .smpp-tray-tile {
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

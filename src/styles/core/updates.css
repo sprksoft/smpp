@@ -1,163 +1,171 @@
 .smpp-updates-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.6rem;
-  margin-bottom: 0.4rem;
+  margin: 3px 3px 0.5rem 3px;
+  border: var(--border-size) solid var(--color-base02);
   border-radius: 15px;
-  border: 2px solid var(--color-base02);
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--color-accent) 16%, var(--color-base01)) 0%,
-      color-mix(in srgb, var(--color-accent) 6%, var(--color-base01)) 55%,
-      var(--color-base01) 100%
-    );
+  background: var(--color-base01);
+  color: var(--color-text);
+  overflow: hidden;
 }
 
 .glass .smpp-updates-section {
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--color-accent) 18%, transparent) 0%,
-      color-mix(in srgb, var(--color-accent) 6%, transparent) 60%,
-      var(--darken-background) 100%
-    );
+  background: var(--darken-background);
   backdrop-filter: var(--small-blur);
 }
 
-.smpp-updates-header {
+.smpp-updates-section .smpp-updates-header {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--color-text);
-}
-
-.smpp-updates-logo {
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 0.4rem;
-  flex: 0 0 auto;
-}
-
-.smpp-updates-heading {
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--color-text);
-  margin-right: auto;
-}
-
-.smpp-updates-unread {
-  min-width: 1.25rem;
-  height: 1.25rem;
-  padding: 0 0.3rem;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background-color: var(--color-accent);
-  color: var(--color-base00);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.smpp-updates-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.smpp-updates-empty {
-  margin: 0;
-  color: var(--color-text);
-  opacity: 0.6;
-  font-size: 0.8rem;
-}
-
-.smpp-update-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.75rem;
   width: 100%;
   box-sizing: border-box;
-  padding: 0.55rem 0.65rem;
-  border-radius: 12px;
-  border: 2px solid var(--color-base02);
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--color-accent) 22%, var(--color-base01)) 0%,
-      color-mix(in srgb, var(--color-accent) 10%, var(--color-base01)) 45%,
-      var(--color-base01) 100%
-    );
+  margin: 0;
+  padding: 0.95rem 1.2rem;
+  border: none;
+  background: transparent;
   color: var(--color-text);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    filter 0.15s ease,
-    opacity 0.15s ease;
 }
 
-.smpp-update-card:hover,
-.smpp-update-card:focus-visible {
-  border-color: var(--color-accent);
-  outline: none;
-  filter: brightness(1.05);
+.smpp-updates-section .smpp-updates-header:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: 13px;
 }
 
-.smpp-update-card.is-unread {
-  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-base02));
-}
-
-.smpp-update-card.is-read {
-  background: var(--color-base01);
-  opacity: 0.75;
-}
-
-.smpp-update-card-top {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.smpp-update-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
+.smpp-updates-section .smpp-updates-logo {
+  width: 1.9rem;
+  height: 1.9rem;
   flex: 0 0 auto;
-  background-color: var(--color-accent);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-accent) 25%, transparent);
+  border-radius: 0.5rem;
 }
 
-.smpp-update-card.is-read .smpp-update-dot {
-  background-color: var(--color-base03);
-  box-shadow: none;
-}
-
-.smpp-update-card-title {
+.smpp-updates-section .smpp-updates-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 1.25rem;
   font-weight: 700;
-  font-size: 0.9rem;
-  line-height: 1.25;
-  margin-right: auto;
+  line-height: 1.3;
 }
 
-.smpp-update-card-version {
-  font-size: 0.7rem;
-  font-weight: 600;
+.smpp-updates-section .smpp-updates-count {
+  flex: 0 0 auto;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
   color: var(--color-accent);
-  opacity: 0.9;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
   white-space: nowrap;
 }
 
-.smpp-update-card-body {
-  font-size: 0.8rem;
+.smpp-updates-section .smpp-updates-count[hidden] {
+  display: none;
+}
+
+.smpp-updates-section .smpp-updates-chevron {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  opacity: 0.55;
+}
+
+.smpp-updates-section .smpp-updates-chevron svg {
+  width: 100%;
+  height: 100%;
+}
+
+.smpp-updates-section .smpp-updates-header:hover .smpp-updates-chevron {
+  opacity: 0.9;
+}
+
+.enableAnimations .smpp-updates-section .smpp-updates-chevron {
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease-in-out;
+}
+
+.smpp-updates-section.is-collapsed .smpp-updates-chevron {
+  transform: rotate(-90deg);
+}
+
+.smpp-updates-section .smpp-updates-list {
+  padding: 0 1.2rem 0.6rem 1.2rem;
+}
+
+.smpp-updates-section .smpp-updates-list[hidden] {
+  display: none;
+}
+
+.smpp-updates-section .smpp-updates-version {
+  margin: 0;
+  padding: 0.8rem 0 0.2rem 0;
+  border-top: var(--border-size) solid var(--color-base02);
+  font-size: 1rem;
+  line-height: 1.4;
+  opacity: 0.6;
+}
+
+.smpp-updates-section .smpp-updates-entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.smpp-updates-section .smpp-update-entry {
+  display: grid;
+  grid-template-columns: 0.6rem 1fr;
+  column-gap: 0.75rem;
+  row-gap: 0.2rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  cursor: default;
+}
+
+.smpp-updates-section .smpp-update-dot {
+  align-self: center;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  opacity: 0;
+}
+
+.smpp-updates-section .smpp-update-entry.is-unread .smpp-update-dot {
+  opacity: 1;
+}
+
+.enableAnimations .smpp-updates-section .smpp-update-dot {
+  transition: opacity 0.6s ease;
+}
+
+.smpp-updates-section .smpp-update-title {
+  grid-column: 2;
+  font-size: 1.17rem;
+  font-weight: 600;
   line-height: 1.35;
-  opacity: 0.85;
+}
+
+.smpp-updates-section .smpp-update-body {
+  grid-column: 2;
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.smpp-updates-section .smpp-updates-empty {
+  margin: 0;
+  padding: 0.25rem 0 0.5rem 0;
+  font-size: 1.08rem;
+  opacity: 0.6;
+}
+
+.smpp-notifs-combined > .js-badge-notifs {
+  display: none !important;
 }
 
 .smpp-updates-splash {
@@ -172,109 +180,112 @@
   animation: popup-fade 0.2s ease-out;
 }
 
-.smpp-updates-splash-card {
-  width: 100%;
-  max-width: 30rem;
-  box-sizing: border-box;
-  padding: 2rem;
+.smpp-updates-splash .smpp-updates-splash-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 0.6rem;
-  border-radius: 2rem;
+  width: 100%;
+  max-width: 34rem;
+  box-sizing: border-box;
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
   border: 3px solid var(--color-base02);
-  background:
-    linear-gradient(
-      140deg,
-      color-mix(in srgb, var(--color-accent) 24%, var(--color-base01)) 0%,
-      color-mix(in srgb, var(--color-accent) 8%, var(--color-base01)) 50%,
-      var(--color-base01) 100%
-    );
+  border-radius: 2rem;
+  background: var(--color-base01);
   box-shadow: 0px 10px 20px 10px var(--color-shadow);
   color: var(--color-text);
+  text-align: center;
   animation: popup-pop 0.3s cubic-bezier(0.01, 1.13, 0.32, 0.96);
 }
 
 .glass .smpp-updates-splash-card {
-  background:
-    linear-gradient(
-      140deg,
-      color-mix(in srgb, var(--color-accent) 26%, transparent) 0%,
-      color-mix(in srgb, var(--color-accent) 8%, transparent) 55%,
-      var(--darken-background) 100%
-    );
+  background: var(--darken-background);
   backdrop-filter: var(--surface-blur);
 }
 
-.smpp-updates-splash-logo {
-  width: 5rem;
-  height: 5rem;
-  border-radius: 1.25rem;
-  box-shadow: 0 6px 18px var(--color-shadow);
+.smpp-updates-splash .smpp-updates-splash-logo {
+  width: 5.5rem;
+  height: 5.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 1.35rem;
 }
 
-.smpp-updates-splash-title {
-  margin: 0.4rem 0 0 0;
-  font-size: 1.8rem;
-  color: var(--color-text);
-}
-
-.smpp-updates-splash-text {
+.smpp-updates-splash .smpp-updates-splash-title {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 2.1rem;
+  line-height: 1.25;
   color: var(--color-text);
-  opacity: 0.9;
 }
 
-.smpp-updates-splash-list {
-  margin: 0.4rem 0 0 0;
-  padding: 0;
-  list-style: none;
+.smpp-updates-splash .smpp-updates-splash-text {
+  margin: 0.35rem 0 0 0;
+  font-size: 1.3rem;
+  opacity: 0.6;
+}
+
+.smpp-updates-splash .smpp-updates-splash-list {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
   width: 100%;
+  margin: 1.5rem 0 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
 }
 
-.smpp-updates-splash-list li {
-  padding: 0.45rem 0.7rem;
-  border-radius: 0.75rem;
-  border: 2px solid var(--color-base02);
-  background: color-mix(in srgb, var(--color-base01) 70%, transparent);
-  font-size: 0.95rem;
+.smpp-updates-splash .smpp-updates-splash-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 0.25rem;
+  border-top: var(--border-size) solid var(--color-base02);
+  font-size: 1.35rem;
   font-weight: 600;
-  color: var(--color-text);
+  line-height: 1.35;
 }
 
-.smpp-updates-splash-hint {
-  margin: 0.3rem 0 0.6rem 0;
-  font-size: 0.9rem;
-  color: var(--color-text);
-  opacity: 0.7;
+.smpp-updates-splash .smpp-updates-splash-list li:last-child {
+  border-bottom: var(--border-size) solid var(--color-base02);
 }
 
-.smpp-updates-splash-button {
-  padding: 0.75rem 2.5rem;
+.smpp-updates-splash .smpp-updates-splash-dot {
+  flex: 0 0 auto;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.smpp-updates-splash .smpp-updates-splash-hint {
+  margin: 1.1rem 0 1.6rem 0;
+  font-size: 1.15rem;
+  opacity: 0.6;
+}
+
+.smpp-updates-splash .smpp-updates-splash-button {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
   border: 2px solid var(--color-accent);
   border-radius: 0.9rem;
   background: color-mix(in srgb, var(--color-accent) 20%, var(--color-base01));
   color: var(--color-text);
   font-family: inherit;
-  font-size: 1.15rem;
+  font-size: 1.35rem;
   font-weight: 700;
   cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    scale 0.15s ease;
 }
 
-.smpp-updates-splash-button:hover,
-.smpp-updates-splash-button:focus-visible {
+.enableAnimations .smpp-updates-splash .smpp-updates-splash-button {
+  transition:
+    background-color 0.2s ease-in-out,
+    scale 0.2s ease-in-out !important;
+}
+
+.smpp-updates-splash .smpp-updates-splash-button:hover,
+.smpp-updates-splash .smpp-updates-splash-button:focus-visible {
   background: color-mix(in srgb, var(--color-accent) 32%, var(--color-base01));
   outline: none;
 }
 
-.smpp-updates-splash-button:active {
-  scale: 0.96;
+.smpp-updates-splash .smpp-updates-splash-button:active {
+  scale: 0.97;
 }

@@ -241,8 +241,8 @@
 .trainCardExpandable {
   cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
     transform 0.2s ease;
 }
 
@@ -413,7 +413,7 @@
 
 .enableAnimations .nmbsSearchButton {
   transition-property:
-    background-color, border-color, transform, animation, origin;
+    background-color, border-color, transform, animation, origin, scale !important;
   transition-duration: 0.2s !important;
   transition-timing-function: ease-in-out !important;
 }
@@ -501,7 +501,8 @@
 
 .enableAnimations .showMoreStationsButton {
   animation: nmbsCardAppear 0.3s ease-in-out 0ms 1;
-  transition-property: background-color, border-color, font-weight, scale;
+  transition-property:
+    background-color, border-color, font-weight, scale !important;
   transition-duration: 0.2s !important;
   transition-timing-function: ease-in-out !important;
 }
@@ -529,7 +530,8 @@
 
 .enableAnimations .showMoreTrainsButton {
   animation: nmbsCardAppear 0.3s ease-in-out 0ms 1;
-  transition-property: background-color, border-color, font-weight, scale;
+  transition-property:
+    background-color, border-color, font-weight, scale !important;
   transition-duration: 0.2s !important;
   transition-timing-function: ease-in-out !important;
 }
@@ -557,7 +559,8 @@
 
 .enableAnimations .showLessTrainsButton {
   animation: nmbsCardAppear 0.3s ease-in-out 0ms 1;
-  transition-property: background-color, border-color, font-weight, scale;
+  transition-property:
+    background-color, border-color, font-weight, scale !important;
   transition-duration: 0.2s !important;
   transition-timing-function: ease-in-out !important;
 }
