@@ -222,6 +222,9 @@
   var widgetGenericIcon = widgetIcon(
     `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>`
   );
+  var widgetSnowIcon = widgetIcon(
+    `<path d="M12 2v20"/><path d="m3.3 7 17.4 10"/><path d="M20.7 7 3.3 17"/><path d="m9 4 3 3 3-3"/><path d="m9 20 3-3 3 3"/>`
+  );
   var widgetTasksIcon = widgetIcon(
     `<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>`
   );
@@ -557,42 +560,42 @@ Is it scaring you off?`,
   }
 
   // node_modules/browser-image-compression/dist/browser-image-compression.mjs
-  function _mergeNamespaces(e5, t5) {
-    return t5.forEach((function(t6) {
-      t6 && "string" != typeof t6 && !Array.isArray(t6) && Object.keys(t6).forEach((function(r5) {
+  function _mergeNamespaces(e5, t6) {
+    return t6.forEach((function(t7) {
+      t7 && "string" != typeof t7 && !Array.isArray(t7) && Object.keys(t7).forEach((function(r5) {
         if ("default" !== r5 && !(r5 in e5)) {
-          var i5 = Object.getOwnPropertyDescriptor(t6, r5);
+          var i5 = Object.getOwnPropertyDescriptor(t7, r5);
           Object.defineProperty(e5, r5, i5.get ? i5 : { enumerable: true, get: function() {
-            return t6[r5];
+            return t7[r5];
           } });
         }
       }));
     })), Object.freeze(e5);
   }
-  function copyExifWithoutOrientation(e5, t5) {
+  function copyExifWithoutOrientation(e5, t6) {
     return new Promise((function(r5, i5) {
-      let o5;
+      let o6;
       return getApp1Segment(e5).then((function(e6) {
         try {
-          return o5 = e6, r5(new Blob([t5.slice(0, 2), o5, t5.slice(2)], { type: "image/jpeg" }));
+          return o6 = e6, r5(new Blob([t6.slice(0, 2), o6, t6.slice(2)], { type: "image/jpeg" }));
         } catch (e7) {
           return i5(e7);
         }
       }), i5);
     }));
   }
-  var getApp1Segment = (e5) => new Promise(((t5, r5) => {
+  var getApp1Segment = (e5) => new Promise(((t6, r5) => {
     const i5 = new FileReader();
     i5.addEventListener("load", (({ target: { result: e6 } }) => {
       const i6 = new DataView(e6);
-      let o5 = 0;
-      if (65496 !== i6.getUint16(o5)) return r5("not a valid JPEG");
-      for (o5 += 2; ; ) {
-        const a5 = i6.getUint16(o5);
+      let o6 = 0;
+      if (65496 !== i6.getUint16(o6)) return r5("not a valid JPEG");
+      for (o6 += 2; ; ) {
+        const a5 = i6.getUint16(o6);
         if (65498 === a5) break;
-        const s4 = i6.getUint16(o5 + 2);
-        if (65505 === a5 && 1165519206 === i6.getUint32(o5 + 4)) {
-          const a6 = o5 + 10;
+        const s4 = i6.getUint16(o6 + 2);
+        if (65505 === a5 && 1165519206 === i6.getUint32(o6 + 4)) {
+          const a6 = o6 + 10;
           let f5;
           switch (i6.getUint16(a6)) {
             case 18761:
@@ -614,75 +617,75 @@ Is it scaring you off?`,
               break;
             }
           }
-          return t5(e6.slice(o5, o5 + 2 + s4));
+          return t6(e6.slice(o6, o6 + 2 + s4));
         }
-        o5 += 2 + s4;
+        o6 += 2 + s4;
       }
-      return t5(new Blob());
+      return t6(new Blob());
     })), i5.readAsArrayBuffer(e5);
   }));
   var e = {};
   var t = { get exports() {
     return e;
-  }, set exports(t5) {
-    e = t5;
+  }, set exports(t6) {
+    e = t6;
   } };
   !(function(e5) {
     var r5, i5, UZIP2 = {};
-    t.exports = UZIP2, UZIP2.parse = function(e6, t5) {
-      for (var r6 = UZIP2.bin.readUshort, i6 = UZIP2.bin.readUint, o5 = 0, a5 = {}, s4 = new Uint8Array(e6), f5 = s4.length - 4; 101010256 != i6(s4, f5); ) f5--;
-      o5 = f5;
-      o5 += 4;
-      var l4 = r6(s4, o5 += 4);
-      r6(s4, o5 += 2);
-      var c5 = i6(s4, o5 += 2), u4 = i6(s4, o5 += 4);
-      o5 += 4, o5 = u4;
+    t.exports = UZIP2, UZIP2.parse = function(e6, t6) {
+      for (var r6 = UZIP2.bin.readUshort, i6 = UZIP2.bin.readUint, o6 = 0, a5 = {}, s4 = new Uint8Array(e6), f5 = s4.length - 4; 101010256 != i6(s4, f5); ) f5--;
+      o6 = f5;
+      o6 += 4;
+      var l4 = r6(s4, o6 += 4);
+      r6(s4, o6 += 2);
+      var c5 = i6(s4, o6 += 2), u4 = i6(s4, o6 += 4);
+      o6 += 4, o6 = u4;
       for (var h4 = 0; h4 < l4; h4++) {
-        i6(s4, o5), o5 += 4, o5 += 4, o5 += 4, i6(s4, o5 += 4);
-        c5 = i6(s4, o5 += 4);
-        var d3 = i6(s4, o5 += 4), A = r6(s4, o5 += 4), g2 = r6(s4, o5 + 2), p4 = r6(s4, o5 + 4);
-        o5 += 6;
-        var m2 = i6(s4, o5 += 8);
-        o5 += 4, o5 += A + g2 + p4, UZIP2._readLocal(s4, m2, a5, c5, d3, t5);
+        i6(s4, o6), o6 += 4, o6 += 4, o6 += 4, i6(s4, o6 += 4);
+        c5 = i6(s4, o6 += 4);
+        var d3 = i6(s4, o6 += 4), A = r6(s4, o6 += 4), g2 = r6(s4, o6 + 2), p4 = r6(s4, o6 + 4);
+        o6 += 6;
+        var m2 = i6(s4, o6 += 8);
+        o6 += 4, o6 += A + g2 + p4, UZIP2._readLocal(s4, m2, a5, c5, d3, t6);
       }
       return a5;
-    }, UZIP2._readLocal = function(e6, t5, r6, i6, o5, a5) {
+    }, UZIP2._readLocal = function(e6, t6, r6, i6, o6, a5) {
       var s4 = UZIP2.bin.readUshort, f5 = UZIP2.bin.readUint;
-      f5(e6, t5), s4(e6, t5 += 4), s4(e6, t5 += 2);
-      var l4 = s4(e6, t5 += 2);
-      f5(e6, t5 += 2), f5(e6, t5 += 4), t5 += 4;
-      var c5 = s4(e6, t5 += 8), u4 = s4(e6, t5 += 2);
-      t5 += 2;
-      var h4 = UZIP2.bin.readUTF8(e6, t5, c5);
-      if (t5 += c5, t5 += u4, a5) r6[h4] = { size: o5, csize: i6 };
+      f5(e6, t6), s4(e6, t6 += 4), s4(e6, t6 += 2);
+      var l4 = s4(e6, t6 += 2);
+      f5(e6, t6 += 2), f5(e6, t6 += 4), t6 += 4;
+      var c5 = s4(e6, t6 += 8), u4 = s4(e6, t6 += 2);
+      t6 += 2;
+      var h4 = UZIP2.bin.readUTF8(e6, t6, c5);
+      if (t6 += c5, t6 += u4, a5) r6[h4] = { size: o6, csize: i6 };
       else {
-        var d3 = new Uint8Array(e6.buffer, t5);
-        if (0 == l4) r6[h4] = new Uint8Array(d3.buffer.slice(t5, t5 + i6));
+        var d3 = new Uint8Array(e6.buffer, t6);
+        if (0 == l4) r6[h4] = new Uint8Array(d3.buffer.slice(t6, t6 + i6));
         else {
           if (8 != l4) throw "unknown compression method: " + l4;
-          var A = new Uint8Array(o5);
+          var A = new Uint8Array(o6);
           UZIP2.inflateRaw(d3, A), r6[h4] = A;
         }
       }
-    }, UZIP2.inflateRaw = function(e6, t5) {
-      return UZIP2.F.inflate(e6, t5);
-    }, UZIP2.inflate = function(e6, t5) {
-      return e6[0], e6[1], UZIP2.inflateRaw(new Uint8Array(e6.buffer, e6.byteOffset + 2, e6.length - 6), t5);
-    }, UZIP2.deflate = function(e6, t5) {
-      null == t5 && (t5 = { level: 6 });
+    }, UZIP2.inflateRaw = function(e6, t6) {
+      return UZIP2.F.inflate(e6, t6);
+    }, UZIP2.inflate = function(e6, t6) {
+      return e6[0], e6[1], UZIP2.inflateRaw(new Uint8Array(e6.buffer, e6.byteOffset + 2, e6.length - 6), t6);
+    }, UZIP2.deflate = function(e6, t6) {
+      null == t6 && (t6 = { level: 6 });
       var r6 = 0, i6 = new Uint8Array(50 + Math.floor(1.1 * e6.length));
-      i6[r6] = 120, i6[r6 + 1] = 156, r6 += 2, r6 = UZIP2.F.deflateRaw(e6, i6, r6, t5.level);
-      var o5 = UZIP2.adler(e6, 0, e6.length);
-      return i6[r6 + 0] = o5 >>> 24 & 255, i6[r6 + 1] = o5 >>> 16 & 255, i6[r6 + 2] = o5 >>> 8 & 255, i6[r6 + 3] = o5 >>> 0 & 255, new Uint8Array(i6.buffer, 0, r6 + 4);
-    }, UZIP2.deflateRaw = function(e6, t5) {
-      null == t5 && (t5 = { level: 6 });
-      var r6 = new Uint8Array(50 + Math.floor(1.1 * e6.length)), i6 = UZIP2.F.deflateRaw(e6, r6, i6, t5.level);
+      i6[r6] = 120, i6[r6 + 1] = 156, r6 += 2, r6 = UZIP2.F.deflateRaw(e6, i6, r6, t6.level);
+      var o6 = UZIP2.adler(e6, 0, e6.length);
+      return i6[r6 + 0] = o6 >>> 24 & 255, i6[r6 + 1] = o6 >>> 16 & 255, i6[r6 + 2] = o6 >>> 8 & 255, i6[r6 + 3] = o6 >>> 0 & 255, new Uint8Array(i6.buffer, 0, r6 + 4);
+    }, UZIP2.deflateRaw = function(e6, t6) {
+      null == t6 && (t6 = { level: 6 });
+      var r6 = new Uint8Array(50 + Math.floor(1.1 * e6.length)), i6 = UZIP2.F.deflateRaw(e6, r6, i6, t6.level);
       return new Uint8Array(r6.buffer, 0, i6);
-    }, UZIP2.encode = function(e6, t5) {
-      null == t5 && (t5 = false);
-      var r6 = 0, i6 = UZIP2.bin.writeUint, o5 = UZIP2.bin.writeUshort, a5 = {};
+    }, UZIP2.encode = function(e6, t6) {
+      null == t6 && (t6 = false);
+      var r6 = 0, i6 = UZIP2.bin.writeUint, o6 = UZIP2.bin.writeUshort, a5 = {};
       for (var s4 in e6) {
-        var f5 = !UZIP2._noNeed(s4) && !t5, l4 = e6[s4], c5 = UZIP2.crc.crc(l4, 0, l4.length);
+        var f5 = !UZIP2._noNeed(s4) && !t6, l4 = e6[s4], c5 = UZIP2.crc.crc(l4, 0, l4.length);
         a5[s4] = { cpr: f5, usize: l4.length, crc: c5, file: f5 ? UZIP2.deflateRaw(l4) : l4 };
       }
       for (var s4 in a5) r6 += a5[s4].file.length + 30 + 46 + 2 * UZIP2.bin.sizeUTF8(s4);
@@ -698,84 +701,84 @@ Is it scaring you off?`,
         d3.push(h4), h4 = UZIP2._writeHeader(u4, h4, s4, A, 1, d3[g2++]);
       }
       var m2 = h4 - p4;
-      return i6(u4, h4, 101010256), h4 += 4, o5(u4, h4 += 4, g2), o5(u4, h4 += 2, g2), i6(u4, h4 += 2, m2), i6(u4, h4 += 4, p4), h4 += 4, h4 += 2, u4.buffer;
+      return i6(u4, h4, 101010256), h4 += 4, o6(u4, h4 += 4, g2), o6(u4, h4 += 2, g2), i6(u4, h4 += 2, m2), i6(u4, h4 += 4, p4), h4 += 4, h4 += 2, u4.buffer;
     }, UZIP2._noNeed = function(e6) {
-      var t5 = e6.split(".").pop().toLowerCase();
-      return -1 != "png,jpg,jpeg,zip".indexOf(t5);
-    }, UZIP2._writeHeader = function(e6, t5, r6, i6, o5, a5) {
+      var t6 = e6.split(".").pop().toLowerCase();
+      return -1 != "png,jpg,jpeg,zip".indexOf(t6);
+    }, UZIP2._writeHeader = function(e6, t6, r6, i6, o6, a5) {
       var s4 = UZIP2.bin.writeUint, f5 = UZIP2.bin.writeUshort, l4 = i6.file;
-      return s4(e6, t5, 0 == o5 ? 67324752 : 33639248), t5 += 4, 1 == o5 && (t5 += 2), f5(e6, t5, 20), f5(e6, t5 += 2, 0), f5(e6, t5 += 2, i6.cpr ? 8 : 0), s4(e6, t5 += 2, 0), s4(e6, t5 += 4, i6.crc), s4(e6, t5 += 4, l4.length), s4(e6, t5 += 4, i6.usize), f5(e6, t5 += 4, UZIP2.bin.sizeUTF8(r6)), f5(e6, t5 += 2, 0), t5 += 2, 1 == o5 && (t5 += 2, t5 += 2, s4(e6, t5 += 6, a5), t5 += 4), t5 += UZIP2.bin.writeUTF8(e6, t5, r6), 0 == o5 && (e6.set(l4, t5), t5 += l4.length), t5;
+      return s4(e6, t6, 0 == o6 ? 67324752 : 33639248), t6 += 4, 1 == o6 && (t6 += 2), f5(e6, t6, 20), f5(e6, t6 += 2, 0), f5(e6, t6 += 2, i6.cpr ? 8 : 0), s4(e6, t6 += 2, 0), s4(e6, t6 += 4, i6.crc), s4(e6, t6 += 4, l4.length), s4(e6, t6 += 4, i6.usize), f5(e6, t6 += 4, UZIP2.bin.sizeUTF8(r6)), f5(e6, t6 += 2, 0), t6 += 2, 1 == o6 && (t6 += 2, t6 += 2, s4(e6, t6 += 6, a5), t6 += 4), t6 += UZIP2.bin.writeUTF8(e6, t6, r6), 0 == o6 && (e6.set(l4, t6), t6 += l4.length), t6;
     }, UZIP2.crc = { table: (function() {
-      for (var e6 = new Uint32Array(256), t5 = 0; t5 < 256; t5++) {
-        for (var r6 = t5, i6 = 0; i6 < 8; i6++) 1 & r6 ? r6 = 3988292384 ^ r6 >>> 1 : r6 >>>= 1;
-        e6[t5] = r6;
+      for (var e6 = new Uint32Array(256), t6 = 0; t6 < 256; t6++) {
+        for (var r6 = t6, i6 = 0; i6 < 8; i6++) 1 & r6 ? r6 = 3988292384 ^ r6 >>> 1 : r6 >>>= 1;
+        e6[t6] = r6;
       }
       return e6;
-    })(), update: function(e6, t5, r6, i6) {
-      for (var o5 = 0; o5 < i6; o5++) e6 = UZIP2.crc.table[255 & (e6 ^ t5[r6 + o5])] ^ e6 >>> 8;
+    })(), update: function(e6, t6, r6, i6) {
+      for (var o6 = 0; o6 < i6; o6++) e6 = UZIP2.crc.table[255 & (e6 ^ t6[r6 + o6])] ^ e6 >>> 8;
       return e6;
-    }, crc: function(e6, t5, r6) {
-      return 4294967295 ^ UZIP2.crc.update(4294967295, e6, t5, r6);
-    } }, UZIP2.adler = function(e6, t5, r6) {
-      for (var i6 = 1, o5 = 0, a5 = t5, s4 = t5 + r6; a5 < s4; ) {
-        for (var f5 = Math.min(a5 + 5552, s4); a5 < f5; ) o5 += i6 += e6[a5++];
-        i6 %= 65521, o5 %= 65521;
+    }, crc: function(e6, t6, r6) {
+      return 4294967295 ^ UZIP2.crc.update(4294967295, e6, t6, r6);
+    } }, UZIP2.adler = function(e6, t6, r6) {
+      for (var i6 = 1, o6 = 0, a5 = t6, s4 = t6 + r6; a5 < s4; ) {
+        for (var f5 = Math.min(a5 + 5552, s4); a5 < f5; ) o6 += i6 += e6[a5++];
+        i6 %= 65521, o6 %= 65521;
       }
-      return o5 << 16 | i6;
-    }, UZIP2.bin = { readUshort: function(e6, t5) {
-      return e6[t5] | e6[t5 + 1] << 8;
-    }, writeUshort: function(e6, t5, r6) {
-      e6[t5] = 255 & r6, e6[t5 + 1] = r6 >> 8 & 255;
-    }, readUint: function(e6, t5) {
-      return 16777216 * e6[t5 + 3] + (e6[t5 + 2] << 16 | e6[t5 + 1] << 8 | e6[t5]);
-    }, writeUint: function(e6, t5, r6) {
-      e6[t5] = 255 & r6, e6[t5 + 1] = r6 >> 8 & 255, e6[t5 + 2] = r6 >> 16 & 255, e6[t5 + 3] = r6 >> 24 & 255;
-    }, readASCII: function(e6, t5, r6) {
-      for (var i6 = "", o5 = 0; o5 < r6; o5++) i6 += String.fromCharCode(e6[t5 + o5]);
+      return o6 << 16 | i6;
+    }, UZIP2.bin = { readUshort: function(e6, t6) {
+      return e6[t6] | e6[t6 + 1] << 8;
+    }, writeUshort: function(e6, t6, r6) {
+      e6[t6] = 255 & r6, e6[t6 + 1] = r6 >> 8 & 255;
+    }, readUint: function(e6, t6) {
+      return 16777216 * e6[t6 + 3] + (e6[t6 + 2] << 16 | e6[t6 + 1] << 8 | e6[t6]);
+    }, writeUint: function(e6, t6, r6) {
+      e6[t6] = 255 & r6, e6[t6 + 1] = r6 >> 8 & 255, e6[t6 + 2] = r6 >> 16 & 255, e6[t6 + 3] = r6 >> 24 & 255;
+    }, readASCII: function(e6, t6, r6) {
+      for (var i6 = "", o6 = 0; o6 < r6; o6++) i6 += String.fromCharCode(e6[t6 + o6]);
       return i6;
-    }, writeASCII: function(e6, t5, r6) {
-      for (var i6 = 0; i6 < r6.length; i6++) e6[t5 + i6] = r6.charCodeAt(i6);
+    }, writeASCII: function(e6, t6, r6) {
+      for (var i6 = 0; i6 < r6.length; i6++) e6[t6 + i6] = r6.charCodeAt(i6);
     }, pad: function(e6) {
       return e6.length < 2 ? "0" + e6 : e6;
-    }, readUTF8: function(e6, t5, r6) {
-      for (var i6, o5 = "", a5 = 0; a5 < r6; a5++) o5 += "%" + UZIP2.bin.pad(e6[t5 + a5].toString(16));
+    }, readUTF8: function(e6, t6, r6) {
+      for (var i6, o6 = "", a5 = 0; a5 < r6; a5++) o6 += "%" + UZIP2.bin.pad(e6[t6 + a5].toString(16));
       try {
-        i6 = decodeURIComponent(o5);
+        i6 = decodeURIComponent(o6);
       } catch (i7) {
-        return UZIP2.bin.readASCII(e6, t5, r6);
+        return UZIP2.bin.readASCII(e6, t6, r6);
       }
       return i6;
-    }, writeUTF8: function(e6, t5, r6) {
-      for (var i6 = r6.length, o5 = 0, a5 = 0; a5 < i6; a5++) {
+    }, writeUTF8: function(e6, t6, r6) {
+      for (var i6 = r6.length, o6 = 0, a5 = 0; a5 < i6; a5++) {
         var s4 = r6.charCodeAt(a5);
-        if (0 == (4294967168 & s4)) e6[t5 + o5] = s4, o5++;
-        else if (0 == (4294965248 & s4)) e6[t5 + o5] = 192 | s4 >> 6, e6[t5 + o5 + 1] = 128 | s4 >> 0 & 63, o5 += 2;
-        else if (0 == (4294901760 & s4)) e6[t5 + o5] = 224 | s4 >> 12, e6[t5 + o5 + 1] = 128 | s4 >> 6 & 63, e6[t5 + o5 + 2] = 128 | s4 >> 0 & 63, o5 += 3;
+        if (0 == (4294967168 & s4)) e6[t6 + o6] = s4, o6++;
+        else if (0 == (4294965248 & s4)) e6[t6 + o6] = 192 | s4 >> 6, e6[t6 + o6 + 1] = 128 | s4 >> 0 & 63, o6 += 2;
+        else if (0 == (4294901760 & s4)) e6[t6 + o6] = 224 | s4 >> 12, e6[t6 + o6 + 1] = 128 | s4 >> 6 & 63, e6[t6 + o6 + 2] = 128 | s4 >> 0 & 63, o6 += 3;
         else {
           if (0 != (4292870144 & s4)) throw "e";
-          e6[t5 + o5] = 240 | s4 >> 18, e6[t5 + o5 + 1] = 128 | s4 >> 12 & 63, e6[t5 + o5 + 2] = 128 | s4 >> 6 & 63, e6[t5 + o5 + 3] = 128 | s4 >> 0 & 63, o5 += 4;
+          e6[t6 + o6] = 240 | s4 >> 18, e6[t6 + o6 + 1] = 128 | s4 >> 12 & 63, e6[t6 + o6 + 2] = 128 | s4 >> 6 & 63, e6[t6 + o6 + 3] = 128 | s4 >> 0 & 63, o6 += 4;
         }
       }
-      return o5;
+      return o6;
     }, sizeUTF8: function(e6) {
-      for (var t5 = e6.length, r6 = 0, i6 = 0; i6 < t5; i6++) {
-        var o5 = e6.charCodeAt(i6);
-        if (0 == (4294967168 & o5)) r6++;
-        else if (0 == (4294965248 & o5)) r6 += 2;
-        else if (0 == (4294901760 & o5)) r6 += 3;
+      for (var t6 = e6.length, r6 = 0, i6 = 0; i6 < t6; i6++) {
+        var o6 = e6.charCodeAt(i6);
+        if (0 == (4294967168 & o6)) r6++;
+        else if (0 == (4294965248 & o6)) r6 += 2;
+        else if (0 == (4294901760 & o6)) r6 += 3;
         else {
-          if (0 != (4292870144 & o5)) throw "e";
+          if (0 != (4292870144 & o6)) throw "e";
           r6 += 4;
         }
       }
       return r6;
-    } }, UZIP2.F = {}, UZIP2.F.deflateRaw = function(e6, t5, r6, i6) {
-      var o5 = [[0, 0, 0, 0, 0], [4, 4, 8, 4, 0], [4, 5, 16, 8, 0], [4, 6, 16, 16, 0], [4, 10, 16, 32, 0], [8, 16, 32, 32, 0], [8, 16, 128, 128, 0], [8, 32, 128, 256, 0], [32, 128, 258, 1024, 1], [32, 258, 258, 4096, 1]][i6], a5 = UZIP2.F.U, s4 = UZIP2.F._goodIndex;
+    } }, UZIP2.F = {}, UZIP2.F.deflateRaw = function(e6, t6, r6, i6) {
+      var o6 = [[0, 0, 0, 0, 0], [4, 4, 8, 4, 0], [4, 5, 16, 8, 0], [4, 6, 16, 16, 0], [4, 10, 16, 32, 0], [8, 16, 32, 32, 0], [8, 16, 128, 128, 0], [8, 32, 128, 256, 0], [32, 128, 258, 1024, 1], [32, 258, 258, 4096, 1]][i6], a5 = UZIP2.F.U, s4 = UZIP2.F._goodIndex;
       UZIP2.F._hash;
       var f5 = UZIP2.F._putsE, l4 = 0, c5 = r6 << 3, u4 = 0, h4 = e6.length;
       if (0 == i6) {
         for (; l4 < h4; ) {
-          f5(t5, c5, l4 + (_ = Math.min(65535, h4 - l4)) == h4 ? 1 : 0), c5 = UZIP2.F._copyExact(e6, l4, _, t5, c5 + 8), l4 += _;
+          f5(t6, c5, l4 + (_ = Math.min(65535, h4 - l4)) == h4 ? 1 : 0), c5 = UZIP2.F._copyExact(e6, l4, _, t6, c5 + 8), l4 += _;
         }
         return c5 >>> 3;
       }
@@ -787,9 +790,9 @@ Is it scaring you off?`,
           g2[E] = A[y3], A[y3] = E;
         }
         if (u4 <= l4) {
-          (p4 > 14e3 || m2 > 26697) && h4 - l4 > 100 && (u4 < l4 && (d3[p4] = l4 - u4, p4 += 2, u4 = l4), c5 = UZIP2.F._writeBlock(l4 == h4 - 1 || u4 == h4 ? 1 : 0, d3, p4, v3, e6, w2, l4 - w2, t5, c5), p4 = m2 = v3 = 0, w2 = l4);
+          (p4 > 14e3 || m2 > 26697) && h4 - l4 > 100 && (u4 < l4 && (d3[p4] = l4 - u4, p4 += 2, u4 = l4), c5 = UZIP2.F._writeBlock(l4 == h4 - 1 || u4 == h4 ? 1 : 0, d3, p4, v3, e6, w2, l4 - w2, t6, c5), p4 = m2 = v3 = 0, w2 = l4);
           var F = 0;
-          l4 < h4 - 2 && (F = UZIP2.F._bestMatch(e6, l4, g2, b3, Math.min(o5[2], h4 - l4), o5[3]));
+          l4 < h4 - 2 && (F = UZIP2.F._bestMatch(e6, l4, g2, b3, Math.min(o6[2], h4 - l4), o6[3]));
           var _ = F >>> 16, B = 65535 & F;
           if (0 != F) {
             B = 65535 & F;
@@ -801,19 +804,19 @@ Is it scaring you off?`,
           m2++;
         }
       }
-      for (w2 == l4 && 0 != e6.length || (u4 < l4 && (d3[p4] = l4 - u4, p4 += 2, u4 = l4), c5 = UZIP2.F._writeBlock(1, d3, p4, v3, e6, w2, l4 - w2, t5, c5), p4 = 0, m2 = 0, p4 = m2 = v3 = 0, w2 = l4); 0 != (7 & c5); ) c5++;
+      for (w2 == l4 && 0 != e6.length || (u4 < l4 && (d3[p4] = l4 - u4, p4 += 2, u4 = l4), c5 = UZIP2.F._writeBlock(1, d3, p4, v3, e6, w2, l4 - w2, t6, c5), p4 = 0, m2 = 0, p4 = m2 = v3 = 0, w2 = l4); 0 != (7 & c5); ) c5++;
       return c5 >>> 3;
-    }, UZIP2.F._bestMatch = function(e6, t5, r6, i6, o5, a5) {
-      var s4 = 32767 & t5, f5 = r6[s4], l4 = s4 - f5 + 32768 & 32767;
-      if (f5 == s4 || i6 != UZIP2.F._hash(e6, t5 - l4)) return 0;
-      for (var c5 = 0, u4 = 0, h4 = Math.min(32767, t5); l4 <= h4 && 0 != --a5 && f5 != s4; ) {
-        if (0 == c5 || e6[t5 + c5] == e6[t5 + c5 - l4]) {
-          var d3 = UZIP2.F._howLong(e6, t5, l4);
+    }, UZIP2.F._bestMatch = function(e6, t6, r6, i6, o6, a5) {
+      var s4 = 32767 & t6, f5 = r6[s4], l4 = s4 - f5 + 32768 & 32767;
+      if (f5 == s4 || i6 != UZIP2.F._hash(e6, t6 - l4)) return 0;
+      for (var c5 = 0, u4 = 0, h4 = Math.min(32767, t6); l4 <= h4 && 0 != --a5 && f5 != s4; ) {
+        if (0 == c5 || e6[t6 + c5] == e6[t6 + c5 - l4]) {
+          var d3 = UZIP2.F._howLong(e6, t6, l4);
           if (d3 > c5) {
-            if (u4 = l4, (c5 = d3) >= o5) break;
+            if (u4 = l4, (c5 = d3) >= o6) break;
             l4 + 2 < d3 && (d3 = l4 + 2);
             for (var A = 0, g2 = 0; g2 < d3 - 2; g2++) {
-              var p4 = t5 - l4 + g2 + 32768 & 32767, m2 = p4 - r6[p4] + 32768 & 32767;
+              var p4 = t6 - l4 + g2 + 32768 & 32767, m2 = p4 - r6[p4] + 32768 & 32767;
               m2 > A && (A = m2, f5 = p4);
             }
           }
@@ -821,14 +824,14 @@ Is it scaring you off?`,
         l4 += (s4 = f5) - (f5 = r6[s4]) + 32768 & 32767;
       }
       return c5 << 16 | u4;
-    }, UZIP2.F._howLong = function(e6, t5, r6) {
-      if (e6[t5] != e6[t5 - r6] || e6[t5 + 1] != e6[t5 + 1 - r6] || e6[t5 + 2] != e6[t5 + 2 - r6]) return 0;
-      var i6 = t5, o5 = Math.min(e6.length, t5 + 258);
-      for (t5 += 3; t5 < o5 && e6[t5] == e6[t5 - r6]; ) t5++;
-      return t5 - i6;
-    }, UZIP2.F._hash = function(e6, t5) {
-      return (e6[t5] << 8 | e6[t5 + 1]) + (e6[t5 + 2] << 4) & 65535;
-    }, UZIP2.saved = 0, UZIP2.F._writeBlock = function(e6, t5, r6, i6, o5, a5, s4, f5, l4) {
+    }, UZIP2.F._howLong = function(e6, t6, r6) {
+      if (e6[t6] != e6[t6 - r6] || e6[t6 + 1] != e6[t6 + 1 - r6] || e6[t6 + 2] != e6[t6 + 2 - r6]) return 0;
+      var i6 = t6, o6 = Math.min(e6.length, t6 + 258);
+      for (t6 += 3; t6 < o6 && e6[t6] == e6[t6 - r6]; ) t6++;
+      return t6 - i6;
+    }, UZIP2.F._hash = function(e6, t6) {
+      return (e6[t6] << 8 | e6[t6 + 1]) + (e6[t6 + 2] << 4) & 65535;
+    }, UZIP2.saved = 0, UZIP2.F._writeBlock = function(e6, t6, r6, i6, o6, a5, s4, f5, l4) {
       var c5, u4, h4, d3, A, g2, p4, m2, w2, v3 = UZIP2.F.U, b3 = UZIP2.F._putsF, y3 = UZIP2.F._putsE;
       v3.lhst[256]++, u4 = (c5 = UZIP2.F.getTrees())[0], h4 = c5[1], d3 = c5[2], A = c5[3], g2 = c5[4], p4 = c5[5], m2 = c5[6], w2 = c5[7];
       var E = 32 + (0 == (l4 + 3 & 7) ? 0 : 8 - (l4 + 3 & 7)) + (s4 << 3), F = i6 + UZIP2.F.contSize(v3.fltree, v3.lhst) + UZIP2.F.contSize(v3.fdtree, v3.dhst), _ = i6 + UZIP2.F.contSize(v3.ltree, v3.lhst) + UZIP2.F.contSize(v3.dtree, v3.dhst);
@@ -839,7 +842,7 @@ Is it scaring you off?`,
       var U = E < F && E < _ ? 0 : F < _ ? 1 : 2;
       if (b3(f5, l4, e6), b3(f5, l4 + 1, U), l4 += 3, 0 == U) {
         for (; 0 != (7 & l4); ) l4++;
-        l4 = UZIP2.F._copyExact(o5, a5, s4, f5, l4);
+        l4 = UZIP2.F._copyExact(o6, a5, s4, f5, l4);
       } else {
         var C, I;
         if (1 == U && (C = v3.fltree, I = v3.fdtree), 2 == U) {
@@ -848,100 +851,100 @@ Is it scaring you off?`,
           l4 += 3 * p4, l4 = UZIP2.F._codeTiny(m2, v3.itree, f5, l4), l4 = UZIP2.F._codeTiny(w2, v3.itree, f5, l4);
         }
         for (var M3 = a5, x3 = 0; x3 < r6; x3 += 2) {
-          for (var S2 = t5[x3], R = S2 >>> 23, T = M3 + (8388607 & S2); M3 < T; ) l4 = UZIP2.F._writeLit(o5[M3++], C, f5, l4);
+          for (var S2 = t6[x3], R = S2 >>> 23, T = M3 + (8388607 & S2); M3 < T; ) l4 = UZIP2.F._writeLit(o6[M3++], C, f5, l4);
           if (0 != R) {
-            var O = t5[x3 + 1], P = O >> 16, H2 = O >> 8 & 255, L = 255 & O;
+            var O = t6[x3 + 1], P = O >> 16, H2 = O >> 8 & 255, L = 255 & O;
             y3(f5, l4 = UZIP2.F._writeLit(257 + H2, C, f5, l4), R - v3.of0[H2]), l4 += v3.exb[H2], b3(f5, l4 = UZIP2.F._writeLit(L, I, f5, l4), P - v3.df0[L]), l4 += v3.dxb[L], M3 += R;
           }
         }
         l4 = UZIP2.F._writeLit(256, C, f5, l4);
       }
       return l4;
-    }, UZIP2.F._copyExact = function(e6, t5, r6, i6, o5) {
-      var a5 = o5 >>> 3;
-      return i6[a5] = r6, i6[a5 + 1] = r6 >>> 8, i6[a5 + 2] = 255 - i6[a5], i6[a5 + 3] = 255 - i6[a5 + 1], a5 += 4, i6.set(new Uint8Array(e6.buffer, t5, r6), a5), o5 + (r6 + 4 << 3);
+    }, UZIP2.F._copyExact = function(e6, t6, r6, i6, o6) {
+      var a5 = o6 >>> 3;
+      return i6[a5] = r6, i6[a5 + 1] = r6 >>> 8, i6[a5 + 2] = 255 - i6[a5], i6[a5 + 3] = 255 - i6[a5 + 1], a5 += 4, i6.set(new Uint8Array(e6.buffer, t6, r6), a5), o6 + (r6 + 4 << 3);
     }, UZIP2.F.getTrees = function() {
-      for (var e6 = UZIP2.F.U, t5 = UZIP2.F._hufTree(e6.lhst, e6.ltree, 15), r6 = UZIP2.F._hufTree(e6.dhst, e6.dtree, 15), i6 = [], o5 = UZIP2.F._lenCodes(e6.ltree, i6), a5 = [], s4 = UZIP2.F._lenCodes(e6.dtree, a5), f5 = 0; f5 < i6.length; f5 += 2) e6.ihst[i6[f5]]++;
+      for (var e6 = UZIP2.F.U, t6 = UZIP2.F._hufTree(e6.lhst, e6.ltree, 15), r6 = UZIP2.F._hufTree(e6.dhst, e6.dtree, 15), i6 = [], o6 = UZIP2.F._lenCodes(e6.ltree, i6), a5 = [], s4 = UZIP2.F._lenCodes(e6.dtree, a5), f5 = 0; f5 < i6.length; f5 += 2) e6.ihst[i6[f5]]++;
       for (f5 = 0; f5 < a5.length; f5 += 2) e6.ihst[a5[f5]]++;
       for (var l4 = UZIP2.F._hufTree(e6.ihst, e6.itree, 7), c5 = 19; c5 > 4 && 0 == e6.itree[1 + (e6.ordr[c5 - 1] << 1)]; ) c5--;
-      return [t5, r6, l4, o5, s4, c5, i6, a5];
+      return [t6, r6, l4, o6, s4, c5, i6, a5];
     }, UZIP2.F.getSecond = function(e6) {
-      for (var t5 = [], r6 = 0; r6 < e6.length; r6 += 2) t5.push(e6[r6 + 1]);
-      return t5;
+      for (var t6 = [], r6 = 0; r6 < e6.length; r6 += 2) t6.push(e6[r6 + 1]);
+      return t6;
     }, UZIP2.F.nonZero = function(e6) {
-      for (var t5 = "", r6 = 0; r6 < e6.length; r6 += 2) 0 != e6[r6 + 1] && (t5 += (r6 >> 1) + ",");
-      return t5;
-    }, UZIP2.F.contSize = function(e6, t5) {
-      for (var r6 = 0, i6 = 0; i6 < t5.length; i6++) r6 += t5[i6] * e6[1 + (i6 << 1)];
+      for (var t6 = "", r6 = 0; r6 < e6.length; r6 += 2) 0 != e6[r6 + 1] && (t6 += (r6 >> 1) + ",");
+      return t6;
+    }, UZIP2.F.contSize = function(e6, t6) {
+      for (var r6 = 0, i6 = 0; i6 < t6.length; i6++) r6 += t6[i6] * e6[1 + (i6 << 1)];
       return r6;
-    }, UZIP2.F._codeTiny = function(e6, t5, r6, i6) {
-      for (var o5 = 0; o5 < e6.length; o5 += 2) {
-        var a5 = e6[o5], s4 = e6[o5 + 1];
-        i6 = UZIP2.F._writeLit(a5, t5, r6, i6);
+    }, UZIP2.F._codeTiny = function(e6, t6, r6, i6) {
+      for (var o6 = 0; o6 < e6.length; o6 += 2) {
+        var a5 = e6[o6], s4 = e6[o6 + 1];
+        i6 = UZIP2.F._writeLit(a5, t6, r6, i6);
         var f5 = 16 == a5 ? 2 : 17 == a5 ? 3 : 7;
         a5 > 15 && (UZIP2.F._putsE(r6, i6, s4, f5), i6 += f5);
       }
       return i6;
-    }, UZIP2.F._lenCodes = function(e6, t5) {
+    }, UZIP2.F._lenCodes = function(e6, t6) {
       for (var r6 = e6.length; 2 != r6 && 0 == e6[r6 - 1]; ) r6 -= 2;
       for (var i6 = 0; i6 < r6; i6 += 2) {
-        var o5 = e6[i6 + 1], a5 = i6 + 3 < r6 ? e6[i6 + 3] : -1, s4 = i6 + 5 < r6 ? e6[i6 + 5] : -1, f5 = 0 == i6 ? -1 : e6[i6 - 1];
-        if (0 == o5 && a5 == o5 && s4 == o5) {
-          for (var l4 = i6 + 5; l4 + 2 < r6 && e6[l4 + 2] == o5; ) l4 += 2;
-          (c5 = Math.min(l4 + 1 - i6 >>> 1, 138)) < 11 ? t5.push(17, c5 - 3) : t5.push(18, c5 - 11), i6 += 2 * c5 - 2;
-        } else if (o5 == f5 && a5 == o5 && s4 == o5) {
-          for (l4 = i6 + 5; l4 + 2 < r6 && e6[l4 + 2] == o5; ) l4 += 2;
+        var o6 = e6[i6 + 1], a5 = i6 + 3 < r6 ? e6[i6 + 3] : -1, s4 = i6 + 5 < r6 ? e6[i6 + 5] : -1, f5 = 0 == i6 ? -1 : e6[i6 - 1];
+        if (0 == o6 && a5 == o6 && s4 == o6) {
+          for (var l4 = i6 + 5; l4 + 2 < r6 && e6[l4 + 2] == o6; ) l4 += 2;
+          (c5 = Math.min(l4 + 1 - i6 >>> 1, 138)) < 11 ? t6.push(17, c5 - 3) : t6.push(18, c5 - 11), i6 += 2 * c5 - 2;
+        } else if (o6 == f5 && a5 == o6 && s4 == o6) {
+          for (l4 = i6 + 5; l4 + 2 < r6 && e6[l4 + 2] == o6; ) l4 += 2;
           var c5 = Math.min(l4 + 1 - i6 >>> 1, 6);
-          t5.push(16, c5 - 3), i6 += 2 * c5 - 2;
-        } else t5.push(o5, 0);
+          t6.push(16, c5 - 3), i6 += 2 * c5 - 2;
+        } else t6.push(o6, 0);
       }
       return r6 >>> 1;
-    }, UZIP2.F._hufTree = function(e6, t5, r6) {
-      var i6 = [], o5 = e6.length, a5 = t5.length, s4 = 0;
-      for (s4 = 0; s4 < a5; s4 += 2) t5[s4] = 0, t5[s4 + 1] = 0;
-      for (s4 = 0; s4 < o5; s4++) 0 != e6[s4] && i6.push({ lit: s4, f: e6[s4] });
+    }, UZIP2.F._hufTree = function(e6, t6, r6) {
+      var i6 = [], o6 = e6.length, a5 = t6.length, s4 = 0;
+      for (s4 = 0; s4 < a5; s4 += 2) t6[s4] = 0, t6[s4 + 1] = 0;
+      for (s4 = 0; s4 < o6; s4++) 0 != e6[s4] && i6.push({ lit: s4, f: e6[s4] });
       var f5 = i6.length, l4 = i6.slice(0);
       if (0 == f5) return 0;
       if (1 == f5) {
         var c5 = i6[0].lit;
         l4 = 0 == c5 ? 1 : 0;
-        return t5[1 + (c5 << 1)] = 1, t5[1 + (l4 << 1)] = 1, 1;
+        return t6[1 + (c5 << 1)] = 1, t6[1 + (l4 << 1)] = 1, 1;
       }
-      i6.sort((function(e7, t6) {
-        return e7.f - t6.f;
+      i6.sort((function(e7, t7) {
+        return e7.f - t7.f;
       }));
       var u4 = i6[0], h4 = i6[1], d3 = 0, A = 1, g2 = 2;
       for (i6[0] = { lit: -1, f: u4.f + h4.f, l: u4, r: h4, d: 0 }; A != f5 - 1; ) u4 = d3 != A && (g2 == f5 || i6[d3].f < i6[g2].f) ? i6[d3++] : i6[g2++], h4 = d3 != A && (g2 == f5 || i6[d3].f < i6[g2].f) ? i6[d3++] : i6[g2++], i6[A++] = { lit: -1, f: u4.f + h4.f, l: u4, r: h4 };
       var p4 = UZIP2.F.setDepth(i6[A - 1], 0);
-      for (p4 > r6 && (UZIP2.F.restrictDepth(l4, r6, p4), p4 = r6), s4 = 0; s4 < f5; s4++) t5[1 + (l4[s4].lit << 1)] = l4[s4].d;
+      for (p4 > r6 && (UZIP2.F.restrictDepth(l4, r6, p4), p4 = r6), s4 = 0; s4 < f5; s4++) t6[1 + (l4[s4].lit << 1)] = l4[s4].d;
       return p4;
-    }, UZIP2.F.setDepth = function(e6, t5) {
-      return -1 != e6.lit ? (e6.d = t5, t5) : Math.max(UZIP2.F.setDepth(e6.l, t5 + 1), UZIP2.F.setDepth(e6.r, t5 + 1));
-    }, UZIP2.F.restrictDepth = function(e6, t5, r6) {
-      var i6 = 0, o5 = 1 << r6 - t5, a5 = 0;
-      for (e6.sort((function(e7, t6) {
-        return t6.d == e7.d ? e7.f - t6.f : t6.d - e7.d;
-      })), i6 = 0; i6 < e6.length && e6[i6].d > t5; i6++) {
+    }, UZIP2.F.setDepth = function(e6, t6) {
+      return -1 != e6.lit ? (e6.d = t6, t6) : Math.max(UZIP2.F.setDepth(e6.l, t6 + 1), UZIP2.F.setDepth(e6.r, t6 + 1));
+    }, UZIP2.F.restrictDepth = function(e6, t6, r6) {
+      var i6 = 0, o6 = 1 << r6 - t6, a5 = 0;
+      for (e6.sort((function(e7, t7) {
+        return t7.d == e7.d ? e7.f - t7.f : t7.d - e7.d;
+      })), i6 = 0; i6 < e6.length && e6[i6].d > t6; i6++) {
         var s4 = e6[i6].d;
-        e6[i6].d = t5, a5 += o5 - (1 << r6 - s4);
+        e6[i6].d = t6, a5 += o6 - (1 << r6 - s4);
       }
-      for (a5 >>>= r6 - t5; a5 > 0; ) {
-        (s4 = e6[i6].d) < t5 ? (e6[i6].d++, a5 -= 1 << t5 - s4 - 1) : i6++;
+      for (a5 >>>= r6 - t6; a5 > 0; ) {
+        (s4 = e6[i6].d) < t6 ? (e6[i6].d++, a5 -= 1 << t6 - s4 - 1) : i6++;
       }
-      for (; i6 >= 0; i6--) e6[i6].d == t5 && a5 < 0 && (e6[i6].d--, a5++);
+      for (; i6 >= 0; i6--) e6[i6].d == t6 && a5 < 0 && (e6[i6].d--, a5++);
       0 != a5 && console.log("debt left");
-    }, UZIP2.F._goodIndex = function(e6, t5) {
+    }, UZIP2.F._goodIndex = function(e6, t6) {
       var r6 = 0;
-      return t5[16 | r6] <= e6 && (r6 |= 16), t5[8 | r6] <= e6 && (r6 |= 8), t5[4 | r6] <= e6 && (r6 |= 4), t5[2 | r6] <= e6 && (r6 |= 2), t5[1 | r6] <= e6 && (r6 |= 1), r6;
-    }, UZIP2.F._writeLit = function(e6, t5, r6, i6) {
-      return UZIP2.F._putsF(r6, i6, t5[e6 << 1]), i6 + t5[1 + (e6 << 1)];
-    }, UZIP2.F.inflate = function(e6, t5) {
+      return t6[16 | r6] <= e6 && (r6 |= 16), t6[8 | r6] <= e6 && (r6 |= 8), t6[4 | r6] <= e6 && (r6 |= 4), t6[2 | r6] <= e6 && (r6 |= 2), t6[1 | r6] <= e6 && (r6 |= 1), r6;
+    }, UZIP2.F._writeLit = function(e6, t6, r6, i6) {
+      return UZIP2.F._putsF(r6, i6, t6[e6 << 1]), i6 + t6[1 + (e6 << 1)];
+    }, UZIP2.F.inflate = function(e6, t6) {
       var r6 = Uint8Array;
-      if (3 == e6[0] && 0 == e6[1]) return t5 || new r6(0);
-      var i6 = UZIP2.F, o5 = i6._bitsF, a5 = i6._bitsE, s4 = i6._decodeTiny, f5 = i6.makeCodes, l4 = i6.codes2map, c5 = i6._get17, u4 = i6.U, h4 = null == t5;
-      h4 && (t5 = new r6(e6.length >>> 2 << 3));
-      for (var d3, A, g2 = 0, p4 = 0, m2 = 0, w2 = 0, v3 = 0, b3 = 0, y3 = 0, E = 0, F = 0; 0 == g2; ) if (g2 = o5(e6, F, 1), p4 = o5(e6, F + 1, 2), F += 3, 0 != p4) {
-        if (h4 && (t5 = UZIP2.F._check(t5, E + (1 << 17))), 1 == p4 && (d3 = u4.flmap, A = u4.fdmap, b3 = 511, y3 = 31), 2 == p4) {
+      if (3 == e6[0] && 0 == e6[1]) return t6 || new r6(0);
+      var i6 = UZIP2.F, o6 = i6._bitsF, a5 = i6._bitsE, s4 = i6._decodeTiny, f5 = i6.makeCodes, l4 = i6.codes2map, c5 = i6._get17, u4 = i6.U, h4 = null == t6;
+      h4 && (t6 = new r6(e6.length >>> 2 << 3));
+      for (var d3, A, g2 = 0, p4 = 0, m2 = 0, w2 = 0, v3 = 0, b3 = 0, y3 = 0, E = 0, F = 0; 0 == g2; ) if (g2 = o6(e6, F, 1), p4 = o6(e6, F + 1, 2), F += 3, 0 != p4) {
+        if (h4 && (t6 = UZIP2.F._check(t6, E + (1 << 17))), 1 == p4 && (d3 = u4.flmap, A = u4.fdmap, b3 = 511, y3 = 31), 2 == p4) {
           m2 = a5(e6, F, 5) + 257, w2 = a5(e6, F + 5, 5) + 1, v3 = a5(e6, F + 10, 4) + 4, F += 14;
           for (var _ = 0; _ < 38; _ += 2) u4.itree[_] = 0, u4.itree[_ + 1] = 0;
           var B = 1;
@@ -959,7 +962,7 @@ Is it scaring you off?`,
           var Q = d3[c5(e6, F) & b3];
           F += 15 & Q;
           var M3 = Q >>> 4;
-          if (M3 >>> 8 == 0) t5[E++] = M3;
+          if (M3 >>> 8 == 0) t6[E++] = M3;
           else {
             if (256 == M3) break;
             var x3 = E + M3 - 254;
@@ -969,130 +972,130 @@ Is it scaring you off?`,
             }
             var R = A[c5(e6, F) & y3];
             F += 15 & R;
-            var T = R >>> 4, O = u4.ddef[T], P = (O >>> 4) + o5(e6, F, 15 & O);
-            for (F += 15 & O, h4 && (t5 = UZIP2.F._check(t5, E + (1 << 17))); E < x3; ) t5[E] = t5[E++ - P], t5[E] = t5[E++ - P], t5[E] = t5[E++ - P], t5[E] = t5[E++ - P];
+            var T = R >>> 4, O = u4.ddef[T], P = (O >>> 4) + o6(e6, F, 15 & O);
+            for (F += 15 & O, h4 && (t6 = UZIP2.F._check(t6, E + (1 << 17))); E < x3; ) t6[E] = t6[E++ - P], t6[E] = t6[E++ - P], t6[E] = t6[E++ - P], t6[E] = t6[E++ - P];
             E = x3;
           }
         }
       } else {
         0 != (7 & F) && (F += 8 - (7 & F));
         var H2 = 4 + (F >>> 3), L = e6[H2 - 4] | e6[H2 - 3] << 8;
-        h4 && (t5 = UZIP2.F._check(t5, E + L)), t5.set(new r6(e6.buffer, e6.byteOffset + H2, L), E), F = H2 + L << 3, E += L;
+        h4 && (t6 = UZIP2.F._check(t6, E + L)), t6.set(new r6(e6.buffer, e6.byteOffset + H2, L), E), F = H2 + L << 3, E += L;
       }
-      return t5.length == E ? t5 : t5.slice(0, E);
-    }, UZIP2.F._check = function(e6, t5) {
+      return t6.length == E ? t6 : t6.slice(0, E);
+    }, UZIP2.F._check = function(e6, t6) {
       var r6 = e6.length;
-      if (t5 <= r6) return e6;
-      var i6 = new Uint8Array(Math.max(r6 << 1, t5));
+      if (t6 <= r6) return e6;
+      var i6 = new Uint8Array(Math.max(r6 << 1, t6));
       return i6.set(e6, 0), i6;
-    }, UZIP2.F._decodeTiny = function(e6, t5, r6, i6, o5, a5) {
+    }, UZIP2.F._decodeTiny = function(e6, t6, r6, i6, o6, a5) {
       for (var s4 = UZIP2.F._bitsE, f5 = UZIP2.F._get17, l4 = 0; l4 < r6; ) {
-        var c5 = e6[f5(i6, o5) & t5];
-        o5 += 15 & c5;
+        var c5 = e6[f5(i6, o6) & t6];
+        o6 += 15 & c5;
         var u4 = c5 >>> 4;
         if (u4 <= 15) a5[l4] = u4, l4++;
         else {
           var h4 = 0, d3 = 0;
-          16 == u4 ? (d3 = 3 + s4(i6, o5, 2), o5 += 2, h4 = a5[l4 - 1]) : 17 == u4 ? (d3 = 3 + s4(i6, o5, 3), o5 += 3) : 18 == u4 && (d3 = 11 + s4(i6, o5, 7), o5 += 7);
+          16 == u4 ? (d3 = 3 + s4(i6, o6, 2), o6 += 2, h4 = a5[l4 - 1]) : 17 == u4 ? (d3 = 3 + s4(i6, o6, 3), o6 += 3) : 18 == u4 && (d3 = 11 + s4(i6, o6, 7), o6 += 7);
           for (var A = l4 + d3; l4 < A; ) a5[l4] = h4, l4++;
         }
       }
-      return o5;
-    }, UZIP2.F._copyOut = function(e6, t5, r6, i6) {
-      for (var o5 = 0, a5 = 0, s4 = i6.length >>> 1; a5 < r6; ) {
-        var f5 = e6[a5 + t5];
-        i6[a5 << 1] = 0, i6[1 + (a5 << 1)] = f5, f5 > o5 && (o5 = f5), a5++;
+      return o6;
+    }, UZIP2.F._copyOut = function(e6, t6, r6, i6) {
+      for (var o6 = 0, a5 = 0, s4 = i6.length >>> 1; a5 < r6; ) {
+        var f5 = e6[a5 + t6];
+        i6[a5 << 1] = 0, i6[1 + (a5 << 1)] = f5, f5 > o6 && (o6 = f5), a5++;
       }
       for (; a5 < s4; ) i6[a5 << 1] = 0, i6[1 + (a5 << 1)] = 0, a5++;
-      return o5;
-    }, UZIP2.F.makeCodes = function(e6, t5) {
-      for (var r6, i6, o5, a5, s4 = UZIP2.F.U, f5 = e6.length, l4 = s4.bl_count, c5 = 0; c5 <= t5; c5++) l4[c5] = 0;
+      return o6;
+    }, UZIP2.F.makeCodes = function(e6, t6) {
+      for (var r6, i6, o6, a5, s4 = UZIP2.F.U, f5 = e6.length, l4 = s4.bl_count, c5 = 0; c5 <= t6; c5++) l4[c5] = 0;
       for (c5 = 1; c5 < f5; c5 += 2) l4[e6[c5]]++;
       var u4 = s4.next_code;
-      for (r6 = 0, l4[0] = 0, i6 = 1; i6 <= t5; i6++) r6 = r6 + l4[i6 - 1] << 1, u4[i6] = r6;
-      for (o5 = 0; o5 < f5; o5 += 2) 0 != (a5 = e6[o5 + 1]) && (e6[o5] = u4[a5], u4[a5]++);
-    }, UZIP2.F.codes2map = function(e6, t5, r6) {
-      for (var i6 = e6.length, o5 = UZIP2.F.U.rev15, a5 = 0; a5 < i6; a5 += 2) if (0 != e6[a5 + 1]) for (var s4 = a5 >> 1, f5 = e6[a5 + 1], l4 = s4 << 4 | f5, c5 = t5 - f5, u4 = e6[a5] << c5, h4 = u4 + (1 << c5); u4 != h4; ) {
-        r6[o5[u4] >>> 15 - t5] = l4, u4++;
+      for (r6 = 0, l4[0] = 0, i6 = 1; i6 <= t6; i6++) r6 = r6 + l4[i6 - 1] << 1, u4[i6] = r6;
+      for (o6 = 0; o6 < f5; o6 += 2) 0 != (a5 = e6[o6 + 1]) && (e6[o6] = u4[a5], u4[a5]++);
+    }, UZIP2.F.codes2map = function(e6, t6, r6) {
+      for (var i6 = e6.length, o6 = UZIP2.F.U.rev15, a5 = 0; a5 < i6; a5 += 2) if (0 != e6[a5 + 1]) for (var s4 = a5 >> 1, f5 = e6[a5 + 1], l4 = s4 << 4 | f5, c5 = t6 - f5, u4 = e6[a5] << c5, h4 = u4 + (1 << c5); u4 != h4; ) {
+        r6[o6[u4] >>> 15 - t6] = l4, u4++;
       }
-    }, UZIP2.F.revCodes = function(e6, t5) {
-      for (var r6 = UZIP2.F.U.rev15, i6 = 15 - t5, o5 = 0; o5 < e6.length; o5 += 2) {
-        var a5 = e6[o5] << t5 - e6[o5 + 1];
-        e6[o5] = r6[a5] >>> i6;
+    }, UZIP2.F.revCodes = function(e6, t6) {
+      for (var r6 = UZIP2.F.U.rev15, i6 = 15 - t6, o6 = 0; o6 < e6.length; o6 += 2) {
+        var a5 = e6[o6] << t6 - e6[o6 + 1];
+        e6[o6] = r6[a5] >>> i6;
       }
-    }, UZIP2.F._putsE = function(e6, t5, r6) {
-      r6 <<= 7 & t5;
-      var i6 = t5 >>> 3;
+    }, UZIP2.F._putsE = function(e6, t6, r6) {
+      r6 <<= 7 & t6;
+      var i6 = t6 >>> 3;
       e6[i6] |= r6, e6[i6 + 1] |= r6 >>> 8;
-    }, UZIP2.F._putsF = function(e6, t5, r6) {
-      r6 <<= 7 & t5;
-      var i6 = t5 >>> 3;
+    }, UZIP2.F._putsF = function(e6, t6, r6) {
+      r6 <<= 7 & t6;
+      var i6 = t6 >>> 3;
       e6[i6] |= r6, e6[i6 + 1] |= r6 >>> 8, e6[i6 + 2] |= r6 >>> 16;
-    }, UZIP2.F._bitsE = function(e6, t5, r6) {
-      return (e6[t5 >>> 3] | e6[1 + (t5 >>> 3)] << 8) >>> (7 & t5) & (1 << r6) - 1;
-    }, UZIP2.F._bitsF = function(e6, t5, r6) {
-      return (e6[t5 >>> 3] | e6[1 + (t5 >>> 3)] << 8 | e6[2 + (t5 >>> 3)] << 16) >>> (7 & t5) & (1 << r6) - 1;
-    }, UZIP2.F._get17 = function(e6, t5) {
-      return (e6[t5 >>> 3] | e6[1 + (t5 >>> 3)] << 8 | e6[2 + (t5 >>> 3)] << 16) >>> (7 & t5);
-    }, UZIP2.F._get25 = function(e6, t5) {
-      return (e6[t5 >>> 3] | e6[1 + (t5 >>> 3)] << 8 | e6[2 + (t5 >>> 3)] << 16 | e6[3 + (t5 >>> 3)] << 24) >>> (7 & t5);
+    }, UZIP2.F._bitsE = function(e6, t6, r6) {
+      return (e6[t6 >>> 3] | e6[1 + (t6 >>> 3)] << 8) >>> (7 & t6) & (1 << r6) - 1;
+    }, UZIP2.F._bitsF = function(e6, t6, r6) {
+      return (e6[t6 >>> 3] | e6[1 + (t6 >>> 3)] << 8 | e6[2 + (t6 >>> 3)] << 16) >>> (7 & t6) & (1 << r6) - 1;
+    }, UZIP2.F._get17 = function(e6, t6) {
+      return (e6[t6 >>> 3] | e6[1 + (t6 >>> 3)] << 8 | e6[2 + (t6 >>> 3)] << 16) >>> (7 & t6);
+    }, UZIP2.F._get25 = function(e6, t6) {
+      return (e6[t6 >>> 3] | e6[1 + (t6 >>> 3)] << 8 | e6[2 + (t6 >>> 3)] << 16 | e6[3 + (t6 >>> 3)] << 24) >>> (7 & t6);
     }, UZIP2.F.U = (r5 = Uint16Array, i5 = Uint32Array, { next_code: new r5(16), bl_count: new r5(16), ordr: [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15], of0: [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258, 999, 999, 999], exb: [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0, 0, 0, 0], ldef: new r5(32), df0: [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577, 65535, 65535], dxb: [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 0, 0], ddef: new i5(32), flmap: new r5(512), fltree: [], fdmap: new r5(32), fdtree: [], lmap: new r5(32768), ltree: [], ttree: [], dmap: new r5(32768), dtree: [], imap: new r5(512), itree: [], rev15: new r5(32768), lhst: new i5(286), dhst: new i5(30), ihst: new i5(19), lits: new i5(15e3), strt: new r5(65536), prev: new r5(32768) }), (function() {
-      for (var e6 = UZIP2.F.U, t5 = 0; t5 < 32768; t5++) {
-        var r6 = t5;
-        r6 = (4278255360 & (r6 = (4042322160 & (r6 = (3435973836 & (r6 = (2863311530 & r6) >>> 1 | (1431655765 & r6) << 1)) >>> 2 | (858993459 & r6) << 2)) >>> 4 | (252645135 & r6) << 4)) >>> 8 | (16711935 & r6) << 8, e6.rev15[t5] = (r6 >>> 16 | r6 << 16) >>> 17;
+      for (var e6 = UZIP2.F.U, t6 = 0; t6 < 32768; t6++) {
+        var r6 = t6;
+        r6 = (4278255360 & (r6 = (4042322160 & (r6 = (3435973836 & (r6 = (2863311530 & r6) >>> 1 | (1431655765 & r6) << 1)) >>> 2 | (858993459 & r6) << 2)) >>> 4 | (252645135 & r6) << 4)) >>> 8 | (16711935 & r6) << 8, e6.rev15[t6] = (r6 >>> 16 | r6 << 16) >>> 17;
       }
-      function pushV(e7, t6, r7) {
-        for (; 0 != t6--; ) e7.push(0, r7);
+      function pushV(e7, t7, r7) {
+        for (; 0 != t7--; ) e7.push(0, r7);
       }
-      for (t5 = 0; t5 < 32; t5++) e6.ldef[t5] = e6.of0[t5] << 3 | e6.exb[t5], e6.ddef[t5] = e6.df0[t5] << 4 | e6.dxb[t5];
+      for (t6 = 0; t6 < 32; t6++) e6.ldef[t6] = e6.of0[t6] << 3 | e6.exb[t6], e6.ddef[t6] = e6.df0[t6] << 4 | e6.dxb[t6];
       pushV(e6.fltree, 144, 8), pushV(e6.fltree, 112, 9), pushV(e6.fltree, 24, 7), pushV(e6.fltree, 8, 8), UZIP2.F.makeCodes(e6.fltree, 9), UZIP2.F.codes2map(e6.fltree, 9, e6.flmap), UZIP2.F.revCodes(e6.fltree, 9), pushV(e6.fdtree, 32, 5), UZIP2.F.makeCodes(e6.fdtree, 5), UZIP2.F.codes2map(e6.fdtree, 5, e6.fdmap), UZIP2.F.revCodes(e6.fdtree, 5), pushV(e6.itree, 19, 0), pushV(e6.ltree, 286, 0), pushV(e6.dtree, 30, 0), pushV(e6.ttree, 320, 0);
     })();
   })();
   var UZIP = _mergeNamespaces({ __proto__: null, default: e }, [e]);
   var UPNG = (function() {
-    var e5 = { nextZero(e6, t6) {
-      for (; 0 != e6[t6]; ) t6++;
-      return t6;
-    }, readUshort: (e6, t6) => e6[t6] << 8 | e6[t6 + 1], writeUshort(e6, t6, r5) {
-      e6[t6] = r5 >> 8 & 255, e6[t6 + 1] = 255 & r5;
-    }, readUint: (e6, t6) => 16777216 * e6[t6] + (e6[t6 + 1] << 16 | e6[t6 + 2] << 8 | e6[t6 + 3]), writeUint(e6, t6, r5) {
-      e6[t6] = r5 >> 24 & 255, e6[t6 + 1] = r5 >> 16 & 255, e6[t6 + 2] = r5 >> 8 & 255, e6[t6 + 3] = 255 & r5;
-    }, readASCII(e6, t6, r5) {
+    var e5 = { nextZero(e6, t7) {
+      for (; 0 != e6[t7]; ) t7++;
+      return t7;
+    }, readUshort: (e6, t7) => e6[t7] << 8 | e6[t7 + 1], writeUshort(e6, t7, r5) {
+      e6[t7] = r5 >> 8 & 255, e6[t7 + 1] = 255 & r5;
+    }, readUint: (e6, t7) => 16777216 * e6[t7] + (e6[t7 + 1] << 16 | e6[t7 + 2] << 8 | e6[t7 + 3]), writeUint(e6, t7, r5) {
+      e6[t7] = r5 >> 24 & 255, e6[t7 + 1] = r5 >> 16 & 255, e6[t7 + 2] = r5 >> 8 & 255, e6[t7 + 3] = 255 & r5;
+    }, readASCII(e6, t7, r5) {
       let i5 = "";
-      for (let o5 = 0; o5 < r5; o5++) i5 += String.fromCharCode(e6[t6 + o5]);
+      for (let o6 = 0; o6 < r5; o6++) i5 += String.fromCharCode(e6[t7 + o6]);
       return i5;
-    }, writeASCII(e6, t6, r5) {
-      for (let i5 = 0; i5 < r5.length; i5++) e6[t6 + i5] = r5.charCodeAt(i5);
-    }, readBytes(e6, t6, r5) {
+    }, writeASCII(e6, t7, r5) {
+      for (let i5 = 0; i5 < r5.length; i5++) e6[t7 + i5] = r5.charCodeAt(i5);
+    }, readBytes(e6, t7, r5) {
       const i5 = [];
-      for (let o5 = 0; o5 < r5; o5++) i5.push(e6[t6 + o5]);
+      for (let o6 = 0; o6 < r5; o6++) i5.push(e6[t7 + o6]);
       return i5;
-    }, pad: (e6) => e6.length < 2 ? `0${e6}` : e6, readUTF8(t6, r5, i5) {
-      let o5, a5 = "";
-      for (let o6 = 0; o6 < i5; o6++) a5 += `%${e5.pad(t6[r5 + o6].toString(16))}`;
+    }, pad: (e6) => e6.length < 2 ? `0${e6}` : e6, readUTF8(t7, r5, i5) {
+      let o6, a5 = "";
+      for (let o7 = 0; o7 < i5; o7++) a5 += `%${e5.pad(t7[r5 + o7].toString(16))}`;
       try {
-        o5 = decodeURIComponent(a5);
-      } catch (o6) {
-        return e5.readASCII(t6, r5, i5);
+        o6 = decodeURIComponent(a5);
+      } catch (o7) {
+        return e5.readASCII(t7, r5, i5);
       }
-      return o5;
+      return o6;
     } };
-    function decodeImage(t6, r5, i5, o5) {
-      const a5 = r5 * i5, s4 = _getBPP(o5), f5 = Math.ceil(r5 * s4 / 8), l4 = new Uint8Array(4 * a5), c5 = new Uint32Array(l4.buffer), { ctype: u4 } = o5, { depth: h4 } = o5, d3 = e5.readUshort;
+    function decodeImage(t7, r5, i5, o6) {
+      const a5 = r5 * i5, s4 = _getBPP(o6), f5 = Math.ceil(r5 * s4 / 8), l4 = new Uint8Array(4 * a5), c5 = new Uint32Array(l4.buffer), { ctype: u4 } = o6, { depth: h4 } = o6, d3 = e5.readUshort;
       if (6 == u4) {
         const e6 = a5 << 2;
-        if (8 == h4) for (var A = 0; A < e6; A += 4) l4[A] = t6[A], l4[A + 1] = t6[A + 1], l4[A + 2] = t6[A + 2], l4[A + 3] = t6[A + 3];
-        if (16 == h4) for (A = 0; A < e6; A++) l4[A] = t6[A << 1];
+        if (8 == h4) for (var A = 0; A < e6; A += 4) l4[A] = t7[A], l4[A + 1] = t7[A + 1], l4[A + 2] = t7[A + 2], l4[A + 3] = t7[A + 3];
+        if (16 == h4) for (A = 0; A < e6; A++) l4[A] = t7[A << 1];
       } else if (2 == u4) {
-        const e6 = o5.tabs.tRNS;
+        const e6 = o6.tabs.tRNS;
         if (null == e6) {
           if (8 == h4) for (A = 0; A < a5; A++) {
             var g2 = 3 * A;
-            c5[A] = 255 << 24 | t6[g2 + 2] << 16 | t6[g2 + 1] << 8 | t6[g2];
+            c5[A] = 255 << 24 | t7[g2 + 2] << 16 | t7[g2 + 1] << 8 | t7[g2];
           }
           if (16 == h4) for (A = 0; A < a5; A++) {
             g2 = 6 * A;
-            c5[A] = 255 << 24 | t6[g2 + 4] << 16 | t6[g2 + 2] << 8 | t6[g2];
+            c5[A] = 255 << 24 | t7[g2 + 4] << 16 | t7[g2 + 2] << 8 | t7[g2];
           }
         } else {
           var p4 = e6[0];
@@ -1100,76 +1103,76 @@ Is it scaring you off?`,
           if (8 == h4) for (A = 0; A < a5; A++) {
             var m2 = A << 2;
             g2 = 3 * A;
-            c5[A] = 255 << 24 | t6[g2 + 2] << 16 | t6[g2 + 1] << 8 | t6[g2], t6[g2] == p4 && t6[g2 + 1] == r6 && t6[g2 + 2] == i6 && (l4[m2 + 3] = 0);
+            c5[A] = 255 << 24 | t7[g2 + 2] << 16 | t7[g2 + 1] << 8 | t7[g2], t7[g2] == p4 && t7[g2 + 1] == r6 && t7[g2 + 2] == i6 && (l4[m2 + 3] = 0);
           }
           if (16 == h4) for (A = 0; A < a5; A++) {
             m2 = A << 2, g2 = 6 * A;
-            c5[A] = 255 << 24 | t6[g2 + 4] << 16 | t6[g2 + 2] << 8 | t6[g2], d3(t6, g2) == p4 && d3(t6, g2 + 2) == r6 && d3(t6, g2 + 4) == i6 && (l4[m2 + 3] = 0);
+            c5[A] = 255 << 24 | t7[g2 + 4] << 16 | t7[g2 + 2] << 8 | t7[g2], d3(t7, g2) == p4 && d3(t7, g2 + 2) == r6 && d3(t7, g2 + 4) == i6 && (l4[m2 + 3] = 0);
           }
         }
       } else if (3 == u4) {
-        const e6 = o5.tabs.PLTE, s5 = o5.tabs.tRNS, c6 = s5 ? s5.length : 0;
+        const e6 = o6.tabs.PLTE, s5 = o6.tabs.tRNS, c6 = s5 ? s5.length : 0;
         if (1 == h4) for (var w2 = 0; w2 < i5; w2++) {
           var v3 = w2 * f5, b3 = w2 * r5;
           for (A = 0; A < r5; A++) {
             m2 = b3 + A << 2;
-            var y3 = 3 * (E = t6[v3 + (A >> 3)] >> 7 - ((7 & A) << 0) & 1);
+            var y3 = 3 * (E = t7[v3 + (A >> 3)] >> 7 - ((7 & A) << 0) & 1);
             l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E < c6 ? s5[E] : 255;
           }
         }
         if (2 == h4) for (w2 = 0; w2 < i5; w2++) for (v3 = w2 * f5, b3 = w2 * r5, A = 0; A < r5; A++) {
-          m2 = b3 + A << 2, y3 = 3 * (E = t6[v3 + (A >> 2)] >> 6 - ((3 & A) << 1) & 3);
+          m2 = b3 + A << 2, y3 = 3 * (E = t7[v3 + (A >> 2)] >> 6 - ((3 & A) << 1) & 3);
           l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E < c6 ? s5[E] : 255;
         }
         if (4 == h4) for (w2 = 0; w2 < i5; w2++) for (v3 = w2 * f5, b3 = w2 * r5, A = 0; A < r5; A++) {
-          m2 = b3 + A << 2, y3 = 3 * (E = t6[v3 + (A >> 1)] >> 4 - ((1 & A) << 2) & 15);
+          m2 = b3 + A << 2, y3 = 3 * (E = t7[v3 + (A >> 1)] >> 4 - ((1 & A) << 2) & 15);
           l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E < c6 ? s5[E] : 255;
         }
         if (8 == h4) for (A = 0; A < a5; A++) {
           var E;
-          m2 = A << 2, y3 = 3 * (E = t6[A]);
+          m2 = A << 2, y3 = 3 * (E = t7[A]);
           l4[m2] = e6[y3], l4[m2 + 1] = e6[y3 + 1], l4[m2 + 2] = e6[y3 + 2], l4[m2 + 3] = E < c6 ? s5[E] : 255;
         }
       } else if (4 == u4) {
         if (8 == h4) for (A = 0; A < a5; A++) {
           m2 = A << 2;
-          var F = t6[_ = A << 1];
-          l4[m2] = F, l4[m2 + 1] = F, l4[m2 + 2] = F, l4[m2 + 3] = t6[_ + 1];
+          var F = t7[_ = A << 1];
+          l4[m2] = F, l4[m2 + 1] = F, l4[m2 + 2] = F, l4[m2 + 3] = t7[_ + 1];
         }
         if (16 == h4) for (A = 0; A < a5; A++) {
           var _;
-          m2 = A << 2, F = t6[_ = A << 2];
-          l4[m2] = F, l4[m2 + 1] = F, l4[m2 + 2] = F, l4[m2 + 3] = t6[_ + 2];
+          m2 = A << 2, F = t7[_ = A << 2];
+          l4[m2] = F, l4[m2 + 1] = F, l4[m2 + 2] = F, l4[m2 + 3] = t7[_ + 2];
         }
-      } else if (0 == u4) for (p4 = o5.tabs.tRNS ? o5.tabs.tRNS : -1, w2 = 0; w2 < i5; w2++) {
+      } else if (0 == u4) for (p4 = o6.tabs.tRNS ? o6.tabs.tRNS : -1, w2 = 0; w2 < i5; w2++) {
         const e6 = w2 * f5, i6 = w2 * r5;
         if (1 == h4) for (var B = 0; B < r5; B++) {
-          var U = (F = 255 * (t6[e6 + (B >>> 3)] >>> 7 - (7 & B) & 1)) == 255 * p4 ? 0 : 255;
+          var U = (F = 255 * (t7[e6 + (B >>> 3)] >>> 7 - (7 & B) & 1)) == 255 * p4 ? 0 : 255;
           c5[i6 + B] = U << 24 | F << 16 | F << 8 | F;
         }
         else if (2 == h4) for (B = 0; B < r5; B++) {
-          U = (F = 85 * (t6[e6 + (B >>> 2)] >>> 6 - ((3 & B) << 1) & 3)) == 85 * p4 ? 0 : 255;
+          U = (F = 85 * (t7[e6 + (B >>> 2)] >>> 6 - ((3 & B) << 1) & 3)) == 85 * p4 ? 0 : 255;
           c5[i6 + B] = U << 24 | F << 16 | F << 8 | F;
         }
         else if (4 == h4) for (B = 0; B < r5; B++) {
-          U = (F = 17 * (t6[e6 + (B >>> 1)] >>> 4 - ((1 & B) << 2) & 15)) == 17 * p4 ? 0 : 255;
+          U = (F = 17 * (t7[e6 + (B >>> 1)] >>> 4 - ((1 & B) << 2) & 15)) == 17 * p4 ? 0 : 255;
           c5[i6 + B] = U << 24 | F << 16 | F << 8 | F;
         }
         else if (8 == h4) for (B = 0; B < r5; B++) {
-          U = (F = t6[e6 + B]) == p4 ? 0 : 255;
+          U = (F = t7[e6 + B]) == p4 ? 0 : 255;
           c5[i6 + B] = U << 24 | F << 16 | F << 8 | F;
         }
         else if (16 == h4) for (B = 0; B < r5; B++) {
-          F = t6[e6 + (B << 1)], U = d3(t6, e6 + (B << 1)) == p4 ? 0 : 255;
+          F = t7[e6 + (B << 1)], U = d3(t7, e6 + (B << 1)) == p4 ? 0 : 255;
           c5[i6 + B] = U << 24 | F << 16 | F << 8 | F;
         }
       }
       return l4;
     }
-    function _decompress(e6, r5, i5, o5) {
-      const a5 = _getBPP(e6), s4 = Math.ceil(i5 * a5 / 8), f5 = new Uint8Array((s4 + 1 + e6.interlace) * o5);
-      return r5 = e6.tabs.CgBI ? t5(r5, f5) : _inflate(r5, f5), 0 == e6.interlace ? r5 = _filterZero(r5, e6, 0, i5, o5) : 1 == e6.interlace && (r5 = (function _readInterlace(e7, t6) {
-        const r6 = t6.width, i6 = t6.height, o6 = _getBPP(t6), a6 = o6 >> 3, s5 = Math.ceil(r6 * o6 / 8), f6 = new Uint8Array(i6 * s5);
+    function _decompress(e6, r5, i5, o6) {
+      const a5 = _getBPP(e6), s4 = Math.ceil(i5 * a5 / 8), f5 = new Uint8Array((s4 + 1 + e6.interlace) * o6);
+      return r5 = e6.tabs.CgBI ? t6(r5, f5) : _inflate(r5, f5), 0 == e6.interlace ? r5 = _filterZero(r5, e6, 0, i5, o6) : 1 == e6.interlace && (r5 = (function _readInterlace(e7, t7) {
+        const r6 = t7.width, i6 = t7.height, o7 = _getBPP(t7), a6 = o7 >> 3, s5 = Math.ceil(r6 * o7 / 8), f6 = new Uint8Array(i6 * s5);
         let l4 = 0;
         const c5 = [0, 0, 4, 0, 2, 0, 1], u4 = [0, 4, 0, 2, 0, 1, 0], h4 = [8, 8, 8, 4, 4, 2, 2], d3 = [8, 8, 4, 4, 2, 2, 1];
         let A = 0;
@@ -1179,21 +1182,21 @@ Is it scaring you off?`,
           for (; b3 < i6; ) b3 += p4, v3++;
           let y3 = u4[A];
           for (; y3 < r6; ) y3 += m2, w2++;
-          const E = Math.ceil(w2 * o6 / 8);
-          _filterZero(e7, t6, l4, w2, v3);
+          const E = Math.ceil(w2 * o7 / 8);
+          _filterZero(e7, t7, l4, w2, v3);
           let F = 0, _ = c5[A];
           for (; _ < i6; ) {
-            let t7 = u4[A], i7 = l4 + F * E << 3;
-            for (; t7 < r6; ) {
+            let t8 = u4[A], i7 = l4 + F * E << 3;
+            for (; t8 < r6; ) {
               var g2;
-              if (1 == o6) g2 = (g2 = e7[i7 >> 3]) >> 7 - (7 & i7) & 1, f6[_ * s5 + (t7 >> 3)] |= g2 << 7 - ((7 & t7) << 0);
-              if (2 == o6) g2 = (g2 = e7[i7 >> 3]) >> 6 - (7 & i7) & 3, f6[_ * s5 + (t7 >> 2)] |= g2 << 6 - ((3 & t7) << 1);
-              if (4 == o6) g2 = (g2 = e7[i7 >> 3]) >> 4 - (7 & i7) & 15, f6[_ * s5 + (t7 >> 1)] |= g2 << 4 - ((1 & t7) << 2);
-              if (o6 >= 8) {
-                const r7 = _ * s5 + t7 * a6;
-                for (let t8 = 0; t8 < a6; t8++) f6[r7 + t8] = e7[(i7 >> 3) + t8];
+              if (1 == o7) g2 = (g2 = e7[i7 >> 3]) >> 7 - (7 & i7) & 1, f6[_ * s5 + (t8 >> 3)] |= g2 << 7 - ((7 & t8) << 0);
+              if (2 == o7) g2 = (g2 = e7[i7 >> 3]) >> 6 - (7 & i7) & 3, f6[_ * s5 + (t8 >> 2)] |= g2 << 6 - ((3 & t8) << 1);
+              if (4 == o7) g2 = (g2 = e7[i7 >> 3]) >> 4 - (7 & i7) & 15, f6[_ * s5 + (t8 >> 1)] |= g2 << 4 - ((1 & t8) << 2);
+              if (o7 >= 8) {
+                const r7 = _ * s5 + t8 * a6;
+                for (let t9 = 0; t9 < a6; t9++) f6[r7 + t9] = e7[(i7 >> 3) + t9];
               }
-              i7 += o6, t7 += m2;
+              i7 += o7, t8 += m2;
             }
             F++, _ += p4;
           }
@@ -1203,32 +1206,32 @@ Is it scaring you off?`,
       })(r5, e6)), r5;
     }
     function _inflate(e6, r5) {
-      return t5(new Uint8Array(e6.buffer, 2, e6.length - 6), r5);
+      return t6(new Uint8Array(e6.buffer, 2, e6.length - 6), r5);
     }
-    var t5 = (function() {
+    var t6 = (function() {
       const e6 = { H: {} };
-      return e6.H.N = function(t6, r5) {
+      return e6.H.N = function(t7, r5) {
         const i5 = Uint8Array;
-        let o5, a5, s4 = 0, f5 = 0, l4 = 0, c5 = 0, u4 = 0, h4 = 0, d3 = 0, A = 0, g2 = 0;
-        if (3 == t6[0] && 0 == t6[1]) return r5 || new i5(0);
+        let o6, a5, s4 = 0, f5 = 0, l4 = 0, c5 = 0, u4 = 0, h4 = 0, d3 = 0, A = 0, g2 = 0;
+        if (3 == t7[0] && 0 == t7[1]) return r5 || new i5(0);
         const p4 = e6.H, m2 = p4.b, w2 = p4.e, v3 = p4.R, b3 = p4.n, y3 = p4.A, E = p4.Z, F = p4.m, _ = null == r5;
-        for (_ && (r5 = new i5(t6.length >>> 2 << 5)); 0 == s4; ) if (s4 = m2(t6, g2, 1), f5 = m2(t6, g2 + 1, 2), g2 += 3, 0 != f5) {
-          if (_ && (r5 = e6.H.W(r5, A + (1 << 17))), 1 == f5 && (o5 = F.J, a5 = F.h, h4 = 511, d3 = 31), 2 == f5) {
-            l4 = w2(t6, g2, 5) + 257, c5 = w2(t6, g2 + 5, 5) + 1, u4 = w2(t6, g2 + 10, 4) + 4, g2 += 14;
+        for (_ && (r5 = new i5(t7.length >>> 2 << 5)); 0 == s4; ) if (s4 = m2(t7, g2, 1), f5 = m2(t7, g2 + 1, 2), g2 += 3, 0 != f5) {
+          if (_ && (r5 = e6.H.W(r5, A + (1 << 17))), 1 == f5 && (o6 = F.J, a5 = F.h, h4 = 511, d3 = 31), 2 == f5) {
+            l4 = w2(t7, g2, 5) + 257, c5 = w2(t7, g2 + 5, 5) + 1, u4 = w2(t7, g2 + 10, 4) + 4, g2 += 14;
             let e7 = 1;
             for (var B = 0; B < 38; B += 2) F.Q[B] = 0, F.Q[B + 1] = 0;
             for (B = 0; B < u4; B++) {
-              const r7 = w2(t6, g2 + 3 * B, 3);
+              const r7 = w2(t7, g2 + 3 * B, 3);
               F.Q[1 + (F.X[B] << 1)] = r7, r7 > e7 && (e7 = r7);
             }
-            g2 += 3 * u4, b3(F.Q, e7), y3(F.Q, e7, F.u), o5 = F.w, a5 = F.d, g2 = v3(F.u, (1 << e7) - 1, l4 + c5, t6, g2, F.v);
+            g2 += 3 * u4, b3(F.Q, e7), y3(F.Q, e7, F.u), o6 = F.w, a5 = F.d, g2 = v3(F.u, (1 << e7) - 1, l4 + c5, t7, g2, F.v);
             const r6 = p4.V(F.v, 0, l4, F.C);
             h4 = (1 << r6) - 1;
             const i6 = p4.V(F.v, l4, c5, F.D);
-            d3 = (1 << i6) - 1, b3(F.C, r6), y3(F.C, r6, o5), b3(F.D, i6), y3(F.D, i6, a5);
+            d3 = (1 << i6) - 1, b3(F.C, r6), y3(F.C, r6, o6), b3(F.D, i6), y3(F.D, i6, a5);
           }
           for (; ; ) {
-            const e7 = o5[E(t6, g2) & h4];
+            const e7 = o6[E(t7, g2) & h4];
             g2 += 15 & e7;
             const i6 = e7 >>> 4;
             if (i6 >>> 8 == 0) r5[A++] = i6;
@@ -1238,11 +1241,11 @@ Is it scaring you off?`,
                 let e8 = A + i6 - 254;
                 if (i6 > 264) {
                   const r6 = F.q[i6 - 257];
-                  e8 = A + (r6 >>> 3) + w2(t6, g2, 7 & r6), g2 += 7 & r6;
+                  e8 = A + (r6 >>> 3) + w2(t7, g2, 7 & r6), g2 += 7 & r6;
                 }
-                const o6 = a5[E(t6, g2) & d3];
-                g2 += 15 & o6;
-                const s5 = o6 >>> 4, f6 = F.c[s5], l5 = (f6 >>> 4) + m2(t6, g2, 15 & f6);
+                const o7 = a5[E(t7, g2) & d3];
+                g2 += 15 & o7;
+                const s5 = o7 >>> 4, f6 = F.c[s5], l5 = (f6 >>> 4) + m2(t7, g2, 15 & f6);
                 for (g2 += 15 & f6; A < e8; ) r5[A] = r5[A++ - l5], r5[A] = r5[A++ - l5], r5[A] = r5[A++ - l5], r5[A] = r5[A++ - l5];
                 A = e8;
               }
@@ -1250,109 +1253,109 @@ Is it scaring you off?`,
           }
         } else {
           0 != (7 & g2) && (g2 += 8 - (7 & g2));
-          const o6 = 4 + (g2 >>> 3), a6 = t6[o6 - 4] | t6[o6 - 3] << 8;
-          _ && (r5 = e6.H.W(r5, A + a6)), r5.set(new i5(t6.buffer, t6.byteOffset + o6, a6), A), g2 = o6 + a6 << 3, A += a6;
+          const o7 = 4 + (g2 >>> 3), a6 = t7[o7 - 4] | t7[o7 - 3] << 8;
+          _ && (r5 = e6.H.W(r5, A + a6)), r5.set(new i5(t7.buffer, t7.byteOffset + o7, a6), A), g2 = o7 + a6 << 3, A += a6;
         }
         return r5.length == A ? r5 : r5.slice(0, A);
-      }, e6.H.W = function(e7, t6) {
+      }, e6.H.W = function(e7, t7) {
         const r5 = e7.length;
-        if (t6 <= r5) return e7;
+        if (t7 <= r5) return e7;
         const i5 = new Uint8Array(r5 << 1);
         return i5.set(e7, 0), i5;
-      }, e6.H.R = function(t6, r5, i5, o5, a5, s4) {
+      }, e6.H.R = function(t7, r5, i5, o6, a5, s4) {
         const f5 = e6.H.e, l4 = e6.H.Z;
         let c5 = 0;
         for (; c5 < i5; ) {
-          const e7 = t6[l4(o5, a5) & r5];
+          const e7 = t7[l4(o6, a5) & r5];
           a5 += 15 & e7;
           const i6 = e7 >>> 4;
           if (i6 <= 15) s4[c5] = i6, c5++;
           else {
-            let e8 = 0, t7 = 0;
-            16 == i6 ? (t7 = 3 + f5(o5, a5, 2), a5 += 2, e8 = s4[c5 - 1]) : 17 == i6 ? (t7 = 3 + f5(o5, a5, 3), a5 += 3) : 18 == i6 && (t7 = 11 + f5(o5, a5, 7), a5 += 7);
-            const r6 = c5 + t7;
+            let e8 = 0, t8 = 0;
+            16 == i6 ? (t8 = 3 + f5(o6, a5, 2), a5 += 2, e8 = s4[c5 - 1]) : 17 == i6 ? (t8 = 3 + f5(o6, a5, 3), a5 += 3) : 18 == i6 && (t8 = 11 + f5(o6, a5, 7), a5 += 7);
+            const r6 = c5 + t8;
             for (; c5 < r6; ) s4[c5] = e8, c5++;
           }
         }
         return a5;
-      }, e6.H.V = function(e7, t6, r5, i5) {
-        let o5 = 0, a5 = 0;
+      }, e6.H.V = function(e7, t7, r5, i5) {
+        let o6 = 0, a5 = 0;
         const s4 = i5.length >>> 1;
         for (; a5 < r5; ) {
-          const r6 = e7[a5 + t6];
-          i5[a5 << 1] = 0, i5[1 + (a5 << 1)] = r6, r6 > o5 && (o5 = r6), a5++;
+          const r6 = e7[a5 + t7];
+          i5[a5 << 1] = 0, i5[1 + (a5 << 1)] = r6, r6 > o6 && (o6 = r6), a5++;
         }
         for (; a5 < s4; ) i5[a5 << 1] = 0, i5[1 + (a5 << 1)] = 0, a5++;
-        return o5;
-      }, e6.H.n = function(t6, r5) {
-        const i5 = e6.H.m, o5 = t6.length;
+        return o6;
+      }, e6.H.n = function(t7, r5) {
+        const i5 = e6.H.m, o6 = t7.length;
         let a5, s4, f5;
         let l4;
         const c5 = i5.j;
         for (var u4 = 0; u4 <= r5; u4++) c5[u4] = 0;
-        for (u4 = 1; u4 < o5; u4 += 2) c5[t6[u4]]++;
+        for (u4 = 1; u4 < o6; u4 += 2) c5[t7[u4]]++;
         const h4 = i5.K;
         for (a5 = 0, c5[0] = 0, s4 = 1; s4 <= r5; s4++) a5 = a5 + c5[s4 - 1] << 1, h4[s4] = a5;
-        for (f5 = 0; f5 < o5; f5 += 2) l4 = t6[f5 + 1], 0 != l4 && (t6[f5] = h4[l4], h4[l4]++);
-      }, e6.H.A = function(t6, r5, i5) {
-        const o5 = t6.length, a5 = e6.H.m.r;
-        for (let e7 = 0; e7 < o5; e7 += 2) if (0 != t6[e7 + 1]) {
-          const o6 = e7 >> 1, s4 = t6[e7 + 1], f5 = o6 << 4 | s4, l4 = r5 - s4;
-          let c5 = t6[e7] << l4;
+        for (f5 = 0; f5 < o6; f5 += 2) l4 = t7[f5 + 1], 0 != l4 && (t7[f5] = h4[l4], h4[l4]++);
+      }, e6.H.A = function(t7, r5, i5) {
+        const o6 = t7.length, a5 = e6.H.m.r;
+        for (let e7 = 0; e7 < o6; e7 += 2) if (0 != t7[e7 + 1]) {
+          const o7 = e7 >> 1, s4 = t7[e7 + 1], f5 = o7 << 4 | s4, l4 = r5 - s4;
+          let c5 = t7[e7] << l4;
           const u4 = c5 + (1 << l4);
           for (; c5 != u4; ) {
             i5[a5[c5] >>> 15 - r5] = f5, c5++;
           }
         }
-      }, e6.H.l = function(t6, r5) {
-        const i5 = e6.H.m.r, o5 = 15 - r5;
-        for (let e7 = 0; e7 < t6.length; e7 += 2) {
-          const a5 = t6[e7] << r5 - t6[e7 + 1];
-          t6[e7] = i5[a5] >>> o5;
+      }, e6.H.l = function(t7, r5) {
+        const i5 = e6.H.m.r, o6 = 15 - r5;
+        for (let e7 = 0; e7 < t7.length; e7 += 2) {
+          const a5 = t7[e7] << r5 - t7[e7 + 1];
+          t7[e7] = i5[a5] >>> o6;
         }
-      }, e6.H.M = function(e7, t6, r5) {
-        r5 <<= 7 & t6;
-        const i5 = t6 >>> 3;
+      }, e6.H.M = function(e7, t7, r5) {
+        r5 <<= 7 & t7;
+        const i5 = t7 >>> 3;
         e7[i5] |= r5, e7[i5 + 1] |= r5 >>> 8;
-      }, e6.H.I = function(e7, t6, r5) {
-        r5 <<= 7 & t6;
-        const i5 = t6 >>> 3;
+      }, e6.H.I = function(e7, t7, r5) {
+        r5 <<= 7 & t7;
+        const i5 = t7 >>> 3;
         e7[i5] |= r5, e7[i5 + 1] |= r5 >>> 8, e7[i5 + 2] |= r5 >>> 16;
-      }, e6.H.e = function(e7, t6, r5) {
-        return (e7[t6 >>> 3] | e7[1 + (t6 >>> 3)] << 8) >>> (7 & t6) & (1 << r5) - 1;
-      }, e6.H.b = function(e7, t6, r5) {
-        return (e7[t6 >>> 3] | e7[1 + (t6 >>> 3)] << 8 | e7[2 + (t6 >>> 3)] << 16) >>> (7 & t6) & (1 << r5) - 1;
-      }, e6.H.Z = function(e7, t6) {
-        return (e7[t6 >>> 3] | e7[1 + (t6 >>> 3)] << 8 | e7[2 + (t6 >>> 3)] << 16) >>> (7 & t6);
-      }, e6.H.i = function(e7, t6) {
-        return (e7[t6 >>> 3] | e7[1 + (t6 >>> 3)] << 8 | e7[2 + (t6 >>> 3)] << 16 | e7[3 + (t6 >>> 3)] << 24) >>> (7 & t6);
+      }, e6.H.e = function(e7, t7, r5) {
+        return (e7[t7 >>> 3] | e7[1 + (t7 >>> 3)] << 8) >>> (7 & t7) & (1 << r5) - 1;
+      }, e6.H.b = function(e7, t7, r5) {
+        return (e7[t7 >>> 3] | e7[1 + (t7 >>> 3)] << 8 | e7[2 + (t7 >>> 3)] << 16) >>> (7 & t7) & (1 << r5) - 1;
+      }, e6.H.Z = function(e7, t7) {
+        return (e7[t7 >>> 3] | e7[1 + (t7 >>> 3)] << 8 | e7[2 + (t7 >>> 3)] << 16) >>> (7 & t7);
+      }, e6.H.i = function(e7, t7) {
+        return (e7[t7 >>> 3] | e7[1 + (t7 >>> 3)] << 8 | e7[2 + (t7 >>> 3)] << 16 | e7[3 + (t7 >>> 3)] << 24) >>> (7 & t7);
       }, e6.H.m = (function() {
-        const e7 = Uint16Array, t6 = Uint32Array;
-        return { K: new e7(16), j: new e7(16), X: [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15], S: [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258, 999, 999, 999], T: [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0, 0, 0, 0], q: new e7(32), p: [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577, 65535, 65535], z: [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 0, 0], c: new t6(32), J: new e7(512), _: [], h: new e7(32), $: [], w: new e7(32768), C: [], v: [], d: new e7(32768), D: [], u: new e7(512), Q: [], r: new e7(32768), s: new t6(286), Y: new t6(30), a: new t6(19), t: new t6(15e3), k: new e7(65536), g: new e7(32768) };
+        const e7 = Uint16Array, t7 = Uint32Array;
+        return { K: new e7(16), j: new e7(16), X: [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15], S: [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258, 999, 999, 999], T: [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0, 0, 0, 0], q: new e7(32), p: [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577, 65535, 65535], z: [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 0, 0], c: new t7(32), J: new e7(512), _: [], h: new e7(32), $: [], w: new e7(32768), C: [], v: [], d: new e7(32768), D: [], u: new e7(512), Q: [], r: new e7(32768), s: new t7(286), Y: new t7(30), a: new t7(19), t: new t7(15e3), k: new e7(65536), g: new e7(32768) };
       })(), (function() {
-        const t6 = e6.H.m;
+        const t7 = e6.H.m;
         for (var r5 = 0; r5 < 32768; r5++) {
           let e7 = r5;
-          e7 = (2863311530 & e7) >>> 1 | (1431655765 & e7) << 1, e7 = (3435973836 & e7) >>> 2 | (858993459 & e7) << 2, e7 = (4042322160 & e7) >>> 4 | (252645135 & e7) << 4, e7 = (4278255360 & e7) >>> 8 | (16711935 & e7) << 8, t6.r[r5] = (e7 >>> 16 | e7 << 16) >>> 17;
+          e7 = (2863311530 & e7) >>> 1 | (1431655765 & e7) << 1, e7 = (3435973836 & e7) >>> 2 | (858993459 & e7) << 2, e7 = (4042322160 & e7) >>> 4 | (252645135 & e7) << 4, e7 = (4278255360 & e7) >>> 8 | (16711935 & e7) << 8, t7.r[r5] = (e7 >>> 16 | e7 << 16) >>> 17;
         }
-        function n4(e7, t7, r6) {
-          for (; 0 != t7--; ) e7.push(0, r6);
+        function n4(e7, t8, r6) {
+          for (; 0 != t8--; ) e7.push(0, r6);
         }
-        for (r5 = 0; r5 < 32; r5++) t6.q[r5] = t6.S[r5] << 3 | t6.T[r5], t6.c[r5] = t6.p[r5] << 4 | t6.z[r5];
-        n4(t6._, 144, 8), n4(t6._, 112, 9), n4(t6._, 24, 7), n4(t6._, 8, 8), e6.H.n(t6._, 9), e6.H.A(t6._, 9, t6.J), e6.H.l(t6._, 9), n4(t6.$, 32, 5), e6.H.n(t6.$, 5), e6.H.A(t6.$, 5, t6.h), e6.H.l(t6.$, 5), n4(t6.Q, 19, 0), n4(t6.C, 286, 0), n4(t6.D, 30, 0), n4(t6.v, 320, 0);
+        for (r5 = 0; r5 < 32; r5++) t7.q[r5] = t7.S[r5] << 3 | t7.T[r5], t7.c[r5] = t7.p[r5] << 4 | t7.z[r5];
+        n4(t7._, 144, 8), n4(t7._, 112, 9), n4(t7._, 24, 7), n4(t7._, 8, 8), e6.H.n(t7._, 9), e6.H.A(t7._, 9, t7.J), e6.H.l(t7._, 9), n4(t7.$, 32, 5), e6.H.n(t7.$, 5), e6.H.A(t7.$, 5, t7.h), e6.H.l(t7.$, 5), n4(t7.Q, 19, 0), n4(t7.C, 286, 0), n4(t7.D, 30, 0), n4(t7.v, 320, 0);
       })(), e6.H.N;
     })();
     function _getBPP(e6) {
       return [1, null, 3, 1, 2, null, 4][e6.ctype] * e6.depth;
     }
-    function _filterZero(e6, t6, r5, i5, o5) {
-      let a5 = _getBPP(t6);
+    function _filterZero(e6, t7, r5, i5, o6) {
+      let a5 = _getBPP(t7);
       const s4 = Math.ceil(i5 * a5 / 8);
       let f5, l4;
       a5 = Math.ceil(a5 / 8);
       let c5 = e6[r5], u4 = 0;
       if (c5 > 1 && (e6[r5] = [0, 0, 1][c5 - 2]), 3 == c5) for (u4 = a5; u4 < s4; u4++) e6[u4 + 1] = e6[u4 + 1] + (e6[u4 + 1 - a5] >>> 1) & 255;
-      for (let t7 = 0; t7 < o5; t7++) if (f5 = r5 + t7 * s4, l4 = f5 + t7 + 1, c5 = e6[l4 - 1], u4 = 0, 0 == c5) for (; u4 < s4; u4++) e6[f5 + u4] = e6[l4 + u4];
+      for (let t8 = 0; t8 < o6; t8++) if (f5 = r5 + t8 * s4, l4 = f5 + t8 + 1, c5 = e6[l4 - 1], u4 = 0, 0 == c5) for (; u4 < s4; u4++) e6[f5 + u4] = e6[l4 + u4];
       else if (1 == c5) {
         for (; u4 < a5; u4++) e6[f5 + u4] = e6[l4 + u4];
         for (; u4 < s4; u4++) e6[f5 + u4] = e6[l4 + u4] + e6[f5 + u4 - a5];
@@ -1366,21 +1369,21 @@ Is it scaring you off?`,
       }
       return e6;
     }
-    function _paeth(e6, t6, r5) {
-      const i5 = e6 + t6 - r5, o5 = i5 - e6, a5 = i5 - t6, s4 = i5 - r5;
-      return o5 * o5 <= a5 * a5 && o5 * o5 <= s4 * s4 ? e6 : a5 * a5 <= s4 * s4 ? t6 : r5;
+    function _paeth(e6, t7, r5) {
+      const i5 = e6 + t7 - r5, o6 = i5 - e6, a5 = i5 - t7, s4 = i5 - r5;
+      return o6 * o6 <= a5 * a5 && o6 * o6 <= s4 * s4 ? e6 : a5 * a5 <= s4 * s4 ? t7 : r5;
     }
-    function _IHDR(t6, r5, i5) {
-      i5.width = e5.readUint(t6, r5), r5 += 4, i5.height = e5.readUint(t6, r5), r5 += 4, i5.depth = t6[r5], r5++, i5.ctype = t6[r5], r5++, i5.compress = t6[r5], r5++, i5.filter = t6[r5], r5++, i5.interlace = t6[r5], r5++;
+    function _IHDR(t7, r5, i5) {
+      i5.width = e5.readUint(t7, r5), r5 += 4, i5.height = e5.readUint(t7, r5), r5 += 4, i5.depth = t7[r5], r5++, i5.ctype = t7[r5], r5++, i5.compress = t7[r5], r5++, i5.filter = t7[r5], r5++, i5.interlace = t7[r5], r5++;
     }
-    function _copyTile(e6, t6, r5, i5, o5, a5, s4, f5, l4) {
-      const c5 = Math.min(t6, o5), u4 = Math.min(r5, a5);
+    function _copyTile(e6, t7, r5, i5, o6, a5, s4, f5, l4) {
+      const c5 = Math.min(t7, o6), u4 = Math.min(r5, a5);
       let h4 = 0, d3 = 0;
-      for (let r6 = 0; r6 < u4; r6++) for (let a6 = 0; a6 < c5; a6++) if (s4 >= 0 && f5 >= 0 ? (h4 = r6 * t6 + a6 << 2, d3 = (f5 + r6) * o5 + s4 + a6 << 2) : (h4 = (-f5 + r6) * t6 - s4 + a6 << 2, d3 = r6 * o5 + a6 << 2), 0 == l4) i5[d3] = e6[h4], i5[d3 + 1] = e6[h4 + 1], i5[d3 + 2] = e6[h4 + 2], i5[d3 + 3] = e6[h4 + 3];
+      for (let r6 = 0; r6 < u4; r6++) for (let a6 = 0; a6 < c5; a6++) if (s4 >= 0 && f5 >= 0 ? (h4 = r6 * t7 + a6 << 2, d3 = (f5 + r6) * o6 + s4 + a6 << 2) : (h4 = (-f5 + r6) * t7 - s4 + a6 << 2, d3 = r6 * o6 + a6 << 2), 0 == l4) i5[d3] = e6[h4], i5[d3 + 1] = e6[h4 + 1], i5[d3 + 2] = e6[h4 + 2], i5[d3 + 3] = e6[h4 + 3];
       else if (1 == l4) {
         var A = e6[h4 + 3] * (1 / 255), g2 = e6[h4] * A, p4 = e6[h4 + 1] * A, m2 = e6[h4 + 2] * A, w2 = i5[d3 + 3] * (1 / 255), v3 = i5[d3] * w2, b3 = i5[d3 + 1] * w2, y3 = i5[d3 + 2] * w2;
-        const t7 = 1 - A, r7 = A + w2 * t7, o6 = 0 == r7 ? 0 : 1 / r7;
-        i5[d3 + 3] = 255 * r7, i5[d3 + 0] = (g2 + v3 * t7) * o6, i5[d3 + 1] = (p4 + b3 * t7) * o6, i5[d3 + 2] = (m2 + y3 * t7) * o6;
+        const t8 = 1 - A, r7 = A + w2 * t8, o7 = 0 == r7 ? 0 : 1 / r7;
+        i5[d3 + 3] = 255 * r7, i5[d3 + 0] = (g2 + v3 * t8) * o7, i5[d3 + 1] = (p4 + b3 * t8) * o7, i5[d3 + 2] = (m2 + y3 * t8) * o7;
       } else if (2 == l4) {
         A = e6[h4 + 3], g2 = e6[h4], p4 = e6[h4 + 1], m2 = e6[h4 + 2], w2 = i5[d3 + 3], v3 = i5[d3], b3 = i5[d3 + 1], y3 = i5[d3 + 2];
         A == w2 && g2 == v3 && p4 == b3 && m2 == y3 ? (i5[d3] = 0, i5[d3 + 1] = 0, i5[d3 + 2] = 0, i5[d3 + 3] = 0) : (i5[d3] = g2, i5[d3 + 1] = p4, i5[d3 + 2] = m2, i5[d3 + 3] = A);
@@ -1393,49 +1396,49 @@ Is it scaring you off?`,
     }
     return { decode: function decode(r5) {
       const i5 = new Uint8Array(r5);
-      let o5 = 8;
+      let o6 = 8;
       const a5 = e5, s4 = a5.readUshort, f5 = a5.readUint, l4 = { tabs: {}, frames: [] }, c5 = new Uint8Array(i5.length);
       let u4, h4 = 0, d3 = 0;
       const A = [137, 80, 78, 71, 13, 10, 26, 10];
       for (var g2 = 0; g2 < 8; g2++) if (i5[g2] != A[g2]) throw "The input is not a PNG file!";
-      for (; o5 < i5.length; ) {
-        const e6 = a5.readUint(i5, o5);
-        o5 += 4;
-        const r6 = a5.readASCII(i5, o5, 4);
-        if (o5 += 4, "IHDR" == r6) _IHDR(i5, o5, l4);
+      for (; o6 < i5.length; ) {
+        const e6 = a5.readUint(i5, o6);
+        o6 += 4;
+        const r6 = a5.readASCII(i5, o6, 4);
+        if (o6 += 4, "IHDR" == r6) _IHDR(i5, o6, l4);
         else if ("iCCP" == r6) {
-          for (var p4 = o5; 0 != i5[p4]; ) p4++;
-          a5.readASCII(i5, o5, p4 - o5), i5[p4 + 1];
-          const s5 = i5.slice(p4 + 2, o5 + e6);
+          for (var p4 = o6; 0 != i5[p4]; ) p4++;
+          a5.readASCII(i5, o6, p4 - o6), i5[p4 + 1];
+          const s5 = i5.slice(p4 + 2, o6 + e6);
           let f6 = null;
           try {
             f6 = _inflate(s5);
           } catch (e7) {
-            f6 = t5(s5);
+            f6 = t6(s5);
           }
           l4.tabs[r6] = f6;
-        } else if ("CgBI" == r6) l4.tabs[r6] = i5.slice(o5, o5 + 4);
+        } else if ("CgBI" == r6) l4.tabs[r6] = i5.slice(o6, o6 + 4);
         else if ("IDAT" == r6) {
-          for (g2 = 0; g2 < e6; g2++) c5[h4 + g2] = i5[o5 + g2];
+          for (g2 = 0; g2 < e6; g2++) c5[h4 + g2] = i5[o6 + g2];
           h4 += e6;
-        } else if ("acTL" == r6) l4.tabs[r6] = { num_frames: f5(i5, o5), num_plays: f5(i5, o5 + 4) }, u4 = new Uint8Array(i5.length);
+        } else if ("acTL" == r6) l4.tabs[r6] = { num_frames: f5(i5, o6), num_plays: f5(i5, o6 + 4) }, u4 = new Uint8Array(i5.length);
         else if ("fcTL" == r6) {
           if (0 != d3) (E = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u4.slice(0, d3), E.rect.width, E.rect.height), d3 = 0;
-          const e7 = { x: f5(i5, o5 + 12), y: f5(i5, o5 + 16), width: f5(i5, o5 + 4), height: f5(i5, o5 + 8) };
-          let t6 = s4(i5, o5 + 22);
-          t6 = s4(i5, o5 + 20) / (0 == t6 ? 100 : t6);
-          const r7 = { rect: e7, delay: Math.round(1e3 * t6), dispose: i5[o5 + 24], blend: i5[o5 + 25] };
+          const e7 = { x: f5(i5, o6 + 12), y: f5(i5, o6 + 16), width: f5(i5, o6 + 4), height: f5(i5, o6 + 8) };
+          let t7 = s4(i5, o6 + 22);
+          t7 = s4(i5, o6 + 20) / (0 == t7 ? 100 : t7);
+          const r7 = { rect: e7, delay: Math.round(1e3 * t7), dispose: i5[o6 + 24], blend: i5[o6 + 25] };
           l4.frames.push(r7);
         } else if ("fdAT" == r6) {
-          for (g2 = 0; g2 < e6 - 4; g2++) u4[d3 + g2] = i5[o5 + g2 + 4];
+          for (g2 = 0; g2 < e6 - 4; g2++) u4[d3 + g2] = i5[o6 + g2 + 4];
           d3 += e6 - 4;
-        } else if ("pHYs" == r6) l4.tabs[r6] = [a5.readUint(i5, o5), a5.readUint(i5, o5 + 4), i5[o5 + 8]];
+        } else if ("pHYs" == r6) l4.tabs[r6] = [a5.readUint(i5, o6), a5.readUint(i5, o6 + 4), i5[o6 + 8]];
         else if ("cHRM" == r6) {
           l4.tabs[r6] = [];
-          for (g2 = 0; g2 < 8; g2++) l4.tabs[r6].push(a5.readUint(i5, o5 + 4 * g2));
+          for (g2 = 0; g2 < 8; g2++) l4.tabs[r6].push(a5.readUint(i5, o6 + 4 * g2));
         } else if ("tEXt" == r6 || "zTXt" == r6) {
           null == l4.tabs[r6] && (l4.tabs[r6] = {});
-          var m2 = a5.nextZero(i5, o5), w2 = a5.readASCII(i5, o5, m2 - o5), v3 = o5 + e6 - m2 - 1;
+          var m2 = a5.nextZero(i5, o6), w2 = a5.readASCII(i5, o6, m2 - o6), v3 = o6 + e6 - m2 - 1;
           if ("tEXt" == r6) y3 = a5.readASCII(i5, m2 + 1, v3);
           else {
             var b3 = _inflate(i5.slice(m2 + 2, m2 + 2 + v3));
@@ -1444,74 +1447,74 @@ Is it scaring you off?`,
           l4.tabs[r6][w2] = y3;
         } else if ("iTXt" == r6) {
           null == l4.tabs[r6] && (l4.tabs[r6] = {});
-          m2 = 0, p4 = o5;
+          m2 = 0, p4 = o6;
           m2 = a5.nextZero(i5, p4);
           w2 = a5.readASCII(i5, p4, m2 - p4);
-          const t6 = i5[p4 = m2 + 1];
+          const t7 = i5[p4 = m2 + 1];
           var y3;
           i5[p4 + 1], p4 += 2, m2 = a5.nextZero(i5, p4), a5.readASCII(i5, p4, m2 - p4), p4 = m2 + 1, m2 = a5.nextZero(i5, p4), a5.readUTF8(i5, p4, m2 - p4);
-          v3 = e6 - ((p4 = m2 + 1) - o5);
-          if (0 == t6) y3 = a5.readUTF8(i5, p4, v3);
+          v3 = e6 - ((p4 = m2 + 1) - o6);
+          if (0 == t7) y3 = a5.readUTF8(i5, p4, v3);
           else {
             b3 = _inflate(i5.slice(p4, p4 + v3));
             y3 = a5.readUTF8(b3, 0, b3.length);
           }
           l4.tabs[r6][w2] = y3;
-        } else if ("PLTE" == r6) l4.tabs[r6] = a5.readBytes(i5, o5, e6);
+        } else if ("PLTE" == r6) l4.tabs[r6] = a5.readBytes(i5, o6, e6);
         else if ("hIST" == r6) {
           const e7 = l4.tabs.PLTE.length / 3;
           l4.tabs[r6] = [];
-          for (g2 = 0; g2 < e7; g2++) l4.tabs[r6].push(s4(i5, o5 + 2 * g2));
-        } else if ("tRNS" == r6) 3 == l4.ctype ? l4.tabs[r6] = a5.readBytes(i5, o5, e6) : 0 == l4.ctype ? l4.tabs[r6] = s4(i5, o5) : 2 == l4.ctype && (l4.tabs[r6] = [s4(i5, o5), s4(i5, o5 + 2), s4(i5, o5 + 4)]);
-        else if ("gAMA" == r6) l4.tabs[r6] = a5.readUint(i5, o5) / 1e5;
-        else if ("sRGB" == r6) l4.tabs[r6] = i5[o5];
-        else if ("bKGD" == r6) 0 == l4.ctype || 4 == l4.ctype ? l4.tabs[r6] = [s4(i5, o5)] : 2 == l4.ctype || 6 == l4.ctype ? l4.tabs[r6] = [s4(i5, o5), s4(i5, o5 + 2), s4(i5, o5 + 4)] : 3 == l4.ctype && (l4.tabs[r6] = i5[o5]);
+          for (g2 = 0; g2 < e7; g2++) l4.tabs[r6].push(s4(i5, o6 + 2 * g2));
+        } else if ("tRNS" == r6) 3 == l4.ctype ? l4.tabs[r6] = a5.readBytes(i5, o6, e6) : 0 == l4.ctype ? l4.tabs[r6] = s4(i5, o6) : 2 == l4.ctype && (l4.tabs[r6] = [s4(i5, o6), s4(i5, o6 + 2), s4(i5, o6 + 4)]);
+        else if ("gAMA" == r6) l4.tabs[r6] = a5.readUint(i5, o6) / 1e5;
+        else if ("sRGB" == r6) l4.tabs[r6] = i5[o6];
+        else if ("bKGD" == r6) 0 == l4.ctype || 4 == l4.ctype ? l4.tabs[r6] = [s4(i5, o6)] : 2 == l4.ctype || 6 == l4.ctype ? l4.tabs[r6] = [s4(i5, o6), s4(i5, o6 + 2), s4(i5, o6 + 4)] : 3 == l4.ctype && (l4.tabs[r6] = i5[o6]);
         else if ("IEND" == r6) break;
-        o5 += e6, a5.readUint(i5, o5), o5 += 4;
+        o6 += e6, a5.readUint(i5, o6), o6 += 4;
       }
       var E;
       return 0 != d3 && ((E = l4.frames[l4.frames.length - 1]).data = _decompress(l4, u4.slice(0, d3), E.rect.width, E.rect.height)), l4.data = _decompress(l4, c5, l4.width, l4.height), delete l4.compress, delete l4.interlace, delete l4.filter, l4;
     }, toRGBA8: function toRGBA8(e6) {
-      const t6 = e6.width, r5 = e6.height;
-      if (null == e6.tabs.acTL) return [decodeImage(e6.data, t6, r5, e6).buffer];
+      const t7 = e6.width, r5 = e6.height;
+      if (null == e6.tabs.acTL) return [decodeImage(e6.data, t7, r5, e6).buffer];
       const i5 = [];
       null == e6.frames[0].data && (e6.frames[0].data = e6.data);
-      const o5 = t6 * r5 * 4, a5 = new Uint8Array(o5), s4 = new Uint8Array(o5), f5 = new Uint8Array(o5);
+      const o6 = t7 * r5 * 4, a5 = new Uint8Array(o6), s4 = new Uint8Array(o6), f5 = new Uint8Array(o6);
       for (let c5 = 0; c5 < e6.frames.length; c5++) {
         const u4 = e6.frames[c5], h4 = u4.rect.x, d3 = u4.rect.y, A = u4.rect.width, g2 = u4.rect.height, p4 = decodeImage(u4.data, A, g2, e6);
-        if (0 != c5) for (var l4 = 0; l4 < o5; l4++) f5[l4] = a5[l4];
-        if (0 == u4.blend ? _copyTile(p4, A, g2, a5, t6, r5, h4, d3, 0) : 1 == u4.blend && _copyTile(p4, A, g2, a5, t6, r5, h4, d3, 1), i5.push(a5.buffer.slice(0)), 0 == u4.dispose) ;
-        else if (1 == u4.dispose) _copyTile(s4, A, g2, a5, t6, r5, h4, d3, 0);
-        else if (2 == u4.dispose) for (l4 = 0; l4 < o5; l4++) a5[l4] = f5[l4];
+        if (0 != c5) for (var l4 = 0; l4 < o6; l4++) f5[l4] = a5[l4];
+        if (0 == u4.blend ? _copyTile(p4, A, g2, a5, t7, r5, h4, d3, 0) : 1 == u4.blend && _copyTile(p4, A, g2, a5, t7, r5, h4, d3, 1), i5.push(a5.buffer.slice(0)), 0 == u4.dispose) ;
+        else if (1 == u4.dispose) _copyTile(s4, A, g2, a5, t7, r5, h4, d3, 0);
+        else if (2 == u4.dispose) for (l4 = 0; l4 < o6; l4++) a5[l4] = f5[l4];
       }
       return i5;
     }, _paeth, _copyTile, _bin: e5 };
   })();
   !(function() {
-    const { _copyTile: e5 } = UPNG, { _bin: t5 } = UPNG, r5 = UPNG._paeth;
+    const { _copyTile: e5 } = UPNG, { _bin: t6 } = UPNG, r5 = UPNG._paeth;
     var i5 = { table: (function() {
       const e6 = new Uint32Array(256);
-      for (let t6 = 0; t6 < 256; t6++) {
-        let r6 = t6;
+      for (let t7 = 0; t7 < 256; t7++) {
+        let r6 = t7;
         for (let e7 = 0; e7 < 8; e7++) 1 & r6 ? r6 = 3988292384 ^ r6 >>> 1 : r6 >>>= 1;
-        e6[t6] = r6;
+        e6[t7] = r6;
       }
       return e6;
-    })(), update(e6, t6, r6, o6) {
-      for (let a5 = 0; a5 < o6; a5++) e6 = i5.table[255 & (e6 ^ t6[r6 + a5])] ^ e6 >>> 8;
+    })(), update(e6, t7, r6, o7) {
+      for (let a5 = 0; a5 < o7; a5++) e6 = i5.table[255 & (e6 ^ t7[r6 + a5])] ^ e6 >>> 8;
       return e6;
-    }, crc: (e6, t6, r6) => 4294967295 ^ i5.update(4294967295, e6, t6, r6) };
-    function addErr(e6, t6, r6, i6) {
-      t6[r6] += e6[0] * i6 >> 4, t6[r6 + 1] += e6[1] * i6 >> 4, t6[r6 + 2] += e6[2] * i6 >> 4, t6[r6 + 3] += e6[3] * i6 >> 4;
+    }, crc: (e6, t7, r6) => 4294967295 ^ i5.update(4294967295, e6, t7, r6) };
+    function addErr(e6, t7, r6, i6) {
+      t7[r6] += e6[0] * i6 >> 4, t7[r6 + 1] += e6[1] * i6 >> 4, t7[r6 + 2] += e6[2] * i6 >> 4, t7[r6 + 3] += e6[3] * i6 >> 4;
     }
     function N2(e6) {
       return Math.max(0, Math.min(255, e6));
     }
-    function D(e6, t6) {
-      const r6 = e6[0] - t6[0], i6 = e6[1] - t6[1], o6 = e6[2] - t6[2], a5 = e6[3] - t6[3];
-      return r6 * r6 + i6 * i6 + o6 * o6 + a5 * a5;
+    function D(e6, t7) {
+      const r6 = e6[0] - t7[0], i6 = e6[1] - t7[1], o7 = e6[2] - t7[2], a5 = e6[3] - t7[3];
+      return r6 * r6 + i6 * i6 + o7 * o7 + a5 * a5;
     }
-    function dither(e6, t6, r6, i6, o6, a5, s4) {
+    function dither(e6, t7, r6, i6, o7, a5, s4) {
       null == s4 && (s4 = 1);
       const f5 = i6.length, l4 = [];
       for (var c5 = 0; c5 < f5; c5++) {
@@ -1525,14 +1528,14 @@ Is it scaring you off?`,
           h4 != c5 && d3 < e7 && (e7 = d3, u4 = h4);
         }
       }
-      const A = new Uint32Array(o6.buffer), g2 = new Int16Array(t6 * r6 * 4), p4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+      const A = new Uint32Array(o7.buffer), g2 = new Int16Array(t7 * r6 * 4), p4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
       for (c5 = 0; c5 < p4.length; c5++) p4[c5] = 255 * ((p4[c5] + 0.5) / 16 - 0.5);
-      for (let o7 = 0; o7 < r6; o7++) for (let w2 = 0; w2 < t6; w2++) {
+      for (let o8 = 0; o8 < r6; o8++) for (let w2 = 0; w2 < t7; w2++) {
         var m2;
-        c5 = 4 * (o7 * t6 + w2);
+        c5 = 4 * (o8 * t7 + w2);
         if (2 != s4) m2 = [N2(e6[c5] + g2[c5]), N2(e6[c5 + 1] + g2[c5 + 1]), N2(e6[c5 + 2] + g2[c5 + 2]), N2(e6[c5 + 3] + g2[c5 + 3])];
         else {
-          d3 = p4[4 * (3 & o7) + (3 & w2)];
+          d3 = p4[4 * (3 & o8) + (3 & w2)];
           m2 = [N2(e6[c5] + d3), N2(e6[c5 + 1] + d3), N2(e6[c5 + 2] + d3), N2(e6[c5 + 3] + d3)];
         }
         u4 = 0;
@@ -1542,12 +1545,12 @@ Is it scaring you off?`,
           e7 < v3 && (v3 = e7, u4 = h4);
         }
         const b3 = l4[u4], y3 = [m2[0] - b3[0], m2[1] - b3[1], m2[2] - b3[2], m2[3] - b3[3]];
-        1 == s4 && (w2 != t6 - 1 && addErr(y3, g2, c5 + 4, 7), o7 != r6 - 1 && (0 != w2 && addErr(y3, g2, c5 + 4 * t6 - 4, 3), addErr(y3, g2, c5 + 4 * t6, 5), w2 != t6 - 1 && addErr(y3, g2, c5 + 4 * t6 + 4, 1))), a5[c5 >> 2] = u4, A[c5 >> 2] = i6[u4];
+        1 == s4 && (w2 != t7 - 1 && addErr(y3, g2, c5 + 4, 7), o8 != r6 - 1 && (0 != w2 && addErr(y3, g2, c5 + 4 * t7 - 4, 3), addErr(y3, g2, c5 + 4 * t7, 5), w2 != t7 - 1 && addErr(y3, g2, c5 + 4 * t7 + 4, 1))), a5[c5 >> 2] = u4, A[c5 >> 2] = i6[u4];
       }
     }
-    function _main(e6, r6, o6, a5, s4) {
+    function _main(e6, r6, o7, a5, s4) {
       null == s4 && (s4 = {});
-      const { crc: f5 } = i5, l4 = t5.writeUint, c5 = t5.writeUshort, u4 = t5.writeASCII;
+      const { crc: f5 } = i5, l4 = t6.writeUint, c5 = t6.writeUshort, u4 = t6.writeASCII;
       let h4 = 8;
       const d3 = e6.frames.length > 1;
       let A, g2 = false, p4 = 33 + (d3 ? 20 : 0);
@@ -1561,15 +1564,15 @@ Is it scaring you off?`,
       p4 += 12;
       const b3 = new Uint8Array(p4), y3 = [137, 80, 78, 71, 13, 10, 26, 10];
       for (w2 = 0; w2 < 8; w2++) b3[w2] = y3[w2];
-      if (l4(b3, h4, 13), h4 += 4, u4(b3, h4, "IHDR"), h4 += 4, l4(b3, h4, r6), h4 += 4, l4(b3, h4, o6), h4 += 4, b3[h4] = e6.depth, h4++, b3[h4] = e6.ctype, h4++, b3[h4] = 0, h4++, b3[h4] = 0, h4++, b3[h4] = 0, h4++, l4(b3, h4, f5(b3, h4 - 17, 17)), h4 += 4, null != s4.sRGB && (l4(b3, h4, 1), h4 += 4, u4(b3, h4, "sRGB"), h4 += 4, b3[h4] = s4.sRGB, h4++, l4(b3, h4, f5(b3, h4 - 5, 5)), h4 += 4), null != s4.iCCP) {
+      if (l4(b3, h4, 13), h4 += 4, u4(b3, h4, "IHDR"), h4 += 4, l4(b3, h4, r6), h4 += 4, l4(b3, h4, o7), h4 += 4, b3[h4] = e6.depth, h4++, b3[h4] = e6.ctype, h4++, b3[h4] = 0, h4++, b3[h4] = 0, h4++, b3[h4] = 0, h4++, l4(b3, h4, f5(b3, h4 - 17, 17)), h4 += 4, null != s4.sRGB && (l4(b3, h4, 1), h4 += 4, u4(b3, h4, "sRGB"), h4 += 4, b3[h4] = s4.sRGB, h4++, l4(b3, h4, f5(b3, h4 - 5, 5)), h4 += 4), null != s4.iCCP) {
         const e7 = 13 + A.length;
         l4(b3, h4, e7), h4 += 4, u4(b3, h4, "iCCP"), h4 += 4, u4(b3, h4, "ICC profile"), h4 += 11, h4 += 2, b3.set(A, h4), h4 += A.length, l4(b3, h4, f5(b3, h4 - (e7 + 4), e7 + 4)), h4 += 4;
       }
       if (null != s4.pHYs && (l4(b3, h4, 9), h4 += 4, u4(b3, h4, "pHYs"), h4 += 4, l4(b3, h4, s4.pHYs[0]), h4 += 4, l4(b3, h4, s4.pHYs[1]), h4 += 4, b3[h4] = s4.pHYs[2], h4++, l4(b3, h4, f5(b3, h4 - 13, 13)), h4 += 4), d3 && (l4(b3, h4, 8), h4 += 4, u4(b3, h4, "acTL"), h4 += 4, l4(b3, h4, e6.frames.length), h4 += 4, l4(b3, h4, null != s4.loop ? s4.loop : 0), h4 += 4, l4(b3, h4, f5(b3, h4 - 12, 12)), h4 += 4), 3 == e6.ctype) {
         l4(b3, h4, 3 * (m2 = e6.plte.length)), h4 += 4, u4(b3, h4, "PLTE"), h4 += 4;
         for (w2 = 0; w2 < m2; w2++) {
-          const t6 = 3 * w2, r7 = e6.plte[w2], i6 = 255 & r7, o7 = r7 >>> 8 & 255, a6 = r7 >>> 16 & 255;
-          b3[h4 + t6 + 0] = i6, b3[h4 + t6 + 1] = o7, b3[h4 + t6 + 2] = a6;
+          const t7 = 3 * w2, r7 = e6.plte[w2], i6 = 255 & r7, o8 = r7 >>> 8 & 255, a6 = r7 >>> 16 & 255;
+          b3[h4 + t7 + 0] = i6, b3[h4 + t7 + 1] = o8, b3[h4 + t7 + 2] = a6;
         }
         if (h4 += 3 * m2, l4(b3, h4, f5(b3, h4 - 3 * m2 - 4, 3 * m2 + 4)), h4 += 4, g2) {
           l4(b3, h4, m2), h4 += 4, u4(b3, h4, "tRNS"), h4 += 4;
@@ -1581,92 +1584,92 @@ Is it scaring you off?`,
       for (v3 = 0; v3 < e6.frames.length; v3++) {
         var F = e6.frames[v3];
         d3 && (l4(b3, h4, 26), h4 += 4, u4(b3, h4, "fcTL"), h4 += 4, l4(b3, h4, E++), h4 += 4, l4(b3, h4, F.rect.width), h4 += 4, l4(b3, h4, F.rect.height), h4 += 4, l4(b3, h4, F.rect.x), h4 += 4, l4(b3, h4, F.rect.y), h4 += 4, c5(b3, h4, a5[v3]), h4 += 2, c5(b3, h4, 1e3), h4 += 2, b3[h4] = F.dispose, h4++, b3[h4] = F.blend, h4++, l4(b3, h4, f5(b3, h4 - 30, 30)), h4 += 4);
-        const t6 = F.cimg;
-        l4(b3, h4, (m2 = t6.length) + (0 == v3 ? 0 : 4)), h4 += 4;
+        const t7 = F.cimg;
+        l4(b3, h4, (m2 = t7.length) + (0 == v3 ? 0 : 4)), h4 += 4;
         const r7 = h4;
-        u4(b3, h4, 0 == v3 ? "IDAT" : "fdAT"), h4 += 4, 0 != v3 && (l4(b3, h4, E++), h4 += 4), b3.set(t6, h4), h4 += m2, l4(b3, h4, f5(b3, r7, h4 - r7)), h4 += 4;
+        u4(b3, h4, 0 == v3 ? "IDAT" : "fdAT"), h4 += 4, 0 != v3 && (l4(b3, h4, E++), h4 += 4), b3.set(t7, h4), h4 += m2, l4(b3, h4, f5(b3, r7, h4 - r7)), h4 += 4;
       }
       return l4(b3, h4, 0), h4 += 4, u4(b3, h4, "IEND"), h4 += 4, l4(b3, h4, f5(b3, h4 - 4, 4)), h4 += 4, b3.buffer;
     }
-    function compressPNG(e6, t6, r6) {
+    function compressPNG(e6, t7, r6) {
       for (let i6 = 0; i6 < e6.frames.length; i6++) {
-        const o6 = e6.frames[i6];
-        o6.rect.width;
-        const a5 = o6.rect.height, s4 = new Uint8Array(a5 * o6.bpl + a5);
-        o6.cimg = _filterZero(o6.img, a5, o6.bpp, o6.bpl, s4, t6, r6);
+        const o7 = e6.frames[i6];
+        o7.rect.width;
+        const a5 = o7.rect.height, s4 = new Uint8Array(a5 * o7.bpl + a5);
+        o7.cimg = _filterZero(o7.img, a5, o7.bpp, o7.bpl, s4, t7, r6);
       }
     }
-    function compress2(t6, r6, i6, o6, a5) {
+    function compress2(t7, r6, i6, o7, a5) {
       const s4 = a5[0], f5 = a5[1], l4 = a5[2], c5 = a5[3], u4 = a5[4], h4 = a5[5];
       let d3 = 6, A = 8, g2 = 255;
-      for (var p4 = 0; p4 < t6.length; p4++) {
-        const e6 = new Uint8Array(t6[p4]);
+      for (var p4 = 0; p4 < t7.length; p4++) {
+        const e6 = new Uint8Array(t7[p4]);
         for (var m2 = e6.length, w2 = 0; w2 < m2; w2 += 4) g2 &= e6[w2 + 3];
       }
-      const v3 = 255 != g2, b3 = (function framize(t7, r7, i7, o7, a6, s5) {
+      const v3 = 255 != g2, b3 = (function framize(t8, r7, i7, o8, a6, s5) {
         const f6 = [];
-        for (var l5 = 0; l5 < t7.length; l5++) {
-          const h6 = new Uint8Array(t7[l5]), A3 = new Uint32Array(h6.buffer);
+        for (var l5 = 0; l5 < t8.length; l5++) {
+          const h6 = new Uint8Array(t8[l5]), A3 = new Uint32Array(h6.buffer);
           var c6;
-          let g3 = 0, p5 = 0, m3 = r7, w3 = i7, v4 = o7 ? 1 : 0;
+          let g3 = 0, p5 = 0, m3 = r7, w3 = i7, v4 = o8 ? 1 : 0;
           if (0 != l5) {
-            const b4 = s5 || o7 || 1 == l5 || 0 != f6[l5 - 2].dispose ? 1 : 2;
+            const b4 = s5 || o8 || 1 == l5 || 0 != f6[l5 - 2].dispose ? 1 : 2;
             let y4 = 0, E2 = 1e9;
             for (let e6 = 0; e6 < b4; e6++) {
-              var u5 = new Uint8Array(t7[l5 - 1 - e6]);
-              const o8 = new Uint32Array(t7[l5 - 1 - e6]);
+              var u5 = new Uint8Array(t8[l5 - 1 - e6]);
+              const o9 = new Uint32Array(t8[l5 - 1 - e6]);
               let s6 = r7, f7 = i7, c7 = -1, h7 = -1;
-              for (let e7 = 0; e7 < i7; e7++) for (let t8 = 0; t8 < r7; t8++) {
-                A3[d4 = e7 * r7 + t8] != o8[d4] && (t8 < s6 && (s6 = t8), t8 > c7 && (c7 = t8), e7 < f7 && (f7 = e7), e7 > h7 && (h7 = e7));
+              for (let e7 = 0; e7 < i7; e7++) for (let t9 = 0; t9 < r7; t9++) {
+                A3[d4 = e7 * r7 + t9] != o9[d4] && (t9 < s6 && (s6 = t9), t9 > c7 && (c7 = t9), e7 < f7 && (f7 = e7), e7 > h7 && (h7 = e7));
               }
               -1 == c7 && (s6 = f7 = c7 = h7 = 0), a6 && (1 == (1 & s6) && s6--, 1 == (1 & f7) && f7--);
               const v5 = (c7 - s6 + 1) * (h7 - f7 + 1);
               v5 < E2 && (E2 = v5, y4 = e6, g3 = s6, p5 = f7, m3 = c7 - s6 + 1, w3 = h7 - f7 + 1);
             }
-            u5 = new Uint8Array(t7[l5 - 1 - y4]);
+            u5 = new Uint8Array(t8[l5 - 1 - y4]);
             1 == y4 && (f6[l5 - 1].dispose = 2), c6 = new Uint8Array(m3 * w3 * 4), e5(u5, r7, i7, c6, m3, w3, -g3, -p5, 0), v4 = e5(h6, r7, i7, c6, m3, w3, -g3, -p5, 3) ? 1 : 0, 1 == v4 ? _prepareDiff(h6, r7, i7, c6, { x: g3, y: p5, width: m3, height: w3 }) : e5(h6, r7, i7, c6, m3, w3, -g3, -p5, 0);
           } else c6 = h6.slice(0);
           f6.push({ rect: { x: g3, y: p5, width: m3, height: w3 }, img: c6, blend: v4, dispose: 0 });
         }
-        if (o7) for (l5 = 0; l5 < f6.length; l5++) {
+        if (o8) for (l5 = 0; l5 < f6.length; l5++) {
           if (1 == (A2 = f6[l5]).blend) continue;
-          const e6 = A2.rect, o8 = f6[l5 - 1].rect, s6 = Math.min(e6.x, o8.x), c7 = Math.min(e6.y, o8.y), u6 = { x: s6, y: c7, width: Math.max(e6.x + e6.width, o8.x + o8.width) - s6, height: Math.max(e6.y + e6.height, o8.y + o8.height) - c7 };
-          f6[l5 - 1].dispose = 1, l5 - 1 != 0 && _updateFrame(t7, r7, i7, f6, l5 - 1, u6, a6), _updateFrame(t7, r7, i7, f6, l5, u6, a6);
+          const e6 = A2.rect, o9 = f6[l5 - 1].rect, s6 = Math.min(e6.x, o9.x), c7 = Math.min(e6.y, o9.y), u6 = { x: s6, y: c7, width: Math.max(e6.x + e6.width, o9.x + o9.width) - s6, height: Math.max(e6.y + e6.height, o9.y + o9.height) - c7 };
+          f6[l5 - 1].dispose = 1, l5 - 1 != 0 && _updateFrame(t8, r7, i7, f6, l5 - 1, u6, a6), _updateFrame(t8, r7, i7, f6, l5, u6, a6);
         }
         let h5 = 0;
-        if (1 != t7.length) for (var d4 = 0; d4 < f6.length; d4++) {
+        if (1 != t8.length) for (var d4 = 0; d4 < f6.length; d4++) {
           var A2;
           h5 += (A2 = f6[d4]).rect.width * A2.rect.height;
         }
         return f6;
-      })(t6, r6, i6, s4, f5, l4), y3 = {}, E = [], F = [];
-      if (0 != o6) {
+      })(t7, r6, i6, s4, f5, l4), y3 = {}, E = [], F = [];
+      if (0 != o7) {
         const e6 = [];
         for (w2 = 0; w2 < b3.length; w2++) e6.push(b3[w2].img.buffer);
-        const t7 = (function concatRGBA(e7) {
-          let t8 = 0;
-          for (var r8 = 0; r8 < e7.length; r8++) t8 += e7[r8].byteLength;
-          const i8 = new Uint8Array(t8);
-          let o7 = 0;
+        const t8 = (function concatRGBA(e7) {
+          let t9 = 0;
+          for (var r8 = 0; r8 < e7.length; r8++) t9 += e7[r8].byteLength;
+          const i8 = new Uint8Array(t9);
+          let o8 = 0;
           for (r8 = 0; r8 < e7.length; r8++) {
-            const t9 = new Uint8Array(e7[r8]), a6 = t9.length;
+            const t10 = new Uint8Array(e7[r8]), a6 = t10.length;
             for (let e8 = 0; e8 < a6; e8 += 4) {
-              let r9 = t9[e8], a7 = t9[e8 + 1], s5 = t9[e8 + 2];
-              const f6 = t9[e8 + 3];
-              0 == f6 && (r9 = a7 = s5 = 0), i8[o7 + e8] = r9, i8[o7 + e8 + 1] = a7, i8[o7 + e8 + 2] = s5, i8[o7 + e8 + 3] = f6;
+              let r9 = t10[e8], a7 = t10[e8 + 1], s5 = t10[e8 + 2];
+              const f6 = t10[e8 + 3];
+              0 == f6 && (r9 = a7 = s5 = 0), i8[o8 + e8] = r9, i8[o8 + e8 + 1] = a7, i8[o8 + e8 + 2] = s5, i8[o8 + e8 + 3] = f6;
             }
-            o7 += a6;
+            o8 += a6;
           }
           return i8.buffer;
-        })(e6), r7 = quantize(t7, o6);
+        })(e6), r7 = quantize(t8, o7);
         for (w2 = 0; w2 < r7.plte.length; w2++) E.push(r7.plte[w2].est.rgba);
         let i7 = 0;
         for (w2 = 0; w2 < b3.length; w2++) {
           const e7 = (B = b3[w2]).img.length;
           var _ = new Uint8Array(r7.inds.buffer, i7 >> 2, e7 >> 2);
           F.push(_);
-          const t8 = new Uint8Array(r7.abuf, i7, e7);
-          h4 && dither(B.img, B.rect.width, B.rect.height, E, t8, _), B.img.set(t8), i7 += e7;
+          const t9 = new Uint8Array(r7.abuf, i7, e7);
+          h4 && dither(B.img, B.rect.width, B.rect.height, E, t9, _), B.img.set(t9), i7 += e7;
         }
       } else for (p4 = 0; p4 < b3.length; p4++) {
         var B = b3[p4];
@@ -1675,12 +1678,12 @@ Is it scaring you off?`,
         m2 = e6.length, _ = new Uint8Array(m2);
         F.push(_);
         for (w2 = 0; w2 < m2; w2++) {
-          const t7 = e6[w2];
-          if (0 != w2 && t7 == e6[w2 - 1]) _[w2] = _[w2 - 1];
-          else if (w2 > U && t7 == e6[w2 - U]) _[w2] = _[w2 - U];
+          const t8 = e6[w2];
+          if (0 != w2 && t8 == e6[w2 - 1]) _[w2] = _[w2 - 1];
+          else if (w2 > U && t8 == e6[w2 - U]) _[w2] = _[w2 - U];
           else {
-            let e7 = y3[t7];
-            if (null == e7 && (y3[t7] = e7 = E.length, E.push(t7), E.length >= 300)) break;
+            let e7 = y3[t8];
+            if (null == e7 && (y3[t8] = e7 = E.length, E.push(t8), E.length >= 300)) break;
             _[w2] = e7;
           }
         }
@@ -1691,110 +1694,110 @@ Is it scaring you off?`,
         (B = b3[p4]).rect.x, B.rect.y;
         U = B.rect.width;
         const e6 = B.rect.height;
-        let t7 = B.img;
-        new Uint32Array(t7.buffer);
+        let t8 = B.img;
+        new Uint32Array(t8.buffer);
         let r7 = 4 * U, i7 = 4;
         if (C <= 256 && 0 == u4) {
           r7 = Math.ceil(A * U / 8);
           var I = new Uint8Array(r7 * e6);
-          const o7 = F[p4];
-          for (let t8 = 0; t8 < e6; t8++) {
-            w2 = t8 * r7;
-            const e7 = t8 * U;
-            if (8 == A) for (var Q = 0; Q < U; Q++) I[w2 + Q] = o7[e7 + Q];
-            else if (4 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 1)] |= o7[e7 + Q] << 4 - 4 * (1 & Q);
-            else if (2 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 2)] |= o7[e7 + Q] << 6 - 2 * (3 & Q);
-            else if (1 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 3)] |= o7[e7 + Q] << 7 - 1 * (7 & Q);
+          const o8 = F[p4];
+          for (let t9 = 0; t9 < e6; t9++) {
+            w2 = t9 * r7;
+            const e7 = t9 * U;
+            if (8 == A) for (var Q = 0; Q < U; Q++) I[w2 + Q] = o8[e7 + Q];
+            else if (4 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 1)] |= o8[e7 + Q] << 4 - 4 * (1 & Q);
+            else if (2 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 2)] |= o8[e7 + Q] << 6 - 2 * (3 & Q);
+            else if (1 == A) for (Q = 0; Q < U; Q++) I[w2 + (Q >> 3)] |= o8[e7 + Q] << 7 - 1 * (7 & Q);
           }
-          t7 = I, d3 = 3, i7 = 1;
+          t8 = I, d3 = 3, i7 = 1;
         } else if (0 == v3 && 1 == b3.length) {
           I = new Uint8Array(U * e6 * 3);
-          const o7 = U * e6;
-          for (w2 = 0; w2 < o7; w2++) {
+          const o8 = U * e6;
+          for (w2 = 0; w2 < o8; w2++) {
             const e7 = 3 * w2, r8 = 4 * w2;
-            I[e7] = t7[r8], I[e7 + 1] = t7[r8 + 1], I[e7 + 2] = t7[r8 + 2];
+            I[e7] = t8[r8], I[e7 + 1] = t8[r8 + 1], I[e7 + 2] = t8[r8 + 2];
           }
-          t7 = I, d3 = 2, i7 = 3, r7 = 3 * U;
+          t8 = I, d3 = 2, i7 = 3, r7 = 3 * U;
         }
-        B.img = t7, B.bpl = r7, B.bpp = i7;
+        B.img = t8, B.bpl = r7, B.bpp = i7;
       }
       return { ctype: d3, depth: A, plte: E, frames: b3 };
     }
-    function _updateFrame(t6, r6, i6, o6, a5, s4, f5) {
-      const l4 = Uint8Array, c5 = Uint32Array, u4 = new l4(t6[a5 - 1]), h4 = new c5(t6[a5 - 1]), d3 = a5 + 1 < t6.length ? new l4(t6[a5 + 1]) : null, A = new l4(t6[a5]), g2 = new c5(A.buffer);
+    function _updateFrame(t7, r6, i6, o7, a5, s4, f5) {
+      const l4 = Uint8Array, c5 = Uint32Array, u4 = new l4(t7[a5 - 1]), h4 = new c5(t7[a5 - 1]), d3 = a5 + 1 < t7.length ? new l4(t7[a5 + 1]) : null, A = new l4(t7[a5]), g2 = new c5(A.buffer);
       let p4 = r6, m2 = i6, w2 = -1, v3 = -1;
-      for (let e6 = 0; e6 < s4.height; e6++) for (let t7 = 0; t7 < s4.width; t7++) {
-        const i7 = s4.x + t7, f6 = s4.y + e6, l5 = f6 * r6 + i7, c6 = g2[l5];
-        0 == c6 || 0 == o6[a5 - 1].dispose && h4[l5] == c6 && (null == d3 || 0 != d3[4 * l5 + 3]) || (i7 < p4 && (p4 = i7), i7 > w2 && (w2 = i7), f6 < m2 && (m2 = f6), f6 > v3 && (v3 = f6));
+      for (let e6 = 0; e6 < s4.height; e6++) for (let t8 = 0; t8 < s4.width; t8++) {
+        const i7 = s4.x + t8, f6 = s4.y + e6, l5 = f6 * r6 + i7, c6 = g2[l5];
+        0 == c6 || 0 == o7[a5 - 1].dispose && h4[l5] == c6 && (null == d3 || 0 != d3[4 * l5 + 3]) || (i7 < p4 && (p4 = i7), i7 > w2 && (w2 = i7), f6 < m2 && (m2 = f6), f6 > v3 && (v3 = f6));
       }
       -1 == w2 && (p4 = m2 = w2 = v3 = 0), f5 && (1 == (1 & p4) && p4--, 1 == (1 & m2) && m2--), s4 = { x: p4, y: m2, width: w2 - p4 + 1, height: v3 - m2 + 1 };
-      const b3 = o6[a5];
-      b3.rect = s4, b3.blend = 1, b3.img = new Uint8Array(s4.width * s4.height * 4), 0 == o6[a5 - 1].dispose ? (e5(u4, r6, i6, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0), _prepareDiff(A, r6, i6, b3.img, s4)) : e5(A, r6, i6, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0);
+      const b3 = o7[a5];
+      b3.rect = s4, b3.blend = 1, b3.img = new Uint8Array(s4.width * s4.height * 4), 0 == o7[a5 - 1].dispose ? (e5(u4, r6, i6, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0), _prepareDiff(A, r6, i6, b3.img, s4)) : e5(A, r6, i6, b3.img, s4.width, s4.height, -s4.x, -s4.y, 0);
     }
-    function _prepareDiff(t6, r6, i6, o6, a5) {
-      e5(t6, r6, i6, o6, a5.width, a5.height, -a5.x, -a5.y, 2);
+    function _prepareDiff(t7, r6, i6, o7, a5) {
+      e5(t7, r6, i6, o7, a5.width, a5.height, -a5.x, -a5.y, 2);
     }
-    function _filterZero(e6, t6, r6, i6, o6, a5, s4) {
+    function _filterZero(e6, t7, r6, i6, o7, a5, s4) {
       const f5 = [];
       let l4, c5 = [0, 1, 2, 3, 4];
-      -1 != a5 ? c5 = [a5] : (t6 * i6 > 5e5 || 1 == r6) && (c5 = [0]), s4 && (l4 = { level: 0 });
+      -1 != a5 ? c5 = [a5] : (t7 * i6 > 5e5 || 1 == r6) && (c5 = [0]), s4 && (l4 = { level: 0 });
       const u4 = UZIP;
       for (var h4 = 0; h4 < c5.length; h4++) {
-        for (let a6 = 0; a6 < t6; a6++) _filterLine(o6, e6, a6, i6, r6, c5[h4]);
-        f5.push(u4.deflate(o6, l4));
+        for (let a6 = 0; a6 < t7; a6++) _filterLine(o7, e6, a6, i6, r6, c5[h4]);
+        f5.push(u4.deflate(o7, l4));
       }
       let d3, A = 1e9;
       for (h4 = 0; h4 < f5.length; h4++) f5[h4].length < A && (d3 = h4, A = f5[h4].length);
       return f5[d3];
     }
-    function _filterLine(e6, t6, i6, o6, a5, s4) {
-      const f5 = i6 * o6;
+    function _filterLine(e6, t7, i6, o7, a5, s4) {
+      const f5 = i6 * o7;
       let l4 = f5 + i6;
-      if (e6[l4] = s4, l4++, 0 == s4) if (o6 < 500) for (var c5 = 0; c5 < o6; c5++) e6[l4 + c5] = t6[f5 + c5];
-      else e6.set(new Uint8Array(t6.buffer, f5, o6), l4);
+      if (e6[l4] = s4, l4++, 0 == s4) if (o7 < 500) for (var c5 = 0; c5 < o7; c5++) e6[l4 + c5] = t7[f5 + c5];
+      else e6.set(new Uint8Array(t7.buffer, f5, o7), l4);
       else if (1 == s4) {
-        for (c5 = 0; c5 < a5; c5++) e6[l4 + c5] = t6[f5 + c5];
-        for (c5 = a5; c5 < o6; c5++) e6[l4 + c5] = t6[f5 + c5] - t6[f5 + c5 - a5] + 256 & 255;
+        for (c5 = 0; c5 < a5; c5++) e6[l4 + c5] = t7[f5 + c5];
+        for (c5 = a5; c5 < o7; c5++) e6[l4 + c5] = t7[f5 + c5] - t7[f5 + c5 - a5] + 256 & 255;
       } else if (0 == i6) {
-        for (c5 = 0; c5 < a5; c5++) e6[l4 + c5] = t6[f5 + c5];
-        if (2 == s4) for (c5 = a5; c5 < o6; c5++) e6[l4 + c5] = t6[f5 + c5];
-        if (3 == s4) for (c5 = a5; c5 < o6; c5++) e6[l4 + c5] = t6[f5 + c5] - (t6[f5 + c5 - a5] >> 1) + 256 & 255;
-        if (4 == s4) for (c5 = a5; c5 < o6; c5++) e6[l4 + c5] = t6[f5 + c5] - r5(t6[f5 + c5 - a5], 0, 0) + 256 & 255;
+        for (c5 = 0; c5 < a5; c5++) e6[l4 + c5] = t7[f5 + c5];
+        if (2 == s4) for (c5 = a5; c5 < o7; c5++) e6[l4 + c5] = t7[f5 + c5];
+        if (3 == s4) for (c5 = a5; c5 < o7; c5++) e6[l4 + c5] = t7[f5 + c5] - (t7[f5 + c5 - a5] >> 1) + 256 & 255;
+        if (4 == s4) for (c5 = a5; c5 < o7; c5++) e6[l4 + c5] = t7[f5 + c5] - r5(t7[f5 + c5 - a5], 0, 0) + 256 & 255;
       } else {
-        if (2 == s4) for (c5 = 0; c5 < o6; c5++) e6[l4 + c5] = t6[f5 + c5] + 256 - t6[f5 + c5 - o6] & 255;
+        if (2 == s4) for (c5 = 0; c5 < o7; c5++) e6[l4 + c5] = t7[f5 + c5] + 256 - t7[f5 + c5 - o7] & 255;
         if (3 == s4) {
-          for (c5 = 0; c5 < a5; c5++) e6[l4 + c5] = t6[f5 + c5] + 256 - (t6[f5 + c5 - o6] >> 1) & 255;
-          for (c5 = a5; c5 < o6; c5++) e6[l4 + c5] = t6[f5 + c5] + 256 - (t6[f5 + c5 - o6] + t6[f5 + c5 - a5] >> 1) & 255;
+          for (c5 = 0; c5 < a5; c5++) e6[l4 + c5] = t7[f5 + c5] + 256 - (t7[f5 + c5 - o7] >> 1) & 255;
+          for (c5 = a5; c5 < o7; c5++) e6[l4 + c5] = t7[f5 + c5] + 256 - (t7[f5 + c5 - o7] + t7[f5 + c5 - a5] >> 1) & 255;
         }
         if (4 == s4) {
-          for (c5 = 0; c5 < a5; c5++) e6[l4 + c5] = t6[f5 + c5] + 256 - r5(0, t6[f5 + c5 - o6], 0) & 255;
-          for (c5 = a5; c5 < o6; c5++) e6[l4 + c5] = t6[f5 + c5] + 256 - r5(t6[f5 + c5 - a5], t6[f5 + c5 - o6], t6[f5 + c5 - a5 - o6]) & 255;
+          for (c5 = 0; c5 < a5; c5++) e6[l4 + c5] = t7[f5 + c5] + 256 - r5(0, t7[f5 + c5 - o7], 0) & 255;
+          for (c5 = a5; c5 < o7; c5++) e6[l4 + c5] = t7[f5 + c5] + 256 - r5(t7[f5 + c5 - a5], t7[f5 + c5 - o7], t7[f5 + c5 - a5 - o7]) & 255;
         }
       }
     }
-    function quantize(e6, t6) {
-      const r6 = new Uint8Array(e6), i6 = r6.slice(0), o6 = new Uint32Array(i6.buffer), a5 = getKDtree(i6, t6), s4 = a5[0], f5 = a5[1], l4 = r6.length, c5 = new Uint8Array(l4 >> 2);
+    function quantize(e6, t7) {
+      const r6 = new Uint8Array(e6), i6 = r6.slice(0), o7 = new Uint32Array(i6.buffer), a5 = getKDtree(i6, t7), s4 = a5[0], f5 = a5[1], l4 = r6.length, c5 = new Uint8Array(l4 >> 2);
       let u4;
       if (r6.length < 2e7) for (var h4 = 0; h4 < l4; h4 += 4) {
-        u4 = getNearest(s4, d3 = r6[h4] * (1 / 255), A = r6[h4 + 1] * (1 / 255), g2 = r6[h4 + 2] * (1 / 255), p4 = r6[h4 + 3] * (1 / 255)), c5[h4 >> 2] = u4.ind, o6[h4 >> 2] = u4.est.rgba;
+        u4 = getNearest(s4, d3 = r6[h4] * (1 / 255), A = r6[h4 + 1] * (1 / 255), g2 = r6[h4 + 2] * (1 / 255), p4 = r6[h4 + 3] * (1 / 255)), c5[h4 >> 2] = u4.ind, o7[h4 >> 2] = u4.est.rgba;
       }
       else for (h4 = 0; h4 < l4; h4 += 4) {
         var d3 = r6[h4] * (1 / 255), A = r6[h4 + 1] * (1 / 255), g2 = r6[h4 + 2] * (1 / 255), p4 = r6[h4 + 3] * (1 / 255);
         for (u4 = s4; u4.left; ) u4 = planeDst(u4.est, d3, A, g2, p4) <= 0 ? u4.left : u4.right;
-        c5[h4 >> 2] = u4.ind, o6[h4 >> 2] = u4.est.rgba;
+        c5[h4 >> 2] = u4.ind, o7[h4 >> 2] = u4.est.rgba;
       }
       return { abuf: i6.buffer, inds: c5, plte: f5 };
     }
-    function getKDtree(e6, t6, r6) {
+    function getKDtree(e6, t7, r6) {
       null == r6 && (r6 = 1e-4);
-      const i6 = new Uint32Array(e6.buffer), o6 = { i0: 0, i1: e6.length, bst: null, est: null, tdst: 0, left: null, right: null };
-      o6.bst = stats(e6, o6.i0, o6.i1), o6.est = estats(o6.bst);
-      const a5 = [o6];
-      for (; a5.length < t6; ) {
-        let t7 = 0, o7 = 0;
-        for (var s4 = 0; s4 < a5.length; s4++) a5[s4].est.L > t7 && (t7 = a5[s4].est.L, o7 = s4);
-        if (t7 < r6) break;
-        const f5 = a5[o7], l4 = splitPixels(e6, i6, f5.i0, f5.i1, f5.est.e, f5.est.eMq255);
+      const i6 = new Uint32Array(e6.buffer), o7 = { i0: 0, i1: e6.length, bst: null, est: null, tdst: 0, left: null, right: null };
+      o7.bst = stats(e6, o7.i0, o7.i1), o7.est = estats(o7.bst);
+      const a5 = [o7];
+      for (; a5.length < t7; ) {
+        let t8 = 0, o8 = 0;
+        for (var s4 = 0; s4 < a5.length; s4++) a5[s4].est.L > t8 && (t8 = a5[s4].est.L, o8 = s4);
+        if (t8 < r6) break;
+        const f5 = a5[o8], l4 = splitPixels(e6, i6, f5.i0, f5.i1, f5.est.e, f5.est.eMq255);
         if (f5.i0 >= l4 || f5.i1 <= l4) {
           f5.est.L = 0;
           continue;
@@ -1805,71 +1808,71 @@ Is it scaring you off?`,
         u4.bst = { R: [], m: [], N: f5.bst.N - c5.bst.N };
         for (s4 = 0; s4 < 16; s4++) u4.bst.R[s4] = f5.bst.R[s4] - c5.bst.R[s4];
         for (s4 = 0; s4 < 4; s4++) u4.bst.m[s4] = f5.bst.m[s4] - c5.bst.m[s4];
-        u4.est = estats(u4.bst), f5.left = c5, f5.right = u4, a5[o7] = c5, a5.push(u4);
+        u4.est = estats(u4.bst), f5.left = c5, f5.right = u4, a5[o8] = c5, a5.push(u4);
       }
-      a5.sort(((e7, t7) => t7.bst.N - e7.bst.N));
+      a5.sort(((e7, t8) => t8.bst.N - e7.bst.N));
       for (s4 = 0; s4 < a5.length; s4++) a5[s4].ind = s4;
-      return [o6, a5];
+      return [o7, a5];
     }
-    function getNearest(e6, t6, r6, i6, o6) {
-      if (null == e6.left) return e6.tdst = (function dist(e7, t7, r7, i7, o7) {
-        const a6 = t7 - e7[0], s5 = r7 - e7[1], f6 = i7 - e7[2], l5 = o7 - e7[3];
+    function getNearest(e6, t7, r6, i6, o7) {
+      if (null == e6.left) return e6.tdst = (function dist(e7, t8, r7, i7, o8) {
+        const a6 = t8 - e7[0], s5 = r7 - e7[1], f6 = i7 - e7[2], l5 = o8 - e7[3];
         return a6 * a6 + s5 * s5 + f6 * f6 + l5 * l5;
-      })(e6.est.q, t6, r6, i6, o6), e6;
-      const a5 = planeDst(e6.est, t6, r6, i6, o6);
+      })(e6.est.q, t7, r6, i6, o7), e6;
+      const a5 = planeDst(e6.est, t7, r6, i6, o7);
       let s4 = e6.left, f5 = e6.right;
       a5 > 0 && (s4 = e6.right, f5 = e6.left);
-      const l4 = getNearest(s4, t6, r6, i6, o6);
+      const l4 = getNearest(s4, t7, r6, i6, o7);
       if (l4.tdst <= a5 * a5) return l4;
-      const c5 = getNearest(f5, t6, r6, i6, o6);
+      const c5 = getNearest(f5, t7, r6, i6, o7);
       return c5.tdst < l4.tdst ? c5 : l4;
     }
-    function planeDst(e6, t6, r6, i6, o6) {
+    function planeDst(e6, t7, r6, i6, o7) {
       const { e: a5 } = e6;
-      return a5[0] * t6 + a5[1] * r6 + a5[2] * i6 + a5[3] * o6 - e6.eMq;
+      return a5[0] * t7 + a5[1] * r6 + a5[2] * i6 + a5[3] * o7 - e6.eMq;
     }
-    function splitPixels(e6, t6, r6, i6, o6, a5) {
+    function splitPixels(e6, t7, r6, i6, o7, a5) {
       for (i6 -= 4; r6 < i6; ) {
-        for (; vecDot(e6, r6, o6) <= a5; ) r6 += 4;
-        for (; vecDot(e6, i6, o6) > a5; ) i6 -= 4;
+        for (; vecDot(e6, r6, o7) <= a5; ) r6 += 4;
+        for (; vecDot(e6, i6, o7) > a5; ) i6 -= 4;
         if (r6 >= i6) break;
-        const s4 = t6[r6 >> 2];
-        t6[r6 >> 2] = t6[i6 >> 2], t6[i6 >> 2] = s4, r6 += 4, i6 -= 4;
+        const s4 = t7[r6 >> 2];
+        t7[r6 >> 2] = t7[i6 >> 2], t7[i6 >> 2] = s4, r6 += 4, i6 -= 4;
       }
-      for (; vecDot(e6, r6, o6) > a5; ) r6 -= 4;
+      for (; vecDot(e6, r6, o7) > a5; ) r6 -= 4;
       return r6 + 4;
     }
-    function vecDot(e6, t6, r6) {
-      return e6[t6] * r6[0] + e6[t6 + 1] * r6[1] + e6[t6 + 2] * r6[2] + e6[t6 + 3] * r6[3];
+    function vecDot(e6, t7, r6) {
+      return e6[t7] * r6[0] + e6[t7 + 1] * r6[1] + e6[t7 + 2] * r6[2] + e6[t7 + 3] * r6[3];
     }
-    function stats(e6, t6, r6) {
-      const i6 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], o6 = [0, 0, 0, 0], a5 = r6 - t6 >> 2;
-      for (let a6 = t6; a6 < r6; a6 += 4) {
-        const t7 = e6[a6] * (1 / 255), r7 = e6[a6 + 1] * (1 / 255), s4 = e6[a6 + 2] * (1 / 255), f5 = e6[a6 + 3] * (1 / 255);
-        o6[0] += t7, o6[1] += r7, o6[2] += s4, o6[3] += f5, i6[0] += t7 * t7, i6[1] += t7 * r7, i6[2] += t7 * s4, i6[3] += t7 * f5, i6[5] += r7 * r7, i6[6] += r7 * s4, i6[7] += r7 * f5, i6[10] += s4 * s4, i6[11] += s4 * f5, i6[15] += f5 * f5;
+    function stats(e6, t7, r6) {
+      const i6 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], o7 = [0, 0, 0, 0], a5 = r6 - t7 >> 2;
+      for (let a6 = t7; a6 < r6; a6 += 4) {
+        const t8 = e6[a6] * (1 / 255), r7 = e6[a6 + 1] * (1 / 255), s4 = e6[a6 + 2] * (1 / 255), f5 = e6[a6 + 3] * (1 / 255);
+        o7[0] += t8, o7[1] += r7, o7[2] += s4, o7[3] += f5, i6[0] += t8 * t8, i6[1] += t8 * r7, i6[2] += t8 * s4, i6[3] += t8 * f5, i6[5] += r7 * r7, i6[6] += r7 * s4, i6[7] += r7 * f5, i6[10] += s4 * s4, i6[11] += s4 * f5, i6[15] += f5 * f5;
       }
-      return i6[4] = i6[1], i6[8] = i6[2], i6[9] = i6[6], i6[12] = i6[3], i6[13] = i6[7], i6[14] = i6[11], { R: i6, m: o6, N: a5 };
+      return i6[4] = i6[1], i6[8] = i6[2], i6[9] = i6[6], i6[12] = i6[3], i6[13] = i6[7], i6[14] = i6[11], { R: i6, m: o7, N: a5 };
     }
     function estats(e6) {
-      const { R: t6 } = e6, { m: r6 } = e6, { N: i6 } = e6, a5 = r6[0], s4 = r6[1], f5 = r6[2], l4 = r6[3], c5 = 0 == i6 ? 0 : 1 / i6, u4 = [t6[0] - a5 * a5 * c5, t6[1] - a5 * s4 * c5, t6[2] - a5 * f5 * c5, t6[3] - a5 * l4 * c5, t6[4] - s4 * a5 * c5, t6[5] - s4 * s4 * c5, t6[6] - s4 * f5 * c5, t6[7] - s4 * l4 * c5, t6[8] - f5 * a5 * c5, t6[9] - f5 * s4 * c5, t6[10] - f5 * f5 * c5, t6[11] - f5 * l4 * c5, t6[12] - l4 * a5 * c5, t6[13] - l4 * s4 * c5, t6[14] - l4 * f5 * c5, t6[15] - l4 * l4 * c5], h4 = u4, d3 = o5;
+      const { R: t7 } = e6, { m: r6 } = e6, { N: i6 } = e6, a5 = r6[0], s4 = r6[1], f5 = r6[2], l4 = r6[3], c5 = 0 == i6 ? 0 : 1 / i6, u4 = [t7[0] - a5 * a5 * c5, t7[1] - a5 * s4 * c5, t7[2] - a5 * f5 * c5, t7[3] - a5 * l4 * c5, t7[4] - s4 * a5 * c5, t7[5] - s4 * s4 * c5, t7[6] - s4 * f5 * c5, t7[7] - s4 * l4 * c5, t7[8] - f5 * a5 * c5, t7[9] - f5 * s4 * c5, t7[10] - f5 * f5 * c5, t7[11] - f5 * l4 * c5, t7[12] - l4 * a5 * c5, t7[13] - l4 * s4 * c5, t7[14] - l4 * f5 * c5, t7[15] - l4 * l4 * c5], h4 = u4, d3 = o6;
       let A = [Math.random(), Math.random(), Math.random(), Math.random()], g2 = 0, p4 = 0;
       if (0 != i6) for (let e7 = 0; e7 < 16 && (A = d3.multVec(h4, A), p4 = Math.sqrt(d3.dot(A, A)), A = d3.sml(1 / p4, A), !(0 != e7 && Math.abs(p4 - g2) < 1e-9)); e7++) g2 = p4;
       const m2 = [a5 * c5, s4 * c5, f5 * c5, l4 * c5];
       return { Cov: u4, q: m2, e: A, L: g2, eMq255: d3.dot(d3.sml(255, m2), A), eMq: d3.dot(A, m2), rgba: (Math.round(255 * m2[3]) << 24 | Math.round(255 * m2[2]) << 16 | Math.round(255 * m2[1]) << 8 | Math.round(255 * m2[0]) << 0) >>> 0 };
     }
-    var o5 = { multVec: (e6, t6) => [e6[0] * t6[0] + e6[1] * t6[1] + e6[2] * t6[2] + e6[3] * t6[3], e6[4] * t6[0] + e6[5] * t6[1] + e6[6] * t6[2] + e6[7] * t6[3], e6[8] * t6[0] + e6[9] * t6[1] + e6[10] * t6[2] + e6[11] * t6[3], e6[12] * t6[0] + e6[13] * t6[1] + e6[14] * t6[2] + e6[15] * t6[3]], dot: (e6, t6) => e6[0] * t6[0] + e6[1] * t6[1] + e6[2] * t6[2] + e6[3] * t6[3], sml: (e6, t6) => [e6 * t6[0], e6 * t6[1], e6 * t6[2], e6 * t6[3]] };
-    UPNG.encode = function encode(e6, t6, r6, i6, o6, a5, s4) {
+    var o6 = { multVec: (e6, t7) => [e6[0] * t7[0] + e6[1] * t7[1] + e6[2] * t7[2] + e6[3] * t7[3], e6[4] * t7[0] + e6[5] * t7[1] + e6[6] * t7[2] + e6[7] * t7[3], e6[8] * t7[0] + e6[9] * t7[1] + e6[10] * t7[2] + e6[11] * t7[3], e6[12] * t7[0] + e6[13] * t7[1] + e6[14] * t7[2] + e6[15] * t7[3]], dot: (e6, t7) => e6[0] * t7[0] + e6[1] * t7[1] + e6[2] * t7[2] + e6[3] * t7[3], sml: (e6, t7) => [e6 * t7[0], e6 * t7[1], e6 * t7[2], e6 * t7[3]] };
+    UPNG.encode = function encode(e6, t7, r6, i6, o7, a5, s4) {
       null == i6 && (i6 = 0), null == s4 && (s4 = false);
-      const f5 = compress2(e6, t6, r6, i6, [false, false, false, 0, s4, false]);
-      return compressPNG(f5, -1), _main(f5, t6, r6, o6, a5);
-    }, UPNG.encodeLL = function encodeLL(e6, t6, r6, i6, o6, a5, s4, f5) {
-      const l4 = { ctype: 0 + (1 == i6 ? 0 : 2) + (0 == o6 ? 0 : 4), depth: a5, frames: [] }, c5 = (i6 + o6) * a5, u4 = c5 * t6;
-      for (let i7 = 0; i7 < e6.length; i7++) l4.frames.push({ rect: { x: 0, y: 0, width: t6, height: r6 }, img: new Uint8Array(e6[i7]), blend: 0, dispose: 1, bpp: Math.ceil(c5 / 8), bpl: Math.ceil(u4 / 8) });
-      return compressPNG(l4, 0, true), _main(l4, t6, r6, s4, f5);
+      const f5 = compress2(e6, t7, r6, i6, [false, false, false, 0, s4, false]);
+      return compressPNG(f5, -1), _main(f5, t7, r6, o7, a5);
+    }, UPNG.encodeLL = function encodeLL(e6, t7, r6, i6, o7, a5, s4, f5) {
+      const l4 = { ctype: 0 + (1 == i6 ? 0 : 2) + (0 == o7 ? 0 : 4), depth: a5, frames: [] }, c5 = (i6 + o7) * a5, u4 = c5 * t7;
+      for (let i7 = 0; i7 < e6.length; i7++) l4.frames.push({ rect: { x: 0, y: 0, width: t7, height: r6 }, img: new Uint8Array(e6[i7]), blend: 0, dispose: 1, bpp: Math.ceil(c5 / 8), bpl: Math.ceil(u4 / 8) });
+      return compressPNG(l4, 0, true), _main(l4, t7, r6, s4, f5);
     }, UPNG.encode.compress = compress2, UPNG.encode.dither = dither, UPNG.quantize = quantize, UPNG.quantize.getKDtree = getKDtree, UPNG.quantize.getNearest = getNearest;
   })();
-  var r = { toArrayBuffer(e5, t5) {
-    const i5 = e5.width, o5 = e5.height, a5 = i5 << 2, s4 = e5.getContext("2d").getImageData(0, 0, i5, o5), f5 = new Uint32Array(s4.data.buffer), l4 = (32 * i5 + 31) / 32 << 2, c5 = l4 * o5, u4 = 122 + c5, h4 = new ArrayBuffer(u4), d3 = new DataView(h4), A = 1 << 20;
+  var r = { toArrayBuffer(e5, t6) {
+    const i5 = e5.width, o6 = e5.height, a5 = i5 << 2, s4 = e5.getContext("2d").getImageData(0, 0, i5, o6), f5 = new Uint32Array(s4.data.buffer), l4 = (32 * i5 + 31) / 32 << 2, c5 = l4 * o6, u4 = 122 + c5, h4 = new ArrayBuffer(u4), d3 = new DataView(h4), A = 1 << 20;
     let g2, p4, m2, w2, v3 = A, b3 = 0, y3 = 0, E = 0;
     function set16(e6) {
       d3.setUint16(y3, e6, true), y3 += 2;
@@ -1880,16 +1883,16 @@ Is it scaring you off?`,
     function seek(e6) {
       y3 += e6;
     }
-    set16(19778), set32(u4), seek(4), set32(122), set32(108), set32(i5), set32(-o5 >>> 0), set16(1), set16(32), set32(3), set32(c5), set32(2835), set32(2835), seek(8), set32(16711680), set32(65280), set32(255), set32(4278190080), set32(1466527264), (function convert() {
-      for (; b3 < o5 && v3 > 0; ) {
+    set16(19778), set32(u4), seek(4), set32(122), set32(108), set32(i5), set32(-o6 >>> 0), set16(1), set16(32), set32(3), set32(c5), set32(2835), set32(2835), seek(8), set32(16711680), set32(65280), set32(255), set32(4278190080), set32(1466527264), (function convert() {
+      for (; b3 < o6 && v3 > 0; ) {
         for (w2 = 122 + b3 * l4, g2 = 0; g2 < a5; ) v3--, p4 = f5[E++], m2 = p4 >>> 24, d3.setUint32(w2 + g2, p4 << 8 | m2), g2 += 4;
         b3++;
       }
-      E < f5.length ? (v3 = A, setTimeout(convert, r._dly)) : t5(h4);
+      E < f5.length ? (v3 = A, setTimeout(convert, r._dly)) : t6(h4);
     })();
-  }, toBlob(e5, t5) {
+  }, toBlob(e5, t6) {
     this.toArrayBuffer(e5, ((e6) => {
-      t5(new Blob([e6], { type: "image/bmp" }));
+      t6(new Blob([e6], { type: "image/bmp" }));
     }));
   }, _dly: 9 };
   var i = { CHROME: "CHROME", FIREFOX: "FIREFOX", DESKTOP_SAFARI: "DESKTOP_SAFARI", IE: "IE", IOS: "IOS", ETC: "ETC" };
@@ -1899,90 +1902,90 @@ Is it scaring you off?`,
   var f = a && window.cordova && window.cordova.require && window.cordova.require("cordova/modulemapper");
   var CustomFile = (a || s) && (f && f.getOriginalSymbol(window, "File") || "undefined" != typeof File && File);
   var CustomFileReader = (a || s) && (f && f.getOriginalSymbol(window, "FileReader") || "undefined" != typeof FileReader && FileReader);
-  function getFilefromDataUrl(e5, t5, r5 = Date.now()) {
+  function getFilefromDataUrl(e5, t6, r5 = Date.now()) {
     return new Promise(((i5) => {
-      const o5 = e5.split(","), a5 = o5[0].match(/:(.*?);/)[1], s4 = globalThis.atob(o5[1]);
+      const o6 = e5.split(","), a5 = o6[0].match(/:(.*?);/)[1], s4 = globalThis.atob(o6[1]);
       let f5 = s4.length;
       const l4 = new Uint8Array(f5);
       for (; f5--; ) l4[f5] = s4.charCodeAt(f5);
       const c5 = new Blob([l4], { type: a5 });
-      c5.name = t5, c5.lastModified = r5, i5(c5);
+      c5.name = t6, c5.lastModified = r5, i5(c5);
     }));
   }
   function getDataUrlFromFile(e5) {
-    return new Promise(((t5, r5) => {
+    return new Promise(((t6, r5) => {
       const i5 = new CustomFileReader();
-      i5.onload = () => t5(i5.result), i5.onerror = (e6) => r5(e6), i5.readAsDataURL(e5);
+      i5.onload = () => t6(i5.result), i5.onerror = (e6) => r5(e6), i5.readAsDataURL(e5);
     }));
   }
   function loadImage(e5) {
-    return new Promise(((t5, r5) => {
+    return new Promise(((t6, r5) => {
       const i5 = new Image();
-      i5.onload = () => t5(i5), i5.onerror = (e6) => r5(e6), i5.src = e5;
+      i5.onload = () => t6(i5), i5.onerror = (e6) => r5(e6), i5.src = e5;
     }));
   }
   function getBrowserName() {
     if (void 0 !== getBrowserName.cachedResult) return getBrowserName.cachedResult;
     let e5 = i.ETC;
-    const { userAgent: t5 } = navigator;
-    return /Chrom(e|ium)/i.test(t5) ? e5 = i.CHROME : /iP(ad|od|hone)/i.test(t5) && /WebKit/i.test(t5) ? e5 = i.IOS : /Safari/i.test(t5) ? e5 = i.DESKTOP_SAFARI : /Firefox/i.test(t5) ? e5 = i.FIREFOX : (/MSIE/i.test(t5) || true == !!document.documentMode) && (e5 = i.IE), getBrowserName.cachedResult = e5, getBrowserName.cachedResult;
+    const { userAgent: t6 } = navigator;
+    return /Chrom(e|ium)/i.test(t6) ? e5 = i.CHROME : /iP(ad|od|hone)/i.test(t6) && /WebKit/i.test(t6) ? e5 = i.IOS : /Safari/i.test(t6) ? e5 = i.DESKTOP_SAFARI : /Firefox/i.test(t6) ? e5 = i.FIREFOX : (/MSIE/i.test(t6) || true == !!document.documentMode) && (e5 = i.IE), getBrowserName.cachedResult = e5, getBrowserName.cachedResult;
   }
-  function approximateBelowMaximumCanvasSizeOfBrowser(e5, t5) {
+  function approximateBelowMaximumCanvasSizeOfBrowser(e5, t6) {
     const r5 = getBrowserName(), i5 = o[r5];
-    let a5 = e5, s4 = t5, f5 = a5 * s4;
+    let a5 = e5, s4 = t6, f5 = a5 * s4;
     const l4 = a5 > s4 ? s4 / a5 : a5 / s4;
     for (; f5 > i5 * i5; ) {
-      const e6 = (i5 + a5) / 2, t6 = (i5 + s4) / 2;
-      e6 < t6 ? (s4 = t6, a5 = t6 * l4) : (s4 = e6 * l4, a5 = e6), f5 = a5 * s4;
+      const e6 = (i5 + a5) / 2, t7 = (i5 + s4) / 2;
+      e6 < t7 ? (s4 = t7, a5 = t7 * l4) : (s4 = e6 * l4, a5 = e6), f5 = a5 * s4;
     }
     return { width: a5, height: s4 };
   }
-  function getNewCanvasAndCtx(e5, t5) {
+  function getNewCanvasAndCtx(e5, t6) {
     let r5, i5;
     try {
-      if (r5 = new OffscreenCanvas(e5, t5), i5 = r5.getContext("2d"), null === i5) throw new Error("getContext of OffscreenCanvas returns null");
+      if (r5 = new OffscreenCanvas(e5, t6), i5 = r5.getContext("2d"), null === i5) throw new Error("getContext of OffscreenCanvas returns null");
     } catch (e6) {
       r5 = document.createElement("canvas"), i5 = r5.getContext("2d");
     }
-    return r5.width = e5, r5.height = t5, [r5, i5];
+    return r5.width = e5, r5.height = t6, [r5, i5];
   }
-  function drawImageInCanvas(e5, t5) {
-    const { width: r5, height: i5 } = approximateBelowMaximumCanvasSizeOfBrowser(e5.width, e5.height), [o5, a5] = getNewCanvasAndCtx(r5, i5);
-    return t5 && /jpe?g/.test(t5) && (a5.fillStyle = "white", a5.fillRect(0, 0, o5.width, o5.height)), a5.drawImage(e5, 0, 0, o5.width, o5.height), o5;
+  function drawImageInCanvas(e5, t6) {
+    const { width: r5, height: i5 } = approximateBelowMaximumCanvasSizeOfBrowser(e5.width, e5.height), [o6, a5] = getNewCanvasAndCtx(r5, i5);
+    return t6 && /jpe?g/.test(t6) && (a5.fillStyle = "white", a5.fillRect(0, 0, o6.width, o6.height)), a5.drawImage(e5, 0, 0, o6.width, o6.height), o6;
   }
   function isIOS() {
     return void 0 !== isIOS.cachedResult || (isIOS.cachedResult = ["iPad Simulator", "iPhone Simulator", "iPod Simulator", "iPad", "iPhone", "iPod"].includes(navigator.platform) || navigator.userAgent.includes("Mac") && "undefined" != typeof document && "ontouchend" in document), isIOS.cachedResult;
   }
-  function drawFileInCanvas(e5, t5 = {}) {
-    return new Promise((function(r5, o5) {
+  function drawFileInCanvas(e5, t6 = {}) {
+    return new Promise((function(r5, o6) {
       let a5, s4;
       var $Try_2_Post = function() {
         try {
-          return s4 = drawImageInCanvas(a5, t5.fileType || e5.type), r5([a5, s4]);
+          return s4 = drawImageInCanvas(a5, t6.fileType || e5.type), r5([a5, s4]);
         } catch (e6) {
-          return o5(e6);
+          return o6(e6);
         }
-      }, $Try_2_Catch = function(t6) {
+      }, $Try_2_Catch = function(t7) {
         try {
           0;
           var $Try_3_Catch = function(e6) {
             try {
               throw e6;
             } catch (e7) {
-              return o5(e7);
+              return o6(e7);
             }
           };
           try {
-            let t7;
+            let t8;
             return getDataUrlFromFile(e5).then((function(e6) {
               try {
-                return t7 = e6, loadImage(t7).then((function(e7) {
+                return t8 = e6, loadImage(t8).then((function(e7) {
                   try {
                     return a5 = e7, (function() {
                       try {
                         return $Try_2_Post();
                       } catch (e8) {
-                        return o5(e8);
+                        return o6(e8);
                       }
                     })();
                   } catch (e8) {
@@ -1997,7 +2000,7 @@ Is it scaring you off?`,
             $Try_3_Catch(e6);
           }
         } catch (e6) {
-          return o5(e6);
+          return o6(e6);
         }
       };
       try {
@@ -2014,20 +2017,20 @@ Is it scaring you off?`,
       }
     }));
   }
-  function canvasToFile(e5, t5, i5, o5, a5 = 1) {
+  function canvasToFile(e5, t6, i5, o6, a5 = 1) {
     return new Promise((function(s4, f5) {
       let l4;
-      if ("image/png" === t5) {
+      if ("image/png" === t6) {
         let c5, u4, h4;
-        return c5 = e5.getContext("2d"), { data: u4 } = c5.getImageData(0, 0, e5.width, e5.height), h4 = UPNG.encode([u4.buffer], e5.width, e5.height, 4096 * a5), l4 = new Blob([h4], { type: t5 }), l4.name = i5, l4.lastModified = o5, $If_4.call(this);
+        return c5 = e5.getContext("2d"), { data: u4 } = c5.getImageData(0, 0, e5.width, e5.height), h4 = UPNG.encode([u4.buffer], e5.width, e5.height, 4096 * a5), l4 = new Blob([h4], { type: t6 }), l4.name = i5, l4.lastModified = o6, $If_4.call(this);
       }
       {
         let $If_5 = function() {
           return $If_4.call(this);
         };
-        if ("image/bmp" === t5) return new Promise(((t6) => r.toBlob(e5, t6))).then(function(e6) {
+        if ("image/bmp" === t6) return new Promise(((t7) => r.toBlob(e5, t7))).then(function(e6) {
           try {
-            return l4 = e6, l4.name = i5, l4.lastModified = o5, $If_5.call(this);
+            return l4 = e6, l4.name = i5, l4.lastModified = o6, $If_5.call(this);
           } catch (e7) {
             return f5(e7);
           }
@@ -2036,16 +2039,16 @@ Is it scaring you off?`,
           let $If_6 = function() {
             return $If_5.call(this);
           };
-          if ("function" == typeof OffscreenCanvas && e5 instanceof OffscreenCanvas) return e5.convertToBlob({ type: t5, quality: a5 }).then(function(e6) {
+          if ("function" == typeof OffscreenCanvas && e5 instanceof OffscreenCanvas) return e5.convertToBlob({ type: t6, quality: a5 }).then(function(e6) {
             try {
-              return l4 = e6, l4.name = i5, l4.lastModified = o5, $If_6.call(this);
+              return l4 = e6, l4.name = i5, l4.lastModified = o6, $If_6.call(this);
             } catch (e7) {
               return f5(e7);
             }
           }.bind(this), f5);
           {
             let d3;
-            return d3 = e5.toDataURL(t5, a5), getFilefromDataUrl(d3, i5, o5).then(function(e6) {
+            return d3 = e5.toDataURL(t6, a5), getFilefromDataUrl(d3, i5, o6).then(function(e6) {
               try {
                 return l4 = e6, $If_6.call(this);
               } catch (e7) {
@@ -2064,70 +2067,70 @@ Is it scaring you off?`,
     e5.width = 0, e5.height = 0;
   }
   function isAutoOrientationInBrowser() {
-    return new Promise((function(e5, t5) {
-      let r5, i5, o5, a5, s4;
+    return new Promise((function(e5, t6) {
+      let r5, i5, o6, a5, s4;
       return void 0 !== isAutoOrientationInBrowser.cachedResult ? e5(isAutoOrientationInBrowser.cachedResult) : (r5 = "data:image/jpeg;base64,/9j/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/2wCEAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAf/AABEIAAEAAgMBEQACEQEDEQH/xABKAAEAAAAAAAAAAAAAAAAAAAALEAEAAAAAAAAAAAAAAAAAAAAAAQEAAAAAAAAAAAAAAAAAAAAAEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwA/8H//2Q==", getFilefromDataUrl("data:image/jpeg;base64,/9j/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/2wCEAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAf/AABEIAAEAAgMBEQACEQEDEQH/xABKAAEAAAAAAAAAAAAAAAAAAAALEAEAAAAAAAAAAAAAAAAAAAAAAQEAAAAAAAAAAAAAAAAAAAAAEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwA/8H//2Q==", "test.jpg", Date.now()).then((function(r6) {
         try {
           return i5 = r6, drawFileInCanvas(i5).then((function(r7) {
             try {
-              return o5 = r7[1], canvasToFile(o5, i5.type, i5.name, i5.lastModified).then((function(r8) {
+              return o6 = r7[1], canvasToFile(o6, i5.type, i5.name, i5.lastModified).then((function(r8) {
                 try {
-                  return a5 = r8, cleanupCanvasMemory(o5), drawFileInCanvas(a5).then((function(r9) {
+                  return a5 = r8, cleanupCanvasMemory(o6), drawFileInCanvas(a5).then((function(r9) {
                     try {
                       return s4 = r9[0], isAutoOrientationInBrowser.cachedResult = 1 === s4.width && 2 === s4.height, e5(isAutoOrientationInBrowser.cachedResult);
                     } catch (e6) {
-                      return t5(e6);
+                      return t6(e6);
                     }
-                  }), t5);
+                  }), t6);
                 } catch (e6) {
-                  return t5(e6);
+                  return t6(e6);
                 }
-              }), t5);
+              }), t6);
             } catch (e6) {
-              return t5(e6);
+              return t6(e6);
             }
-          }), t5);
+          }), t6);
         } catch (e6) {
-          return t5(e6);
+          return t6(e6);
         }
-      }), t5));
+      }), t6));
     }));
   }
   function getExifOrientation(e5) {
-    return new Promise(((t5, r5) => {
+    return new Promise(((t6, r5) => {
       const i5 = new CustomFileReader();
       i5.onload = (e6) => {
         const r6 = new DataView(e6.target.result);
-        if (65496 != r6.getUint16(0, false)) return t5(-2);
+        if (65496 != r6.getUint16(0, false)) return t6(-2);
         const i6 = r6.byteLength;
-        let o5 = 2;
-        for (; o5 < i6; ) {
-          if (r6.getUint16(o5 + 2, false) <= 8) return t5(-1);
-          const e7 = r6.getUint16(o5, false);
-          if (o5 += 2, 65505 == e7) {
-            if (1165519206 != r6.getUint32(o5 += 2, false)) return t5(-1);
-            const e8 = 18761 == r6.getUint16(o5 += 6, false);
-            o5 += r6.getUint32(o5 + 4, e8);
-            const i7 = r6.getUint16(o5, e8);
-            o5 += 2;
-            for (let a5 = 0; a5 < i7; a5++) if (274 == r6.getUint16(o5 + 12 * a5, e8)) return t5(r6.getUint16(o5 + 12 * a5 + 8, e8));
+        let o6 = 2;
+        for (; o6 < i6; ) {
+          if (r6.getUint16(o6 + 2, false) <= 8) return t6(-1);
+          const e7 = r6.getUint16(o6, false);
+          if (o6 += 2, 65505 == e7) {
+            if (1165519206 != r6.getUint32(o6 += 2, false)) return t6(-1);
+            const e8 = 18761 == r6.getUint16(o6 += 6, false);
+            o6 += r6.getUint32(o6 + 4, e8);
+            const i7 = r6.getUint16(o6, e8);
+            o6 += 2;
+            for (let a5 = 0; a5 < i7; a5++) if (274 == r6.getUint16(o6 + 12 * a5, e8)) return t6(r6.getUint16(o6 + 12 * a5 + 8, e8));
           } else {
             if (65280 != (65280 & e7)) break;
-            o5 += r6.getUint16(o5, false);
+            o6 += r6.getUint16(o6, false);
           }
         }
-        return t5(-1);
+        return t6(-1);
       }, i5.onerror = (e6) => r5(e6), i5.readAsArrayBuffer(e5);
     }));
   }
-  function handleMaxWidthOrHeight(e5, t5) {
-    const { width: r5 } = e5, { height: i5 } = e5, { maxWidthOrHeight: o5 } = t5;
+  function handleMaxWidthOrHeight(e5, t6) {
+    const { width: r5 } = e5, { height: i5 } = e5, { maxWidthOrHeight: o6 } = t6;
     let a5, s4 = e5;
-    return isFinite(o5) && (r5 > o5 || i5 > o5) && ([s4, a5] = getNewCanvasAndCtx(r5, i5), r5 > i5 ? (s4.width = o5, s4.height = i5 / r5 * o5) : (s4.width = r5 / i5 * o5, s4.height = o5), a5.drawImage(e5, 0, 0, s4.width, s4.height), cleanupCanvasMemory(e5)), s4;
+    return isFinite(o6) && (r5 > o6 || i5 > o6) && ([s4, a5] = getNewCanvasAndCtx(r5, i5), r5 > i5 ? (s4.width = o6, s4.height = i5 / r5 * o6) : (s4.width = r5 / i5 * o6, s4.height = o6), a5.drawImage(e5, 0, 0, s4.width, s4.height), cleanupCanvasMemory(e5)), s4;
   }
-  function followExifOrientation(e5, t5) {
-    const { width: r5 } = e5, { height: i5 } = e5, [o5, a5] = getNewCanvasAndCtx(r5, i5);
-    switch (t5 > 4 && t5 < 9 ? (o5.width = i5, o5.height = r5) : (o5.width = r5, o5.height = i5), t5) {
+  function followExifOrientation(e5, t6) {
+    const { width: r5 } = e5, { height: i5 } = e5, [o6, a5] = getNewCanvasAndCtx(r5, i5);
+    switch (t6 > 4 && t6 < 9 ? (o6.width = i5, o6.height = r5) : (o6.width = r5, o6.height = i5), t6) {
       case 2:
         a5.transform(-1, 0, 0, 1, r5, 0);
         break;
@@ -2149,51 +2152,51 @@ Is it scaring you off?`,
       case 8:
         a5.transform(0, -1, 1, 0, 0, r5);
     }
-    return a5.drawImage(e5, 0, 0, r5, i5), cleanupCanvasMemory(e5), o5;
+    return a5.drawImage(e5, 0, 0, r5, i5), cleanupCanvasMemory(e5), o6;
   }
-  function compress(e5, t5, r5 = 0) {
-    return new Promise((function(i5, o5) {
+  function compress(e5, t6, r5 = 0) {
+    return new Promise((function(i5, o6) {
       let a5, s4, f5, l4, c5, u4, h4, d3, A, g2, p4, m2, w2, v3, b3, y3, E, F, _, B;
       function incProgress(e6 = 5) {
-        if (t5.signal && t5.signal.aborted) throw t5.signal.reason;
-        a5 += e6, t5.onProgress(Math.min(a5, 100));
+        if (t6.signal && t6.signal.aborted) throw t6.signal.reason;
+        a5 += e6, t6.onProgress(Math.min(a5, 100));
       }
       function setProgress(e6) {
-        if (t5.signal && t5.signal.aborted) throw t5.signal.reason;
-        a5 = Math.min(Math.max(e6, a5), 100), t5.onProgress(a5);
+        if (t6.signal && t6.signal.aborted) throw t6.signal.reason;
+        a5 = Math.min(Math.max(e6, a5), 100), t6.onProgress(a5);
       }
-      return a5 = r5, s4 = t5.maxIteration || 10, f5 = 1024 * t5.maxSizeMB * 1024, incProgress(), drawFileInCanvas(e5, t5).then(function(r6) {
+      return a5 = r5, s4 = t6.maxIteration || 10, f5 = 1024 * t6.maxSizeMB * 1024, incProgress(), drawFileInCanvas(e5, t6).then(function(r6) {
         try {
-          return [, l4] = r6, incProgress(), c5 = handleMaxWidthOrHeight(l4, t5), incProgress(), new Promise((function(r7, i6) {
-            var o6;
-            if (!(o6 = t5.exifOrientation)) return getExifOrientation(e5).then(function(e6) {
+          return [, l4] = r6, incProgress(), c5 = handleMaxWidthOrHeight(l4, t6), incProgress(), new Promise((function(r7, i6) {
+            var o7;
+            if (!(o7 = t6.exifOrientation)) return getExifOrientation(e5).then(function(e6) {
               try {
-                return o6 = e6, $If_2.call(this);
+                return o7 = e6, $If_2.call(this);
               } catch (e7) {
                 return i6(e7);
               }
             }.bind(this), i6);
             function $If_2() {
-              return r7(o6);
+              return r7(o7);
             }
             return $If_2.call(this);
           })).then(function(r7) {
             try {
               return u4 = r7, incProgress(), isAutoOrientationInBrowser().then(function(r8) {
                 try {
-                  return h4 = r8 ? c5 : followExifOrientation(c5, u4), incProgress(), d3 = t5.initialQuality || 1, A = t5.fileType || e5.type, canvasToFile(h4, A, e5.name, e5.lastModified, d3).then(function(r9) {
+                  return h4 = r8 ? c5 : followExifOrientation(c5, u4), incProgress(), d3 = t6.initialQuality || 1, A = t6.fileType || e5.type, canvasToFile(h4, A, e5.name, e5.lastModified, d3).then(function(r9) {
                     try {
                       {
                         let $Loop_3 = function() {
                           if (s4-- && (b3 > f5 || b3 > w2)) {
-                            let t6, r10;
-                            return t6 = B ? 0.95 * _.width : _.width, r10 = B ? 0.95 * _.height : _.height, [E, F] = getNewCanvasAndCtx(t6, r10), F.drawImage(_, 0, 0, t6, r10), d3 *= "image/png" === A ? 0.85 : 0.95, canvasToFile(E, A, e5.name, e5.lastModified, d3).then((function(e6) {
+                            let t7, r10;
+                            return t7 = B ? 0.95 * _.width : _.width, r10 = B ? 0.95 * _.height : _.height, [E, F] = getNewCanvasAndCtx(t7, r10), F.drawImage(_, 0, 0, t7, r10), d3 *= "image/png" === A ? 0.85 : 0.95, canvasToFile(E, A, e5.name, e5.lastModified, d3).then((function(e6) {
                               try {
                                 return y3 = e6, cleanupCanvasMemory(_), _ = E, b3 = y3.size, setProgress(Math.min(99, Math.floor((v3 - b3) / (v3 - f5) * 100))), $Loop_3;
                               } catch (e7) {
-                                return o5(e7);
+                                return o6(e7);
                               }
-                            }), o5);
+                            }), o6);
                           }
                           return [1];
                         }, $Loop_3_exit = function() {
@@ -2201,66 +2204,66 @@ Is it scaring you off?`,
                         };
                         if (g2 = r9, incProgress(), p4 = g2.size > f5, m2 = g2.size > e5.size, !p4 && !m2) return setProgress(100), i5(g2);
                         var a6;
-                        return w2 = e5.size, v3 = g2.size, b3 = v3, _ = h4, B = !t5.alwaysKeepResolution && p4, (a6 = function(e6) {
+                        return w2 = e5.size, v3 = g2.size, b3 = v3, _ = h4, B = !t6.alwaysKeepResolution && p4, (a6 = function(e6) {
                           for (; e6; ) {
-                            if (e6.then) return void e6.then(a6, o5);
+                            if (e6.then) return void e6.then(a6, o6);
                             try {
                               if (e6.pop) {
                                 if (e6.length) return e6.pop() ? $Loop_3_exit.call(this) : e6;
                                 e6 = $Loop_3;
                               } else e6 = e6.call(this);
                             } catch (e7) {
-                              return o5(e7);
+                              return o6(e7);
                             }
                           }
                         }.bind(this))($Loop_3);
                       }
                     } catch (u5) {
-                      return o5(u5);
+                      return o6(u5);
                     }
-                  }.bind(this), o5);
+                  }.bind(this), o6);
                 } catch (e6) {
-                  return o5(e6);
+                  return o6(e6);
                 }
-              }.bind(this), o5);
+              }.bind(this), o6);
             } catch (e6) {
-              return o5(e6);
+              return o6(e6);
             }
-          }.bind(this), o5);
+          }.bind(this), o6);
         } catch (e6) {
-          return o5(e6);
+          return o6(e6);
         }
-      }.bind(this), o5);
+      }.bind(this), o6);
     }));
   }
   var l = "\nlet scriptImported = false\nself.addEventListener('message', async (e) => {\n  const { file, id, imageCompressionLibUrl, options } = e.data\n  options.onProgress = (progress) => self.postMessage({ progress, id })\n  try {\n    if (!scriptImported) {\n      // console.log('[worker] importScripts', imageCompressionLibUrl)\n      self.importScripts(imageCompressionLibUrl)\n      scriptImported = true\n    }\n    // console.log('[worker] self', self)\n    const compressedFile = await imageCompression(file, options)\n    self.postMessage({ file: compressedFile, id })\n  } catch (e) {\n    // console.error('[worker] error', e)\n    self.postMessage({ error: e.message + '\\n' + e.stack, id })\n  }\n})\n";
   var c;
-  function compressOnWebWorker(e5, t5) {
+  function compressOnWebWorker(e5, t6) {
     return new Promise(((r5, i5) => {
       c || (c = (function createWorkerScriptURL(e6) {
-        const t6 = [];
-        return "function" == typeof e6 ? t6.push(`(${e6})()`) : t6.push(e6), URL.createObjectURL(new Blob(t6));
+        const t7 = [];
+        return "function" == typeof e6 ? t7.push(`(${e6})()`) : t7.push(e6), URL.createObjectURL(new Blob(t7));
       })(l));
-      const o5 = new Worker(c);
-      o5.addEventListener("message", (function handler(e6) {
-        if (t5.signal && t5.signal.aborted) o5.terminate();
+      const o6 = new Worker(c);
+      o6.addEventListener("message", (function handler(e6) {
+        if (t6.signal && t6.signal.aborted) o6.terminate();
         else if (void 0 === e6.data.progress) {
-          if (e6.data.error) return i5(new Error(e6.data.error)), void o5.terminate();
-          r5(e6.data.file), o5.terminate();
-        } else t5.onProgress(e6.data.progress);
-      })), o5.addEventListener("error", i5), t5.signal && t5.signal.addEventListener("abort", (() => {
-        i5(t5.signal.reason), o5.terminate();
-      })), o5.postMessage({ file: e5, imageCompressionLibUrl: t5.libURL, options: { ...t5, onProgress: void 0, signal: void 0 } });
+          if (e6.data.error) return i5(new Error(e6.data.error)), void o6.terminate();
+          r5(e6.data.file), o6.terminate();
+        } else t6.onProgress(e6.data.progress);
+      })), o6.addEventListener("error", i5), t6.signal && t6.signal.addEventListener("abort", (() => {
+        i5(t6.signal.reason), o6.terminate();
+      })), o6.postMessage({ file: e5, imageCompressionLibUrl: t6.libURL, options: { ...t6, onProgress: void 0, signal: void 0 } });
     }));
   }
-  function imageCompression(e5, t5) {
+  function imageCompression(e5, t6) {
     return new Promise((function(r5, i5) {
-      let o5, a5, s4, f5, l4, c5;
-      if (o5 = { ...t5 }, s4 = 0, { onProgress: f5 } = o5, o5.maxSizeMB = o5.maxSizeMB || Number.POSITIVE_INFINITY, l4 = "boolean" != typeof o5.useWebWorker || o5.useWebWorker, delete o5.useWebWorker, o5.onProgress = (e6) => {
+      let o6, a5, s4, f5, l4, c5;
+      if (o6 = { ...t6 }, s4 = 0, { onProgress: f5 } = o6, o6.maxSizeMB = o6.maxSizeMB || Number.POSITIVE_INFINITY, l4 = "boolean" != typeof o6.useWebWorker || o6.useWebWorker, delete o6.useWebWorker, o6.onProgress = (e6) => {
         s4 = e6, "function" == typeof f5 && f5(s4);
       }, !(e5 instanceof Blob || e5 instanceof CustomFile)) return i5(new Error("The file given is not an instance of Blob or File"));
       if (!/^image/.test(e5.type)) return i5(new Error("The file given is not an image"));
-      if (c5 = "undefined" != typeof WorkerGlobalScope && self instanceof WorkerGlobalScope, !l4 || "function" != typeof Worker || c5) return compress(e5, o5).then(function(e6) {
+      if (c5 = "undefined" != typeof WorkerGlobalScope && self instanceof WorkerGlobalScope, !l4 || "function" != typeof Worker || c5) return compress(e5, o6).then(function(e6) {
         try {
           return a5 = e6, $If_4.call(this);
         } catch (e7) {
@@ -2273,9 +2276,9 @@ Is it scaring you off?`,
         } catch (e6) {
           return i5(e6);
         }
-      }.bind(this), $Try_1_Catch = function(t6) {
+      }.bind(this), $Try_1_Catch = function(t7) {
         try {
-          return compress(e5, o5).then((function(e6) {
+          return compress(e5, o6).then((function(e6) {
             try {
               return a5 = e6, u4();
             } catch (e7) {
@@ -2287,7 +2290,7 @@ Is it scaring you off?`,
         }
       };
       try {
-        return o5.libURL = o5.libURL || "https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js", compressOnWebWorker(e5, o5).then((function(e6) {
+        return o6.libURL = o6.libURL || "https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js", compressOnWebWorker(e5, o6).then((function(e6) {
           try {
             return a5 = e6, u4();
           } catch (e7) {
@@ -2303,7 +2306,7 @@ Is it scaring you off?`,
         } catch (e6) {
         }
         try {
-          o5.preserveExif && "image/jpeg" === e5.type && (!o5.fileType || o5.fileType && o5.fileType === e5.type) && (a5 = copyExifWithoutOrientation(e5, a5));
+          o6.preserveExif && "image/jpeg" === e5.type && (!o6.fileType || o6.fileType && o6.fileType === e5.type) && (a5 = copyExifWithoutOrientation(e5, a5));
         } catch (e6) {
         }
         return r5(a5);
@@ -2528,10 +2531,10 @@ Is it scaring you off?`,
     type;
     time;
     toastElement;
-    constructor(content, type, time = 3e3) {
+    constructor(content, type, time2 = 3e3) {
       this.content = content;
       this.type = type;
-      this.time = time;
+      this.time = time2;
       this.toastElement = this.createToastElement();
     }
     createToastElement() {
@@ -3281,6 +3284,50 @@ Is it scaring you off?`,
     return createSimpleUrl(originalPfpUrl) == createSimpleUrl(url);
   }
 
+  // src/main-features/appearance/height-animation.ts
+  var HEIGHT_ANIMATION = {
+    duration: 400,
+    easing: "cubic-bezier(0,.87,0,1.11)"
+  };
+  var runningAnimations = /* @__PURE__ */ new WeakMap();
+  function animationsEnabled() {
+    return document.body.classList.contains("enableAnimations");
+  }
+  function stopHeightAnimation(element) {
+    const running = runningAnimations.get(element);
+    if (!running) return;
+    runningAnimations.delete(element);
+    running.animation.cancel();
+    element.style.overflow = running.overflow;
+  }
+  function getHeight(element) {
+    return parseFloat(getComputedStyle(element).height) || 0;
+  }
+  function animateHeight(element, update) {
+    if (!animationsEnabled() || !element.isConnected || element.getClientRects().length === 0) {
+      stopHeightAnimation(element);
+      update();
+      return;
+    }
+    const from = getHeight(element);
+    stopHeightAnimation(element);
+    update();
+    const to = getHeight(element);
+    if (Math.abs(to - from) < 1) return;
+    const overflow = element.style.overflow;
+    element.style.overflow = "hidden";
+    const animation = element.animate(
+      [{ height: `${from}px` }, { height: `${to}px` }],
+      HEIGHT_ANIMATION
+    );
+    runningAnimations.set(element, { animation, overflow });
+    animation.addEventListener("finish", () => {
+      if (runningAnimations.get(element)?.animation !== animation) return;
+      runningAnimations.delete(element);
+      element.style.overflow = overflow;
+    });
+  }
+
   // src/main-features/quick-menu/usage.ts
   var FREQUENT_LIMIT = 5;
   var FREQUENT_MIN_SCORE = 2.5;
@@ -3457,6 +3504,11 @@ Is it scaring you off?`,
   }
   var PRELOAD_DELAY_MS = 120;
   var MAX_PRELOADS = 2;
+  var SLIDE_DISTANCE = "6rem";
+  var SLIDE_ANIMATION = {
+    duration: 260,
+    easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  };
   var active_dmenu = null;
   var dmenuConfig = null;
   async function reloadDMenuConfig() {
@@ -3475,6 +3527,11 @@ Is it scaring you off?`,
     #emptyEl;
     #countEl;
     #pathEl;
+    #viewEl;
+    #pageEl;
+    #leavingPageEl = null;
+    #backHintEl;
+    #pendingItem = null;
     #userText;
     #selectedIndex;
     #title = "";
@@ -3483,6 +3540,7 @@ Is it scaring you off?`,
     #rowItems = /* @__PURE__ */ new WeakMap();
     #refreshToken = 0;
     #renderedScopeKey = null;
+    #renderedDepth = 0;
     #preloadTimer = void 0;
     #preloadTarget = null;
     #activePreloads = 0;
@@ -3592,6 +3650,7 @@ Is it scaring you off?`,
       if (item?.loadChildren && !item.onAccept && row2 != void 0) {
         const prefix = this.#scopePrefix();
         this.#inputEl.value = prefix + this.#norm(item.value) + " ";
+        this.#inputEl.focus();
         void this.#refresh();
         return;
       }
@@ -3629,8 +3688,63 @@ Is it scaring you off?`,
       void this.#refresh();
       return true;
     }
+    #canGoBack() {
+      return this.#scope.length > 0 || this.#pendingItem != null;
+    }
+    #goBack() {
+      if (!this.#canGoBack()) {
+        return;
+      }
+      const returnTo = this.#pendingItem ? { item: this.#pendingItem, scrollTop: this.#itemListEl.scrollTop } : this.#scope.pop();
+      this.#inputEl.value = this.#scopePrefix();
+      this.#inputEl.focus();
+      void this.#refresh(returnTo);
+    }
+    #restoreScroll(returnTo) {
+      if (!returnTo) {
+        return;
+      }
+      this.#itemListEl.scrollTop = returnTo.scrollTop;
+      this.#selectedRow()?.scrollIntoView({ block: "nearest" });
+    }
+    #slide(direction, update) {
+      const animate = animationsEnabled() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      this.#leavingPageEl?.remove();
+      this.#leavingPageEl = null;
+      if (!animate) {
+        update();
+        return;
+      }
+      const leaving = this.#pageEl.cloneNode(true);
+      leaving.classList.add("dmenu-page-leaving");
+      leaving.inert = true;
+      leaving.style.height = this.#pageEl.offsetHeight + "px";
+      const scrollTop = this.#itemListEl.scrollTop;
+      animateHeight(this.menuEl, update);
+      this.#viewEl.appendChild(leaving);
+      leaving.querySelector(".dmenu-itemlist").scrollTop = scrollTop;
+      this.#leavingPageEl = leaving;
+      const [enterFrom, leaveTo] = direction == "back" ? ["-" + SLIDE_DISTANCE, SLIDE_DISTANCE] : [SLIDE_DISTANCE, "-" + SLIDE_DISTANCE];
+      this.#pageEl.animate(
+        [
+          { transform: `translateX(${enterFrom})`, opacity: 0 },
+          { transform: "none", opacity: 1 }
+        ],
+        SLIDE_ANIMATION
+      );
+      leaving.animate(
+        [
+          { transform: "none", opacity: 1 },
+          { opacity: 0, offset: 0.6 },
+          { transform: `translateX(${leaveTo})`, opacity: 0 }
+        ],
+        SLIDE_ANIMATION
+      ).addEventListener("finish", () => leaving.remove());
+    }
     #onKeydown(e5) {
-      if (e5.key == "Enter") {
+      if (e5.key == "Backspace" && e5.shiftKey && this.#canGoBack()) {
+        if (!e5.repeat) this.#goBack();
+      } else if (e5.key == "Enter") {
         this.#accept();
       } else if (e5.key == "Escape") {
         this.close();
@@ -3651,7 +3765,7 @@ Is it scaring you off?`,
       void this.#refresh();
       return;
     }
-    async #refresh() {
+    async #refresh(returnTo = null) {
       const token = ++this.#refreshToken;
       while (this.#scope.length > 0) {
         const prefix = this.#scopePrefix();
@@ -3698,16 +3812,29 @@ Is it scaring you off?`,
             return;
           }
         }
-        this.#scope.push({ item: match, items: children, failed });
+        this.#scope.push({
+          item: match,
+          items: children,
+          failed,
+          scrollTop: this.#itemListEl.scrollTop
+        });
         this.#inputEl.value = this.#scopePrefix() + rest;
       }
       const scopeKey = this.#scope.map((entry) => String(entry.item.value)).join("\0");
       if (scopeKey !== this.#renderedScopeKey) {
+        const isBack = this.#scope.length < this.#renderedDepth;
         this.#renderedScopeKey = scopeKey;
-        this.#renderItems(this.#currentItems());
+        this.#renderedDepth = this.#scope.length;
+        this.#slide(isBack ? "back" : "forward", () => {
+          this.#setLoading(null);
+          this.#renderItems(this.#currentItems(), returnTo?.item);
+          this.#restoreScroll(returnTo);
+        });
+      } else {
+        this.#setLoading(null);
+        this.#sort(returnTo?.item);
+        this.#restoreScroll(returnTo);
       }
-      this.#setLoading(null);
-      this.#sort();
       this.#schedulePreload(this.#selectedRow());
     }
     #mkCrumb(item, pending = false) {
@@ -3725,6 +3852,16 @@ Is it scaring you off?`,
       crumb.append(icon, label);
       return crumb;
     }
+    #mkBackButton() {
+      const button2 = document.createElement("button");
+      button2.type = "button";
+      button2.classList.add("dmenu-back");
+      button2.title = "Terug (Shift + Backspace)";
+      button2.setAttribute("aria-label", "Terug");
+      button2.innerHTML = uiChevronLeftIcon;
+      button2.addEventListener("click", () => this.#goBack());
+      return button2;
+    }
     #renderPath(pendingItem = null) {
       if (!this.#pathEl) {
         return;
@@ -3735,6 +3872,10 @@ Is it scaring you off?`,
       }
       this.#pathEl.replaceChildren();
       this.#pathEl.hidden = entries.length == 0;
+      this.#backHintEl.hidden = entries.length == 0;
+      if (entries.length > 0) {
+        this.#pathEl.appendChild(this.#mkBackButton());
+      }
       entries.forEach((item, i5) => {
         if (i5 > 0) {
           const sep = document.createElement("span");
@@ -3760,6 +3901,7 @@ Is it scaring you off?`,
       if (!this.menuEl) {
         return;
       }
+      this.#pendingItem = item;
       this.menuEl.classList.toggle("dmenu-loading", item != null);
       this.#renderPath(item);
       if (item && this.#countEl) {
@@ -3790,7 +3932,7 @@ Is it scaring you off?`,
       newrow.scrollIntoView(false);
       this.#schedulePreload(newrow);
     }
-    #sort() {
+    #sort(preferredItem = null) {
       this.selectedIndex = 0;
       let searchq = this.#remaining().trim();
       let items = [];
@@ -3832,13 +3974,17 @@ Is it scaring you off?`,
       const firstSelectable = sortedItems.findIndex(
         (entry) => !entry.htmlNode.classList.contains("hidden")
       );
+      const preferred = preferredItem ? sortedItems.findIndex(
+        (entry) => this.#rowItems.get(entry.htmlNode) === preferredItem && !entry.htmlNode.classList.contains("hidden")
+      ) : -1;
+      const selected2 = preferred == -1 ? firstSelectable : preferred;
       for (let i5 = 0; i5 < sortedItems.length; i5++) {
         let item = sortedItems[i5];
-        item.htmlNode.classList.toggle("dmenu-selected", i5 == firstSelectable);
+        item.htmlNode.classList.toggle("dmenu-selected", i5 == selected2);
         this.#itemListEl.appendChild(item.htmlNode);
       }
       this.#labelSections(sortedItems, searchq == "");
-      this.selectedIndex = firstSelectable == -1 ? 0 : firstSelectable;
+      this.selectedIndex = selected2 == -1 ? 0 : selected2;
       const canFilter = totalRows > 0;
       const scopeEntry = this.#scope[this.#scope.length - 1];
       let contentRows = 0;
@@ -3919,13 +4065,13 @@ Is it scaring you off?`,
         return;
       }
       let html = "";
-      let last = 0;
+      let last2 = 0;
       for (const position of match.positions) {
-        html += escapeHtml(content.slice(last, position));
+        html += escapeHtml(content.slice(last2, position));
         html += '<span class="dmenu-match">' + escapeHtml(content.charAt(position)) + "</span>";
-        last = position + 1;
+        last2 = position + 1;
       }
-      html += escapeHtml(content.slice(last));
+      html += escapeHtml(content.slice(last2));
       contentEl.innerHTML = html;
     }
     #mkRow(item, parent, index) {
@@ -3995,7 +4141,7 @@ Is it scaring you off?`,
       parent.appendChild(row2);
       return row2;
     }
-    #renderItems(items) {
+    #renderItems(items, preferredItem = null) {
       this.#itemListEl.replaceChildren();
       let index = 0;
       for (let item of items) {
@@ -4005,7 +4151,7 @@ Is it scaring you off?`,
         this.#mkRow(item, this.#itemListEl, index);
         index += 1;
       }
-      this.#sort();
+      this.#sort(preferredItem);
     }
     #mkDmenu(itemList, title) {
       this.menuEl = document.createElement("div");
@@ -4055,18 +4201,26 @@ Is it scaring you off?`,
       this.#itemListEl.addEventListener("mouseleave", () => {
         this.#schedulePreload(null);
       });
-      this.menuEl.appendChild(this.#itemListEl);
+      this.#pageEl = document.createElement("div");
+      this.#pageEl.classList.add("dmenu-page");
+      this.#pageEl.appendChild(this.#itemListEl);
       this.#emptyEl = document.createElement("div");
       this.#emptyEl.classList.add("dmenu-empty");
       this.#emptyEl.hidden = true;
-      this.menuEl.appendChild(this.#emptyEl);
+      this.#pageEl.appendChild(this.#emptyEl);
+      this.#viewEl = document.createElement("div");
+      this.#viewEl.classList.add("dmenu-view");
+      this.#viewEl.appendChild(this.#pageEl);
+      this.menuEl.appendChild(this.#viewEl);
       let footer = document.createElement("div");
       footer.classList.add("dmenu-footer");
       let hints = document.createElement("div");
       hints.classList.add("dmenu-hints");
       hints.appendChild(mkHint([uiChevronUpIcon, uiChevronDownIcon], "Kiezen"));
       hints.appendChild(mkHint(["\u21B5"], "Openen"));
-      hints.appendChild(mkHint(["\u21E5"], "Voltooien"));
+      this.#backHintEl = mkHint(["\u21E7", "\u232B"], "Terug");
+      this.#backHintEl.hidden = true;
+      hints.appendChild(this.#backHintEl);
       hints.appendChild(mkHint(["Esc"], "Sluiten"));
       footer.appendChild(hints);
       this.#countEl = document.createElement("span");
@@ -4100,7 +4254,11 @@ Is it scaring you off?`,
     if (active_dmenu == null || !active_dmenu.isOpen()) {
       return;
     }
-    if (!active_dmenu.menuEl.contains(e5.target) && e5.target != active_dmenu.openerEl) {
+    const path = e5.composedPath();
+    const isInsideMenu = path.some(
+      (node) => node instanceof Element && node.classList.contains("dmenu")
+    );
+    if (!isInsideMenu && !path.includes(active_dmenu.openerEl)) {
       active_dmenu.close();
       e5.preventDefault();
     }
@@ -4363,16 +4521,16 @@ Is it scaring you off?`,
       if (!img) {
         throw new Error("Image is not initialized");
       }
-      const canvas = this._canvas = document.createElement("canvas");
-      const context = canvas.getContext("2d");
-      if (!context) throw new ReferenceError("Failed to create canvas context");
-      this._context = context;
-      canvas.className = "@vibrant/canvas";
-      canvas.style.display = "none";
-      this._width = canvas.width = img.width;
-      this._height = canvas.height = img.height;
-      context.drawImage(img, 0, 0);
-      document.body.appendChild(canvas);
+      const canvas2 = this._canvas = document.createElement("canvas");
+      const context2 = canvas2.getContext("2d");
+      if (!context2) throw new ReferenceError("Failed to create canvas context");
+      this._context = context2;
+      canvas2.className = "@vibrant/canvas";
+      canvas2.style.display = "none";
+      this._width = canvas2.width = img.width;
+      this._height = canvas2.height = img.height;
+      context2.drawImage(img, 0, 0);
+      document.body.appendChild(canvas2);
     }
     load(image) {
       let img;
@@ -4627,14 +4785,14 @@ Is it scaring you off?`,
         quantizer: createTask(this.quantizer, quantizer),
         generators: generators.map((g2) => createTask(this.generator, g2))
       };
-      function createTask(stage, o5) {
+      function createTask(stage, o6) {
         let name;
         let options;
-        if (typeof o5 === "string") {
-          name = o5;
+        if (typeof o6 === "string") {
+          name = o6;
         } else {
-          name = o5.name;
-          options = o5.options;
+          name = o6.name;
+          options = o6.options;
         }
         return {
           name,
@@ -4715,12 +4873,12 @@ Is it scaring you off?`,
     let r5;
     let g2;
     let b3;
-    function hue2rgb(p4, q, t5) {
-      if (t5 < 0) t5 += 1;
-      if (t5 > 1) t5 -= 1;
-      if (t5 < 1 / 6) return p4 + (q - p4) * 6 * t5;
-      if (t5 < 1 / 2) return q;
-      if (t5 < 2 / 3) return p4 + (q - p4) * (2 / 3 - t5) * 6;
+    function hue2rgb(p4, q, t6) {
+      if (t6 < 0) t6 += 1;
+      if (t6 > 1) t6 -= 1;
+      if (t6 < 1 / 6) return p4 + (q - p4) * 6 * t6;
+      if (t6 < 1 / 2) return q;
+      if (t6 < 2 / 3) return p4 + (q - p4) * (2 / 3 - t6) * 6;
       return p4;
     }
     if (s4 === 0) {
@@ -5425,11 +5583,11 @@ Is it scaring you off?`,
   var t2 = function(r5) {
     return "string" == typeof r5 ? r5.length > 0 : "number" == typeof r5;
   };
-  var n = function(r5, t5, n4) {
-    return void 0 === t5 && (t5 = 0), void 0 === n4 && (n4 = Math.pow(10, t5)), Math.round(n4 * r5) / n4 + 0;
+  var n = function(r5, t6, n4) {
+    return void 0 === t6 && (t6 = 0), void 0 === n4 && (n4 = Math.pow(10, t6)), Math.round(n4 * r5) / n4 + 0;
   };
-  var e2 = function(r5, t5, n4) {
-    return void 0 === t5 && (t5 = 0), void 0 === n4 && (n4 = 1), r5 > n4 ? n4 : r5 > t5 ? r5 : t5;
+  var e2 = function(r5, t6, n4) {
+    return void 0 === t6 && (t6 = 0), void 0 === n4 && (n4 = 1), r5 > n4 ? n4 : r5 > t6 ? r5 : t6;
   };
   var u = function(r5) {
     return (r5 = isFinite(r5) ? r5 % 360 : 0) > 0 ? r5 : r5 + 360;
@@ -5442,18 +5600,18 @@ Is it scaring you off?`,
   };
   var i2 = /^#([0-9a-f]{3,8})$/i;
   var s2 = function(r5) {
-    var t5 = r5.toString(16);
-    return t5.length < 2 ? "0" + t5 : t5;
+    var t6 = r5.toString(16);
+    return t6.length < 2 ? "0" + t6 : t6;
   };
   var h = function(r5) {
-    var t5 = r5.r, n4 = r5.g, e5 = r5.b, u4 = r5.a, a5 = Math.max(t5, n4, e5), o5 = a5 - Math.min(t5, n4, e5), i5 = o5 ? a5 === t5 ? (n4 - e5) / o5 : a5 === n4 ? 2 + (e5 - t5) / o5 : 4 + (t5 - n4) / o5 : 0;
-    return { h: 60 * (i5 < 0 ? i5 + 6 : i5), s: a5 ? o5 / a5 * 100 : 0, v: a5 / 255 * 100, a: u4 };
+    var t6 = r5.r, n4 = r5.g, e5 = r5.b, u4 = r5.a, a5 = Math.max(t6, n4, e5), o6 = a5 - Math.min(t6, n4, e5), i5 = o6 ? a5 === t6 ? (n4 - e5) / o6 : a5 === n4 ? 2 + (e5 - t6) / o6 : 4 + (t6 - n4) / o6 : 0;
+    return { h: 60 * (i5 < 0 ? i5 + 6 : i5), s: a5 ? o6 / a5 * 100 : 0, v: a5 / 255 * 100, a: u4 };
   };
   var b = function(r5) {
-    var t5 = r5.h, n4 = r5.s, e5 = r5.v, u4 = r5.a;
-    t5 = t5 / 360 * 6, n4 /= 100, e5 /= 100;
-    var a5 = Math.floor(t5), o5 = e5 * (1 - n4), i5 = e5 * (1 - (t5 - a5) * n4), s4 = e5 * (1 - (1 - t5 + a5) * n4), h4 = a5 % 6;
-    return { r: 255 * [e5, i5, o5, o5, s4, e5][h4], g: 255 * [s4, e5, e5, i5, o5, o5][h4], b: 255 * [o5, o5, s4, e5, e5, i5][h4], a: u4 };
+    var t6 = r5.h, n4 = r5.s, e5 = r5.v, u4 = r5.a;
+    t6 = t6 / 360 * 6, n4 /= 100, e5 /= 100;
+    var a5 = Math.floor(t6), o6 = e5 * (1 - n4), i5 = e5 * (1 - (t6 - a5) * n4), s4 = e5 * (1 - (1 - t6 + a5) * n4), h4 = a5 % 6;
+    return { r: 255 * [e5, i5, o6, o6, s4, e5][h4], g: 255 * [s4, e5, e5, i5, o6, o6][h4], b: 255 * [o6, o6, s4, e5, e5, i5][h4], a: u4 };
   };
   var g = function(r5) {
     return { h: u(r5.h), s: e2(r5.s, 0, 100), l: e2(r5.l, 0, 100), a: e2(r5.a) };
@@ -5462,64 +5620,64 @@ Is it scaring you off?`,
     return { h: n(r5.h), s: n(r5.s), l: n(r5.l), a: n(r5.a, 3) };
   };
   var f2 = function(r5) {
-    return b((n4 = (t5 = r5).s, { h: t5.h, s: (n4 *= ((e5 = t5.l) < 50 ? e5 : 100 - e5) / 100) > 0 ? 2 * n4 / (e5 + n4) * 100 : 0, v: e5 + n4, a: t5.a }));
-    var t5, n4, e5;
+    return b((n4 = (t6 = r5).s, { h: t6.h, s: (n4 *= ((e5 = t6.l) < 50 ? e5 : 100 - e5) / 100) > 0 ? 2 * n4 / (e5 + n4) * 100 : 0, v: e5 + n4, a: t6.a }));
+    var t6, n4, e5;
   };
   var c2 = function(r5) {
-    return { h: (t5 = h(r5)).h, s: (u4 = (200 - (n4 = t5.s)) * (e5 = t5.v) / 100) > 0 && u4 < 200 ? n4 * e5 / 100 / (u4 <= 100 ? u4 : 200 - u4) * 100 : 0, l: u4 / 2, a: t5.a };
-    var t5, n4, e5, u4;
+    return { h: (t6 = h(r5)).h, s: (u4 = (200 - (n4 = t6.s)) * (e5 = t6.v) / 100) > 0 && u4 < 200 ? n4 * e5 / 100 / (u4 <= 100 ? u4 : 200 - u4) * 100 : 0, l: u4 / 2, a: t6.a };
+    var t6, n4, e5, u4;
   };
   var l2 = /^hsla?\(\s*([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s*,\s*([+-]?\d*\.?\d+)%\s*,\s*([+-]?\d*\.?\d+)%\s*(?:,\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
   var p = /^hsla?\(\s*([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s+([+-]?\d*\.?\d+)%\s+([+-]?\d*\.?\d+)%\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
   var v = /^rgba?\(\s*([+-]?\d*\.?\d+)(%)?\s*,\s*([+-]?\d*\.?\d+)(%)?\s*,\s*([+-]?\d*\.?\d+)(%)?\s*(?:,\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
   var m = /^rgba?\(\s*([+-]?\d*\.?\d+)(%)?\s+([+-]?\d*\.?\d+)(%)?\s+([+-]?\d*\.?\d+)(%)?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
   var y = { string: [[function(r5) {
-    var t5 = i2.exec(r5);
-    return t5 ? (r5 = t5[1]).length <= 4 ? { r: parseInt(r5[0] + r5[0], 16), g: parseInt(r5[1] + r5[1], 16), b: parseInt(r5[2] + r5[2], 16), a: 4 === r5.length ? n(parseInt(r5[3] + r5[3], 16) / 255, 2) : 1 } : 6 === r5.length || 8 === r5.length ? { r: parseInt(r5.substr(0, 2), 16), g: parseInt(r5.substr(2, 2), 16), b: parseInt(r5.substr(4, 2), 16), a: 8 === r5.length ? n(parseInt(r5.substr(6, 2), 16) / 255, 2) : 1 } : null : null;
+    var t6 = i2.exec(r5);
+    return t6 ? (r5 = t6[1]).length <= 4 ? { r: parseInt(r5[0] + r5[0], 16), g: parseInt(r5[1] + r5[1], 16), b: parseInt(r5[2] + r5[2], 16), a: 4 === r5.length ? n(parseInt(r5[3] + r5[3], 16) / 255, 2) : 1 } : 6 === r5.length || 8 === r5.length ? { r: parseInt(r5.substr(0, 2), 16), g: parseInt(r5.substr(2, 2), 16), b: parseInt(r5.substr(4, 2), 16), a: 8 === r5.length ? n(parseInt(r5.substr(6, 2), 16) / 255, 2) : 1 } : null : null;
   }, "hex"], [function(r5) {
-    var t5 = v.exec(r5) || m.exec(r5);
-    return t5 ? t5[2] !== t5[4] || t5[4] !== t5[6] ? null : a2({ r: Number(t5[1]) / (t5[2] ? 100 / 255 : 1), g: Number(t5[3]) / (t5[4] ? 100 / 255 : 1), b: Number(t5[5]) / (t5[6] ? 100 / 255 : 1), a: void 0 === t5[7] ? 1 : Number(t5[7]) / (t5[8] ? 100 : 1) }) : null;
-  }, "rgb"], [function(t5) {
-    var n4 = l2.exec(t5) || p.exec(t5);
+    var t6 = v.exec(r5) || m.exec(r5);
+    return t6 ? t6[2] !== t6[4] || t6[4] !== t6[6] ? null : a2({ r: Number(t6[1]) / (t6[2] ? 100 / 255 : 1), g: Number(t6[3]) / (t6[4] ? 100 / 255 : 1), b: Number(t6[5]) / (t6[6] ? 100 / 255 : 1), a: void 0 === t6[7] ? 1 : Number(t6[7]) / (t6[8] ? 100 : 1) }) : null;
+  }, "rgb"], [function(t6) {
+    var n4 = l2.exec(t6) || p.exec(t6);
     if (!n4) return null;
     var e5, u4, a5 = g({ h: (e5 = n4[1], u4 = n4[2], void 0 === u4 && (u4 = "deg"), Number(e5) * (r2[u4] || 1)), s: Number(n4[3]), l: Number(n4[4]), a: void 0 === n4[5] ? 1 : Number(n4[5]) / (n4[6] ? 100 : 1) });
     return f2(a5);
   }, "hsl"]], object: [[function(r5) {
-    var n4 = r5.r, e5 = r5.g, u4 = r5.b, o5 = r5.a, i5 = void 0 === o5 ? 1 : o5;
+    var n4 = r5.r, e5 = r5.g, u4 = r5.b, o6 = r5.a, i5 = void 0 === o6 ? 1 : o6;
     return t2(n4) && t2(e5) && t2(u4) ? a2({ r: Number(n4), g: Number(e5), b: Number(u4), a: Number(i5) }) : null;
   }, "rgb"], [function(r5) {
-    var n4 = r5.h, e5 = r5.s, u4 = r5.l, a5 = r5.a, o5 = void 0 === a5 ? 1 : a5;
+    var n4 = r5.h, e5 = r5.s, u4 = r5.l, a5 = r5.a, o6 = void 0 === a5 ? 1 : a5;
     if (!t2(n4) || !t2(e5) || !t2(u4)) return null;
-    var i5 = g({ h: Number(n4), s: Number(e5), l: Number(u4), a: Number(o5) });
+    var i5 = g({ h: Number(n4), s: Number(e5), l: Number(u4), a: Number(o6) });
     return f2(i5);
   }, "hsl"], [function(r5) {
-    var n4 = r5.h, a5 = r5.s, o5 = r5.v, i5 = r5.a, s4 = void 0 === i5 ? 1 : i5;
-    if (!t2(n4) || !t2(a5) || !t2(o5)) return null;
+    var n4 = r5.h, a5 = r5.s, o6 = r5.v, i5 = r5.a, s4 = void 0 === i5 ? 1 : i5;
+    if (!t2(n4) || !t2(a5) || !t2(o6)) return null;
     var h4 = (function(r6) {
       return { h: u(r6.h), s: e2(r6.s, 0, 100), v: e2(r6.v, 0, 100), a: e2(r6.a) };
-    })({ h: Number(n4), s: Number(a5), v: Number(o5), a: Number(s4) });
+    })({ h: Number(n4), s: Number(a5), v: Number(o6), a: Number(s4) });
     return b(h4);
   }, "hsv"]] };
-  var N = function(r5, t5) {
-    for (var n4 = 0; n4 < t5.length; n4++) {
-      var e5 = t5[n4][0](r5);
-      if (e5) return [e5, t5[n4][1]];
+  var N = function(r5, t6) {
+    for (var n4 = 0; n4 < t6.length; n4++) {
+      var e5 = t6[n4][0](r5);
+      if (e5) return [e5, t6[n4][1]];
     }
     return [null, void 0];
   };
   var x = function(r5) {
     return "string" == typeof r5 ? N(r5.trim(), y.string) : "object" == typeof r5 && null !== r5 ? N(r5, y.object) : [null, void 0];
   };
-  var M = function(r5, t5) {
+  var M = function(r5, t6) {
     var n4 = c2(r5);
-    return { h: n4.h, s: e2(n4.s + 100 * t5, 0, 100), l: n4.l, a: n4.a };
+    return { h: n4.h, s: e2(n4.s + 100 * t6, 0, 100), l: n4.l, a: n4.a };
   };
   var H = function(r5) {
     return (299 * r5.r + 587 * r5.g + 114 * r5.b) / 1e3 / 255;
   };
-  var $ = function(r5, t5) {
+  var $ = function(r5, t6) {
     var n4 = c2(r5);
-    return { h: n4.h, s: n4.s, l: e2(n4.l + 100 * t5, 0, 100), a: n4.a };
+    return { h: n4.h, s: n4.s, l: e2(n4.l + 100 * t6, 0, 100), a: n4.a };
   };
   var j = (function() {
     function r5(r6) {
@@ -5534,18 +5692,18 @@ Is it scaring you off?`,
     }, r5.prototype.isLight = function() {
       return H(this.rgba) >= 0.5;
     }, r5.prototype.toHex = function() {
-      return r6 = o2(this.rgba), t5 = r6.r, e5 = r6.g, u4 = r6.b, i5 = (a5 = r6.a) < 1 ? s2(n(255 * a5)) : "", "#" + s2(t5) + s2(e5) + s2(u4) + i5;
-      var r6, t5, e5, u4, a5, i5;
+      return r6 = o2(this.rgba), t6 = r6.r, e5 = r6.g, u4 = r6.b, i5 = (a5 = r6.a) < 1 ? s2(n(255 * a5)) : "", "#" + s2(t6) + s2(e5) + s2(u4) + i5;
+      var r6, t6, e5, u4, a5, i5;
     }, r5.prototype.toRgb = function() {
       return o2(this.rgba);
     }, r5.prototype.toRgbString = function() {
-      return r6 = o2(this.rgba), t5 = r6.r, n4 = r6.g, e5 = r6.b, (u4 = r6.a) < 1 ? "rgba(" + t5 + ", " + n4 + ", " + e5 + ", " + u4 + ")" : "rgb(" + t5 + ", " + n4 + ", " + e5 + ")";
-      var r6, t5, n4, e5, u4;
+      return r6 = o2(this.rgba), t6 = r6.r, n4 = r6.g, e5 = r6.b, (u4 = r6.a) < 1 ? "rgba(" + t6 + ", " + n4 + ", " + e5 + ", " + u4 + ")" : "rgb(" + t6 + ", " + n4 + ", " + e5 + ")";
+      var r6, t6, n4, e5, u4;
     }, r5.prototype.toHsl = function() {
       return d(c2(this.rgba));
     }, r5.prototype.toHslString = function() {
-      return r6 = d(c2(this.rgba)), t5 = r6.h, n4 = r6.s, e5 = r6.l, (u4 = r6.a) < 1 ? "hsla(" + t5 + ", " + n4 + "%, " + e5 + "%, " + u4 + ")" : "hsl(" + t5 + ", " + n4 + "%, " + e5 + "%)";
-      var r6, t5, n4, e5, u4;
+      return r6 = d(c2(this.rgba)), t6 = r6.h, n4 = r6.s, e5 = r6.l, (u4 = r6.a) < 1 ? "hsla(" + t6 + ", " + n4 + "%, " + e5 + "%, " + u4 + ")" : "hsl(" + t6 + ", " + n4 + "%, " + e5 + "%)";
+      var r6, t6, n4, e5, u4;
     }, r5.prototype.toHsv = function() {
       return r6 = h(this.rgba), { h: n(r6.h), s: n(r6.s), v: n(r6.v), a: n(r6.a, 3) };
       var r6;
@@ -5565,11 +5723,11 @@ Is it scaring you off?`,
     }, r5.prototype.rotate = function(r6) {
       return void 0 === r6 && (r6 = 15), this.hue(this.hue() + r6);
     }, r5.prototype.alpha = function(r6) {
-      return "number" == typeof r6 ? w({ r: (t5 = this.rgba).r, g: t5.g, b: t5.b, a: r6 }) : n(this.rgba.a, 3);
-      var t5;
+      return "number" == typeof r6 ? w({ r: (t6 = this.rgba).r, g: t6.g, b: t6.b, a: r6 }) : n(this.rgba.a, 3);
+      var t6;
     }, r5.prototype.hue = function(r6) {
-      var t5 = c2(this.rgba);
-      return "number" == typeof r6 ? w({ h: r6, s: t5.s, l: t5.l, a: t5.a }) : n(t5.h);
+      var t6 = c2(this.rgba);
+      return "number" == typeof r6 ? w({ h: r6, s: t6.s, l: t6.l, a: t6.a }) : n(t6.h);
     }, r5.prototype.isEqual = function(r6) {
       return this.toHex() === w(r6).toHex();
     }, r5;
@@ -5589,15 +5747,15 @@ Is it scaring you off?`,
   var t3 = function(r5) {
     return "string" == typeof r5 ? r5.length > 0 : "number" == typeof r5;
   };
-  var a3 = function(r5, t5, a5) {
-    return void 0 === t5 && (t5 = 0), void 0 === a5 && (a5 = Math.pow(10, t5)), Math.round(a5 * r5) / a5 + 0;
+  var a3 = function(r5, t6, a5) {
+    return void 0 === t6 && (t6 = 0), void 0 === a5 && (a5 = Math.pow(10, t6)), Math.round(a5 * r5) / a5 + 0;
   };
-  var n2 = function(r5, t5, a5) {
-    return void 0 === t5 && (t5 = 0), void 0 === a5 && (a5 = 1), r5 > a5 ? a5 : r5 > t5 ? r5 : t5;
+  var n2 = function(r5, t6, a5) {
+    return void 0 === t6 && (t6 = 0), void 0 === a5 && (a5 = 1), r5 > a5 ? a5 : r5 > t6 ? r5 : t6;
   };
   var u2 = function(r5) {
-    var t5 = r5 / 255;
-    return t5 < 0.04045 ? t5 / 12.92 : Math.pow((t5 + 0.055) / 1.055, 2.4);
+    var t6 = r5 / 255;
+    return t6 < 0.04045 ? t6 / 12.92 : Math.pow((t6 + 0.055) / 1.055, 2.4);
   };
   var h2 = function(r5) {
     return 255 * (r5 > 31308e-7 ? 1.055 * Math.pow(r5, 1 / 2.4) - 0.055 : 12.92 * r5);
@@ -5606,57 +5764,57 @@ Is it scaring you off?`,
   var e3 = 100;
   var c3 = 82.521;
   var i3 = function(r5) {
-    var t5, a5, u4 = { x: 0.9555766 * (t5 = r5).x + -0.0230393 * t5.y + 0.0631636 * t5.z, y: -0.0282895 * t5.x + 1.0099416 * t5.y + 0.0210077 * t5.z, z: 0.0122982 * t5.x + -0.020483 * t5.y + 1.3299098 * t5.z };
+    var t6, a5, u4 = { x: 0.9555766 * (t6 = r5).x + -0.0230393 * t6.y + 0.0631636 * t6.z, y: -0.0282895 * t6.x + 1.0099416 * t6.y + 0.0210077 * t6.z, z: 0.0122982 * t6.x + -0.020483 * t6.y + 1.3299098 * t6.z };
     return a5 = { r: h2(0.032404542 * u4.x - 0.015371385 * u4.y - 4985314e-9 * u4.z), g: h2(-969266e-8 * u4.x + 0.018760108 * u4.y + 41556e-8 * u4.z), b: h2(556434e-9 * u4.x - 2040259e-9 * u4.y + 0.010572252 * u4.z), a: r5.a }, { r: n2(a5.r, 0, 255), g: n2(a5.g, 0, 255), b: n2(a5.b, 0, 255), a: n2(a5.a) };
   };
   var l3 = function(r5) {
-    var t5 = u2(r5.r), a5 = u2(r5.g), h4 = u2(r5.b);
+    var t6 = u2(r5.r), a5 = u2(r5.g), h4 = u2(r5.b);
     return (function(r6) {
       return { x: n2(r6.x, 0, o3), y: n2(r6.y, 0, e3), z: n2(r6.z, 0, c3), a: n2(r6.a) };
     })((function(r6) {
       return { x: 1.0478112 * r6.x + 0.0228866 * r6.y + -0.050127 * r6.z, y: 0.0295424 * r6.x + 0.9904844 * r6.y + -0.0170491 * r6.z, z: -92345e-7 * r6.x + 0.0150436 * r6.y + 0.7521316 * r6.z, a: r6.a };
-    })({ x: 100 * (0.4124564 * t5 + 0.3575761 * a5 + 0.1804375 * h4), y: 100 * (0.2126729 * t5 + 0.7151522 * a5 + 0.072175 * h4), z: 100 * (0.0193339 * t5 + 0.119192 * a5 + 0.9503041 * h4), a: r5.a }));
+    })({ x: 100 * (0.4124564 * t6 + 0.3575761 * a5 + 0.1804375 * h4), y: 100 * (0.2126729 * t6 + 0.7151522 * a5 + 0.072175 * h4), z: 100 * (0.0193339 * t6 + 0.119192 * a5 + 0.9503041 * h4), a: r5.a }));
   };
   var f3 = 216 / 24389;
   var b2 = 24389 / 27;
   var d2 = function(r5) {
-    return { l: n2(r5.l, 0, 100), c: r5.c, h: (t5 = r5.h, (t5 = isFinite(t5) ? t5 % 360 : 0) > 0 ? t5 : t5 + 360), a: r5.a };
-    var t5;
+    return { l: n2(r5.l, 0, 100), c: r5.c, h: (t6 = r5.h, (t6 = isFinite(t6) ? t6 % 360 : 0) > 0 ? t6 : t6 + 360), a: r5.a };
+    var t6;
   };
   var p2 = function(r5) {
     return { l: a3(r5.l, 2), c: a3(r5.c, 2), h: a3(r5.h, 2), a: a3(r5.a, 3) };
   };
   var v2 = function(r5) {
-    var a5 = r5.l, n4 = r5.c, u4 = r5.h, h4 = r5.a, o5 = void 0 === h4 ? 1 : h4;
+    var a5 = r5.l, n4 = r5.c, u4 = r5.h, h4 = r5.a, o6 = void 0 === h4 ? 1 : h4;
     if (!t3(a5) || !t3(n4) || !t3(u4)) return null;
-    var e5 = d2({ l: Number(a5), c: Number(n4), h: Number(u4), a: Number(o5) });
+    var e5 = d2({ l: Number(a5), c: Number(n4), h: Number(u4), a: Number(o6) });
     return M2(e5);
   };
   var y2 = function(r5) {
-    var t5 = (function(r6) {
-      var t6 = l3(r6), a5 = t6.x / o3, n5 = t6.y / e3, u5 = t6.z / c3;
-      return a5 = a5 > f3 ? Math.cbrt(a5) : (b2 * a5 + 16) / 116, { l: 116 * (n5 = n5 > f3 ? Math.cbrt(n5) : (b2 * n5 + 16) / 116) - 16, a: 500 * (a5 - n5), b: 200 * (n5 - (u5 = u5 > f3 ? Math.cbrt(u5) : (b2 * u5 + 16) / 116)), alpha: t6.a };
-    })(r5), n4 = a3(t5.a, 3), u4 = a3(t5.b, 3), h4 = Math.atan2(u4, n4) / Math.PI * 180;
-    return { l: t5.l, c: Math.sqrt(n4 * n4 + u4 * u4), h: h4 < 0 ? h4 + 360 : h4, a: t5.alpha };
+    var t6 = (function(r6) {
+      var t7 = l3(r6), a5 = t7.x / o3, n5 = t7.y / e3, u5 = t7.z / c3;
+      return a5 = a5 > f3 ? Math.cbrt(a5) : (b2 * a5 + 16) / 116, { l: 116 * (n5 = n5 > f3 ? Math.cbrt(n5) : (b2 * n5 + 16) / 116) - 16, a: 500 * (a5 - n5), b: 200 * (n5 - (u5 = u5 > f3 ? Math.cbrt(u5) : (b2 * u5 + 16) / 116)), alpha: t7.a };
+    })(r5), n4 = a3(t6.a, 3), u4 = a3(t6.b, 3), h4 = Math.atan2(u4, n4) / Math.PI * 180;
+    return { l: t6.l, c: Math.sqrt(n4 * n4 + u4 * u4), h: h4 < 0 ? h4 + 360 : h4, a: t6.alpha };
   };
   var M2 = function(r5) {
-    return t5 = { l: r5.l, a: r5.c * Math.cos(r5.h * Math.PI / 180), b: r5.c * Math.sin(r5.h * Math.PI / 180), alpha: r5.a }, n4 = t5.a / 500 + (a5 = (t5.l + 16) / 116), u4 = a5 - t5.b / 200, i3({ x: (Math.pow(n4, 3) > f3 ? Math.pow(n4, 3) : (116 * n4 - 16) / b2) * o3, y: (t5.l > 8 ? Math.pow((t5.l + 16) / 116, 3) : t5.l / b2) * e3, z: (Math.pow(u4, 3) > f3 ? Math.pow(u4, 3) : (116 * u4 - 16) / b2) * c3, a: t5.alpha });
-    var t5, a5, n4, u4;
+    return t6 = { l: r5.l, a: r5.c * Math.cos(r5.h * Math.PI / 180), b: r5.c * Math.sin(r5.h * Math.PI / 180), alpha: r5.a }, n4 = t6.a / 500 + (a5 = (t6.l + 16) / 116), u4 = a5 - t6.b / 200, i3({ x: (Math.pow(n4, 3) > f3 ? Math.pow(n4, 3) : (116 * n4 - 16) / b2) * o3, y: (t6.l > 8 ? Math.pow((t6.l + 16) / 116, 3) : t6.l / b2) * e3, z: (Math.pow(u4, 3) > f3 ? Math.pow(u4, 3) : (116 * u4 - 16) / b2) * c3, a: t6.alpha });
+    var t6, a5, n4, u4;
   };
   var x2 = /^lch\(\s*([+-]?\d*\.?\d+)%\s+([+-]?\d*\.?\d+)\s+([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
-  var s3 = function(t5) {
-    var a5 = x2.exec(t5);
+  var s3 = function(t6) {
+    var a5 = x2.exec(t6);
     if (!a5) return null;
     var n4, u4, h4 = d2({ l: Number(a5[1]), c: Number(a5[2]), h: (n4 = a5[3], u4 = a5[4], void 0 === u4 && (u4 = "deg"), Number(n4) * (r3[u4] || 1)), a: void 0 === a5[5] ? 1 : Number(a5[5]) / (a5[6] ? 100 : 1) });
     return M2(h4);
   };
-  function lch_default(r5, t5) {
+  function lch_default(r5, t6) {
     r5.prototype.toLch = function() {
       return p2(y2(this.rgba));
     }, r5.prototype.toLchString = function() {
-      return r6 = p2(y2(this.rgba)), t6 = r6.l, a5 = r6.c, n4 = r6.h, (u4 = r6.a) < 1 ? "lch(" + t6 + "% " + a5 + " " + n4 + " / " + u4 + ")" : "lch(" + t6 + "% " + a5 + " " + n4 + ")";
-      var r6, t6, a5, n4, u4;
-    }, t5.string.push([s3, "lch"]), t5.object.push([v2, "lch"]);
+      return r6 = p2(y2(this.rgba)), t7 = r6.l, a5 = r6.c, n4 = r6.h, (u4 = r6.a) < 1 ? "lch(" + t7 + "% " + a5 + " " + n4 + " / " + u4 + ")" : "lch(" + t7 + "% " + a5 + " " + n4 + ")";
+      var r6, t7, a5, n4, u4;
+    }, t6.string.push([s3, "lch"]), t6.object.push([v2, "lch"]);
   }
 
   // src/common/theme-file.ts
@@ -5726,61 +5884,149 @@ Is it scaring you off?`,
   }
 
   // node_modules/colord/plugins/mix.mjs
-  var t4 = function(t5, a5, n4) {
-    return void 0 === a5 && (a5 = 0), void 0 === n4 && (n4 = 1), t5 > n4 ? n4 : t5 > a5 ? t5 : a5;
+  var t4 = function(t6, a5, n4) {
+    return void 0 === a5 && (a5 = 0), void 0 === n4 && (n4 = 1), t6 > n4 ? n4 : t6 > a5 ? t6 : a5;
   };
-  var a4 = function(t5) {
-    var a5 = t5 / 255;
+  var a4 = function(t6) {
+    var a5 = t6 / 255;
     return a5 < 0.04045 ? a5 / 12.92 : Math.pow((a5 + 0.055) / 1.055, 2.4);
   };
-  var n3 = function(t5) {
-    return 255 * (t5 > 31308e-7 ? 1.055 * Math.pow(t5, 1 / 2.4) - 0.055 : 12.92 * t5);
+  var n3 = function(t6) {
+    return 255 * (t6 > 31308e-7 ? 1.055 * Math.pow(t6, 1 / 2.4) - 0.055 : 12.92 * t6);
   };
   var r4 = 96.422;
   var o4 = 100;
   var u3 = 82.521;
   var e4 = function(a5) {
-    var r5, o5, u4 = { x: 0.9555766 * (r5 = a5).x + -0.0230393 * r5.y + 0.0631636 * r5.z, y: -0.0282895 * r5.x + 1.0099416 * r5.y + 0.0210077 * r5.z, z: 0.0122982 * r5.x + -0.020483 * r5.y + 1.3299098 * r5.z };
-    return o5 = { r: n3(0.032404542 * u4.x - 0.015371385 * u4.y - 4985314e-9 * u4.z), g: n3(-969266e-8 * u4.x + 0.018760108 * u4.y + 41556e-8 * u4.z), b: n3(556434e-9 * u4.x - 2040259e-9 * u4.y + 0.010572252 * u4.z), a: a5.a }, { r: t4(o5.r, 0, 255), g: t4(o5.g, 0, 255), b: t4(o5.b, 0, 255), a: t4(o5.a) };
+    var r5, o6, u4 = { x: 0.9555766 * (r5 = a5).x + -0.0230393 * r5.y + 0.0631636 * r5.z, y: -0.0282895 * r5.x + 1.0099416 * r5.y + 0.0210077 * r5.z, z: 0.0122982 * r5.x + -0.020483 * r5.y + 1.3299098 * r5.z };
+    return o6 = { r: n3(0.032404542 * u4.x - 0.015371385 * u4.y - 4985314e-9 * u4.z), g: n3(-969266e-8 * u4.x + 0.018760108 * u4.y + 41556e-8 * u4.z), b: n3(556434e-9 * u4.x - 2040259e-9 * u4.y + 0.010572252 * u4.z), a: a5.a }, { r: t4(o6.r, 0, 255), g: t4(o6.g, 0, 255), b: t4(o6.b, 0, 255), a: t4(o6.a) };
   };
   var i4 = function(n4) {
     var e5 = a4(n4.r), i5 = a4(n4.g), p4 = a4(n4.b);
     return (function(a5) {
       return { x: t4(a5.x, 0, r4), y: t4(a5.y, 0, o4), z: t4(a5.z, 0, u3), a: t4(a5.a) };
-    })((function(t5) {
-      return { x: 1.0478112 * t5.x + 0.0228866 * t5.y + -0.050127 * t5.z, y: 0.0295424 * t5.x + 0.9904844 * t5.y + -0.0170491 * t5.z, z: -92345e-7 * t5.x + 0.0150436 * t5.y + 0.7521316 * t5.z, a: t5.a };
+    })((function(t6) {
+      return { x: 1.0478112 * t6.x + 0.0228866 * t6.y + -0.050127 * t6.z, y: 0.0295424 * t6.x + 0.9904844 * t6.y + -0.0170491 * t6.z, z: -92345e-7 * t6.x + 0.0150436 * t6.y + 0.7521316 * t6.z, a: t6.a };
     })({ x: 100 * (0.4124564 * e5 + 0.3575761 * i5 + 0.1804375 * p4), y: 100 * (0.2126729 * e5 + 0.7151522 * i5 + 0.072175 * p4), z: 100 * (0.0193339 * e5 + 0.119192 * i5 + 0.9503041 * p4), a: n4.a }));
   };
   var p3 = 216 / 24389;
   var h3 = 24389 / 27;
-  var f4 = function(t5) {
-    var a5 = i4(t5), n4 = a5.x / r4, e5 = a5.y / o4, f5 = a5.z / u3;
+  var f4 = function(t6) {
+    var a5 = i4(t6), n4 = a5.x / r4, e5 = a5.y / o4, f5 = a5.z / u3;
     return n4 = n4 > p3 ? Math.cbrt(n4) : (h3 * n4 + 16) / 116, { l: 116 * (e5 = e5 > p3 ? Math.cbrt(e5) : (h3 * e5 + 16) / 116) - 16, a: 500 * (n4 - e5), b: 200 * (e5 - (f5 = f5 > p3 ? Math.cbrt(f5) : (h3 * f5 + 16) / 116)), alpha: a5.a };
   };
   var c4 = function(a5, n4, i5) {
     var c5, y3 = f4(a5), x3 = f4(n4);
-    return (function(t5) {
-      var a6 = (t5.l + 16) / 116, n5 = t5.a / 500 + a6, i6 = a6 - t5.b / 200;
-      return e4({ x: (Math.pow(n5, 3) > p3 ? Math.pow(n5, 3) : (116 * n5 - 16) / h3) * r4, y: (t5.l > 8 ? Math.pow((t5.l + 16) / 116, 3) : t5.l / h3) * o4, z: (Math.pow(i6, 3) > p3 ? Math.pow(i6, 3) : (116 * i6 - 16) / h3) * u3, a: t5.alpha });
+    return (function(t6) {
+      var a6 = (t6.l + 16) / 116, n5 = t6.a / 500 + a6, i6 = a6 - t6.b / 200;
+      return e4({ x: (Math.pow(n5, 3) > p3 ? Math.pow(n5, 3) : (116 * n5 - 16) / h3) * r4, y: (t6.l > 8 ? Math.pow((t6.l + 16) / 116, 3) : t6.l / h3) * o4, z: (Math.pow(i6, 3) > p3 ? Math.pow(i6, 3) : (116 * i6 - 16) / h3) * u3, a: t6.alpha });
     })({ l: t4((c5 = { l: y3.l * (1 - i5) + x3.l * i5, a: y3.a * (1 - i5) + x3.a * i5, b: y3.b * (1 - i5) + x3.b * i5, alpha: y3.alpha * (1 - i5) + x3.alpha * i5 }).l, 0, 400), a: c5.a, b: c5.b, alpha: t4(c5.alpha) });
   };
-  function mix_default(t5) {
-    function a5(t6, a6, n4) {
+  function mix_default(t6) {
+    function a5(t7, a6, n4) {
       void 0 === n4 && (n4 = 5);
-      for (var r5 = [], o5 = 1 / (n4 - 1), u4 = 0; u4 <= n4 - 1; u4++) r5.push(t6.mix(a6, o5 * u4));
+      for (var r5 = [], o6 = 1 / (n4 - 1), u4 = 0; u4 <= n4 - 1; u4++) r5.push(t7.mix(a6, o6 * u4));
       return r5;
     }
-    t5.prototype.mix = function(a6, n4) {
+    t6.prototype.mix = function(a6, n4) {
       void 0 === n4 && (n4 = 0.5);
-      var r5 = a6 instanceof t5 ? a6 : new t5(a6), o5 = c4(this.toRgb(), r5.toRgb(), n4);
-      return new t5(o5);
-    }, t5.prototype.tints = function(t6) {
-      return a5(this, "#fff", t6);
-    }, t5.prototype.shades = function(t6) {
-      return a5(this, "#000", t6);
-    }, t5.prototype.tones = function(t6) {
-      return a5(this, "#808080", t6);
+      var r5 = a6 instanceof t6 ? a6 : new t6(a6), o6 = c4(this.toRgb(), r5.toRgb(), n4);
+      return new t6(o6);
+    }, t6.prototype.tints = function(t7) {
+      return a5(this, "#fff", t7);
+    }, t6.prototype.shades = function(t7) {
+      return a5(this, "#000", t7);
+    }, t6.prototype.tones = function(t7) {
+      return a5(this, "#808080", t7);
     };
+  }
+
+  // node_modules/colord/plugins/a11y.mjs
+  var o5 = function(o6) {
+    var t6 = o6 / 255;
+    return t6 < 0.04045 ? t6 / 12.92 : Math.pow((t6 + 0.055) / 1.055, 2.4);
+  };
+  var t5 = function(t6) {
+    return 0.2126 * o5(t6.r) + 0.7152 * o5(t6.g) + 0.0722 * o5(t6.b);
+  };
+  function a11y_default(o6) {
+    o6.prototype.luminance = function() {
+      return o7 = t5(this.rgba), void 0 === (r5 = 2) && (r5 = 0), void 0 === n4 && (n4 = Math.pow(10, r5)), Math.round(n4 * o7) / n4 + 0;
+      var o7, r5, n4;
+    }, o6.prototype.contrast = function(r5) {
+      void 0 === r5 && (r5 = "#FFF");
+      var n4, a5, i5, e5, v3, u4, d3, c5 = r5 instanceof o6 ? r5 : new o6(r5);
+      return e5 = this.rgba, v3 = c5.toRgb(), u4 = t5(e5), d3 = t5(v3), n4 = u4 > d3 ? (u4 + 0.05) / (d3 + 0.05) : (d3 + 0.05) / (u4 + 0.05), void 0 === (a5 = 2) && (a5 = 0), void 0 === i5 && (i5 = Math.pow(10, a5)), Math.floor(i5 * n4) / i5 + 0;
+    }, o6.prototype.isReadable = function(o7, t6) {
+      return void 0 === o7 && (o7 = "#FFF"), void 0 === t6 && (t6 = {}), this.contrast(o7) >= (e5 = void 0 === (i5 = (r5 = t6).size) ? "normal" : i5, "AAA" === (a5 = void 0 === (n4 = r5.level) ? "AA" : n4) && "normal" === e5 ? 7 : "AA" === a5 && "large" === e5 ? 3 : 4.5);
+      var r5, n4, a5, i5, e5;
+    };
+  }
+
+  // src/main-features/appearance/accent-contrast.ts
+  k([a11y_default, lch_default]);
+  var READABLE = 3;
+  var FALLBACKS = ["#0f0f0f", "#ffffff"];
+  function readableOnAccent(accent2, base00) {
+    const background = w(accent2.trim());
+    if (!background.isValid()) return base00;
+    const contrast = (color) => {
+      const parsed = w(color.trim());
+      return parsed.isValid() ? background.contrast(parsed.alpha(1)) : 0;
+    };
+    if (contrast(base00) >= READABLE) return base00;
+    return FALLBACKS.reduce(
+      (best, color) => contrast(color) > contrast(best) ? color : best
+    );
+  }
+  function refreshOnAccentColor() {
+    const root = document.documentElement;
+    const style = getComputedStyle(root);
+    root.style.setProperty(
+      "--color-on-accent",
+      readableOnAccent(
+        style.getPropertyValue("--color-accent"),
+        style.getPropertyValue("--color-base00")
+      )
+    );
+  }
+
+  // src/main-features/appearance/snow-tint.ts
+  k([lch_default]);
+  var TINT_FROM = 0.3;
+  var TINT_FULL = 0.65;
+  var BLUE_MULTIPLIER = [0.52, 0.72, 0.95];
+  var tint = 0;
+  function luminance(color) {
+    const parsed = w(color.trim());
+    if (!parsed.isValid()) return null;
+    const { r: r5, g: g2, b: b3 } = parsed.toRgb();
+    const linear = (channel) => {
+      const value = channel / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * linear(r5) + 0.7152 * linear(g2) + 0.0722 * linear(b3);
+  }
+  function refreshSnowTint() {
+    const style = getComputedStyle(document.documentElement);
+    const levels = ["--color-base00", "--color-base01"].map((name) => luminance(style.getPropertyValue(name))).filter((level2) => level2 !== null);
+    const level = levels.length ? Math.max(...levels) : 0;
+    const t6 = Math.max(
+      0,
+      Math.min(1, (level - TINT_FROM) / (TINT_FULL - TINT_FROM))
+    );
+    tint = t6 * t6 * (3 - 2 * t6);
+    return tint;
+  }
+  function getSnowTint() {
+    return tint;
+  }
+  function snowColor(color, strength = 1, alpha = 1) {
+    const amount = tint * strength;
+    const [r5, g2, b3] = color.map(
+      (channel, i5) => Math.round(channel * (1 - amount * (1 - (BLUE_MULTIPLIER[i5] ?? 1))))
+    );
+    return `rgba(${r5}, ${g2}, ${b3}, ${alpha})`;
   }
 
   // src/main-features/appearance/style-mode.ts
@@ -5814,6 +6060,1888 @@ Is it scaring you off?`,
     return true;
   }
 
+  // src/main-features/appearance/snow/wind-field.ts
+  var PRESSURE_STEPS = 10;
+  var DECAY = 1.5;
+  var MAX_WIND = 340;
+  var PUSH = 0.38;
+  var clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  var WindField = class {
+    constructor(cell = 14, pushRadius = 30) {
+      this.cell = cell;
+      this.pushRadius = pushRadius;
+    }
+    cell;
+    pushRadius;
+    columns = 0;
+    rows = 0;
+    u = new Float32Array(0);
+    v = new Float32Array(0);
+    nextU = new Float32Array(0);
+    nextV = new Float32Array(0);
+    pressure = new Float32Array(0);
+    divergence = new Float32Array(0);
+    energy = 0;
+    shocks = [];
+    resize(width, height) {
+      this.columns = Math.ceil(width / this.cell) + 2;
+      this.rows = Math.ceil(height / this.cell) + 2;
+      const size = this.columns * this.rows;
+      this.u = new Float32Array(size);
+      this.v = new Float32Array(size);
+      this.nextU = new Float32Array(size);
+      this.nextV = new Float32Array(size);
+      this.pressure = new Float32Array(size);
+      this.divergence = new Float32Array(size);
+      this.energy = 0;
+    }
+    push(fromX, fromY, toX, toY, velocityX, velocityY) {
+      const windX = clamp(velocityX * PUSH, -MAX_WIND, MAX_WIND);
+      const windY = clamp(velocityY * PUSH, -MAX_WIND, MAX_WIND);
+      const dx = toX - fromX;
+      const dy = toY - fromY;
+      const lengthSquared = dx * dx + dy * dy || 1;
+      const reach = this.pushRadius * 2;
+      const firstRow = this.cellIndex(Math.min(fromY, toY) - reach, this.rows);
+      const lastRow = this.cellIndex(Math.max(fromY, toY) + reach, this.rows);
+      const firstColumn = this.cellIndex(
+        Math.min(fromX, toX) - reach,
+        this.columns
+      );
+      const lastColumn = this.cellIndex(
+        Math.max(fromX, toX) + reach,
+        this.columns
+      );
+      for (let row2 = firstRow; row2 <= lastRow; row2++) {
+        for (let column = firstColumn; column <= lastColumn; column++) {
+          const x3 = (column - 0.5) * this.cell;
+          const y3 = (row2 - 0.5) * this.cell;
+          const along = clamp(
+            ((x3 - fromX) * dx + (y3 - fromY) * dy) / lengthSquared,
+            0,
+            1
+          );
+          const distance = Math.hypot(
+            x3 - fromX - dx * along,
+            y3 - fromY - dy * along
+          );
+          const weight = Math.exp(-((distance / this.pushRadius) ** 2)) * 0.7;
+          if (weight < 0.02) continue;
+          const i5 = row2 * this.columns + column;
+          this.u[i5] = this.u[i5] + (windX - this.u[i5]) * weight;
+          this.v[i5] = this.v[i5] + (windY - this.v[i5]) * weight;
+        }
+      }
+      this.energy = 1;
+    }
+    shock(x3, y3, force) {
+      if (this.shocks.length < 12) this.shocks.push({ x: x3, y: y3, age: 0, force });
+    }
+    step(seconds) {
+      if (this.shocks.length) {
+        for (const shock of this.shocks) shock.age += seconds;
+        this.shocks = this.shocks.filter((shock) => shock.age < 0.7);
+      }
+      if (this.energy < 5e-3) return;
+      const { columns, rows, u: u4, v: v3, nextU, nextV, pressure, divergence } = this;
+      const keep = Math.exp(-DECAY * seconds);
+      this.energy *= keep;
+      for (let row2 = 1; row2 < rows - 1; row2++) {
+        for (let column = 1; column < columns - 1; column++) {
+          const i5 = row2 * columns + column;
+          const x3 = column - u4[i5] * seconds / this.cell;
+          const y3 = row2 - v3[i5] * seconds / this.cell;
+          nextU[i5] = this.sampleGrid(u4, x3, y3) * keep;
+          nextV[i5] = this.sampleGrid(v3, x3, y3) * keep;
+        }
+      }
+      pressure.fill(0);
+      for (let row2 = 1; row2 < rows - 1; row2++) {
+        for (let column = 1; column < columns - 1; column++) {
+          const i5 = row2 * columns + column;
+          divergence[i5] = (nextU[i5 + 1] - nextU[i5 - 1] + nextV[i5 + columns] - nextV[i5 - columns]) / 2;
+        }
+      }
+      for (let round = 0; round < PRESSURE_STEPS; round++) {
+        for (let row2 = 1; row2 < rows - 1; row2++) {
+          for (let column = 1; column < columns - 1; column++) {
+            const i5 = row2 * columns + column;
+            pressure[i5] = (pressure[i5 - 1] + pressure[i5 + 1] + pressure[i5 - columns] + pressure[i5 + columns] - divergence[i5]) / 4;
+          }
+        }
+      }
+      for (let row2 = 1; row2 < rows - 1; row2++) {
+        for (let column = 1; column < columns - 1; column++) {
+          const i5 = row2 * columns + column;
+          nextU[i5] = nextU[i5] - (pressure[i5 + 1] - pressure[i5 - 1]) / 2;
+          nextV[i5] = nextV[i5] - (pressure[i5 + columns] - pressure[i5 - columns]) / 2;
+        }
+      }
+      this.u = nextU;
+      this.v = nextV;
+      this.nextU = u4;
+      this.nextV = v3;
+    }
+    at(x3, y3) {
+      let shockX = 0;
+      let shockY = 0;
+      for (const shock of this.shocks) {
+        const dx = x3 - shock.x;
+        const dy = y3 - shock.y;
+        const distance = Math.hypot(dx, dy) || 1;
+        const front = (distance - shock.age * 380) / 45;
+        if (Math.abs(front) > 2.5) continue;
+        const speed = shock.force * Math.exp(-front * front) * Math.exp(-shock.age * 4);
+        shockX += dx / distance * speed;
+        shockY += dy / distance * speed;
+      }
+      if (this.energy < 5e-3) return [shockX, shockY];
+      const column = x3 / this.cell + 0.5;
+      const row2 = y3 / this.cell + 0.5;
+      return [
+        this.sampleGrid(this.u, column, row2) + shockX,
+        this.sampleGrid(this.v, column, row2) + shockY
+      ];
+    }
+    cellIndex(position, count) {
+      return clamp(Math.round(position / this.cell + 0.5), 1, count - 2);
+    }
+    sampleGrid(values, column, row2) {
+      const x3 = clamp(column, 0, this.columns - 1.001);
+      const y3 = clamp(row2, 0, this.rows - 1.001);
+      const left = Math.floor(x3);
+      const top = Math.floor(y3);
+      const fx = x3 - left;
+      const fy = y3 - top;
+      const i5 = top * this.columns + left;
+      return (values[i5] * (1 - fx) + values[i5 + 1] * fx) * (1 - fy) + (values[i5 + this.columns] * (1 - fx) + values[i5 + this.columns + 1] * fx) * fy;
+    }
+  };
+
+  // src/main-features/appearance/snow/page-wind.ts
+  var wind = new WindField(28, 55);
+  var users = /* @__PURE__ */ new Set();
+  var lastStep = 0;
+  var last = null;
+  function resize() {
+    wind.resize(window.innerWidth, window.innerHeight);
+  }
+  function onPointerMove(event) {
+    const { clientX: x3, clientY: y3 } = event;
+    const time2 = performance.now();
+    if (!last || time2 - last.time > 200) {
+      last = { x: x3, y: y3, time: time2, vx: 0, vy: 0 };
+      return;
+    }
+    const seconds = Math.max(4e-3, (time2 - last.time) / 1e3);
+    const vx = last.vx + ((x3 - last.x) / seconds - last.vx) * 0.4;
+    const vy = last.vy + ((y3 - last.y) / seconds - last.vy) * 0.4;
+    wind.push(last.x, last.y, x3, y3, vx, vy);
+    last = { x: x3, y: y3, time: time2, vx, vy };
+  }
+  function startPageWind(user2) {
+    if (users.size === 0) {
+      resize();
+      window.addEventListener("resize", resize);
+      window.addEventListener("pointermove", onPointerMove, {
+        capture: true,
+        passive: true
+      });
+    }
+    users.add(user2);
+  }
+  function stopPageWind(user2) {
+    if (!users.delete(user2) || users.size > 0) return;
+    window.removeEventListener("resize", resize);
+    window.removeEventListener("pointermove", onPointerMove, { capture: true });
+    last = null;
+  }
+  var pageWind = {
+    push: wind.push.bind(wind),
+    shock: wind.shock.bind(wind)
+  };
+  function pageWindAt(x3, y3, now) {
+    if (now > lastStep) {
+      wind.step(Math.min(0.05, (now - lastStep) / 1e3));
+      lastStep = now;
+    }
+    return wind.at(x3, y3);
+  }
+
+  // src/main-features/appearance/snow/snow-stipple.ts
+  var TILE = 160;
+  var LEVELS = 9;
+  var PILE_TINT = 0.38;
+  var LIT = [248, 250, 254];
+  var SHADE = [219, 228, 243];
+  var SPARSE = 0.035;
+  var ranks = null;
+  var tiles = [];
+  var tilesTint = -1;
+  function speckRanks() {
+    if (ranks) return ranks;
+    const count = TILE * TILE;
+    const raw = Float32Array.from({ length: count }, () => Math.random());
+    const clumped = new Float32Array(count);
+    for (let y3 = 0; y3 < TILE; y3++) {
+      for (let x3 = 0; x3 < TILE; x3++) {
+        const at2 = (dx, dy) => raw[(y3 + dy + TILE) % TILE * TILE + (x3 + dx + TILE) % TILE] ?? 0;
+        clumped[y3 * TILE + x3] = at2(0, 0) + 0.65 * (at2(1, 0) + at2(0, 1) + at2(-1, 0) + at2(0, -1));
+      }
+    }
+    const order = Array.from({ length: count }, (_, i5) => i5).sort(
+      (a5, b3) => (clumped[a5] ?? 0) - (clumped[b3] ?? 0)
+    );
+    const result = new Float32Array(count);
+    order.forEach((index, rank) => {
+      result[index] = rank / count;
+    });
+    ranks = result;
+    return result;
+  }
+  function shadeTiles() {
+    if (tilesTint === getSnowTint()) return tiles;
+    tilesTint = getSnowTint();
+    const values = speckRanks();
+    const color = snowColor(SHADE, PILE_TINT);
+    tiles = Array.from({ length: LEVELS }, (_, level) => {
+      const canvas2 = document.createElement("canvas");
+      canvas2.width = canvas2.height = TILE;
+      const context2 = canvas2.getContext("2d");
+      if (!context2) return canvas2;
+      const from = level === 0 ? 0 : SPARSE + (level - 1) / (LEVELS - 1) * 0.93;
+      const to = SPARSE + level / (LEVELS - 1) * 0.93;
+      context2.fillStyle = color;
+      for (let i5 = 0; i5 < values.length; i5++) {
+        const value = values[i5] ?? 0;
+        if (value < from || value >= to) continue;
+        context2.fillRect(i5 % TILE, Math.floor(i5 / TILE), 1, 1);
+      }
+      return canvas2;
+    });
+    return tiles;
+  }
+  function litSnow() {
+    return snowColor(LIT, PILE_TINT);
+  }
+  function stipple(context2, tile, x3, y3, angle) {
+    const pattern = context2.createPattern(tile, "repeat");
+    if (!pattern) return false;
+    const speck = 1.35 / Math.max(1, window.devicePixelRatio || 1);
+    pattern.setTransform(
+      new DOMMatrix().translateSelf(x3, y3).rotateSelf(angle * 180 / Math.PI).scaleSelf(speck, speck)
+    );
+    context2.fillStyle = pattern;
+    return true;
+  }
+  function drawStippledBall(context2, x3, y3, r5, angle, seed) {
+    context2.fillStyle = litSnow();
+    context2.beginPath();
+    context2.arc(x3, y3, r5, 0, Math.PI * 2);
+    context2.fill();
+    shadeTiles().forEach((tile, level) => {
+      if (!stipple(context2, tile, x3 + seed, y3 + seed, angle)) return;
+      context2.beginPath();
+      context2.arc(x3, y3, r5, 0, Math.PI * 2);
+      if (level > 0) {
+        const depth = level / LEVELS;
+        const lit = r5 * (0.78 + 0.62 * depth);
+        const shift = r5 * (0.3 + 0.34 * depth);
+        context2.save();
+        context2.clip();
+        context2.beginPath();
+        context2.rect(x3 - r5, y3 - r5, r5 * 2, r5 * 2);
+        context2.arc(x3 - shift, y3 - shift * 1.05, lit, 0, Math.PI * 2);
+        context2.fill("evenodd");
+        context2.restore();
+      } else {
+        context2.fill();
+      }
+    });
+  }
+  function shadeStippledPile(context2, heights, column, left, base, bottom, thickness) {
+    const count = heights.length;
+    const reach = Math.max(2, Math.round(15 / column));
+    const stride = Math.max(1, Math.round(2 / column));
+    const lit = [];
+    const at2 = (i5) => heights[Math.max(0, Math.min(count - 1, i5))] ?? 0;
+    for (let i5 = 0; i5 < count + stride; i5 += stride) {
+      const rise = (at2(i5 + reach) - at2(i5 - reach)) / (2 * reach * column);
+      const facing = Math.max(-1, Math.min(1, rise * 3.2));
+      lit.push([
+        left + Math.min(i5, count - 1) * column,
+        base - at2(i5) + thickness * (0.42 + 0.75 * facing)
+      ]);
+    }
+    const band = thickness * 0.75 / LEVELS;
+    const right = left + (count - 1) * column;
+    shadeTiles().forEach((tile, level) => {
+      if (!stipple(context2, tile, left, base, 0)) return;
+      context2.beginPath();
+      if (level === 0) {
+        context2.rect(left - 4, base - 300, right - left + 8, bottom - base + 300);
+      } else {
+        context2.moveTo(left - 4, bottom);
+        for (const [x3, y3] of lit) context2.lineTo(x3, y3 + band * level);
+        context2.lineTo(right + 4, bottom);
+        context2.closePath();
+      }
+      context2.fill();
+    });
+  }
+  function shadeStippledSide(context2, left, right, top, bottom) {
+    shadeTiles().forEach((tile, level) => {
+      if (!stipple(context2, tile, left, top, 0)) return;
+      const from = left + (right - left) * (level / LEVELS);
+      context2.fillRect(from, top, right - from + 60, bottom - top);
+    });
+  }
+  function drawStippledLump(context2, x3, y3, r5, angle, seed) {
+    const count = 7;
+    const points = Array.from({ length: count }, (_, i5) => {
+      const turn = angle + i5 / count * Math.PI * 2;
+      const reach = r5 * (0.92 + 0.26 * Math.sin(seed * 3.7 + i5 * 2.4));
+      return [x3 + Math.cos(turn) * reach, y3 + Math.sin(turn) * reach * 0.85];
+    });
+    const shape = new Path2D();
+    points.forEach((point, i5) => {
+      const next = points[(i5 + 1) % count] ?? point;
+      const middle = [
+        (point[0] + next[0]) / 2,
+        (point[1] + next[1]) / 2
+      ];
+      if (i5 === 0) {
+        const last2 = points[count - 1] ?? point;
+        shape.moveTo((last2[0] + point[0]) / 2, (last2[1] + point[1]) / 2);
+      }
+      shape.quadraticCurveTo(point[0], point[1], ...middle);
+    });
+    context2.fillStyle = litSnow();
+    context2.fill(shape);
+    context2.save();
+    context2.clip(shape);
+    shadeStippledSide(
+      context2,
+      x3 - r5 * 0.2,
+      x3 + r5 * 1.1,
+      y3 - r5 * 1.2,
+      y3 + r5 * 1.2
+    );
+    context2.restore();
+  }
+
+  // src/main-features/appearance/snow/snowman-look.ts
+  var PATTERNS = ["stripes", "dots", "plaid", "ends", "plain"];
+  var HUE_STEPS = [0, 0, 20, -20, 38, -38];
+  var COAL = "#2a2d36";
+  var TWIG = "#6f5140";
+  var CARROT = "#e8893f";
+  var clamp2 = (value, min, max) => Math.max(min, Math.min(max, value));
+  var pick = (items) => items[Math.floor(Math.random() * items.length)] ?? items[0];
+  var lastPattern = null;
+  function createLook() {
+    const pattern = pick(PATTERNS.filter((name) => name !== lastPattern));
+    lastPattern = pattern;
+    return {
+      pattern,
+      hue: pick(HUE_STEPS),
+      light: Math.random() < 0.5,
+      side: Math.random() < 0.5 ? 1 : -1,
+      clock: Math.random() * 10,
+      look: 0,
+      arms: 0,
+      tail: 0,
+      tailSpeed: 0,
+      lastSpeed: 0
+    };
+  }
+  function animateLook(look, head, body, seconds) {
+    look.clock += seconds;
+    const ease2 = 1 - Math.exp(-5 * seconds);
+    const aim = body.pointer ? clamp2((body.pointer.x - head.x) / 200, -1, 1) : look.side * 0.6;
+    look.look += (aim - look.look) * ease2;
+    look.arms += (body.lean * 1.4 - look.arms) * (1 - Math.exp(-14 * seconds));
+    const jolt = clamp2((body.speed - look.lastSpeed) / seconds, -5e3, 5e3);
+    look.lastSpeed = body.speed;
+    look.tailSpeed += (body.wind * 0.1 - jolt * 0.01 + Math.sin(look.clock * 1.2) * 0.4 - 36 * look.tail - 4.5 * look.tailSpeed) * seconds;
+    look.tail = clamp2(look.tail + look.tailSpeed * seconds, -1.4, 1.4);
+  }
+  function scarfColors(look, accent2) {
+    const parsed = w(accent2);
+    const { h: h4, s: s4, l: l4 } = parsed.isValid() ? parsed.toHsl() : { h: 215, s: 60, l: 60 };
+    const hue = (h4 + look.hue + 360) % 360;
+    const saturation = Math.min(s4, 68);
+    const lightness = clamp2(l4, 42, 62);
+    return [
+      w({ h: hue, s: saturation, l: lightness }).toHex(),
+      w({
+        h: hue,
+        s: saturation * (look.light ? 0.7 : 1),
+        l: look.light ? 88 : lightness - 17
+      }).toHex()
+    ];
+  }
+  function drawCloth(context2, points, width, [main2, second], pattern) {
+    const last2 = points.length - 1;
+    const at2 = (i5, across) => {
+      const a5 = points[Math.max(0, i5 - 1)];
+      const b3 = points[Math.min(last2, i5 + 1)];
+      const length = Math.hypot(b3.x - a5.x, b3.y - a5.y) || 1;
+      const point = points[i5];
+      return [
+        point.x - (b3.y - a5.y) / length * across * width,
+        point.y + (b3.x - a5.x) / length * across * width
+      ];
+    };
+    const band = (from, to, low = -0.5, high = 0.5) => {
+      context2.beginPath();
+      context2.moveTo(...at2(from, low));
+      for (let i5 = from + 1; i5 <= to; i5++) context2.lineTo(...at2(i5, low));
+      for (let i5 = to; i5 >= from; i5--) context2.lineTo(...at2(i5, high));
+      context2.closePath();
+      context2.fill();
+    };
+    context2.fillStyle = main2;
+    context2.strokeStyle = main2;
+    context2.lineJoin = "round";
+    context2.lineWidth = width * 0.22;
+    band(0, last2, -0.4, 0.4);
+    context2.stroke();
+    context2.fillStyle = second;
+    if (pattern === "stripes") {
+      for (let i5 = 1; i5 < last2; i5 += 2) band(i5, i5 + 1);
+    } else if (pattern === "ends") {
+      if (last2 > 2) band(last2 - 2, last2 - 1);
+    } else if (pattern === "dots") {
+      for (let i5 = 1; i5 < last2; i5++) {
+        context2.beginPath();
+        context2.arc(...at2(i5, i5 % 2 ? 0.16 : -0.16), width * 0.12, 0, Math.PI * 2);
+        context2.fill();
+      }
+    } else if (pattern === "plaid") {
+      context2.save();
+      context2.globalAlpha *= 0.5;
+      for (let i5 = 1; i5 < last2; i5 += 2) band(i5, i5 + 1);
+      band(0, last2, -0.14, 0.14);
+      context2.restore();
+    }
+  }
+  function popIn(age, delay2) {
+    const t6 = clamp2((age - delay2) / 0.28, 0, 1);
+    return 1 - (1 - t6) ** 3;
+  }
+  function coal(context2, x3, y3, size) {
+    context2.fillStyle = COAL;
+    context2.beginPath();
+    context2.arc(x3, y3, Math.max(0, size), 0, Math.PI * 2);
+    context2.fill();
+  }
+  function drawArms(context2, look, chest, age) {
+    const length = clamp2(chest.r, 9, 34) * 0.95 * popIn(age, 0.1);
+    if (length <= 0) return;
+    context2.strokeStyle = TWIG;
+    context2.lineCap = "round";
+    context2.lineWidth = clamp2(chest.r * 0.08, 1.4, 3);
+    for (const side of [-1, 1]) {
+      const raise = 0.5 + side * look.arms * -0.5;
+      const x3 = chest.x + side * chest.r * 0.82;
+      const y3 = chest.y - chest.r * 0.2;
+      const point = (part, bend = 0) => [
+        x3 + side * Math.cos(raise + bend) * length * part,
+        y3 - Math.sin(raise + bend) * length * part
+      ];
+      const [forkX, forkY] = point(0.62);
+      context2.beginPath();
+      context2.moveTo(...point(-0.15));
+      context2.lineTo(...point(1));
+      context2.moveTo(forkX, forkY);
+      context2.lineTo(
+        forkX + side * Math.cos(raise + 0.8) * length * 0.32,
+        forkY - Math.sin(raise + 0.8) * length * 0.32
+      );
+      context2.stroke();
+    }
+  }
+  function drawButtons(context2, part, age) {
+    const size = clamp2(part.r * 0.075, 1.1, 3.4) * popIn(age, 0.05);
+    coal(context2, part.x, part.y + part.r * 0.05, size);
+    coal(context2, part.x, part.y + part.r * 0.42, size);
+  }
+  function drawScarf(context2, look, head, chest, accent2, age) {
+    const grow = popIn(age, 0.15);
+    if (grow <= 0) return;
+    const gap = Math.hypot(head.x - chest.x, head.y - chest.y) || 1;
+    const up = (gap * gap - head.r * head.r + chest.r * chest.r) / (2 * gap);
+    const half = Math.max(
+      head.r * 0.55,
+      Math.sqrt(Math.max(0, chest.r * chest.r - up * up))
+    );
+    const colors = scarfColors(look, accent2);
+    const width = head.r * 0.34 * grow;
+    context2.save();
+    context2.translate(
+      chest.x + (head.x - chest.x) * up / gap,
+      chest.y + (head.y - chest.y) * up / gap
+    );
+    context2.rotate(Math.atan2(head.x - chest.x, chest.y - head.y));
+    const sag = head.r * 0.17;
+    const startX = look.side * half * 0.5;
+    const tail = [];
+    let x3 = startX;
+    let y3 = sag * 0.6;
+    const steps = 6;
+    for (let i5 = 0; i5 <= steps; i5++) {
+      tail.push({ x: x3, y: y3 });
+      const angle = look.tail * (0.4 + 0.12 * i5) + look.side * 0.1;
+      x3 += Math.sin(angle) * head.r * 0.95 * grow / steps;
+      y3 += Math.cos(angle) * head.r * 0.95 * grow / steps;
+    }
+    drawCloth(context2, tail, width * 0.9, colors, look.pattern);
+    const wrap = Array.from({ length: 12 }, (_, i5) => {
+      const t6 = i5 / 11 * 2 - 1;
+      return { x: t6 * half, y: sag * (1 - t6 * t6) };
+    });
+    drawCloth(
+      context2,
+      wrap,
+      width,
+      colors,
+      look.pattern === "ends" ? "plain" : look.pattern
+    );
+    context2.restore();
+  }
+  function drawFace(context2, look, head, tilt, age) {
+    const { r: r5 } = head;
+    const grow = popIn(age, 0);
+    context2.save();
+    context2.translate(head.x, head.y);
+    context2.rotate(tilt + look.look * 0.05);
+    context2.translate(look.look * r5 * 0.2, 0);
+    coal(context2, -r5 * 0.28, -r5 * 0.24, r5 * 0.095 * grow);
+    coal(context2, r5 * 0.28, -r5 * 0.24, r5 * 0.095 * grow);
+    for (let i5 = -2; i5 <= 2; i5++) {
+      coal(
+        context2,
+        i5 * r5 * 0.17,
+        r5 * (0.44 - Math.abs(i5) ** 1.6 * 0.045),
+        r5 * 0.052 * grow
+      );
+    }
+    const tip = look.look * r5 * 0.58 * grow;
+    const drop = r5 * (0.09 + 0.1 * (1 - Math.abs(look.look)));
+    const thick = r5 * 0.1 * grow;
+    context2.fillStyle = CARROT;
+    context2.strokeStyle = CARROT;
+    context2.lineJoin = "round";
+    context2.lineWidth = r5 * 0.05;
+    context2.beginPath();
+    context2.arc(0, r5 * 0.03, thick, 0, Math.PI * 2);
+    context2.fill();
+    context2.beginPath();
+    context2.moveTo(0, r5 * 0.03 - thick * 0.8);
+    context2.lineTo(tip, drop);
+    context2.lineTo(0, r5 * 0.03 + thick * 0.8);
+    context2.closePath();
+    context2.fill();
+    context2.stroke();
+    context2.restore();
+  }
+
+  // src/main-features/appearance/snow/snow-balls.ts
+  var GRAVITY = 1100;
+  var MAX_POWDER = 420;
+  var START_PART = 0.62;
+  var SINK_DELAY = 0.2;
+  var PACKED = 1.3;
+  var SNOWMAN_BASE = 0.5;
+  var SNOWMAN_HEAD = 0.34;
+  var ROLL_OFF = 2;
+  var GRIP = 0.075;
+  var STICK_TILT = 0.46;
+  var SLIP_TILT = 0.75;
+  var STICK_SPEED = 240;
+  var STRAIGHTEN = 3.5;
+  var CALM_WIND = 60;
+  var HEAD_RATIO = 0.5;
+  var MERGE_SECONDS = 0.24;
+  var ROLL_MAX_SPEED = 850;
+  var BURST_SPEED = 640;
+  var KNOCK_SPEED = 260;
+  var LOOSE_SECONDS = 0.7;
+  var JOINT = 0.8;
+  var EDGE_REACH = 8;
+  var THROW_LIMIT = 1900;
+  var THROW_APART_SPEED = 420;
+  var SWING_SPEED = 650;
+  var CHUNK_FROM = 15;
+  var CRUMBLE_IMPACT = 60;
+  var BRIGHT = [253, 254, 255];
+  var clamp3 = (value, min, max) => Math.max(min, Math.min(max, value));
+  var random = (min, max) => min + Math.random() * (max - min);
+  var ease = (part) => part * part * (3 - 2 * part);
+  function heightAt(surface, x3) {
+    if (x3 < surface.left || x3 > surface.right) return 0;
+    const at2 = (x3 - surface.left) / surface.column;
+    const i5 = clamp3(Math.floor(at2), 0, surface.heights.length - 2);
+    const part = clamp3(at2 - i5, 0, 1);
+    return surface.heights[i5] * (1 - part) + surface.heights[i5 + 1] * part;
+  }
+  function topAt(surface, x3) {
+    return surface.y - heightAt(surface, x3);
+  }
+  function limitAt(surface, i5) {
+    const { heights, column, limit, ground: ground2 } = surface;
+    const x3 = i5 * column;
+    const wave = 0.86 + 0.09 * Math.sin(x3 / 41) + 0.05 * Math.sin(x3 / 17 + 2);
+    if (ground2) return limit * wave;
+    const span = (heights.length - 1) * column;
+    const round = Math.min(span / 2, limit * 3);
+    const inside = clamp3(Math.min(x3, span - x3) / round, 0, 1);
+    return limit * wave * Math.sqrt(1 - (1 - inside) ** 2);
+  }
+  function roundOff(surface) {
+    const { heights } = surface;
+    const middle = Math.floor(heights.length / 2);
+    for (const direction of [1, -1]) {
+      let extra = 0;
+      let i5 = direction === 1 ? 0 : heights.length - 1;
+      while (direction === 1 ? i5 < middle : i5 >= middle) {
+        const limit = limitAt(surface, i5);
+        const room = limit - heights[i5];
+        if (room < 0) {
+          extra -= room;
+          heights[i5] = limit;
+        } else if (extra > 0) {
+          const added = Math.min(extra, room * 0.1);
+          heights[i5] = heights[i5] + added;
+          extra -= added;
+        }
+        i5 += direction;
+      }
+    }
+  }
+  function depositSnow(surface, x3, area, spread) {
+    const { heights, column } = surface;
+    const center = (x3 - surface.left) / column;
+    const sigma = Math.max(1, spread / column / 2);
+    const first = Math.max(0, Math.floor(center - sigma * 3));
+    const last2 = Math.min(heights.length - 1, Math.ceil(center + sigma * 3));
+    const peak = area / column / (sigma * Math.sqrt(2 * Math.PI));
+    for (let i5 = first; i5 <= last2; i5++) {
+      const added = peak * Math.exp(-0.5 * ((i5 - center) / sigma) ** 2);
+      const limit = limitAt(surface, i5);
+      if (limit <= 0) continue;
+      const room = Math.max(0, limit - heights[i5]);
+      heights[i5] = heights[i5] + room * (1 - Math.exp(-added / limit));
+    }
+  }
+  function slideSnow(surface, first = 0, last2 = Infinity) {
+    const { heights, column } = surface;
+    const steepest = 0.55 * column;
+    const from = Math.max(0, first);
+    const to = Math.min(heights.length - 1, last2);
+    for (let round = 0; round < 6; round++) {
+      for (let step2 = 0; step2 < to - from; step2++) {
+        const i5 = round % 2 ? to - 1 - step2 : from + step2;
+        const difference = heights[i5] - heights[i5 + 1];
+        const excess = Math.abs(difference) - steepest;
+        if (excess <= 0) continue;
+        const moved = Math.sign(difference) * excess * 0.45;
+        heights[i5] = heights[i5] - moved;
+        heights[i5 + 1] = heights[i5 + 1] + moved;
+      }
+    }
+    roundOff(surface);
+  }
+  var SnowBalls = class {
+    constructor(options) {
+      this.options = options;
+    }
+    options;
+    width = 0;
+    height = 0;
+    maxRadius = 30;
+    surfaces = [];
+    lastPlaces = /* @__PURE__ */ new Map();
+    powder = [];
+    balls = [];
+    drifts = [];
+    pointer = null;
+    held = null;
+    grabX = 0;
+    grabY = 0;
+    heldSpeed = 0;
+    sweep = 0;
+    time = 0;
+    get count() {
+      return this.balls.length;
+    }
+    get isEmpty() {
+      return this.balls.length === 0 && this.powder.length === 0 && this.drifts.length === 0;
+    }
+    get grippable() {
+      if (this.held) return this.held;
+      return this.pointer ? this.ballAt(this.pointer.x, this.pointer.y) : null;
+    }
+    setSize(width, height, maxRadius) {
+      if (this.width) {
+        for (const ball of this.balls) ball.x *= width / this.width;
+      }
+      this.width = width;
+      this.height = height;
+      this.maxRadius = maxRadius;
+    }
+    setSurfaces(surfaces2) {
+      const places = /* @__PURE__ */ new Map();
+      for (const surface of surfaces2) {
+        places.set(surface.id, { left: surface.left, y: surface.y });
+      }
+      for (const ball of this.balls) {
+        if (ball.below || !ball.support || ball === this.held) continue;
+        const before = this.lastPlaces.get(ball.support);
+        const after = places.get(ball.support);
+        if (!before || !after) continue;
+        for (const part of this.stackOf(ball)) {
+          part.x += after.left - before.left;
+          part.y += after.y - before.y;
+        }
+      }
+      this.surfaces = surfaces2;
+      this.lastPlaces = places;
+    }
+    addPowder(x3, y3, vx, vy, spread, life = random(0.5, 1.1)) {
+      if (this.powder.length >= MAX_POWDER) return;
+      this.powder.push({
+        x: x3,
+        y: y3,
+        vx: vx + random(-spread, spread),
+        vy: vy + random(-spread, spread * 0.3),
+        size: random(0.7, 2.1),
+        life
+      });
+    }
+    restingY(surface, x3, r5) {
+      const reach = r5 * 0.6;
+      const average = (heightAt(surface, x3 - reach) + heightAt(surface, x3) + heightAt(surface, x3 + reach)) / 3;
+      return surface.y - average * 0.75 - r5;
+    }
+    surfaceBelow(x3, y3) {
+      let best = null;
+      for (const surface of this.surfaces) {
+        if (x3 < surface.left || x3 > surface.right || surface.y < y3) continue;
+        if (!best || surface.y < best.y) best = surface;
+      }
+      return best;
+    }
+    snowAt(x3, y3) {
+      for (const surface of this.surfaces) {
+        if (x3 < surface.left || x3 > surface.right) continue;
+        if (y3 >= topAt(surface, x3) - 1 && y3 <= surface.y + EDGE_REACH)
+          return surface;
+      }
+      return null;
+    }
+    movePointer(x3, y3, now) {
+      const last2 = this.pointer;
+      if (!last2 || now - last2.time > 200) {
+        this.pointer = { x: x3, y: y3, vx: 0, vy: 0, time: now };
+        this.sweep = 0;
+        return;
+      }
+      const seconds = Math.max(4e-3, (now - last2.time) / 1e3);
+      const vx = clamp3((x3 - last2.x) / seconds, -2500, 2500);
+      const vy = clamp3((y3 - last2.y) / seconds, -2500, 2500);
+      this.pointer = {
+        x: x3,
+        y: y3,
+        vx: last2.vx + (vx - last2.vx) * 0.45,
+        vy: last2.vy + (vy - last2.vy) * 0.45,
+        time: now
+      };
+      if (!this.held) this.touchSnow(last2, this.pointer);
+    }
+    leavePointer() {
+      if (this.held) return;
+      this.pointer = null;
+      this.sweep = 0;
+    }
+    ballAt(x3, y3) {
+      let best = null;
+      let nearest = Infinity;
+      for (const ball of this.balls) {
+        const distance = Math.hypot(ball.x - x3, ball.y - y3);
+        if (distance <= Math.max(ball.r, 9) && distance < nearest) {
+          best = ball;
+          nearest = distance;
+        }
+      }
+      return best;
+    }
+    grab(x3, y3) {
+      const ball = this.ballAt(x3, y3);
+      if (!ball) return false;
+      this.detach(ball);
+      this.held = ball;
+      ball.r *= Math.sqrt(1 - ease(ball.sunk));
+      ball.r *= Math.sqrt(1 - ease(ball.merged));
+      ball.into = null;
+      ball.merged = 0;
+      ball.sunk = 0;
+      ball.rest = 0;
+      ball.crumb = false;
+      ball.fragile = false;
+      this.heldSpeed = 0;
+      this.grabX = ball.x - x3;
+      this.grabY = ball.y - y3;
+      ball.vx = ball.vy = 0;
+      ball.support = null;
+      return true;
+    }
+    release(now) {
+      const { held, pointer } = this;
+      this.held = null;
+      if (!held || !pointer) return;
+      const still = now - pointer.time > 90;
+      held.vx = still ? 0 : clamp3(pointer.vx, -THROW_LIMIT, THROW_LIMIT);
+      held.vy = still ? 0 : clamp3(pointer.vy, -THROW_LIMIT, THROW_LIMIT);
+      if (held.above && Math.hypot(held.vx, held.vy) > THROW_APART_SPEED) {
+        this.throwApart(held);
+      }
+    }
+    throwApart(root) {
+      const { vx, vy } = root;
+      const stack = this.stackOf(root);
+      for (let i5 = stack.length - 1; i5 >= 1; i5--) {
+        const ball = stack[i5];
+        ball.fragile = true;
+        this.detach(ball);
+        const pace = 1 + 0.1 * i5;
+        ball.vx = vx * pace + random(-50, 50);
+        ball.vy = vy * pace - random(0, 70);
+        ball.loose = LOOSE_SECONDS;
+      }
+      root.loose = LOOSE_SECONDS;
+      root.fragile = true;
+      root.look = null;
+      root.lean = root.leanSpeed = 0;
+    }
+    makeBall(x3, y3, r5) {
+      return {
+        x: x3,
+        y: y3,
+        vx: 0,
+        vy: 0,
+        r: r5,
+        angle: 0,
+        grainX: random(0, 96),
+        below: null,
+        above: null,
+        offset: 0,
+        lean: 0,
+        leanSpeed: 0,
+        headAge: 0,
+        fragile: false,
+        look: null,
+        crumb: false,
+        rest: 0,
+        sunk: 0,
+        into: null,
+        merged: 0,
+        loose: 0,
+        support: null
+      };
+    }
+    touchSnow(from, to) {
+      const dx = to.x - from.x;
+      const speed = Math.hypot(to.vx, to.vy);
+      if (this.pushBall(from, to)) {
+        this.sweep = 0;
+        return;
+      }
+      const surface = this.snowAt(to.x, to.y);
+      if (!surface || dx === 0) {
+        this.sweep = 0;
+        return;
+      }
+      this.plough(surface, from.x, to.x, to.y, speed);
+      if (speed > ROLL_MAX_SPEED || heightAt(surface, to.x) < 0.8) {
+        this.sweep = 0;
+        return;
+      }
+      this.sweep = Math.sign(this.sweep) === Math.sign(dx) ? this.sweep + dx : dx;
+      if (Math.abs(this.sweep) < this.options.rollStart || this.balls.length >= this.options.maxBalls)
+        return;
+      this.sweep = 0;
+      const radius = this.options.minRadius * START_PART;
+      const ball = this.makeBall(
+        to.x + Math.sign(dx) * radius,
+        this.restingY(surface, to.x, radius),
+        radius
+      );
+      ball.vx = to.vx * 0.5;
+      ball.support = surface.id;
+      this.balls.push(ball);
+    }
+    pushBall(from, to) {
+      const dx = to.x - from.x;
+      const direction = Math.sign(dx);
+      if (!direction) return false;
+      let pushed = false;
+      for (const ball of this.balls) {
+        if (ball.below || ball.above || ball.crumb || ball.into || ball.sunk > 0)
+          continue;
+        const lowest = ball.r < 9 ? -ball.r : ball.r * 0.4;
+        if (to.y < ball.y + lowest) continue;
+        if (to.y > ball.y + ball.r + 14) continue;
+        const front = to.x + direction * ball.r * 0.85;
+        const wasAhead = (ball.x - from.x) * direction > -ball.r * 0.5;
+        const reached = (front - ball.x) * direction > 0;
+        if (!wasAhead || !reached) continue;
+        this.moveBall(ball, clamp3(front, ball.r, this.width - ball.r));
+        ball.vx = clamp3(to.vx * 0.55, -420, 420);
+        pushed = true;
+      }
+      return pushed;
+    }
+    plough(surface, fromX, toX, y3, speed) {
+      const { heights, column } = surface;
+      const direction = Math.sign(toX - fromX);
+      const soft = 12;
+      const left = Math.min(fromX, toX);
+      const right = Math.max(fromX, toX);
+      const first = Math.max(
+        0,
+        Math.floor((left - soft - surface.left) / column)
+      );
+      const last2 = Math.min(
+        heights.length - 1,
+        Math.ceil((right + soft - surface.left) / column)
+      );
+      const strength = clamp3(speed / 900, 0.05, 0.75);
+      let moved = 0;
+      for (let i5 = first; i5 <= last2; i5++) {
+        const x3 = surface.left + i5 * column;
+        const outside = Math.max(0, left - x3, x3 - right) / soft;
+        const edge = outside >= 1 ? 0 : (1 - outside * outside) ** 2;
+        const above = heights[i5] - Math.max(0, surface.y - y3);
+        if (above <= 0) continue;
+        const taken = above * strength * edge;
+        heights[i5] = heights[i5] - taken;
+        moved += taken * column;
+      }
+      if (moved <= 0) return;
+      depositSnow(
+        surface,
+        clamp3(toX + direction * 14, surface.left + 1, surface.right - 1),
+        moved,
+        16
+      );
+      slideSnow(
+        surface,
+        first - Math.ceil(50 / column),
+        last2 + Math.ceil(50 / column)
+      );
+      surface.touch();
+      const puffs = Math.min(7, Math.floor(moved * speed / 26e3));
+      for (let i5 = 0; i5 < puffs; i5++) {
+        this.addPowder(
+          random(left, right),
+          topAt(surface, toX) - 1,
+          direction * speed * random(0.1, 0.3),
+          -speed * random(0.06, 0.2),
+          26
+        );
+      }
+    }
+    moveBall(ball, x3) {
+      const dx = x3 - ball.x;
+      if (!dx) return;
+      ball.x = x3;
+      ball.angle += dx / ball.r;
+      for (const surface of this.surfaces) {
+        if (x3 < surface.left || x3 > surface.right) continue;
+        if (ball.y + ball.r < topAt(surface, x3) - 1.5) continue;
+        if (ball.y > surface.y) continue;
+        this.collect(ball, surface, Math.abs(dx));
+        return;
+      }
+    }
+    collect(ball, surface, distance) {
+      const { heights, column } = surface;
+      const reach = ball.r * 0.95;
+      const center = (ball.x - surface.left) / column;
+      const span = reach / column;
+      const first = Math.max(0, Math.floor(center - span));
+      const last2 = Math.min(heights.length - 1, Math.ceil(center + span));
+      const share = clamp3(distance / (reach * 2) * 0.75, 0, 0.6);
+      const room = ball.r < this.maxRadius;
+      let taken = 0;
+      for (let i5 = first; i5 <= last2; i5++) {
+        const edge = 1 - Math.min(1, ((i5 - center) / (span || 1)) ** 2);
+        const amount = heights[i5] * share * edge * (room ? 1 : 0.15);
+        heights[i5] = heights[i5] - amount;
+        taken += amount * column;
+      }
+      slideSnow(surface, first - 8, last2 + 8);
+      surface.touch();
+      if (room) {
+        ball.r = Math.min(
+          this.maxRadius,
+          Math.sqrt(ball.r * ball.r + taken * this.options.growth / Math.PI)
+        );
+      }
+      if (taken > 0.5 && Math.random() < distance * 0.03) {
+        this.addPowder(ball.x, ball.y + ball.r * 0.8, ball.vx * 0.2, -22, 24);
+      }
+    }
+    detach(ball) {
+      if (!ball.below) return;
+      ball.below.above = null;
+      ball.below = null;
+      ball.offset = 0;
+      ball.lean = 0;
+      ball.leanSpeed = 0;
+    }
+    rootOf(ball) {
+      let root = ball;
+      while (root.below) root = root.below;
+      return root;
+    }
+    stackOf(root) {
+      const stack = [root];
+      for (let ball = root.above; ball; ball = ball.above) stack.push(ball);
+      return stack;
+    }
+    burst(ball) {
+      if (ball.above) {
+        const above = ball.above;
+        this.detach(above);
+        above.vx = ball.vx * 0.4;
+        above.loose = LOOSE_SECONDS;
+      }
+      this.detach(ball);
+      this.balls = this.balls.filter((other) => other !== ball);
+      this.options.wind.shock(ball.x, ball.y, 120 + ball.r * 11);
+      this.shake(ball);
+      if (ball.r > CHUNK_FROM) this.breakUp(ball);
+      const count = Math.min(60, Math.round(12 + ball.r * 1.8));
+      for (let i5 = 0; i5 < count; i5++) {
+        const angle = random(0, Math.PI * 2);
+        const from = random(0, ball.r);
+        this.addPowder(
+          ball.x + Math.cos(angle) * from,
+          ball.y + Math.sin(angle) * from,
+          Math.cos(angle) * 60 + ball.vx * 0.18,
+          Math.sin(angle) * 60 - Math.abs(ball.vy) * 0.15,
+          55
+        );
+      }
+      const surface = this.surfaceBelow(ball.x, ball.y);
+      if (surface) {
+        this.drift(
+          surface,
+          ball.x,
+          Math.PI * ball.r * ball.r * PACKED,
+          ball.r * 3
+        );
+      }
+    }
+    drift(surface, x3, area, spread) {
+      this.drifts.push({
+        surface: surface.id,
+        x: x3,
+        area,
+        spread,
+        seconds: 0.3 + spread / 400,
+        age: 0
+      });
+    }
+    stepDrifts(seconds) {
+      const touched = /* @__PURE__ */ new Set();
+      this.drifts = this.drifts.filter((drift) => {
+        const surface = this.surfaces.find((item) => item.id === drift.surface);
+        if (!surface) return false;
+        const before = ease(drift.age);
+        drift.age = Math.min(1, drift.age + seconds / drift.seconds);
+        const part = ease(drift.age) - before;
+        depositSnow(surface, drift.x, drift.area * part, drift.spread);
+        touched.add(surface);
+        return drift.age < 1;
+      });
+      for (const surface of touched) {
+        slideSnow(surface);
+        surface.touch();
+      }
+    }
+    breakUp(ball) {
+      const pieces = ball.r > 26 && !ball.fragile ? 3 : 2;
+      for (let i5 = 0; i5 < pieces; i5++) {
+        if (this.balls.length >= this.options.maxBalls) return;
+        const r5 = ball.r * random(0.2, 0.32);
+        const angle = Math.PI * (1.12 + 0.76 * (i5 + random(0.2, 0.8)) / pieces);
+        const speed = random(130, 260);
+        const chunk = this.makeBall(
+          clamp3(ball.x + Math.cos(angle) * ball.r * 0.6, r5, this.width - r5),
+          ball.y + Math.sin(angle) * ball.r * 0.5,
+          r5
+        );
+        chunk.vx = Math.cos(angle) * speed + ball.vx * 0.22;
+        chunk.vy = Math.sin(angle) * speed;
+        chunk.crumb = true;
+        this.balls.push(chunk);
+      }
+    }
+    shake(source) {
+      const reach = 60 + source.r * 4;
+      for (const ball of this.balls) {
+        const distance = Math.hypot(ball.x - source.x, ball.y - source.y);
+        if (distance > reach || ball === this.held) continue;
+        const force = (1 - distance / reach) * (source.r / 20);
+        const side = Math.sign(ball.x - source.x) || 1;
+        if (ball.below) {
+          this.rootOf(ball).leanSpeed += side * force * 1.4;
+        } else if (!ball.above) {
+          ball.vx += side * force * 190 * 14 / Math.max(8, ball.r);
+          ball.vy -= force * 110;
+        }
+      }
+    }
+    sticks(top, bottom) {
+      const distance = Math.hypot(top.x - bottom.x, top.y - bottom.y) || 1;
+      const tilt = Math.abs(top.x - bottom.x) / distance;
+      const speed = Math.abs(top.vx - bottom.vx);
+      return speed < STICK_SPEED * (1 - (tilt / STICK_TILT) ** 2);
+    }
+    canStack(top, bottom) {
+      return this.rootOf(bottom).r >= this.maxRadius * SNOWMAN_BASE && top.r >= this.maxRadius * SNOWMAN_HEAD && top.r >= bottom.r * HEAD_RATIO && !bottom.above && !top.below && top.loose <= 0 && bottom.loose <= 0 && top.y < bottom.y && top.r >= this.options.minRadius && !top.crumb && !top.fragile && !bottom.fragile && !bottom.crumb && top.r <= bottom.r && this.sticks(top, bottom) && top.vy >= 0;
+    }
+    canMerge(top, bottom) {
+      return !top.above && !top.below && !top.fragile && !bottom.fragile && top.loose <= 0 && bottom.loose <= 0 && top.y < bottom.y && (top.r < bottom.r * HEAD_RATIO || top.r <= bottom.r && (top.r < this.maxRadius * SNOWMAN_HEAD || this.rootOf(bottom).r < this.maxRadius * SNOWMAN_BASE)) && this.sticks(top, bottom) && top.vy >= 0;
+    }
+    stack(top, bottom) {
+      const root = this.rootOf(bottom);
+      const impact = clamp3(top.vy / 600, 0, 1);
+      const miss = clamp3((top.x - bottom.x) / bottom.r, -0.8, 0.8);
+      bottom.above = top;
+      top.below = bottom;
+      top.offset = miss * bottom.r * 0.45;
+      top.vy = 0;
+      top.support = null;
+      root.look ??= bottom.look ?? top.look ?? createLook();
+      if (bottom !== root) bottom.look = null;
+      top.look = null;
+      if (!bottom.below) bottom.vx = 0;
+      root.leanSpeed += miss * (0.6 + impact);
+    }
+    melt(part) {
+      for (const ball of [...this.balls]) {
+        ball.r -= this.maxRadius * part * (ball.above ? 0.8 : 1);
+        if (ball.r > 2.5) continue;
+        if (ball === this.held) this.held = null;
+        if (ball.above) this.detach(ball.above);
+        this.detach(ball);
+        this.balls = this.balls.filter((other) => other !== ball);
+      }
+    }
+    isTiny(ball) {
+      return (ball.crumb || ball.fragile || ball.r < this.options.minRadius) && !ball.below && !ball.above && ball !== this.held && !ball.into && ball.loose <= 0;
+    }
+    remove(ball) {
+      this.balls = this.balls.filter((other) => other !== ball);
+    }
+    merge(small, target) {
+      small.into = target;
+      small.merged = 0;
+      small.support = null;
+      this.balls = [small, ...this.balls.filter((other) => other !== small)];
+      for (let i5 = 0; i5 < 5; i5++) {
+        this.addPowder(small.x, small.y + small.r * 0.7, 0, -12, 24);
+      }
+    }
+    grow(ball, area) {
+      const limit = Math.min(
+        this.maxRadius,
+        ball.below?.r ?? Infinity,
+        ball.above ? ball.above.r / HEAD_RATIO : Infinity
+      );
+      const wanted = Math.sqrt(ball.r * ball.r + area / Math.PI);
+      const next = Math.max(ball.r, Math.min(limit, wanted));
+      const left = area - Math.PI * (next * next - ball.r * ball.r);
+      ball.r = next;
+      const surface = this.surfaceBelow(ball.x, ball.y);
+      if (left > 0.1 && surface) {
+        depositSnow(surface, ball.x, left, ball.r * 2.5);
+        surface.touch();
+      }
+    }
+    stepMerges(seconds) {
+      for (const ball of [...this.balls]) {
+        const target = ball.into;
+        if (!target) continue;
+        if (!this.balls.includes(target)) {
+          ball.r *= Math.sqrt(1 - ease(ball.merged));
+          ball.into = null;
+          ball.merged = 0;
+          continue;
+        }
+        const before = ease(ball.merged);
+        ball.merged = Math.min(1, ball.merged + seconds / MERGE_SECONDS);
+        const after = ease(ball.merged);
+        const follow = before < 1 ? (after - before) / (1 - before) : 1;
+        ball.x += (target.x - ball.x) * follow;
+        ball.y += (target.y - ball.y) * follow;
+        this.grow(target, Math.PI * ball.r * ball.r * (after - before));
+        if (ball.merged >= 1) this.remove(ball);
+      }
+    }
+    sinkTiny(seconds) {
+      for (const ball of [...this.balls]) {
+        if (!this.isTiny(ball)) {
+          ball.rest = 0;
+          continue;
+        }
+        if (ball.sunk > 0) {
+          ball.sunk += seconds / (0.28 + ball.r / 130);
+          if (ball.sunk >= 1) this.remove(ball);
+          continue;
+        }
+        if (!ball.support || Math.abs(ball.vx) > (ball.crumb ? 110 : 30)) {
+          ball.rest = 0;
+          continue;
+        }
+        const inUse = !ball.crumb && !ball.fragile && this.pointer !== null && performance.now() - this.pointer.time < 900 && Math.hypot(this.pointer.x - ball.x, this.pointer.y - ball.y) < 45;
+        if (inUse) continue;
+        ball.rest += seconds;
+        if (ball.rest < (ball.crumb ? 0.03 : SINK_DELAY)) continue;
+        ball.sunk = 1e-3;
+        const surface = this.surfaces.find((item) => item.id === ball.support);
+        if (!surface) continue;
+        this.drift(
+          surface,
+          ball.x,
+          Math.PI * ball.r * ball.r * PACKED,
+          ball.r * 3
+        );
+      }
+    }
+    animateLooks(seconds) {
+      for (const root of this.balls) {
+        if (root.below) continue;
+        if (!root.above) {
+          root.look = null;
+          continue;
+        }
+        const head = this.stackOf(root).at(-1);
+        root.look ??= createLook();
+        animateLook(
+          root.look,
+          head,
+          {
+            lean: root.lean,
+            wind: this.options.windAt(head.x, head.y)[0],
+            speed: root.vx,
+            pointer: this.pointer
+          },
+          seconds
+        );
+      }
+    }
+    step(seconds) {
+      this.time += seconds;
+      this.stepPowder(seconds);
+      const rounds = 3;
+      for (let i5 = 0; i5 < rounds; i5++) this.stepBalls(seconds / rounds);
+      this.stepMerges(seconds);
+      this.sinkTiny(seconds);
+      this.stepDrifts(seconds);
+      this.animateLooks(seconds);
+      if (this.pointer && performance.now() - this.pointer.time > 60) {
+        const calm = Math.exp(-9 * seconds);
+        this.pointer.vx *= calm;
+        this.pointer.vy *= calm;
+      }
+    }
+    stepPowder(seconds) {
+      if (!this.powder.length) return;
+      const follow = 1 - Math.exp(-3.2 * seconds);
+      this.powder = this.powder.filter((grain2) => {
+        const [windX, windY] = this.options.windAt(grain2.x, grain2.y);
+        grain2.vx += (windX - grain2.vx) * follow;
+        grain2.vy += (windY + 70 - grain2.vy) * follow;
+        grain2.x += grain2.vx * seconds;
+        grain2.y += grain2.vy * seconds;
+        grain2.life -= seconds;
+        return grain2.life > 0 && grain2.y < this.height;
+      });
+    }
+    stepBalls(seconds) {
+      for (const ball of [...this.balls]) {
+        ball.loose = Math.max(0, ball.loose - seconds);
+        if (ball.below || ball.into || !this.balls.includes(ball)) continue;
+        if (ball === this.held) this.stepHeld(ball, seconds);
+        else this.stepFree(ball, seconds);
+      }
+      this.collideBalls();
+      for (const ball of [...this.balls]) {
+        if (ball.below) continue;
+        const stack = this.stackOf(ball);
+        for (const part of stack) {
+          part.headAge = part.below && !part.above ? part.headAge + seconds : 0;
+        }
+        if (stack.length > 1) this.stepStack(stack, seconds);
+      }
+    }
+    stepStack(stack, seconds) {
+      const root = stack[0];
+      const joints = stack.length - 1;
+      const stiffness = 170 / joints ** 1.15;
+      const wobble = 0.25 * joints * clamp3((joints - 3) / 4, 0.08, 1);
+      let force = Math.sin(this.time * 1.3 + root.grainX) * wobble;
+      const upright = Math.exp(-STRAIGHTEN * seconds);
+      for (let i5 = 1; i5 < stack.length; i5++) {
+        const part = stack[i5];
+        const [windX] = this.options.windAt(part.x, part.y);
+        const gust = Math.sign(windX) * Math.max(0, Math.abs(windX) - CALM_WIND);
+        force += gust * 0.075 / joints;
+        part.offset *= upright;
+      }
+      if (root === this.held) {
+        const push = clamp3((root.vx - this.heldSpeed) / seconds, -6e3, 6e3);
+        this.heldSpeed = root.vx;
+        force -= push * 3e-3;
+      }
+      root.leanSpeed += (force - stiffness * root.lean - 9 / Math.sqrt(joints) * root.leanSpeed) * seconds;
+      root.lean += root.leanSpeed * seconds;
+      const limit = this.leanLimit(joints);
+      if (Math.abs(root.lean) > limit) {
+        this.topple(stack);
+        return;
+      }
+      const settle2 = 1 - Math.exp(-26 * seconds);
+      for (let i5 = 1; i5 < stack.length; i5++) {
+        const lower = stack[i5 - 1];
+        const upper = stack[i5];
+        const angle = root.lean * (0.35 + 0.65 * i5 / joints);
+        const gap = (lower.r + upper.r) * JOINT;
+        const x3 = lower.x + upper.offset + Math.sin(angle) * gap;
+        const y3 = lower.y - Math.cos(angle) * gap;
+        upper.x += (x3 - upper.x) * settle2;
+        upper.y += (y3 - upper.y) * settle2;
+        upper.angle *= 1 - settle2;
+        upper.vx = lower.vx;
+        upper.vy = 0;
+      }
+      root.angle = Math.atan2(Math.sin(root.angle), Math.cos(root.angle));
+      root.angle *= Math.exp(-6 * seconds);
+    }
+    topple(stack) {
+      const root = stack[0];
+      const side = Math.sign(root.lean) || 1;
+      root.lean = 0;
+      root.leanSpeed = 0;
+      for (let i5 = stack.length - 1; i5 >= 1; i5--) {
+        const ball = stack[i5];
+        ball.fragile = true;
+        this.detach(ball);
+        ball.loose = LOOSE_SECONDS + 0.1 * i5;
+        ball.vx = side * (70 + 38 * i5) * random(0.8, 1.2);
+        ball.vy = -random(10, 60);
+        this.addPowder(ball.x, ball.y + ball.r * 0.8, side * 30, -20, 40);
+        this.addPowder(ball.x, ball.y + ball.r * 0.8, side * 30, -20, 40);
+      }
+    }
+    stepHeld(ball, seconds) {
+      if (!this.pointer) return;
+      const follow = 1 - Math.exp(-28 * seconds);
+      const x3 = clamp3(this.pointer.x + this.grabX, ball.r, this.width - ball.r);
+      const y3 = clamp3(this.pointer.y + this.grabY, ball.r, this.height - ball.r);
+      const oldX = ball.x;
+      ball.y += (y3 - ball.y) * follow;
+      const nextX = ball.x + (x3 - ball.x) * follow;
+      const ground2 = this.surfaces.find((surface) => surface.ground);
+      if (ground2) {
+        ball.y = Math.min(ball.y, this.restingY(ground2, nextX, ball.r));
+      }
+      if (ball.above) ball.x = nextX;
+      else this.moveBall(ball, nextX);
+      ball.vx = (ball.x - oldX) / seconds;
+      ball.vy = 0;
+    }
+    stepFree(ball, seconds) {
+      const oldBottom = ball.y + ball.r;
+      ball.vy += GRAVITY * seconds;
+      const [windX] = this.options.windAt(ball.x, ball.y);
+      ball.vx += windX * 0.25 * seconds / Math.max(1, ball.r / 6);
+      const speed = Math.hypot(ball.vx, ball.vy);
+      if (speed > 380) this.trail(ball, speed, seconds);
+      if (speed > 200 && this.options.hitObstacle?.(ball, speed)) {
+        if (speed > BURST_SPEED * 0.75) {
+          if (ball.above) this.throwApart(ball);
+          this.burst(ball);
+          return;
+        }
+        ball.vx *= -0.35;
+      }
+      const nextX = ball.x + ball.vx * seconds;
+      if (nextX < ball.r || nextX > this.width - ball.r) {
+        if ((ball.fragile || Math.abs(ball.vx) > BURST_SPEED) && !ball.above) {
+          this.burst(ball);
+          return;
+        }
+        ball.vx *= -0.35;
+      }
+      this.moveBall(ball, clamp3(nextX, ball.r, this.width - ball.r));
+      ball.y += ball.vy * seconds;
+      ball.support = null;
+      let landing = null;
+      for (const surface of this.surfaces) {
+        if (ball.x < surface.left || ball.x > surface.right) continue;
+        const rest = this.restingY(surface, ball.x, ball.r);
+        if (ball.y < rest || ball.vy < 0) continue;
+        if (!surface.ground && oldBottom > rest + ball.r + 4 + ball.r * 0.4)
+          continue;
+        if (!landing || surface.y < landing.y) landing = surface;
+      }
+      if (landing) this.land(ball, landing, seconds);
+    }
+    trail(ball, speed, seconds) {
+      this.options.wind.push(
+        ball.x - ball.vx * seconds,
+        ball.y - ball.vy * seconds,
+        ball.x,
+        ball.y,
+        ball.vx * 0.9,
+        ball.vy * 0.9
+      );
+      if (Math.random() < speed * seconds * 0.06) {
+        this.addPowder(
+          ball.x - ball.vx / speed * ball.r,
+          ball.y - ball.vy / speed * ball.r,
+          ball.vx * 0.25,
+          ball.vy * 0.25,
+          22
+        );
+      }
+    }
+    land(ball, surface, seconds) {
+      const rest = this.restingY(surface, ball.x, ball.r);
+      const impact = ball.vy;
+      const limit = ball.fragile ? CRUMBLE_IMPACT : BURST_SPEED + 260;
+      if (impact > limit && !ball.above) {
+        this.burst(ball);
+        return;
+      }
+      if (impact > 130) {
+        for (let i5 = 0; i5 < Math.min(12, impact / 40); i5++) {
+          this.addPowder(
+            ball.x + random(-ball.r, ball.r),
+            rest + ball.r,
+            0,
+            -impact * 0.16,
+            50
+          );
+        }
+        if (ball.above) ball.leanSpeed += random(-1, 1) * (impact / 250);
+      }
+      ball.y = rest;
+      ball.support = surface.id;
+      ball.vy = impact > 170 && !ball.crumb ? -impact * 0.16 : 0;
+      const slope = this.restingY(surface, ball.x + ball.r * 0.5, ball.r) - this.restingY(surface, ball.x - ball.r * 0.5, ball.r);
+      if (Math.abs(slope) > ball.r * 0.25) {
+        ball.vx += slope / ball.r * 90 * seconds;
+      }
+      ball.vx *= Math.exp((ball.above ? -14 : ball.crumb ? -9 : -3.4) * seconds);
+      if (Math.abs(ball.vx) < 3) ball.vx = 0;
+    }
+    collideBalls() {
+      for (const a5 of [...this.balls]) {
+        for (const b3 of [...this.balls]) {
+          if (a5 === b3 || !this.balls.includes(a5) || !this.balls.includes(b3))
+            continue;
+          if (a5.into || b3.into) continue;
+          if (a5.crumb || b3.crumb || a5.sunk > 0 || b3.sunk > 0) continue;
+          if (this.balls.indexOf(a5) > this.balls.indexOf(b3)) continue;
+          const dx = b3.x - a5.x;
+          const dy = b3.y - a5.y;
+          const touching = a5.r + b3.r;
+          if (Math.abs(dx) > touching || Math.abs(dy) > touching) continue;
+          const rootA = this.rootOf(a5);
+          const rootB = this.rootOf(b3);
+          if (rootA === rootB) continue;
+          if (rootA === this.held || rootB === this.held) {
+            this.swing(rootA === this.held ? b3 : a5, dx, dy);
+            continue;
+          }
+          const distance = Math.hypot(dx, dy) || 0.01;
+          const overlap = touching - distance;
+          if (overlap <= 0) continue;
+          const tiny = a5.r < b3.r ? a5 : b3;
+          if (this.isTiny(tiny)) {
+            this.merge(tiny, tiny === a5 ? b3 : a5);
+            continue;
+          }
+          const top = a5.y < b3.y ? a5 : b3;
+          const bottom = top === a5 ? b3 : a5;
+          if (this.canStack(top, bottom)) {
+            this.stack(top, bottom);
+            continue;
+          }
+          if (this.canMerge(top, bottom)) {
+            this.merge(top, bottom);
+            continue;
+          }
+          const speed = Math.hypot(a5.vx - b3.vx, a5.vy - b3.vy);
+          if (a5.loose > 0 && b3.loose > 0) continue;
+          const thrown = Math.hypot(a5.vx, a5.vy) > Math.hypot(b3.vx, b3.vy) ? a5 : b3;
+          const target = thrown === a5 ? b3 : a5;
+          if (speed > KNOCK_SPEED && !thrown.above && thrown.loose <= 0) {
+            this.knock(thrown, target);
+            continue;
+          }
+          this.separate(a5, b3, dx / distance, dy / distance, overlap);
+        }
+      }
+    }
+    swing(target, dx, dy) {
+      const { held, pointer } = this;
+      if (!held || !pointer || target.loose > 0) return;
+      if (Math.hypot(dx, dy) > held.r + target.r) return;
+      const speed = Math.hypot(pointer.vx, pointer.vy);
+      if (speed < SWING_SPEED) return;
+      this.scatter(target, pointer.vx * 0.55, pointer.vy * 0.55 - 60);
+      this.addPowder(target.x, target.y, pointer.vx * 0.2, -30, 60);
+      this.options.wind.shock(target.x, target.y, 160);
+    }
+    scatter(target, vx, vy) {
+      const root = this.rootOf(target);
+      const stack = this.stackOf(target);
+      const wasStacked = root !== target || stack.length > 1;
+      for (let i5 = stack.length - 1; i5 >= 0; i5--) {
+        const ball = stack[i5];
+        ball.fragile = wasStacked;
+        this.detach(ball);
+        const share = clamp3(1 - i5 * 0.16, 0.35, 1) * clamp3(18 / ball.r, 0.6, 1.3);
+        ball.vx = vx * share + random(-70, 70);
+        ball.vy = vy * share - random(20, 120);
+        ball.loose = LOOSE_SECONDS;
+        ball.support = null;
+      }
+      if (root !== target) root.leanSpeed += clamp3(vx * 6e-3, -4, 4);
+    }
+    knock(thrown, target) {
+      const { vx, vy } = thrown;
+      const power = clamp3(thrown.r / target.r, 0.3, 1.2) * 0.6;
+      if (target.below || Math.hypot(vx, vy) > SWING_SPEED) {
+        this.scatter(target, vx * power, vy * power * 0.6 - 50);
+      } else {
+        this.rootOf(target).leanSpeed += clamp3(vx * 8e-3, -5, 5);
+        target.vx += vx * power;
+      }
+      this.burst(thrown);
+    }
+    separate(a5, b3, normalX, normalY, overlap) {
+      const rootA = this.rootOf(a5);
+      const rootB = this.rootOf(b3);
+      const weight = (ball) => 1 / this.stackOf(ball).reduce((sum, part) => sum + part.r * part.r, 0);
+      const lightA = weight(rootA);
+      const lightB = weight(rootB);
+      const steep = Math.abs(normalY) > 0.5;
+      const restsOnB = steep && normalY > 0 && rootB.support !== null;
+      const restsOnA = steep && normalY < 0 && rootA.support !== null;
+      const shareA = restsOnB ? 1 : restsOnA ? 0 : lightA / (lightA + lightB);
+      if (restsOnB) rootA.vx -= (Math.sign(normalX) || 1) * ROLL_OFF;
+      if (restsOnA) rootB.vx += (Math.sign(normalX) || 1) * ROLL_OFF;
+      const shareB = 1 - shareA;
+      for (const part of this.stackOf(rootA))
+        part.x -= normalX * overlap * shareA;
+      for (const part of this.stackOf(rootB))
+        part.x += normalX * overlap * shareB;
+      if (!a5.below) a5.y -= normalY * overlap * shareA;
+      if (!b3.below) b3.y += normalY * overlap * shareB;
+      const grip2 = GRIP * clamp3(1 - (normalX / SLIP_TILT) ** 2, 0, 1);
+      const slide2 = a5.fragile || b3.fragile ? 0 : (b3.vx - a5.vx) * -normalY + (b3.vy - a5.vy) * normalX;
+      rootA.vx += slide2 * -normalY * grip2 * shareA;
+      rootB.vx -= slide2 * -normalY * grip2 * shareB;
+      if (steep) {
+        if (!a5.below) a5.vy += slide2 * normalX * grip2 * shareA;
+        if (!b3.below) b3.vy -= slide2 * normalX * grip2 * shareB;
+      }
+      const approach = (b3.vx - a5.vx) * normalX + (b3.vy - a5.vy) * normalY;
+      if (approach >= 0) return;
+      const push = -approach;
+      rootA.vx -= normalX * push * shareA;
+      rootB.vx += normalX * push * shareB;
+      if (!a5.below) a5.vy -= normalY * push * shareA;
+      if (!b3.below) b3.vy += normalY * push * shareB;
+    }
+    placeSnowman(x3, sizes) {
+      const ground2 = this.surfaces.find((surface) => surface.ground);
+      if (!ground2) return;
+      let below = null;
+      for (const r5 of sizes) {
+        const y3 = below ? below.y - (below.r + r5) * JOINT : this.restingY(ground2, x3, r5);
+        const ball = this.makeBall(x3, y3, r5);
+        if (!below) {
+          ball.look = createLook();
+        }
+        ball.below = below;
+        ball.headAge = 5;
+        if (below) below.above = ball;
+        this.balls.push(ball);
+        below = ball;
+      }
+    }
+    drawBalls(context2, accent2) {
+      for (const ball of this.balls) {
+        if (ball.below || ball === this.held) continue;
+        this.drawStack(context2, ball, accent2);
+      }
+      if (this.held) this.drawStack(context2, this.held, accent2);
+    }
+    drawPowder(context2) {
+      context2.fillStyle = snowColor(BRIGHT);
+      for (const grain2 of this.powder) {
+        context2.globalAlpha = clamp3(grain2.life * 2, 0, 0.9);
+        context2.beginPath();
+        context2.arc(grain2.x, grain2.y, grain2.size, 0, Math.PI * 2);
+        context2.fill();
+      }
+      context2.globalAlpha = 1;
+    }
+    drawStack(context2, root, accent2) {
+      const stack = this.stackOf(root);
+      const head = stack.at(-1);
+      const chest = stack.at(-2);
+      const { look } = root;
+      if (!chest || !look) {
+        this.drawBall(context2, root);
+        return;
+      }
+      drawArms(context2, look, chest, head.headAge);
+      stack.forEach((part, i5) => {
+        this.drawBall(context2, part);
+        const upper = stack[i5 + 1];
+        if (upper) this.drawSeam(context2, part, upper);
+      });
+      for (const part of stack) {
+        if (part === head || part === root && part !== chest) continue;
+        drawButtons(context2, part, head.headAge);
+      }
+      const tilt = Math.atan2(head.x - chest.x, chest.y - head.y);
+      drawScarf(context2, look, head, chest, accent2, head.headAge);
+      drawFace(context2, look, head, tilt, head.headAge);
+    }
+    drawSeam(context2, lower, upper) {
+      context2.save();
+      context2.beginPath();
+      context2.arc(lower.x, lower.y, lower.r, 0, Math.PI * 2);
+      context2.clip();
+      context2.fillStyle = snowColor([120, 142, 184], 0.38, 0.16);
+      context2.beginPath();
+      context2.arc(
+        upper.x + upper.r * 0.05,
+        upper.y + upper.r * 0.1,
+        upper.r,
+        0,
+        Math.PI * 2
+      );
+      context2.fill();
+      context2.restore();
+    }
+    drawBall(context2, ball) {
+      const draw = ball.crumb ? drawStippledLump : drawStippledBall;
+      if (ball.sunk <= 0) {
+        draw(context2, ball.x, ball.y, ball.r, ball.angle, ball.grainX);
+        return;
+      }
+      const part = ease(Math.min(1, ball.sunk));
+      context2.save();
+      context2.translate(ball.x, ball.y + ball.r);
+      context2.scale(1 + part * 0.7, 1 - part);
+      draw(context2, 0, -ball.r, ball.r, ball.angle, ball.grainX);
+      context2.restore();
+    }
+    leanLimit(joints) {
+      return 0.66 / Math.sqrt(joints);
+    }
+  };
+
+  // src/main-features/appearance/snow/page-snow.ts
+  var PAGE_LAYER = "15";
+  var MAX_RADIUS = 54;
+  var MIN_RADIUS = 16;
+  var MAX_BALLS = 40;
+  var MELT_SECONDS = 25;
+  var ACCENT_MS = 1e3;
+  var COVERING_UI = ".base-window, .dmenu, .smpp-popup, #quickSettings, .smpp-tray, .smpp-updates-splash, .smpp-widget-dragging";
+  var user = {};
+  var balls = null;
+  var canvas = null;
+  var context = null;
+  var grip = null;
+  var surfaces = [];
+  var holding = false;
+  var drawn = false;
+  var accent = "";
+  var accentTime = -Infinity;
+  var time = 0;
+  function beginSnowSurfaces() {
+    surfaces = [];
+  }
+  function addSnowSurface(surface) {
+    surfaces.push(surface);
+  }
+  function resize2() {
+    if (!canvas || !context || !balls) return;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    balls.setSize(window.innerWidth, window.innerHeight, MAX_RADIUS);
+  }
+  function isCovered(event) {
+    return document.querySelector(".smpp-widget-edit-mode") !== null || event.target instanceof Element && event.target.closest(COVERING_UI) !== null;
+  }
+  function placeGrip() {
+    if (!grip || !balls) return;
+    const ball = balls.grippable;
+    grip.hidden = !ball;
+    grip.classList.toggle("smpp-snow-grip-holding", holding);
+    if (!ball) return;
+    const size = Math.max(ball.r, 9) * 2;
+    Object.assign(grip.style, {
+      width: `${size}px`,
+      height: `${size}px`,
+      transform: `translate(${ball.x - size / 2}px, ${ball.y - size / 2}px)`
+    });
+  }
+  function onPointerMove2(event) {
+    if (!balls) return;
+    if (holding && event.buttons === 0) onRelease();
+    if (!holding && (isCovered(event) || event.buttons !== 0)) {
+      balls.leavePointer();
+    } else {
+      balls.movePointer(event.clientX, event.clientY, performance.now());
+    }
+    placeGrip();
+  }
+  function onPointerLeave() {
+    balls?.leavePointer();
+    placeGrip();
+  }
+  function onGrab(event) {
+    if (!balls || !grip || event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    balls.movePointer(event.clientX, event.clientY, performance.now());
+    holding = balls.grab(event.clientX, event.clientY);
+    if (holding) grip.setPointerCapture(event.pointerId);
+    placeGrip();
+  }
+  function onRelease() {
+    if (!holding) return;
+    holding = false;
+    balls?.release(performance.now());
+    placeGrip();
+  }
+  function startSnowPlay() {
+    if (balls) return;
+    canvas = document.createElement("canvas");
+    canvas.className = "smpp-snow-balls";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.zIndex = PAGE_LAYER;
+    context = canvas.getContext("2d");
+    grip = document.createElement("div");
+    grip.className = "smpp-snow-grip";
+    grip.setAttribute("aria-hidden", "true");
+    grip.style.zIndex = PAGE_LAYER;
+    grip.hidden = true;
+    grip.addEventListener("pointerdown", onGrab);
+    document.documentElement.append(canvas, grip);
+    balls = new SnowBalls({
+      windAt: (x3, y3) => pageWindAt(x3, y3, time),
+      wind: pageWind,
+      maxBalls: MAX_BALLS,
+      rollStart: 46,
+      growth: 1.8,
+      minRadius: MIN_RADIUS
+    });
+    resize2();
+    startPageWind(user);
+    window.addEventListener("resize", resize2);
+    window.addEventListener("pointerup", onRelease, true);
+    window.addEventListener("pointercancel", onRelease, true);
+    window.addEventListener("pointermove", onPointerMove2, {
+      capture: true,
+      passive: true
+    });
+    document.documentElement.addEventListener("pointerleave", onPointerLeave);
+  }
+  function stepSnowPlay(now, seconds, melting) {
+    if (!balls || !canvas || !context) return false;
+    time = now;
+    if (melting) balls.melt(seconds / MELT_SECONDS);
+    balls.setSurfaces(surfaces);
+    balls.step(seconds);
+    placeGrip();
+    if (now - accentTime > ACCENT_MS) {
+      accentTime = now;
+      accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim();
+    }
+    if (!balls.isEmpty || drawn) {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      balls.drawBalls(context, accent);
+      balls.drawPowder(context);
+      drawn = !balls.isEmpty;
+    }
+    return balls.count > 0;
+  }
+  function stopSnowPlay() {
+    if (!balls) return;
+    stopPageWind(user);
+    window.removeEventListener("resize", resize2);
+    window.removeEventListener("pointerup", onRelease, true);
+    window.removeEventListener("pointercancel", onRelease, true);
+    window.removeEventListener("pointermove", onPointerMove2, { capture: true });
+    document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+    canvas?.remove();
+    grip?.remove();
+    balls = null;
+    canvas = null;
+    context = null;
+    grip = null;
+    surfaces = [];
+    holding = false;
+    drawn = false;
+  }
+
+  // src/main-features/appearance/snow/snow-grain.ts
+  var grain = null;
+  function grainTile() {
+    if (grain) return grain;
+    const size = 96;
+    grain = document.createElement("canvas");
+    grain.width = grain.height = size;
+    const context2 = grain.getContext("2d");
+    if (!context2) return grain;
+    const image = context2.createImageData(size, size);
+    for (let i5 = 0; i5 < size * size; i5++) {
+      const roll = Math.random();
+      const o6 = i5 * 4;
+      if (roll < 0.24) {
+        image.data[o6] = 160;
+        image.data[o6 + 1] = 178;
+        image.data[o6 + 2] = 212;
+        image.data[o6 + 3] = 18 + Math.random() * 42;
+      } else if (roll < 0.4) {
+        image.data[o6] = image.data[o6 + 1] = image.data[o6 + 2] = 255;
+        image.data[o6 + 3] = 90 + Math.random() * 140;
+      }
+    }
+    context2.putImageData(image, 0, 0);
+    return grain;
+  }
+
   // src/main-features/appearance/snow-accumulation.ts
   var CAP_STYLE = "lodge";
   var GROUND_SNOW = true;
@@ -5821,10 +7949,10 @@ Is it scaring you off?`,
   var REFERENCE_AMOUNT = 150;
   var MIN_FILL_SECONDS = 70;
   var MAX_FILL_SECONDS = 420;
-  var MELT_SECONDS = 25;
+  var MELT_SECONDS2 = 25;
   var ARRIVAL_MS = 8e3;
   var ARRIVAL_FILL = 0.25;
-  var ROOM_ABOVE = CAP_STYLE === "dune" ? 26 : 16;
+  var ROOM_ABOVE = CAP_STYLE === "dune" ? 26 : 28;
   var ROOM_SIDE = 10;
   var RESOLUTION = 2;
   var PILE_MS = 100;
@@ -5835,6 +7963,11 @@ Is it scaring you off?`,
   var FADE_IN_SECONDS = 1.2;
   var FADE_OUT_SECONDS = 0.6;
   var CANVAS_CLASS = "smpp-snow-cap";
+  var CAP_TINT = 0.38;
+  var EXCESS_KEPT = 0.996;
+  var END_ROUNDING = 10;
+  var CAP_PILE_LIMIT = 26;
+  var GROUND_PILE_LIMIT = 46;
   function makeNoise(lengths) {
     const total = lengths.length;
     return lengths.map((length, i5) => ({
@@ -5870,8 +8003,8 @@ Is it scaring you off?`,
     return (x3) => {
       const dune = dunes.find((d3) => x3 < d3.start + d3.length) ?? dunes.at(-1);
       if (!dune) return 0;
-      const t5 = Math.max(0, Math.min(1, (x3 - dune.start) / dune.length));
-      const shape = t5 < crest ? 0.5 - 0.5 * Math.cos(Math.PI * t5 / crest) : 0.5 + 0.5 * Math.cos(Math.PI * (t5 - crest) / (1 - crest));
+      const t6 = Math.max(0, Math.min(1, (x3 - dune.start) / dune.length));
+      const shape = t6 < crest ? 0.5 - 0.5 * Math.cos(Math.PI * t6 / crest) : 0.5 + 0.5 * Math.cos(Math.PI * (t6 - crest) / (1 - crest));
       return shape * dune.height;
     };
   }
@@ -5902,6 +8035,8 @@ Is it scaring you off?`,
         Math.min(3 + 7 * scale, height * 0.2, Math.max(0, room - 2))
       ),
       owed: 0,
+      disturbed: false,
+      revision: (like?.revision ?? 0) + 1,
       alpha: like?.alpha ?? 0,
       lastFrame: like?.lastFrame ?? -1
     };
@@ -5919,8 +8054,8 @@ Is it scaring you off?`,
     for (let i5 = 0; i5 < columns; i5++) {
       const x3 = from + i5 / RESOLUTION;
       const fromEnd = Math.max(0, Math.min(x3 - from, to - x3));
-      const t5 = 1 - Math.min(1, fromEnd / endLength);
-      const end = ground2 ? 1 : Math.sqrt(Math.max(0, 1 - t5 * t5));
+      const t6 = 1 - Math.min(1, fromEnd / endLength);
+      const end = ground2 ? 1 : Math.sqrt(Math.max(0, 1 - t6 * t6));
       const full = ground2 ? 0 : 1 - smoothstep(endLength, endLength * 4, fromEnd);
       const shape = Math.max(dunes(x3), 0.7 * full);
       capacity[i5] = maxPile * (0.45 + 0.55 * shape) * end;
@@ -5950,7 +8085,9 @@ Is it scaring you off?`,
   function fillOf(cap) {
     if (cap.capacityTotal <= 0) return 0;
     let total = 0;
-    for (const value of cap.pile) total += value;
+    for (let i5 = 0; i5 < cap.pile.length; i5++) {
+      total += Math.min(cap.pile[i5] ?? 0, cap.capacity[i5] ?? 0);
+    }
     return Math.min(1, total / cap.capacityTotal);
   }
   var BUMP_SIGMA = 4 * RESOLUTION;
@@ -5963,8 +8100,9 @@ Is it scaring you off?`,
     const to = Math.min(cap.pile.length - 1, Math.ceil(center + reach));
     for (let i5 = from; i5 <= to; i5++) {
       const d3 = (i5 - center) / BUMP_SIGMA;
-      const value = (cap.pile[i5] ?? 0) + BUMP_AMOUNT * Math.exp(-0.5 * d3 * d3);
-      cap.pile[i5] = Math.min(cap.capacity[i5] ?? 0, value);
+      const current = cap.pile[i5] ?? 0;
+      const value = current + BUMP_AMOUNT * Math.exp(-0.5 * d3 * d3);
+      cap.pile[i5] = Math.min(Math.max(current, cap.capacity[i5] ?? 0), value);
     }
   }
   function settle(cap) {
@@ -5974,10 +8112,18 @@ Is it scaring you off?`,
       const self2 = h4[i5] ?? 0;
       const left = h4[i5 - 1] ?? self2;
       const right = h4[i5 + 1] ?? self2;
+      const capacity = cap.capacity[i5] ?? 0;
+      const excess = Math.max(0, self2 - capacity);
       next[i5] = Math.min(
-        cap.capacity[i5] ?? 0,
+        capacity + excess * EXCESS_KEPT,
         self2 + 0.2 * (left + right - 2 * self2)
       );
+      if (excess > 0.05) cap.disturbed = true;
+    }
+    if (!cap.ground) {
+      for (const end of [0, h4.length - 1]) {
+        next[end] = Math.min(next[end] ?? 0, cap.capacity[end] ?? 0);
+      }
     }
     cap.pile = next;
   }
@@ -5992,6 +8138,11 @@ Is it scaring you off?`,
     );
   }
   function pileUp(cap, seconds) {
+    if (cap.disturbed) {
+      cap.disturbed = false;
+      settle(cap);
+      cap.revision++;
+    }
     if (fillOf(cap) >= 0.995) return false;
     cap.owed += cap.capacityTotal / BUMP_AREA * 1.5 * seconds / fillSeconds();
     const count = Math.floor(cap.owed);
@@ -6018,7 +8169,7 @@ Is it scaring you off?`,
     for (let i5 = 0; i5 < columns; i5++) {
       const x3 = cap.from + i5 / RESOLUTION;
       const pace = 0.7 + 0.6 * noiseAt(cap.droops, x3 * 1.7);
-      const value = (cap.pile[i5] ?? 0) - (cap.capacity[i5] ?? 0) * pace * seconds / MELT_SECONDS;
+      const value = (cap.pile[i5] ?? 0) - (cap.capacity[i5] ?? 0) * pace * seconds / MELT_SECONDS2;
       cap.pile[i5] = Math.max(0, value);
       if (value > 0) left = true;
     }
@@ -6033,8 +8184,8 @@ Is it scaring you off?`,
     return next;
   }
   var smoothstep = (from, to, x3) => {
-    const t5 = Math.max(0, Math.min(1, (x3 - from) / (to - from)));
-    return t5 * t5 * (3 - 2 * t5);
+    const t6 = Math.max(0, Math.min(1, (x3 - from) / (to - from)));
+    return t6 * t6 * (3 - 2 * t6);
   };
   function blur(values, radius) {
     let current = values;
@@ -6104,6 +8255,16 @@ Is it scaring you off?`,
       }
     }
     const softHang = blur(hang, 5 * RESOLUTION);
+    if (CAP_STYLE !== "dune" && !cap.ground) {
+      const reach = Math.min((cap.to - cap.from) / 2, END_ROUNDING);
+      for (let i5 = 0; i5 < columns; i5++) {
+        const fromEnd = Math.min(i5, columns - 1 - i5) / RESOLUTION;
+        if (fromEnd >= reach) continue;
+        const round = Math.sqrt(1 - (1 - fromEnd / reach) ** 2);
+        pile[i5] = (pile[i5] ?? 0) * round;
+        softHang[i5] = (softHang[i5] ?? 0) * round;
+      }
+    }
     const top = [];
     const bottom = [];
     for (let i5 = 0; i5 < columns; i5++) {
@@ -6120,111 +8281,89 @@ Is it scaring you off?`,
     }
     return [...top, ...bottom.reverse()];
   }
-  function tracePath(context, points, dx, dy) {
-    context.beginPath();
+  function tracePath(context2, points, dx, dy) {
+    context2.beginPath();
     points.forEach(([x3, y3], i5) => {
-      if (i5 === 0) context.moveTo(x3 + dx, y3 + dy);
-      else context.lineTo(x3 + dx, y3 + dy);
+      if (i5 === 0) context2.moveTo(x3 + dx, y3 + dy);
+      else context2.lineTo(x3 + dx, y3 + dy);
     });
-    context.closePath();
+    context2.closePath();
   }
-  var grain = null;
-  function grainTile() {
-    if (grain) return grain;
-    const size = 96;
-    grain = document.createElement("canvas");
-    grain.width = grain.height = size;
-    const context = grain.getContext("2d");
-    if (!context) return grain;
-    const image = context.createImageData(size, size);
-    for (let i5 = 0; i5 < size * size; i5++) {
-      const roll = Math.random();
-      const o5 = i5 * 4;
-      if (roll < 0.24) {
-        image.data[o5] = 160;
-        image.data[o5 + 1] = 178;
-        image.data[o5 + 2] = 212;
-        image.data[o5 + 3] = 18 + Math.random() * 42;
-      } else if (roll < 0.4) {
-        image.data[o5] = image.data[o5 + 1] = image.data[o5 + 2] = 255;
-        image.data[o5 + 3] = 90 + Math.random() * 140;
-      }
-    }
-    context.putImageData(image, 0, 0);
-    return grain;
-  }
-  function drawCap(context, cap, x3, y3) {
+  function drawCap(context2, cap, x3, y3) {
     const points = outline(cap);
     if (!points) return;
-    if (CAP_STYLE === "dune" || cap.ground) {
-      drawDuneCap(context, cap, points, x3, y3);
+    if (CAP_STYLE === "dune") {
+      drawDuneCap(context2, cap, points, x3, y3);
       return;
     }
-    const gradient = context.createLinearGradient(
-      0,
-      y3 - 4,
-      0,
-      y3 + Math.max(4, cap.maxHang)
+    const bottom = y3 + cap.maxHang + cap.radius + 4;
+    context2.save();
+    tracePath(context2, points, x3, y3);
+    context2.shadowColor = "rgba(10, 20, 45, 0.25)";
+    context2.shadowBlur = 4;
+    context2.shadowOffsetY = cap.ground ? 0 : 1.5;
+    context2.fillStyle = litSnow();
+    context2.fill();
+    context2.shadowColor = "transparent";
+    context2.clip();
+    shadeStippledPile(
+      context2,
+      cap.pile,
+      1 / RESOLUTION,
+      x3 + cap.from,
+      y3,
+      bottom,
+      cap.ground ? 13 : 5 + 7 * cap.scale
     );
-    gradient.addColorStop(0, "rgb(253, 254, 255)");
-    gradient.addColorStop(0.45, "rgb(243, 247, 253)");
-    gradient.addColorStop(1, "rgb(206, 219, 236)");
-    context.save();
-    tracePath(context, points, x3, y3);
-    context.shadowColor = "rgba(10, 20, 45, 0.25)";
-    context.shadowBlur = 4;
-    context.shadowOffsetY = 1.5;
-    context.fillStyle = gradient;
-    context.fill();
-    context.restore();
+    context2.restore();
   }
-  var SHADE = [200, 214, 238];
-  function drawDuneCap(context, cap, points, x3, y3) {
+  var SHADE2 = [200, 214, 238];
+  function drawDuneCap(context2, cap, points, x3, y3) {
     let peak = 0;
     for (const value of cap.capacity) peak = Math.max(peak, value);
     const bottom = y3 + Math.max(2, cap.maxHang) + cap.radius;
     const top = y3 - peak - 2;
-    const body = context.createLinearGradient(0, top, 0, bottom);
-    body.addColorStop(0, "rgb(253, 254, 255)");
-    body.addColorStop(0.6, "rgb(244, 247, 253)");
-    body.addColorStop(1, "rgb(228, 235, 247)");
-    context.save();
-    tracePath(context, points, x3, y3);
-    context.shadowColor = cap.ground ? "rgba(10, 20, 45, 0.12)" : "rgba(10, 20, 45, 0.14)";
-    context.shadowBlur = 6;
-    context.shadowOffsetY = cap.ground ? 0 : 2;
-    context.fillStyle = body;
-    context.fill();
-    context.shadowColor = "rgba(255, 255, 255, 0.55)";
-    context.shadowBlur = 2;
-    context.shadowOffsetY = 0;
-    context.fill();
-    context.shadowColor = "transparent";
-    context.clip();
+    const body = context2.createLinearGradient(0, top, 0, bottom);
+    body.addColorStop(0, snowColor([253, 254, 255], CAP_TINT));
+    body.addColorStop(0.6, snowColor([244, 247, 253], CAP_TINT));
+    body.addColorStop(1, snowColor([228, 235, 247], CAP_TINT));
+    context2.save();
+    tracePath(context2, points, x3, y3);
+    context2.shadowColor = cap.ground ? "rgba(10, 20, 45, 0.12)" : "rgba(10, 20, 45, 0.14)";
+    context2.shadowBlur = 6;
+    context2.shadowOffsetY = cap.ground ? 0 : 2;
+    context2.fillStyle = body;
+    context2.fill();
+    context2.shadowColor = "rgba(255, 255, 255, 0.55)";
+    context2.shadowBlur = 2;
+    context2.shadowOffsetY = 0;
+    context2.fill();
+    context2.shadowColor = "transparent";
+    context2.clip();
     const lighting = slopeLighting(cap, points);
     if (lighting) {
       const height = bottom - top;
       const lean = 0.9;
-      context.save();
-      context.translate(x3 + cap.from, top);
-      context.transform(1, 0, -lean, 1, 0, 0);
-      context.imageSmoothingEnabled = true;
-      context.drawImage(lighting, 0, 0, lighting.width / RESOLUTION, height);
-      context.restore();
+      context2.save();
+      context2.translate(x3 + cap.from, top);
+      context2.transform(1, 0, -lean, 1, 0, 0);
+      context2.imageSmoothingEnabled = true;
+      context2.drawImage(lighting, 0, 0, lighting.width / RESOLUTION, height);
+      context2.restore();
     }
-    const pattern = context.createPattern(grainTile(), "repeat");
+    const pattern = context2.createPattern(grainTile(), "repeat");
     if (pattern) {
       const speck = 1 / Math.max(1, window.devicePixelRatio || 1);
       pattern.setTransform(new DOMMatrix([speck, 0, 0, speck, x3, y3]));
-      context.fillStyle = pattern;
-      context.fillRect(
+      context2.fillStyle = pattern;
+      context2.fillRect(
         x3 + cap.from - 1,
         top,
         cap.to - cap.from + 2,
         bottom - top + 2
       );
     }
-    context.restore();
+    context2.restore();
   }
   var lightingCanvas = null;
   function slopeLighting(cap, points) {
@@ -6240,27 +8379,27 @@ Is it scaring you off?`,
     }
     const soft = blur(slopes, 6 * RESOLUTION);
     lightingCanvas ??= document.createElement("canvas");
-    const canvas = lightingCanvas;
-    canvas.width = width;
-    canvas.height = 1;
-    const context = canvas.getContext("2d");
-    if (!context) return null;
-    const row2 = context.createImageData(width, 1);
+    const canvas2 = lightingCanvas;
+    canvas2.width = width;
+    canvas2.height = 1;
+    const context2 = canvas2.getContext("2d");
+    if (!context2) return null;
+    const row2 = context2.createImageData(width, 1);
     for (let i5 = 0; i5 < width; i5++) {
       const slope = (soft[i5] ?? 0) * 4.5;
-      const o5 = i5 * 4;
+      const o6 = i5 * 4;
       if (slope < 0) {
-        row2.data[o5] = SHADE[0];
-        row2.data[o5 + 1] = SHADE[1];
-        row2.data[o5 + 2] = SHADE[2];
-        row2.data[o5 + 3] = Math.min(1, -slope) * 190;
+        row2.data[o6] = SHADE2[0];
+        row2.data[o6 + 1] = SHADE2[1];
+        row2.data[o6 + 2] = SHADE2[2];
+        row2.data[o6 + 3] = Math.min(1, -slope) * 190;
       } else {
-        row2.data[o5] = row2.data[o5 + 1] = row2.data[o5 + 2] = 255;
-        row2.data[o5 + 3] = Math.min(1, slope) * 150;
+        row2.data[o6] = row2.data[o6 + 1] = row2.data[o6 + 2] = 255;
+        row2.data[o6 + 3] = Math.min(1, slope) * 150;
       }
     }
-    context.putImageData(row2, 0, 0);
-    return canvas;
+    context2.putImageData(row2, 0, 0);
+    return canvas2;
   }
   var boards = /* @__PURE__ */ new Map();
   var caps = /* @__PURE__ */ new WeakMap();
@@ -6402,15 +8541,15 @@ Is it scaring you off?`,
     return cap;
   }
   function createBoard(widget) {
-    const canvas = document.createElement("canvas");
-    canvas.className = CANVAS_CLASS;
-    canvas.setAttribute("aria-hidden", "true");
-    const context = canvas.getContext("2d");
-    if (!context) return null;
+    const canvas2 = document.createElement("canvas");
+    canvas2.className = CANVAS_CLASS;
+    canvas2.setAttribute("aria-hidden", "true");
+    const context2 = canvas2.getContext("2d");
+    if (!context2) return null;
     const board = {
       widget,
-      canvas,
-      context,
+      canvas: canvas2,
+      context: context2,
       surfaces: [],
       fading: /* @__PURE__ */ new Set(),
       lastScan: 0,
@@ -6471,8 +8610,24 @@ Is it scaring you off?`,
       if (cap && cap.lastFrame >= tick - 1) cap.lastFrame = tick;
     }
   }
+  function addPlaySurface(cap, left, top, scale) {
+    addSnowSurface({
+      id: cap,
+      left: left + cap.from * scale,
+      right: left + cap.to * scale,
+      y: top,
+      column: scale / RESOLUTION,
+      heights: cap.pile,
+      limit: cap.ground ? GROUND_PILE_LIMIT : CAP_PILE_LIMIT,
+      ground: cap.ground,
+      touch: () => {
+        cap.disturbed = true;
+        cap.revision++;
+      }
+    });
+  }
   function render(board, seconds) {
-    const { widget, canvas, context } = board;
+    const { widget, canvas: canvas2, context: context2 } = board;
     if (widget.classList.contains("smpp-widget-dragging")) {
       keepAlive(board);
       return;
@@ -6507,44 +8662,53 @@ Is it scaring you off?`,
     };
     for (const surface of board.surfaces) place(surface, true);
     for (const surface of [...board.fading]) place(surface, false);
-    const key = `${width}x${height}|` + placed.map(
-      ([cap, { x: x3, y: y3, scaleX, scaleY }]) => `${x3.toFixed(2)},${y3.toFixed(2)},${scaleX.toFixed(4)},${scaleY.toFixed(4)},${cap.width},${fillOf(cap).toFixed(4)},${cap.alpha.toFixed(3)}`
+    const panel = widget.closest(".smpp-widget-pannel")?.getBoundingClientRect();
+    for (const [cap, { x: x3, y: y3, scaleX }] of placed) {
+      const top = frame2.top + y3 * frame2.scaleY;
+      if (cap.alpha < 0.5) continue;
+      if (panel && (top < panel.top - 4 || top > panel.bottom)) continue;
+      const scale = scaleX * frame2.scaleX;
+      const left = frame2.left + x3 * frame2.scaleX;
+      addPlaySurface(cap, left, top, scale);
+    }
+    const key = `${getSnowTint()}|${width}x${height}|` + placed.map(
+      ([cap, { x: x3, y: y3, scaleX, scaleY }]) => `${x3.toFixed(2)},${y3.toFixed(2)},${scaleX.toFixed(4)},${scaleY.toFixed(4)},${cap.width},${cap.revision},${fillOf(cap).toFixed(4)},${cap.alpha.toFixed(3)}`
     ).join("|");
     if (key === board.drawnKey) return;
     board.drawnKey = key;
     const dpr = window.devicePixelRatio || 1;
     const pixelWidth = Math.round(width * dpr);
     const pixelHeight = Math.round(height * dpr);
-    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
-      canvas.width = pixelWidth;
-      canvas.height = pixelHeight;
+    if (canvas2.width !== pixelWidth || canvas2.height !== pixelHeight) {
+      canvas2.width = pixelWidth;
+      canvas2.height = pixelHeight;
     }
-    Object.assign(canvas.style, {
+    Object.assign(canvas2.style, {
       width: `${width}px`,
       height: `${height}px`,
       left: `${-borderLeft - ROOM_SIDE}px`,
       top: `${-borderTop - ROOM_ABOVE}px`
     });
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    context.clearRect(0, 0, width, height);
+    context2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context2.clearRect(0, 0, width, height);
     for (const [cap, { x: x3, y: y3, scaleX, scaleY, clip }] of placed) {
       if (cap.alpha <= 0) continue;
-      context.save();
+      context2.save();
       if (clip) {
-        context.beginPath();
-        context.rect(
+        context2.beginPath();
+        context2.rect(
           clip.x + ROOM_SIDE,
           clip.y + ROOM_ABOVE,
           clip.width,
           clip.height
         );
-        context.clip();
+        context2.clip();
       }
-      context.globalAlpha = cap.alpha;
-      context.translate(x3 + ROOM_SIDE, y3 + ROOM_ABOVE);
-      context.scale(scaleX, scaleY);
-      drawCap(context, cap, 0, 0);
-      context.restore();
+      context2.globalAlpha = cap.alpha;
+      context2.translate(x3 + ROOM_SIDE, y3 + ROOM_ABOVE);
+      context2.scale(scaleX, scaleY);
+      drawCap(context2, cap, 0, 0);
+      context2.restore();
     }
   }
   function findWidgets() {
@@ -6564,6 +8728,7 @@ Is it scaring you off?`,
     if (pileNow) lastPile = now;
     const melting = snowfall <= 0;
     let snowLeft = false;
+    beginSnowSurfaces();
     const widgets3 = new Set(findWidgets());
     for (const [widget, board] of boards) {
       if (!widgets3.has(widget) || !widget.isConnected) {
@@ -6600,29 +8765,30 @@ Is it scaring you off?`,
     }
     if (GROUND_SNOW && stepGround(pileNow, seconds, melting, frameSeconds))
       snowLeft = true;
+    if (stepSnowPlay(now, frameSeconds, melting)) snowLeft = true;
     if (melting && !snowLeft) stopSnowAccumulation();
   }
-  var GROUND_HEIGHT = 24;
+  var GROUND_HEIGHT = 50;
   var ground = null;
   function stepGround(pileNow, seconds, melting, frameSeconds) {
     if (!ground) {
       if (melting) return false;
-      const canvas2 = document.createElement("canvas");
-      canvas2.className = "smpp-snow-ground";
-      canvas2.setAttribute("aria-hidden", "true");
-      Object.assign(canvas2.style, {
+      const canvas3 = document.createElement("canvas");
+      canvas3.className = "smpp-snow-ground";
+      canvas3.setAttribute("aria-hidden", "true");
+      Object.assign(canvas3.style, {
         position: "fixed",
         left: "0",
         bottom: "0",
         zIndex: "999998",
         pointerEvents: "none"
       });
-      const context2 = canvas2.getContext("2d");
-      if (!context2) return false;
-      ground = { canvas: canvas2, context: context2, cap: null, drawnKey: "" };
+      const context3 = canvas3.getContext("2d");
+      if (!context3) return false;
+      ground = { canvas: canvas3, context: context3, cap: null, drawnKey: "" };
     }
-    const { canvas, context } = ground;
-    if (!canvas.isConnected) document.documentElement.appendChild(canvas);
+    const { canvas: canvas2, context: context2 } = ground;
+    if (!canvas2.isConnected) document.documentElement.appendChild(canvas2);
     const width = document.documentElement.clientWidth || window.innerWidth;
     let cap = ground.cap;
     if (!cap || cap.width !== width) {
@@ -6642,23 +8808,24 @@ Is it scaring you off?`,
       pileUp(cap, seconds);
     }
     cap.alpha = Math.min(1, cap.alpha + frameSeconds / FADE_IN_SECONDS);
-    const key = `${width}|${fillOf(cap).toFixed(4)}|${cap.alpha.toFixed(3)}`;
+    addPlaySurface(cap, 0, window.innerHeight + 2, 1);
+    const key = `${getSnowTint()}|${width}|${cap.revision}|${fillOf(cap).toFixed(4)}|${cap.alpha.toFixed(3)}`;
     if (key !== ground.drawnKey) {
       ground.drawnKey = key;
       const dpr = window.devicePixelRatio || 1;
       const pixelWidth = Math.round(width * dpr);
       const pixelHeight = Math.round(GROUND_HEIGHT * dpr);
-      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
-        canvas.width = pixelWidth;
-        canvas.height = pixelHeight;
+      if (canvas2.width !== pixelWidth || canvas2.height !== pixelHeight) {
+        canvas2.width = pixelWidth;
+        canvas2.height = pixelHeight;
       }
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${GROUND_HEIGHT}px`;
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      context.clearRect(0, 0, width, GROUND_HEIGHT);
-      context.globalAlpha = cap.alpha;
-      drawCap(context, cap, 0, GROUND_HEIGHT + 2);
-      context.globalAlpha = 1;
+      canvas2.style.width = `${width}px`;
+      canvas2.style.height = `${GROUND_HEIGHT}px`;
+      context2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      context2.clearRect(0, 0, width, GROUND_HEIGHT);
+      context2.globalAlpha = cap.alpha;
+      drawCap(context2, cap, 0, GROUND_HEIGHT + 2);
+      context2.globalAlpha = 1;
     }
     return left;
   }
@@ -6669,12 +8836,14 @@ Is it scaring you off?`,
     if (snowfall > 0 && frame === null) {
       lastPile = performance.now();
       lastFrameTime = lastPile;
+      startSnowPlay();
       frame = requestAnimationFrame(step);
     }
   }
   function stopSnowAccumulation() {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
+    stopSnowPlay();
     for (const board of boards.values()) board.canvas.remove();
     boards.clear();
     ground?.canvas.remove();
@@ -6704,10 +8873,10 @@ Is it scaring you off?`,
   }
   function drawNugget() {
     const size = 32;
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = size;
-    const context = canvas.getContext("2d");
-    if (!context) return canvas;
+    const canvas2 = document.createElement("canvas");
+    canvas2.width = canvas2.height = size;
+    const context2 = canvas2.getContext("2d");
+    if (!context2) return canvas2;
     const center = size / 2;
     const radius = size * 0.34;
     const squash = 0.8 + Math.random() * 0.2;
@@ -6724,19 +8893,19 @@ Is it scaring you off?`,
         center + x3 * Math.sin(tilt) + y3 * Math.cos(tilt)
       ]);
     }
-    context.beginPath();
+    context2.beginPath();
     points.forEach((point, i5) => {
       const next = points[(i5 + 1) % count] ?? point;
       const midX = (point[0] + next[0]) / 2;
       const midY = (point[1] + next[1]) / 2;
       if (i5 === 0) {
-        const last = points[count - 1] ?? point;
-        context.moveTo((last[0] + point[0]) / 2, (last[1] + point[1]) / 2);
+        const last2 = points[count - 1] ?? point;
+        context2.moveTo((last2[0] + point[0]) / 2, (last2[1] + point[1]) / 2);
       }
-      context.quadraticCurveTo(point[0], point[1], midX, midY);
+      context2.quadraticCurveTo(point[0], point[1], midX, midY);
     });
-    context.closePath();
-    const gradient = context.createRadialGradient(
+    context2.closePath();
+    const gradient = context2.createRadialGradient(
       center - radius * 0.25,
       center - radius * 0.3,
       0,
@@ -6744,30 +8913,30 @@ Is it scaring you off?`,
       center,
       radius * 1.05
     );
-    gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
-    gradient.addColorStop(0.6, "rgba(246, 249, 255, 0.95)");
-    gradient.addColorStop(1, "rgba(220, 230, 245, 0.8)");
-    context.fillStyle = gradient;
-    context.shadowColor = "rgba(255, 255, 255, 0.7)";
-    context.shadowBlur = size * 0.12;
-    context.fill();
-    return canvas;
+    gradient.addColorStop(0, snowColor([255, 255, 255]));
+    gradient.addColorStop(0.6, snowColor([246, 249, 255], 1, 0.95));
+    gradient.addColorStop(1, snowColor([220, 230, 245], 1, 0.8));
+    context2.fillStyle = gradient;
+    context2.shadowColor = snowColor([255, 255, 255], 1, 0.7);
+    context2.shadowBlur = size * 0.12;
+    context2.fill();
+    return canvas2;
   }
   function drawStreak() {
-    const canvas = document.createElement("canvas");
-    canvas.width = 4;
-    canvas.height = 80;
-    const context = canvas.getContext("2d");
-    if (!context) return canvas;
-    const gradient = context.createLinearGradient(0, 0, 0, 80);
+    const canvas2 = document.createElement("canvas");
+    canvas2.width = 4;
+    canvas2.height = 80;
+    const context2 = canvas2.getContext("2d");
+    if (!context2) return canvas2;
+    const gradient = context2.createLinearGradient(0, 0, 0, 80);
     gradient.addColorStop(0, "rgba(215, 228, 242, 0)");
     gradient.addColorStop(0.7, "rgba(215, 228, 242, 0.55)");
     gradient.addColorStop(1, "rgba(235, 243, 252, 0.95)");
-    context.fillStyle = gradient;
-    context.beginPath();
-    context.roundRect(1, 0, 2, 80, 1);
-    context.fill();
-    return canvas;
+    context2.fillStyle = gradient;
+    context2.beginPath();
+    context2.roundRect(1, 0, 2, 80, 1);
+    context2.fill();
+    return canvas2;
   }
   var streak = null;
   function rainStreak() {
@@ -6775,8 +8944,12 @@ Is it scaring you off?`,
     return streak;
   }
   var nuggets = null;
+  var nuggetTint = 0;
   function snowNuggets() {
-    nuggets ??= Array.from({ length: 16 }, drawNugget);
+    if (!nuggets || nuggetTint !== getSnowTint()) {
+      nuggetTint = getSnowTint();
+      nuggets = Array.from({ length: 16 }, drawNugget);
+    }
     return nuggets;
   }
   var WeatherLayer = class {
@@ -6795,6 +8968,7 @@ Is it scaring you off?`,
     opacity = 1;
     frame = null;
     lastTime = 0;
+    nuggetPool = null;
     width = 0;
     height = 0;
     get falling() {
@@ -6820,19 +8994,20 @@ Is it scaring you off?`,
     }
     ensureCanvas(fadeIn) {
       if (this.canvas?.isConnected) return;
-      const canvas = document.createElement("canvas");
-      canvas.id = this.id;
-      canvas.classList.add("smpp-weather-canvas");
-      canvas.style.opacity = fadeIn ? "0" : String(this.opacity);
-      const context = canvas.getContext("2d");
-      if (!context) return;
-      this.canvas = canvas;
-      this.context = context;
+      const canvas2 = document.createElement("canvas");
+      canvas2.id = this.id;
+      canvas2.classList.add("smpp-weather-canvas");
+      canvas2.style.opacity = fadeIn ? "0" : String(this.opacity);
+      const context2 = canvas2.getContext("2d");
+      if (!context2) return;
+      this.canvas = canvas2;
+      this.context = context2;
       this.resize();
       window.addEventListener("resize", this.resize);
-      document.documentElement.appendChild(canvas);
+      if (this.kind === "snow") startPageWind(this);
+      document.documentElement.appendChild(canvas2);
       requestAnimationFrame(() => {
-        canvas.style.opacity = String(this.opacity);
+        canvas2.style.opacity = String(this.opacity);
       });
     }
     resize = () => {
@@ -6883,7 +9058,9 @@ Is it scaring you off?`,
         y: y3,
         swayPhase: Math.random() * Math.PI * 2,
         drift: 0,
-        leaving: false
+        leaving: false,
+        windX: 0,
+        windY: 0
       };
       if (!image && this.kind === "rain") {
         const depth = Math.random() ** 1.6;
@@ -6953,15 +9130,30 @@ Is it scaring you off?`,
       if (this.frame !== null) cancelAnimationFrame(this.frame);
       this.frame = null;
       window.removeEventListener("resize", this.resize);
+      if (this.kind === "snow") stopPageWind(this);
       this.canvas?.remove();
       this.canvas = null;
       this.context = null;
       this.particles = [];
     }
+    blow(p4, dt, now) {
+      const progress = (p4.y + MARGIN * this.height) / this.height;
+      const sway = Math.sin(progress / (1 + 2 * MARGIN) * Math.PI * 2 + p4.swayPhase) * p4.sway;
+      const [windX, windY] = pageWindAt(p4.x * this.width + sway, p4.y, now);
+      if (!windX && !windY && !p4.windX && !p4.windY) return;
+      const follow = 1 - Math.exp(-Math.min(6, 16 / p4.size) * dt);
+      p4.windX += (windX - p4.windX) * follow;
+      p4.windY += (windY - p4.windY) * follow;
+      if (Math.abs(p4.windX) + Math.abs(p4.windY) < 0.2) p4.windX = p4.windY = 0;
+      p4.x += p4.windX * dt / (this.width || 1);
+      p4.y = Math.max(-MARGIN * this.height, p4.y + p4.windY * dt);
+      if (p4.x < -0.06) p4.x = 1.05;
+      if (p4.x > 1.06) p4.x = -0.05;
+    }
     draw = (now) => {
       this.frame = null;
-      const { canvas, context } = this;
-      if (!canvas || !context || !canvas.isConnected) {
+      const { canvas: canvas2, context: context2 } = this;
+      if (!canvas2 || !context2 || !canvas2.isConnected) {
         this.stop();
         return;
       }
@@ -6971,7 +9163,15 @@ Is it scaring you off?`,
       const travel = (1 + 2 * MARGIN) * height;
       const bottom = (1 + MARGIN) * height;
       const lookReady = !this.image || isReady(this.image);
-      context.clearRect(0, 0, width, height);
+      const pool = this.kind === "snow" ? snowNuggets() : null;
+      if (pool && pool !== this.nuggetPool) {
+        this.nuggetPool = pool;
+        for (const p4 of this.particles) {
+          if (!(p4.image instanceof HTMLCanvasElement)) continue;
+          p4.image = pool[Math.floor(Math.random() * pool.length)] ?? p4.image;
+        }
+      }
+      context2.clearRect(0, 0, width, height);
       const kept = [];
       for (const p4 of this.particles) {
         if (!isReady(p4.image)) {
@@ -6979,6 +9179,7 @@ Is it scaring you off?`,
           continue;
         }
         p4.y += travel / p4.duration * dt;
+        if (this.kind === "snow") this.blow(p4, dt, now);
         if (p4.y > bottom) {
           if (p4.leaving) continue;
           Object.assign(
@@ -6990,7 +9191,7 @@ Is it scaring you off?`,
         if (p4.y + p4.size < -1 || p4.y > height + 1) continue;
         const progress = (p4.y + MARGIN * height) / travel;
         const aspect = aspectOf(p4.image);
-        context.globalAlpha = p4.alpha;
+        context2.globalAlpha = p4.alpha;
         const w2 = p4.size;
         const h4 = p4.size * aspect;
         let x3 = p4.x * width + p4.drift * progress;
@@ -6998,17 +9199,17 @@ Is it scaring you off?`,
           x3 += Math.sin(progress * Math.PI * 2 + p4.swayPhase) * p4.sway;
         }
         if (p4.rotateFrom === 0 && p4.rotateTo === 0) {
-          context.drawImage(p4.image, x3, p4.y, w2, h4);
+          context2.drawImage(p4.image, x3, p4.y, w2, h4);
         } else {
           const angle = (p4.rotateFrom + (p4.rotateTo - p4.rotateFrom) * progress) * Math.PI / 180;
-          context.save();
-          context.translate(x3 + w2 / 2, p4.y + h4 / 2);
-          context.rotate(angle);
-          context.drawImage(p4.image, -w2 / 2, -h4 / 2, w2, h4);
-          context.restore();
+          context2.save();
+          context2.translate(x3 + w2 / 2, p4.y + h4 / 2);
+          context2.rotate(angle);
+          context2.drawImage(p4.image, -w2 / 2, -h4 / 2, w2, h4);
+          context2.restore();
         }
       }
-      context.globalAlpha = 1;
+      context2.globalAlpha = 1;
       this.particles = kept;
       if (kept.length === 0 && this.target === 0) {
         this.stop();
@@ -9785,14 +11986,14 @@ Is it scaring you off?`,
       new CustomEvent("smpp-widget-added", { detail: { name: widget.name } })
     );
   }
-  function animationsEnabled() {
+  function animationsEnabled2() {
     return document.body.classList.contains("enableAnimations") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
   function revealWidget(widget) {
     const el4 = widget.element;
     el4.scrollIntoView({
       block: "nearest",
-      behavior: animationsEnabled() ? "smooth" : "auto"
+      behavior: animationsEnabled2() ? "smooth" : "auto"
     });
     el4.classList.remove("smpp-widget-highlight");
     void el4.offsetWidth;
@@ -10323,17 +12524,17 @@ Is it scaring you off?`,
       1,
       MAX_SAMPLE_SIZE / Math.max(bitmap.width, bitmap.height)
     );
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const canvas2 = document.createElement("canvas");
+    canvas2.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas2.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas2.getContext("2d", { willReadFrequently: true });
     if (!ctx) throw new Error("No 2d context");
-    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas2.width, canvas2.height);
     bitmap.close();
-    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    return { canvas, pixels, blob };
+    const pixels = ctx.getImageData(0, 0, canvas2.width, canvas2.height).data;
+    return { canvas: canvas2, pixels, blob };
   }
-  function animationsEnabled2() {
+  function animationsEnabled3() {
     return document.body.classList.contains("enableAnimations");
   }
   function originKeyframe(image, origin) {
@@ -10363,7 +12564,7 @@ Is it scaring you off?`,
     origin,
     container = document.body
   }) {
-    const { canvas, pixels, blob } = await loadSampleCanvas(src);
+    const { canvas: canvas2, pixels, blob } = await loadSampleCanvas(src);
     const objectUrl = URL.createObjectURL(blob);
     const overlay = document.createElement("div");
     overlay.classList.add("smpp-eyedropper-overlay");
@@ -10371,7 +12572,7 @@ Is it scaring you off?`,
     image.classList.add("smpp-eyedropper-image");
     image.draggable = false;
     image.src = objectUrl;
-    image.style.width = `min(92vw, 160rem, calc((100vh - 10rem) * ${canvas.width / canvas.height}))`;
+    image.style.width = `min(92vw, 160rem, calc((100vh - 10rem) * ${canvas2.width / canvas2.height}))`;
     const hint = document.createElement("div");
     hint.classList.add("smpp-eyedropper-hint");
     const hintIcon = document.createElement("span");
@@ -10404,7 +12605,7 @@ Is it scaring you off?`,
     }
     const loupeCtx = loupeCanvas.getContext("2d");
     if (loupeCtx) loupeCtx.imageSmoothingEnabled = false;
-    const animate = animationsEnabled2();
+    const animate = animationsEnabled3();
     const fromFrame = origin ? originKeyframe(image, origin) : { opacity: 0 };
     const toFrame = {
       transform: "translate(0px, 0px) scale(1)",
@@ -10425,18 +12626,18 @@ Is it scaring you off?`,
       const rx = (clientX - rect.left) / rect.width;
       const ry = (clientY - rect.top) / rect.height;
       if (rx < 0 || rx >= 1 || ry < 0 || ry >= 1) return null;
-      const x3 = Math.min(canvas.width - 1, Math.floor(rx * canvas.width));
-      const y3 = Math.min(canvas.height - 1, Math.floor(ry * canvas.height));
+      const x3 = Math.min(canvas2.width - 1, Math.floor(rx * canvas2.width));
+      const y3 = Math.min(canvas2.height - 1, Math.floor(ry * canvas2.height));
       const half = Math.floor(SAMPLE_SIZE / 2);
       let r5 = 0;
       let g2 = 0;
       let b3 = 0;
       let count = 0;
       for (let sy = y3 - half; sy <= y3 + half; sy++) {
-        if (sy < 0 || sy >= canvas.height) continue;
+        if (sy < 0 || sy >= canvas2.height) continue;
         for (let sx = x3 - half; sx <= x3 + half; sx++) {
-          if (sx < 0 || sx >= canvas.width) continue;
-          const i5 = (sy * canvas.width + sx) * 4;
+          if (sx < 0 || sx >= canvas2.width) continue;
+          const i5 = (sy * canvas2.width + sx) * 4;
           r5 += pixels[i5] ?? 0;
           g2 += pixels[i5 + 1] ?? 0;
           b3 += pixels[i5 + 2] ?? 0;
@@ -10456,7 +12657,7 @@ Is it scaring you off?`,
       const half = Math.floor(LOUPE_CELLS / 2);
       loupeCtx.clearRect(0, 0, LOUPE_SIZE, LOUPE_SIZE);
       loupeCtx.drawImage(
-        canvas,
+        canvas2,
         x3 - half,
         y3 - half,
         LOUPE_CELLS,
@@ -10561,6 +12762,8 @@ Is it scaring you off?`,
     Object.entries(currentTheme.cssProperties).forEach(([key, value]) => {
       style.setProperty(key, value);
     });
+    refreshOnAccentColor();
+    refreshSnowTint();
     await widgetSystemNotifyThemeChange();
     recreateGlobalChat();
   }
@@ -10576,6 +12779,7 @@ Is it scaring you off?`,
         );
       }
     }
+    refreshOnAccentColor();
     const tokenNames = Object.keys((await getTheme("default")).cssProperties);
     const computed = getComputedStyle(document.documentElement);
     const cssProperties = {};
@@ -11659,14 +13863,14 @@ Is it scaring you off?`,
       });
       return tile;
     }
-    async renderTiles(tiles) {
+    async renderTiles(tiles2) {
       function getTileDelay(number) {
         return 200 / number;
       }
-      this.content.style.height = this.calculateContentHeight(tiles.length) + "px";
-      const delayAmount = getTileDelay(tiles.length);
-      for (let i5 = 1; i5 <= tiles.length; i5++) {
-        const tile = tiles[i5 - 1];
+      this.content.style.height = this.calculateContentHeight(tiles2.length) + "px";
+      const delayAmount = getTileDelay(tiles2.length);
+      for (let i5 = 1; i5 <= tiles2.length; i5++) {
+        const tile = tiles2[i5 - 1];
         if (!tile) break;
         await tile.render();
         this.content.appendChild(tile.element);
@@ -11696,16 +13900,16 @@ Is it scaring you off?`,
         action: "getThemeCategories",
         includeHidden: false
       });
-      let tiles = Object.keys(categories).map((category) => {
+      let tiles2 = Object.keys(categories).map((category) => {
         let tile = new ThemeFolder(category);
         tile.onClick = async () => {
           this.changeCategory(category);
         };
         return tile;
       });
-      tiles.push(this.createImportTile());
-      this.currentTiles = tiles;
-      await this.renderTiles(tiles);
+      tiles2.push(this.createImportTile());
+      this.currentTiles = tiles2;
+      await this.renderTiles(tiles2);
     }
     updateContentHeight() {
       this.content.style.height = String(this.calculateContentHeight(this.currentTiles.length)) + "px";
@@ -11750,7 +13954,7 @@ Is it scaring you off?`,
       let data = await browser.runtime.sendMessage({
         action: "getSettingsData"
       });
-      let tiles = await Promise.all(
+      let tiles2 = await Promise.all(
         Object.keys(themes).map(async (name) => {
           let isFavorite = data.appearance.quickSettingsThemes.includes(name);
           let isCustom = Object.keys(customThemes).includes(name);
@@ -11760,9 +13964,9 @@ Is it scaring you off?`,
         })
       );
       if (this.currentCategory == "custom") {
-        tiles.push(new AddCustomTheme());
+        tiles2.push(new AddCustomTheme());
       }
-      this.currentTiles = tiles;
+      this.currentTiles = tiles2;
       if (Object.keys(themes).length == 0 && this.currentCategory != "custom") {
         this.currentTiles.push(new noThemes());
       }
@@ -12051,7 +14255,7 @@ Is it scaring you off?`,
       let base01;
       let base02;
       let base03;
-      let accent;
+      let accent2;
       let textcolor;
       let darkenColor;
       if (choice.mode) {
@@ -12060,14 +14264,14 @@ Is it scaring you off?`,
           base01 = colordPalette.DarkVibrant.darken(0.1);
           base02 = colordPalette.DarkVibrant;
           base03 = colordPalette.DarkVibrant.lighten(0.1);
-          accent = colordPalette.Vibrant;
+          accent2 = colordPalette.Vibrant;
           textcolor = colordPalette.LightVibrant;
         } else {
           base00 = colordPalette.DarkMuted.darken(0.2);
           base01 = colordPalette.DarkMuted.darken(0.1);
           base02 = colordPalette.DarkMuted;
           base03 = colordPalette.DarkMuted.lighten(0.1);
-          accent = colordPalette.Muted;
+          accent2 = colordPalette.Muted;
           textcolor = colordPalette.LightMuted;
         }
         darkenColor = w("rgba(0,0,0,0.2)").mix(base00.toHex(), 0.5).alpha(0.3);
@@ -12077,14 +14281,14 @@ Is it scaring you off?`,
           base01 = colordPalette.LightVibrant.lighten(0.05);
           base02 = colordPalette.LightVibrant;
           base03 = colordPalette.LightVibrant.darken(0.1);
-          accent = colordPalette.Vibrant;
+          accent2 = colordPalette.Vibrant;
           textcolor = colordPalette.DarkVibrant;
         } else {
           base00 = colordPalette.LightMuted.lighten(0.1);
           base01 = colordPalette.LightMuted.lighten(0.05);
           base02 = colordPalette.LightMuted;
           base03 = colordPalette.LightMuted.darken(0.1);
-          accent = colordPalette.Muted;
+          accent2 = colordPalette.Muted;
           textcolor = colordPalette.DarkMuted;
         }
         darkenColor = w("rgba(228, 228, 228, 0.4)").mix(base02.toHex(), 0.5).alpha(0.4);
@@ -12093,7 +14297,7 @@ Is it scaring you off?`,
         displayName: this.theme.displayName,
         cssProperties: {
           ...this.theme.cssProperties,
-          "--color-accent": accent.toHex(),
+          "--color-accent": accent2.toHex(),
           "--color-text": textcolor.toHex(),
           "--color-base00": base00.toHex(),
           "--color-base01": base01.toHex(),
@@ -12492,16 +14696,16 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     });
     await refreshPlantWidgets();
   }
-  function calculatePercentile(t5) {
+  function calculatePercentile(t6) {
     const totalTime = 259200;
-    return Math.max(0, 100 * (1 - t5 / totalTime));
+    return Math.max(0, 100 * (1 - t6 / totalTime));
   }
-  function getTimeInCorrectFormat(t5) {
-    if (t5 / 60 / 1e3 < 1) return "Now";
-    if (t5 / 60 / 60 / 1e3 < 1) return Math.round(t5 / 60 / 1e3) + "min ago";
-    if (t5 / 60 / 60 / 1e3 / 24 < 1)
-      return Math.round(t5 / 60 / 60 / 1e3) + "h ago";
-    return Math.round(t5 / 60 / 60 / 1e3 / 24) + "d ago";
+  function getTimeInCorrectFormat(t6) {
+    if (t6 / 60 / 1e3 < 1) return "Now";
+    if (t6 / 60 / 60 / 1e3 < 1) return Math.round(t6 / 60 / 1e3) + "min ago";
+    if (t6 / 60 / 60 / 1e3 / 24 < 1)
+      return Math.round(t6 / 60 / 60 / 1e3) + "h ago";
+    return Math.round(t6 / 60 / 60 / 1e3 / 24) + "d ago";
   }
   function createRemoveButton(isAlive) {
     let removeButtonDiv = document.createElement("div");
@@ -14908,12 +17112,12 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       ...dialog.querySelectorAll("input, button:not([disabled])")
     ].filter((element) => element.offsetParent !== null);
     const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (!first || !last) return;
+    const last2 = focusable[focusable.length - 1];
+    if (!first || !last2) return;
     if (e5.shiftKey && document.activeElement === first) {
       e5.preventDefault();
-      last.focus();
-    } else if (!e5.shiftKey && document.activeElement === last) {
+      last2.focus();
+    } else if (!e5.shiftKey && document.activeElement === last2) {
       e5.preventDefault();
       first.focus();
     }
@@ -15573,7 +17777,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   var PIPE_SPEED = 0.2;
   var TERMVEL = 0.3;
   var PIPE_W = 10;
-  var GRAVITY = 5e-4;
+  var GRAVITY2 = 5e-4;
   function themeColor2(varName) {
     return getThemeVar(varName) ?? "#000";
   }
@@ -15690,7 +17894,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
       this.birdY += this.birdVel * dt;
       this.birdVel = Math.min(
-        this.birdVel + GRAVITY * this.getOpt("speed") * 0.01 * dt,
+        this.birdVel + GRAVITY2 * this.getOpt("speed") * 0.01 * dt,
         TERMVEL * this.getOpt("speed") * 0.01
       );
       if (this.jump) {
@@ -16122,11 +18326,11 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   );
   var pieceColorCache = null;
   function getPieceColors() {
-    const accent = themeColor5("--color-accent");
+    const accent2 = themeColor5("--color-accent");
     const background = themeColor5("--color-base01");
-    const key = `${accent}|${background}`;
+    const key = `${accent2}|${background}`;
     if (pieceColorCache?.key === key) return pieceColorCache.colors;
-    const accentHsl = w(accent).toHsl();
+    const accentHsl = w(accent2).toHsl();
     const saturation = Math.min(95, Math.max(60, accentHsl.s));
     const baseLightness = w(background).isLight() ? 46 : 62;
     const colors = Object.fromEntries(
@@ -16784,7 +18988,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   var DINO_W = 24;
   var DINO_H = 30;
   var DINO_DUCK_H = 15;
-  var GRAVITY2 = 27e-4;
+  var GRAVITY3 = 27e-4;
   var JUMP_VEL = -0.78;
   var BASE_SPEED = 0.225;
   var SPEEDUP = 18e-5;
@@ -16945,7 +19149,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }
       this.jumpQueued = false;
       if (!this.#onGround()) {
-        this.dinoVel += GRAVITY2 * dt * (this.ducking ? 3 : 1);
+        this.dinoVel += GRAVITY3 * dt * (this.ducking ? 3 : 1);
         this.dinoY = Math.min(this.dinoY + this.dinoVel * dt, this.#groundY());
       }
       this.legTimer += dt;
@@ -17157,8 +19361,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     const day = (date.getDay() + 6) % 7;
     return addDays(date, -day);
   }
-  function weekCacheKey(host, user, monday) {
-    return `${host}|${user}|${dateKey(monday)}`;
+  function weekCacheKey(host, user2, monday) {
+    return `${host}|${user2}|${dateKey(monday)}`;
   }
   function slim(element) {
     const slimmed = {
@@ -17180,9 +19384,9 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       }));
     if (element.organisers?.users)
       slimmed.organisers = {
-        users: element.organisers.users.map((user) => ({
+        users: element.organisers.users.map((user2) => ({
           name: {
-            startingWithFirstName: user?.name?.startingWithFirstName ?? ""
+            startingWithFirstName: user2?.name?.startingWithFirstName ?? ""
           }
         }))
       };
@@ -17227,8 +19431,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     } catch {
     }
   }
-  async function requestRange(host, user, from, to) {
-    const url = `https://${host}/planner/api/v1/planned-elements/user/${encodeURIComponent(user)}?from=${from}&to=${to}`;
+  async function requestRange(host, user2, from, to) {
+    const url = `https://${host}/planner/api/v1/planned-elements/user/${encodeURIComponent(user2)}?from=${from}&to=${to}`;
     const response = await fetch(url);
     if (!response.ok) {
       throw new Error(`Planner request failed (${response.status})`);
@@ -17237,8 +19441,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     if (!Array.isArray(json)) throw new Error("Unexpected planner response");
     return json.filter(isPlannedElement).map(slim);
   }
-  function loadWeek(host, user, monday, force = false) {
-    const key = weekCacheKey(host, user, monday);
+  function loadWeek(host, user2, monday, force = false) {
+    const key = weekCacheKey(host, user2, monday);
     const cached2 = weeks.get(key);
     if (cached2 && !force) {
       if (Date.now() - cached2.time < FRESH_MS || !cached2.value) return cached2;
@@ -17247,7 +19451,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       time: Date.now(),
       data: requestRange(
         host,
-        user,
+        user2,
         dateKey(monday),
         dateKey(addDays(monday, 6))
       )
@@ -17269,32 +19473,32 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     );
     return entry;
   }
-  function restoreFromStorage(host, user, monday) {
-    const key = weekCacheKey(host, user, monday);
+  function restoreFromStorage(host, user2, monday) {
+    const key = weekCacheKey(host, user2, monday);
     if (weeks.has(key)) return;
     const stored = readStorage()[key];
     if (!stored || !Array.isArray(stored.data)) return;
     const data = stored.data.filter(isPlannedElement);
     weeks.set(key, { time: 0, data: Promise.resolve(data), value: data });
   }
-  function peekPlannerWeek(host, user, date) {
+  function peekPlannerWeek(host, user2, date) {
     const monday = startOfWeek(date);
-    restoreFromStorage(host, user, monday);
-    return weeks.get(weekCacheKey(host, user, monday))?.value ?? null;
+    restoreFromStorage(host, user2, monday);
+    return weeks.get(weekCacheKey(host, user2, monday))?.value ?? null;
   }
-  function isPlannerWeekStale(host, user, date) {
-    const entry = weeks.get(weekCacheKey(host, user, startOfWeek(date)));
+  function isPlannerWeekStale(host, user2, date) {
+    const entry = weeks.get(weekCacheKey(host, user2, startOfWeek(date)));
     return !entry || Date.now() - entry.time >= FRESH_MS;
   }
-  function getPlannerWeek(host, user, date, force = false) {
+  function getPlannerWeek(host, user2, date, force = false) {
     const monday = startOfWeek(date);
-    restoreFromStorage(host, user, monday);
-    return loadWeek(host, user, monday, force).data;
+    restoreFromStorage(host, user2, monday);
+    return loadWeek(host, user2, monday, force).data;
   }
-  function prefetchPlannerWeeks(host, user, date) {
+  function prefetchPlannerWeeks(host, user2, date) {
     const run = () => {
       for (const offset of [7, -7]) {
-        getPlannerWeek(host, user, addDays(date, offset)).catch(() => {
+        getPlannerWeek(host, user2, addDays(date, offset)).catch(() => {
         });
       }
     };
@@ -17325,12 +19529,12 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       return onDay;
     });
   }
-  async function getPlannerDay(host, user, date) {
-    return elementsOnDay(await getPlannerWeek(host, user, date), date);
+  async function getPlannerDay(host, user2, date) {
+    return elementsOnDay(await getPlannerWeek(host, user2, date), date);
   }
-  function plannerElementUrl(host, user, element) {
+  function plannerElementUrl(host, user2, element) {
     const date = dateKey(new Date(element.period.dateTimeFrom));
-    const base = `https://${host}/planner/main/user/${user}/${date}`;
+    const base = `https://${host}/planner/main/user/${user2}/${date}`;
     if (element.platformId === void 0) return base;
     return `${base}/${element.plannedElementType}/${element.platformId}/${element.id}`;
   }
@@ -17378,14 +19582,14 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
       day.setDate(day.getDate() + days);
       return at(day, hours, minutes);
     };
-    const assignment = (id, days, time, name, course, abbreviation, color) => ({
+    const assignment = (id, days, time2, name, course, abbreviation, color) => ({
       id,
       plannedElementType: "planned-assignments",
       name,
       color,
       period: {
-        dateTimeFrom: inDays(days, ...time),
-        dateTimeTo: inDays(days, ...time),
+        dateTimeFrom: inDays(days, ...time2),
+        dateTimeTo: inDays(days, ...time2),
         deadline: true
       },
       courses: [{ name: course }],
@@ -17945,10 +20149,10 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
           minute: "2-digit"
         });
         const isTodo = element.plannedElementType === "planned-to-dos";
-        const time = isTodo ? `${formatTime3(element.period.dateTimeFrom)}-${formatTime3(
+        const time2 = isTodo ? `${formatTime3(element.period.dateTimeFrom)}-${formatTime3(
           element.period.dateTimeTo
         )}` : formatTime3(element.period.dateTimeFrom);
-        const metadataParts = [time];
+        const metadataParts = [time2];
         if (!isTodo) {
           metadataParts.push(
             element.courses?.[0]?.name,
@@ -17956,7 +20160,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
               (location2) => location2?.title || location2?.name
             ),
             ...(element.organisers?.users || []).map(
-              (user) => user?.name?.startingWithFirstName
+              (user2) => user2?.name?.startingWithFirstName
             )
           );
         }
@@ -18148,50 +20352,6 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     element.addEventListener("animationend", done);
   }
 
-  // src/main-features/appearance/height-animation.ts
-  var HEIGHT_ANIMATION = {
-    duration: 400,
-    easing: "cubic-bezier(0,.87,0,1.11)"
-  };
-  var runningAnimations = /* @__PURE__ */ new WeakMap();
-  function animationsEnabled3() {
-    return document.body.classList.contains("enableAnimations");
-  }
-  function stopHeightAnimation(element) {
-    const running = runningAnimations.get(element);
-    if (!running) return;
-    runningAnimations.delete(element);
-    running.animation.cancel();
-    element.style.overflow = running.overflow;
-  }
-  function getHeight(element) {
-    return parseFloat(getComputedStyle(element).height) || 0;
-  }
-  function animateHeight(element, update) {
-    if (!animationsEnabled3() || !element.isConnected || element.getClientRects().length === 0) {
-      stopHeightAnimation(element);
-      update();
-      return;
-    }
-    const from = getHeight(element);
-    stopHeightAnimation(element);
-    update();
-    const to = getHeight(element);
-    if (Math.abs(to - from) < 1) return;
-    const overflow = element.style.overflow;
-    element.style.overflow = "hidden";
-    const animation = element.animate(
-      [{ height: `${from}px` }, { height: `${to}px` }],
-      HEIGHT_ANIMATION
-    );
-    runningAnimations.set(element, { animation, overflow });
-    animation.addEventListener("finish", () => {
-      if (runningAnimations.get(element)?.animation !== animation) return;
-      runningAnimations.delete(element);
-      element.style.overflow = overflow;
-    });
-  }
-
   // src/widgets/delijn.ts
   var lijnDataKleuren;
   var CARD_APPEAR_STAGGER_MS = 75;
@@ -18344,13 +20504,13 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     arrivalTimeDeviationElement.textContent = arrivalTimeDeviation;
     const lijnCardBottom = document.createElement("div");
     lijnCardBottom.classList.add("lijnCardBottom");
-    const time = document.createElement("span");
-    time.classList.add("time");
-    time.textContent = `${ETA.getHours()}:${ETA.getMinutes().toString().padStart(2, "0")}`;
+    const time2 = document.createElement("span");
+    time2.classList.add("time");
+    time2.textContent = `${ETA.getHours()}:${ETA.getMinutes().toString().padStart(2, "0")}`;
     const timeUntilDepartureElement = document.createElement("span");
     timeUntilDepartureElement.classList.add("timeUntilDeparture");
     timeUntilDepartureElement.textContent = timeUntilDeparture;
-    lijnCardBottom.appendChild(time);
+    lijnCardBottom.appendChild(time2);
     lijnCardBottom.appendChild(timeUntilDepartureElement);
     lijnCard.appendChild(lijnCardTop);
     lijnCard.appendChild(arrivalTimeDeviationElement);
@@ -19659,7 +21819,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   function teachersOf(element) {
     return unique(
       (element.organisers?.users ?? []).map(
-        (user) => clean(user?.name?.startingWithFirstName)
+        (user2) => clean(user2?.name?.startingWithFirstName)
       )
     );
   }
@@ -19843,8 +22003,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     for (const entry of timeline) {
       const from = entry.startMinute;
       const to = visualEnd(entry, trimmedEnd);
-      const last = intervals[intervals.length - 1];
-      if (last && from <= last.to) last.to = Math.max(last.to, to);
+      const last2 = intervals[intervals.length - 1];
+      if (last2 && from <= last2.to) last2.to = Math.max(last2.to, to);
       else intervals.push({ from, to });
     }
     const segments = [];
@@ -20053,12 +22213,12 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     if (badges) head.appendChild(badges);
     element.appendChild(head);
     const meta = el2("div", "planner-card-meta");
-    const time = el2("span", "planner-card-time");
-    time.append(
+    const time2 = el2("span", "planner-card-time");
+    time2.append(
       el2("span", "planner-card-from", formatTime2(entry.from)),
       el2("span", "planner-card-to", `-${formatTime2(entry.to)}`)
     );
-    meta.appendChild(time);
+    meta.appendChild(time2);
     if (entry.teachers.length) {
       meta.appendChild(
         el2("span", "planner-card-teacher", entry.teachers.join(", "))
@@ -20791,11 +22951,11 @@ ${timeRange(rail.entry)}`;
       let windIcon = document.createElement("div");
       windIcon.classList.add("wind-icon");
       windIcon.innerHTML = windSvg;
-      let wind = document.createElement("span");
-      wind.classList.add("wind");
-      wind.innerText = Math.round(Number(weatherData.wind.speed) * 3.6) + "km/h";
+      let wind2 = document.createElement("span");
+      wind2.classList.add("wind");
+      wind2.innerText = Math.round(Number(weatherData.wind.speed) * 3.6) + "km/h";
       windContainer.appendChild(windIcon);
-      windContainer.appendChild(wind);
+      windContainer.appendChild(wind2);
       topContentContainer.appendChild(description);
       topContentContainer.appendChild(mainIcon);
       if (this.isCompact) {
@@ -21940,16 +24100,16 @@ ${code}`;
   function titleText(entry) {
     return [entry.title, entry.rooms.join(", ")].filter(Boolean).join(" \u2022 ");
   }
-  async function lessonsOn(day, host, user) {
-    const elements = await getPlannerDay(host, user, day);
+  async function lessonsOn(day, host, user2) {
+    const elements = await getPlannerDay(host, user2, day);
     return layoutDay(elements, day).cards.map((card) => card.entry).filter((entry) => entry.kind === "lesson" || entry.kind === "placeholder").sort((a5, b3) => a5.from.getTime() - b3.from.getTime());
   }
-  async function findSchedule(host, user) {
+  async function findSchedule(host, user2) {
     const now = /* @__PURE__ */ new Date();
     const today = startOfDay(now);
     const schedule = { current: null, next: null, after: null };
     for (let offset = 0; offset < LOOKAHEAD_DAYS; offset++) {
-      const lessons = await lessonsOn(addDays(today, offset), host, user);
+      const lessons = await lessonsOn(addDays(today, offset), host, user2);
       if (offset === 0) {
         schedule.current = lessons.find((entry) => entry.from <= now && now < entry.to) ?? null;
       }
@@ -22059,10 +24219,10 @@ ${code}`;
     async #update() {
       const container = this.#container;
       if (!container) return;
-      const user = getUserId();
+      const user2 = getUserId();
       let nodes;
       let signature;
-      if (!user) {
+      if (!user2) {
         nodes = [this.#message("Kon de planner niet laden")];
         signature = "error";
       } else {
@@ -22070,7 +24230,7 @@ ${code}`;
           const now = /* @__PURE__ */ new Date();
           const { current, next, after } = await findSchedule(
             window.location.host,
-            user
+            user2
           );
           nodes = [];
           const sameDay = (entry) => entry && next && startOfDay(entry.from).getTime() === startOfDay(next.from).getTime();
@@ -22236,7 +24396,7 @@ ${code}`;
 
   // src/main-features/modules/date-time-picker/calendar-panel.ts
   var YEARS_PER_PAGE = 12;
-  var LEVELS = ["days", "months", "years"];
+  var LEVELS2 = ["days", "months", "years"];
   var WEEKDAYS = ["ma", "di", "wo", "do", "vr", "za", "zo"];
   var format = (options) => {
     const formatter = new Intl.DateTimeFormat("nl-BE", options);
@@ -22311,7 +24471,7 @@ ${code}`;
   function createCalendarPanel(options) {
     let value = options.value;
     let level = "days";
-    let cursor = clamp(fromDateValue(value) ?? /* @__PURE__ */ new Date());
+    let cursor = clamp4(fromDateValue(value) ?? /* @__PURE__ */ new Date());
     const element = document.createElement("div");
     element.className = "smpp-picker-calendar";
     const header = document.createElement("div");
@@ -22328,7 +24488,7 @@ ${code}`;
     const grid = document.createElement("div");
     grid.className = "smpp-picker-grid";
     element.append(header, grid);
-    function clamp(date) {
+    function clamp4(date) {
       const key = toDateValue(date);
       if (options.min && key < options.min) {
         return fromDateValue(options.min) ?? date;
@@ -22343,15 +24503,15 @@ ${code}`;
       return !!options.min && toDateValue(lastDay) < options.min || !!options.max && toDateValue(date) > options.max;
     }
     function turnPage(amount) {
-      cursor = clamp(VIEWS[level].page(cursor, amount));
+      cursor = clamp4(VIEWS[level].page(cursor, amount));
       render3();
     }
     function setLevel(nextLevel) {
-      const zoomIn = LEVELS.indexOf(nextLevel) < LEVELS.indexOf(level);
+      const zoomIn = LEVELS2.indexOf(nextLevel) < LEVELS2.indexOf(level);
       level = nextLevel;
       render3(zoomIn ? "in" : "out");
     }
-    function pick(date) {
+    function pick2(date) {
       if (level === "days") {
         value = toDateValue(date);
         cursor = date;
@@ -22361,7 +24521,7 @@ ${code}`;
       }
       const day = level === "years" ? addMonths(date, cursor.getMonth()) : date;
       const lastDay = addDays2(addMonths(day, 1), -1).getDate();
-      cursor = clamp(
+      cursor = clamp4(
         new Date(
           day.getFullYear(),
           day.getMonth(),
@@ -22384,9 +24544,9 @@ ${code}`;
       const outside = (date) => view.isOutside(date, cursor);
       const inside = cells.filter((date) => !outside(date));
       const first = inside[0];
-      const last = inside[inside.length - 1];
+      const last2 = inside[inside.length - 1];
       previous.disabled = !!first && isDisabled(view.step(first, -1));
-      next.disabled = !!last && isDisabled(view.step(last, 1));
+      next.disabled = !!last2 && isDisabled(view.step(last2, 1));
       grid.dataset["level"] = level;
       grid.replaceChildren();
       if (level === "days") {
@@ -22416,7 +24576,7 @@ ${code}`;
         cell.classList.toggle("is-today", key === todayKey);
         cell.classList.toggle("is-selected", key === selectedKey);
         cell.setAttribute("aria-pressed", String(key === selectedKey));
-        cell.addEventListener("click", () => pick(date));
+        cell.addEventListener("click", () => pick2(date));
         grid.appendChild(cell);
       }
       if (zoom) {
@@ -22444,7 +24604,7 @@ ${code}`;
       const move = moves[event.key];
       if (!move) return;
       event.preventDefault();
-      cursor = clamp(move());
+      cursor = clamp4(move());
       render3();
       focus();
     });
@@ -22455,7 +24615,7 @@ ${code}`;
       setValue(nextValue) {
         value = nextValue;
         const date = fromDateValue(value);
-        if (date) cursor = clamp(date);
+        if (date) cursor = clamp4(date);
         level = "days";
         render3();
       }
@@ -22644,7 +24804,7 @@ ${code}`;
     };
   }
   function createTimePanel(options) {
-    let time = fromTimeValue(options.value);
+    let time2 = fromTimeValue(options.value);
     const element = document.createElement("div");
     element.className = "smpp-picker-time";
     const dial = document.createElement("div");
@@ -22658,7 +24818,7 @@ ${code}`;
       clickStep: 1,
       pageStep: 6,
       current: () => currentTime().hours,
-      onPick: (hour) => change(hour, time?.minutes ?? 0)
+      onPick: (hour) => change(hour, time2?.minutes ?? 0)
     });
     const minutes = createRing({
       name: "minutes",
@@ -22668,7 +24828,7 @@ ${code}`;
       coverDistance: 3,
       clickStep: 5,
       pageStep: 5,
-      current: () => time?.minutes ?? 0,
+      current: () => time2?.minutes ?? 0,
       onPick: (minute) => change(currentTime().hours, minute)
     });
     const center = document.createElement("div");
@@ -22694,7 +24854,7 @@ ${code}`;
     element.appendChild(dial);
     function currentTime() {
       const now = /* @__PURE__ */ new Date();
-      return time ?? { hours: now.getHours(), minutes: now.getMinutes() };
+      return time2 ?? { hours: now.getHours(), minutes: now.getMinutes() };
     }
     function stepButton(icon, label, amount) {
       const button2 = document.createElement("button");
@@ -22711,15 +24871,15 @@ ${code}`;
       return button2;
     }
     function change(nextHours, nextMinutes) {
-      time = { hours: nextHours, minutes: nextMinutes };
+      time2 = { hours: nextHours, minutes: nextMinutes };
       render3();
       options.onChange(toTimeValue(nextHours, nextMinutes));
     }
     function render3() {
-      hourText.textContent = time ? pad2(time.hours) : "\u2013";
-      minuteText.textContent = time ? pad2(time.minutes) : "\u2013";
-      hours.render(time?.hours);
-      minutes.render(time?.minutes);
+      hourText.textContent = time2 ? pad2(time2.hours) : "\u2013";
+      minuteText.textContent = time2 ? pad2(time2.minutes) : "\u2013";
+      hours.render(time2?.hours);
+      minutes.render(time2?.minutes);
     }
     dial.addEventListener("keydown", (event) => {
       const onRing = event.target instanceof Element && event.target.closest(".smpp-picker-ring");
@@ -22732,7 +24892,7 @@ ${code}`;
       element,
       focus: () => hours.element.focus(),
       setValue(value) {
-        time = fromTimeValue(value);
+        time2 = fromTimeValue(value);
         render3();
       }
     };
@@ -22968,15 +25128,15 @@ ${code}`;
     }
     const date = target.toLocaleDateString("nl-BE", options);
     if (target.getHours() === 0 && target.getMinutes() === 0) return date;
-    const time = target.toLocaleTimeString("nl-BE", {
+    const time2 = target.toLocaleTimeString("nl-BE", {
       hour: "2-digit",
       minute: "2-digit"
     });
-    return `${date} om ${time}`;
+    return `${date} om ${time2}`;
   }
   function splitDateValue(value) {
-    const [date = "", time = ""] = value.split("T");
-    return { date, time: time.slice(0, 5) };
+    const [date = "", time2 = ""] = value.split("T");
+    return { date, time: time2.slice(0, 5) };
   }
   var CountdownWidget = class extends WidgetBase {
     get displayName() {
@@ -23903,6 +26063,939 @@ ${code}`;
   };
   registerWidget(new PhotoWidget());
 
+  // src/widgets/snow/scenery.ts
+  k([mix_default]);
+  var mix = (from, to, part) => w(from).mix(to, part).toHex();
+  function readSceneColors() {
+    const style = getComputedStyle(document.documentElement);
+    const token = (name, fallback) => {
+      const color = w(style.getPropertyValue(name).trim());
+      return color.isValid() ? color.alpha(1).toHex() : fallback;
+    };
+    const base = token("--color-base01", "#22243a");
+    const soft = token("--color-base02", "#30334d");
+    const line = token("--color-base03", "#444866");
+    const accent2 = token("--color-accent", "#7aa2f7");
+    const dark = w(base).isDark();
+    const pine = mix(mix("#3f8468", line, dark ? 0.3 : 0.2), accent2, 0.12);
+    return {
+      accent: accent2,
+      hill: mix(base, soft, 0.65),
+      wall: line,
+      roof: mix(line, "#000000", 0.28),
+      windowOn: "#ffd58a",
+      windowOff: soft,
+      tree: {
+        light: pine,
+        dark: mix(pine, "#0c1a24", 0.2),
+        trunk: mix("#6f5140", line, 0.25)
+      }
+    };
+  }
+  function drawHill(context2, width, height, color) {
+    context2.fillStyle = color;
+    context2.beginPath();
+    context2.moveTo(0, height);
+    context2.lineTo(0, height * 0.8);
+    context2.bezierCurveTo(
+      width * 0.25,
+      height * 0.62,
+      width * 0.5,
+      height * 0.66,
+      width * 0.66,
+      height * 0.76
+    );
+    context2.bezierCurveTo(
+      width * 0.8,
+      height * 0.83,
+      width * 0.92,
+      height * 0.76,
+      width,
+      height * 0.7
+    );
+    context2.lineTo(width, height);
+    context2.closePath();
+    context2.fill();
+  }
+  var CabinArt = class {
+    lit = true;
+    glow = 1;
+    window({ left, right, roof, base }) {
+      const size = (right - left) * 0.24;
+      return {
+        x: (left + right) / 2 - size / 2,
+        y: roof + (base - roof) * 0.3,
+        size
+      };
+    }
+    isWindow(cabin, x3, y3) {
+      const pane = this.window(cabin);
+      return x3 >= pane.x - 4 && x3 <= pane.x + pane.size + 4 && y3 >= pane.y - 4 && y3 <= pane.y + pane.size + 4;
+    }
+    step(seconds) {
+      this.glow += ((this.lit ? 1 : 0) - this.glow) * (1 - Math.exp(-9 * seconds));
+    }
+    draw(context2, cabin, colors) {
+      const { left, right, roof, base, slab } = cabin;
+      const width = right - left;
+      context2.fillStyle = colors.wall;
+      context2.fillRect(left + width * 0.1, roof, width * 0.8, base - roof);
+      const pane = this.window(cabin);
+      const paint = (color) => {
+        context2.fillStyle = color;
+        context2.beginPath();
+        context2.roundRect(pane.x, pane.y, pane.size, pane.size, pane.size * 0.18);
+        context2.fill();
+      };
+      paint(colors.windowOff);
+      context2.globalAlpha = Math.max(0, Math.min(1, this.glow));
+      paint(colors.windowOn);
+      context2.globalAlpha = 1;
+      context2.fillStyle = colors.wall;
+      context2.fillRect(pane.x + pane.size / 2 - 1.2, pane.y, 2.4, pane.size);
+      context2.fillRect(pane.x, pane.y + pane.size / 2 - 1.2, pane.size, 2.4);
+      context2.fillStyle = colors.roof;
+      context2.beginPath();
+      context2.roundRect(left, roof, width, slab, slab * 0.5);
+      context2.fill();
+    }
+  };
+
+  // src/widgets/snow/pine-tree.ts
+  var TIERS = 4;
+  var STIFFNESS = 58;
+  var DAMPING = 2.1;
+  var BOUGH_STIFFNESS = 190;
+  var BOUGH_DAMPING = 7;
+  var SNOW_SECONDS = 38;
+  var MAX_CLUMPS = 90;
+  var PineTree = class {
+    constructor(world) {
+      this.world = world;
+      for (let tier = 0; tier < TIERS; tier++) {
+        const count = [6, 5, 4, 3][tier] ?? 3;
+        for (let i5 = 0; i5 < count; i5++) {
+          this.boughs.push({
+            tier,
+            place: i5 / (count - 1) * 2 - 1,
+            load: random(0.55, 0.95),
+            bend: 0,
+            speed: 0,
+            grip: random(0.7, 1.35),
+            wait: 0
+          });
+        }
+      }
+    }
+    world;
+    x = 0;
+    base = 0;
+    height = 0;
+    boughs = [];
+    clumps = [];
+    lean = 0;
+    speed = 0;
+    pull = null;
+    pullFrom = 0;
+    time = random(0, 10);
+    get snow() {
+      return this.boughs.reduce((sum, bough) => sum + bough.load, 0) / this.boughs.length;
+    }
+    resize(x3, base, height) {
+      this.x = x3;
+      this.base = base;
+      this.height = height;
+      this.clumps = [];
+      for (const bough of this.boughs) {
+        bough.bend = bough.load * height * 0.022;
+        bough.speed = 0;
+      }
+    }
+    halfWidth(tier) {
+      return this.height * (0.335 - 0.064 * tier);
+    }
+    rimY(tier) {
+      return this.base - this.height * (0.15 + 0.195 * tier);
+    }
+    apexY(tier) {
+      return this.rimY(tier) - this.height * (0.33 - 0.022 * tier);
+    }
+    sway(x3, y3) {
+      const up = Math.max(0, this.base - y3) / this.height;
+      const shift = Math.sin(this.lean) * this.height * up * (0.35 + 0.65 * up);
+      return [this.x + x3 + shift, y3 + Math.abs(shift) * this.lean * 0.3];
+    }
+    tip(bough) {
+      const x3 = bough.place * this.halfWidth(bough.tier);
+      const y3 = this.rimY(bough.tier) - this.height * 0.035 * bough.place * bough.place + this.height * 0.022 + bough.bend;
+      return this.sway(x3, y3);
+    }
+    contains(x3, y3) {
+      const [localX] = this.sway(0, y3);
+      const up = (this.base - y3) / this.height;
+      if (up < 0 || up > 1.02) return false;
+      if (up < 0.13) return Math.abs(x3 - localX) < this.height * 0.05;
+      return Math.abs(x3 - localX) < this.height * 0.34 * (1.05 - up);
+    }
+    hitBy(x3, y3, vx, vy, size) {
+      const [localX] = this.sway(0, y3);
+      const up = (this.base - y3) / this.height;
+      if (up < -0.05 || up > 1) return false;
+      const reach = Math.max(size * 0.5, this.height * 0.13 * (1.05 - up));
+      if (Math.abs(x3 - localX) > reach || (localX - x3) * vx < 0) return false;
+      const force = clamp3(Math.abs(vx) / 700 * (size / 14), 0.25, 1.35);
+      this.speed += Math.sign(vx) * force * (0.55 + 0.6 * up);
+      this.jolt(x3, y3, size * 3 + 20, 60 * force + Math.abs(vy) * 0.04);
+      return true;
+    }
+    shock(x3, y3, force) {
+      const distance = Math.hypot(x3 - this.x, y3 - (this.base - this.height / 2));
+      const part = clamp3(1 - distance / (this.height * 1.1), 0, 1);
+      this.speed += (Math.sign(this.x - x3) || 1) * part * force * 16e-4;
+      this.jolt(x3, y3, 60, force * 0.1);
+    }
+    brush(x3, y3, vx, vy) {
+      if (!this.contains(x3, y3)) return;
+      const pace = Math.hypot(vx, vy);
+      if (pace > 260) this.speed += clamp3(vx * 22e-5, -0.35, 0.35);
+      this.jolt(x3, y3, 24, clamp3(pace * 0.045, 0, 60));
+    }
+    tap(x3) {
+      this.speed += x3 < this.x ? 1.05 : -1.05;
+    }
+    startPull(x3) {
+      this.pullFrom = x3;
+      this.pull = 0;
+    }
+    movePull(x3) {
+      if (this.pull === null) return;
+      this.pull = clamp3((x3 - this.pullFrom) / this.height, -0.24, 0.24);
+    }
+    endPull(x3) {
+      if (this.pull === null) return;
+      const wasTap = Math.abs(x3 - this.pullFrom) < 4;
+      this.pull = null;
+      if (wasTap) this.tap(x3);
+    }
+    get pulled() {
+      return this.pull !== null;
+    }
+    catchFlake(x3, y3, size) {
+      for (const bough of this.boughs) {
+        if (bough.load >= 1) continue;
+        const [tipX, tipY] = this.tip(bough);
+        const reach = this.halfWidth(bough.tier) / 4;
+        if (Math.abs(x3 - tipX) > reach || Math.abs(y3 - tipY + 3) > 3) continue;
+        if (Math.random() > 0.3) continue;
+        bough.load = Math.min(1, bough.load + size * 0.02);
+        return true;
+      }
+      return false;
+    }
+    jolt(x3, y3, reach, force) {
+      if (force <= 0) return;
+      for (const bough of this.boughs) {
+        const [tipX, tipY] = this.tip(bough);
+        const part = 1 - Math.hypot(tipX - x3, tipY - y3) / reach;
+        if (part > 0) bough.speed += part * force;
+      }
+    }
+    step(seconds) {
+      this.time += seconds;
+      const [windX] = this.world.windAt(this.x, this.base - this.height * 0.65);
+      const breeze = Math.sin(this.time * 0.9) * 0.05;
+      let push = windX * 0.011 + breeze - STIFFNESS * this.lean;
+      let damping = DAMPING;
+      if (this.pull !== null) {
+        push = (this.pull - this.lean) * 420;
+        damping = 24;
+      }
+      const jerk = push - damping * this.speed;
+      this.speed += jerk * seconds;
+      this.lean = clamp3(this.lean + this.speed * seconds, -0.34, 0.34);
+      for (const bough of this.boughs) {
+        bough.load = Math.min(1, bough.load + seconds / SNOW_SECONDS);
+        bough.wait = Math.max(0, bough.wait - seconds);
+        const rest = bough.load * this.height * 0.022;
+        const swing = jerk * Math.sign(bough.place) * 2.4;
+        bough.speed += ((rest - bough.bend) * BOUGH_STIFFNESS + swing - bough.speed * BOUGH_DAMPING) * seconds;
+        bough.bend = clamp3(
+          bough.bend + bough.speed * seconds,
+          -this.height * 0.05,
+          this.height * 0.07
+        );
+        const up = (bough.tier + 1) / TIERS;
+        const stress = Math.abs(this.speed) * (0.45 + 0.75 * up) + Math.abs(bough.speed) / 75;
+        const hold = 0.42 * bough.grip * (1.45 - 0.6 * bough.load);
+        if (bough.load > 0.14 && bough.wait <= 0 && stress > hold && Math.random() < 11 * (stress - hold + 0.25) * seconds) {
+          this.release(bough);
+        }
+      }
+      this.stepClumps(seconds);
+    }
+    release(bough) {
+      const part = random(0.6, 1);
+      const amount = bough.load * part;
+      bough.load -= amount;
+      bough.wait = random(0.05, 0.25);
+      bough.speed -= this.height * 0.5 * amount;
+      const [x3, y3] = this.tip(bough);
+      const width = this.halfWidth(bough.tier) / 4;
+      const count = Math.round(2 + amount * 4);
+      for (let i5 = 0; i5 < count && this.clumps.length < MAX_CLUMPS; i5++) {
+        this.clumps.push({
+          x: x3 + random(-width, width),
+          y: y3 - random(0, 3),
+          vx: this.speed * this.height * 0.12 + random(-9, 9),
+          vy: random(0, 26),
+          r: this.height * random(8e-3, 0.019) * (0.6 + amount * 0.7),
+          tier: bough.tier
+        });
+      }
+      for (let i5 = 0; i5 < 5 + amount * 7; i5++) {
+        this.world.powder(
+          x3 + random(-width, width),
+          y3 - 2,
+          this.speed * 25,
+          4,
+          16,
+          random(0.9, 2.4)
+        );
+      }
+    }
+    stepClumps(seconds) {
+      this.clumps = this.clumps.filter((clump) => {
+        const [windX] = this.world.windAt(clump.x, clump.y);
+        clump.vy += 640 * seconds;
+        clump.vy *= Math.exp(-0.7 * seconds);
+        clump.vx += (windX * 0.3 - clump.vx) * 1.2 * seconds;
+        clump.x += clump.vx * seconds;
+        clump.y += clump.vy * seconds;
+        if (Math.random() < 16 * seconds) {
+          this.world.powder(
+            clump.x,
+            clump.y - clump.r,
+            clump.vx * 0.4,
+            clump.vy * 0.15,
+            9,
+            random(0.6, 1.5)
+          );
+        }
+        for (const bough of this.boughs) {
+          if (bough.tier >= clump.tier) continue;
+          const [x3, y3] = this.tip(bough);
+          if (clump.y < y3 - 2 || clump.y > y3 + clump.vy * seconds + 3) continue;
+          if (Math.abs(clump.x - x3) > this.halfWidth(bough.tier) / 5) continue;
+          clump.tier = bough.tier;
+          bough.speed += clump.r * 9;
+          clump.vy *= 0.45;
+          clump.vx += random(-22, 22);
+          clump.r *= 0.88;
+          if (bough.wait <= 0 && bough.load > 0.2 && Math.random() < 0.42 * bough.load) {
+            this.release(bough);
+          }
+          break;
+        }
+        if (this.world.hitsBall(clump.x, clump.y)) {
+          for (let i5 = 0; i5 < 4; i5++)
+            this.world.powder(clump.x, clump.y, 0, -20, 34);
+          return false;
+        }
+        if (clump.y < this.world.groundAt(clump.x)) return clump.r > 0.6;
+        this.world.drop(clump.x, Math.PI * clump.r * clump.r * 0.6);
+        for (let i5 = 0; i5 < 3; i5++)
+          this.world.powder(clump.x, clump.y - 1, 0, -clump.vy * 0.12, 26);
+        return false;
+      });
+    }
+    draw(context2, colors) {
+      const { height } = this;
+      const [topX, topY] = this.sway(0, this.base - height * 0.5);
+      const floor = this.base + height * 0.15;
+      context2.fillStyle = colors.trunk;
+      context2.beginPath();
+      context2.moveTo(this.x - height * 0.046, floor);
+      context2.lineTo(this.x - height * 0.042, this.base);
+      context2.lineTo(topX - height * 0.012, topY);
+      context2.lineTo(topX + height * 0.012, topY);
+      context2.lineTo(this.x + height * 0.042, this.base);
+      context2.lineTo(this.x + height * 0.046, floor);
+      context2.closePath();
+      context2.fill();
+      for (let tier = 0; tier < TIERS; tier++)
+        this.drawTier(context2, tier, colors);
+      this.drawClumps(context2);
+    }
+    tierPath(tier, tips) {
+      const { height } = this;
+      const [apexX, apexY] = this.sway(0, this.apexY(tier));
+      const first = tips[0];
+      const last2 = tips.at(-1);
+      const path = new Path2D();
+      path.moveTo(apexX, apexY);
+      path.quadraticCurveTo(
+        apexX + (first[0] - apexX) * 0.42,
+        apexY + (first[1] - apexY) * 0.62,
+        first[0],
+        first[1]
+      );
+      for (let i5 = 1; i5 < tips.length; i5++) {
+        const a5 = tips[i5 - 1];
+        const b3 = tips[i5];
+        const middle = (a5[0] + b3[0]) / 2;
+        const notch = (a5[1] + b3[1]) / 2 - height * 0.034;
+        path.quadraticCurveTo(a5[0] + (middle - a5[0]) * 0.35, a5[1], middle, notch);
+        path.quadraticCurveTo(b3[0] - (b3[0] - middle) * 0.35, b3[1], b3[0], b3[1]);
+      }
+      path.quadraticCurveTo(
+        apexX + (last2[0] - apexX) * 0.42,
+        apexY + (last2[1] - apexY) * 0.62,
+        apexX,
+        apexY
+      );
+      path.closePath();
+      return path;
+    }
+    drawTier(context2, tier, colors) {
+      const { height } = this;
+      const boughs = this.boughs.filter((bough) => bough.tier === tier);
+      const tips = boughs.map((bough) => this.tip(bough));
+      const path = this.tierPath(tier, tips);
+      const [apexX, apexY] = this.sway(0, this.apexY(tier));
+      const [centerX, rimY] = this.sway(0, this.rimY(tier));
+      const half = this.halfWidth(tier);
+      context2.fillStyle = colors.light;
+      context2.fill(path);
+      context2.save();
+      context2.clip(path);
+      context2.fillStyle = colors.dark;
+      context2.beginPath();
+      context2.moveTo(apexX + height * 0.01, apexY);
+      context2.quadraticCurveTo(
+        centerX + half * 0.05,
+        rimY - height * 0.08,
+        centerX + half * 0.34,
+        rimY + height * 0.08
+      );
+      context2.lineTo(centerX + half * 1.4, rimY + height * 0.08);
+      context2.lineTo(centerX + half * 1.2, apexY);
+      context2.closePath();
+      context2.fill();
+      context2.restore();
+      this.drawTierSnow(context2, boughs, tips, half, path);
+      if (tier === TIERS - 1) this.drawTop(context2, boughs, path, apexX, apexY);
+    }
+    drawTierSnow(context2, boughs, tips, half, path) {
+      const { height } = this;
+      const loads = boughs.map((bough) => clamp3(bough.load, 0, 1));
+      if (loads.every((load) => load <= 0)) return;
+      const fringe = height * 0.017;
+      const crest = tips.map(([x3, y3], i5) => {
+        const load = loads[i5];
+        const cover = height * 0.074 * load ** 0.7;
+        return [x3, y3 - fringe - cover];
+      });
+      const first = crest[0];
+      const last2 = crest.at(-1);
+      const bottom = Math.max(...tips.map(([, y3]) => y3)) + height * 0.05;
+      const snow = new Path2D();
+      snow.moveTo(first[0] - half * 0.2, bottom);
+      snow.lineTo(first[0] - half * 0.2, first[1]);
+      snow.lineTo(first[0], first[1]);
+      for (let i5 = 1; i5 < crest.length; i5++) {
+        const a5 = crest[i5 - 1];
+        const b3 = crest[i5];
+        const load = Math.min(loads[i5 - 1], loads[i5]);
+        const middle = (a5[0] + b3[0]) / 2;
+        const dip = (tips[i5 - 1][1] + tips[i5][1]) / 2 - fringe - height * (0.022 + 0.04 * load);
+        const reach = (b3[0] - a5[0]) * 0.26;
+        snow.bezierCurveTo(a5[0] + reach, a5[1], middle - reach, dip, middle, dip);
+        snow.bezierCurveTo(middle + reach, dip, b3[0] - reach, b3[1], b3[0], b3[1]);
+      }
+      snow.lineTo(last2[0] + half * 0.2, last2[1]);
+      snow.lineTo(last2[0] + half * 0.2, bottom);
+      snow.closePath();
+      context2.save();
+      context2.clip(path);
+      context2.translate(0, -fringe);
+      context2.clip(path);
+      context2.translate(0, fringe);
+      context2.fillStyle = litSnow();
+      context2.fill(snow);
+      context2.clip(snow);
+      const [center, rim] = this.sway(0, this.rimY(boughs[0].tier));
+      shadeStippledSide(
+        context2,
+        center - half * 0.35,
+        center + half * 0.95,
+        rim - height * 0.16,
+        rim + height * 0.12
+      );
+      context2.restore();
+    }
+    drawTop(context2, boughs, path, x3, y3) {
+      const load = boughs.reduce((sum, bough) => sum + bough.load, 0) / boughs.length;
+      if (load <= 0) return;
+      const size = this.height * 0.1 * load ** 0.75;
+      const puff = Math.min(1, load * 2.5);
+      const wide = this.height * 0.08;
+      context2.save();
+      context2.beginPath();
+      context2.moveTo(x3 - wide, y3 - wide);
+      context2.lineTo(x3 + wide, y3 - wide);
+      context2.lineTo(x3 + wide, y3 + size * 0.8);
+      context2.quadraticCurveTo(x3 + size * 0.18, y3 + size * 1.15, x3, y3 + size);
+      context2.quadraticCurveTo(
+        x3 - size * 0.2,
+        y3 + size * 0.75,
+        x3 - wide,
+        y3 + size
+      );
+      context2.closePath();
+      context2.clip();
+      context2.fillStyle = context2.strokeStyle = litSnow();
+      context2.lineWidth = Math.max(0.01, this.height * 0.014 * puff);
+      context2.lineJoin = "round";
+      context2.fill(path);
+      context2.stroke(path);
+      context2.restore();
+    }
+    drawClumps(context2) {
+      context2.fillStyle = litSnow();
+      for (const { x: x3, y: y3, r: r5, vy } of this.clumps) {
+        context2.beginPath();
+        context2.ellipse(
+          x3,
+          y3,
+          r5 * 0.95,
+          r5 * (1 + clamp3(vy / 900, 0, 0.35)),
+          0,
+          0,
+          Math.PI * 2
+        );
+        context2.fill();
+      }
+    }
+  };
+
+  // src/widgets/snow/snow-scene.ts
+  var COLUMN = 2;
+  var FLAKES_PER_AREA = 1 / 850;
+  var REFILL_SECONDS = 45;
+  var SnowScene = class {
+    constructor(flakeScale = 1) {
+      this.flakeScale = flakeScale;
+    }
+    flakeScale;
+    width = 0;
+    height = 0;
+    piles = [];
+    flakes = [];
+    wind = new WindField();
+    lastPointer = null;
+    time = 0;
+    cabin = { left: 0, right: 0, roof: 0, base: 0, slab: 0 };
+    cabinArt = new CabinArt();
+    tree = new PineTree({
+      windAt: (x3, y3) => this.wind.at(x3, y3),
+      powder: (x3, y3, vx, vy, spread, life) => this.balls.addPowder(x3, y3, vx, vy, spread, life),
+      groundAt: (x3) => {
+        const ground2 = this.piles[0];
+        return ground2 ? topAt(ground2, clamp3(x3, 0, this.width)) : this.height;
+      },
+      drop: (x3, area) => {
+        const ground2 = this.piles[0];
+        if (ground2) depositSnow(ground2, x3, area, 20);
+      },
+      hitsBall: (x3, y3) => {
+        const ball = this.balls.ballAt(x3, y3);
+        return ball !== null && Math.hypot(ball.x - x3, ball.y - y3) < ball.r;
+      }
+    });
+    balls = new SnowBalls({
+      windAt: (x3, y3) => this.wind.at(x3, y3),
+      wind: {
+        push: (...args) => this.wind.push(...args),
+        shock: (x3, y3, force) => {
+          this.wind.shock(x3, y3, force);
+          this.tree.shock(x3, y3, force);
+        }
+      },
+      maxBalls: 14,
+      rollStart: 30,
+      growth: 0.75,
+      minRadius: 11.5,
+      hitObstacle: (ball) => {
+        return this.tree.hitBy(ball.x, ball.y, ball.vx, ball.vy, ball.r);
+      }
+    });
+    resize(width, height) {
+      this.width = width;
+      this.height = height;
+      this.wind.resize(width, height);
+      this.cabin = {
+        left: width * 0.05,
+        right: width * 0.4,
+        roof: height * 0.58,
+        base: height,
+        slab: height * 0.035
+      };
+      this.tree.resize(width * 0.79, height * 0.93, height * 0.7);
+      this.piles = [
+        this.makePile(0, width, height, height * 0.115, true),
+        this.makePile(
+          this.cabin.left - 2,
+          this.cabin.right + 2,
+          this.cabin.roof,
+          height * 0.05,
+          false
+        )
+      ];
+      const count = Math.round(
+        width * height * FLAKES_PER_AREA * this.flakeScale
+      );
+      this.flakes = Array.from({ length: count }, () => this.makeFlake(true));
+      this.balls.setSize(width, height, Math.min(height * 0.16, width * 0.13));
+      this.balls.setSurfaces(this.piles);
+    }
+    makePile(left, right, y3, peak, ground2) {
+      const columns = Math.max(2, Math.ceil((right - left) / COLUMN) + 1);
+      const heights = new Float32Array(columns);
+      const capacity = new Float32Array(columns);
+      const phase = random(0, 6);
+      for (let i5 = 0; i5 < columns; i5++) {
+        const x3 = i5 * COLUMN;
+        const wave = 0.8 + 0.13 * Math.sin(x3 / 31 + phase) + 0.07 * Math.sin(x3 / 13 + phase * 2);
+        const side = Math.min(x3, right - left - x3);
+        const end = ground2 ? 1 : Math.sqrt(clamp3(side / (peak * 1.8), 0, 1));
+        capacity[i5] = peak * wave * end;
+        heights[i5] = capacity[i5] * 0.85;
+      }
+      return {
+        id: {},
+        left,
+        right,
+        y: y3,
+        column: COLUMN,
+        heights,
+        capacity,
+        limit: this.height * 0.26,
+        ground: ground2,
+        touch: () => {
+        }
+      };
+    }
+    makeFlake(anywhere) {
+      const depth = Math.random() ** 1.7;
+      return {
+        x: random(0, this.width),
+        y: anywhere ? random(-10, this.height * 0.85) : random(-24, -4),
+        vx: 0,
+        vy: 0,
+        size: 0.8 + depth * 1.7,
+        fall: 17 + depth * 26,
+        phase: random(0, Math.PI * 2),
+        alpha: 0.5 + depth * 0.5
+      };
+    }
+    movePointer(x3, y3, now) {
+      const last2 = this.lastPointer;
+      if (last2 && now - last2.time < 200) {
+        const seconds = Math.max(4e-3, (now - last2.time) / 1e3);
+        this.wind.push(
+          last2.x,
+          last2.y,
+          x3,
+          y3,
+          (x3 - last2.x) / seconds,
+          (y3 - last2.y) / seconds
+        );
+      }
+      if (last2 && now - last2.time < 200) {
+        const seconds = Math.max(4e-3, (now - last2.time) / 1e3);
+        this.tree.brush(x3, y3, (x3 - last2.x) / seconds, (y3 - last2.y) / seconds);
+      }
+      this.lastPointer = { x: x3, y: y3, time: now };
+      this.balls.movePointer(x3, y3, now);
+    }
+    isTouchable(x3, y3) {
+      return this.balls.ballAt(x3, y3) === null && (this.cabinArt.isWindow(this.cabin, x3, y3) || this.tree.contains(x3, y3));
+    }
+    toggleWindow(x3, y3) {
+      if (!this.cabinArt.isWindow(this.cabin, x3, y3)) return false;
+      this.cabinArt.lit = !this.cabinArt.lit;
+      return true;
+    }
+    leavePointer() {
+      this.lastPointer = null;
+      this.balls.leavePointer();
+    }
+    step(seconds) {
+      this.time += seconds;
+      this.wind.step(seconds);
+      this.stepPiles(seconds);
+      this.stepFlakes(seconds);
+      this.tree.step(seconds);
+      this.cabinArt.step(seconds);
+      this.balls.step(seconds);
+    }
+    stepPiles(seconds) {
+      for (const pile of this.piles) {
+        const { heights, capacity } = pile;
+        for (let i5 = 0; i5 < heights.length; i5++) {
+          const missing = capacity[i5] - heights[i5];
+          const pace = missing > 0 ? capacity[i5] / REFILL_SECONDS : missing * 0.03;
+          heights[i5] = Math.max(0, heights[i5] + pace * seconds);
+        }
+        const soft = Math.min(0.2, 2.4 * seconds) / 2;
+        for (let i5 = 0; i5 < heights.length - 1; i5++) {
+          const slide2 = (heights[i5] - heights[i5 + 1]) * soft;
+          heights[i5] = heights[i5] - slide2;
+          heights[i5 + 1] = heights[i5 + 1] + slide2;
+        }
+        slideSnow(pile);
+      }
+    }
+    stepFlakes(seconds) {
+      const breeze = 9 * Math.sin(this.time * 0.31) + 5 * Math.sin(this.time * 0.83 + 1);
+      for (const flake of this.flakes) {
+        const [windX, windY] = this.wind.at(flake.x, flake.y);
+        const flutter = Math.sin(this.time * 1.7 + flake.phase) * 8;
+        const follow = 1 - Math.exp(-7 / flake.size * seconds);
+        flake.vx += (windX + breeze + flutter - flake.vx) * follow;
+        flake.vy += (windY + flake.fall - flake.vy) * follow;
+        const oldY = flake.y;
+        flake.x += flake.vx * seconds;
+        flake.y = Math.max(-40, flake.y + flake.vy * seconds);
+        if (flake.x < -6) flake.x = this.width + 5;
+        if (flake.x > this.width + 6) flake.x = -5;
+        const landed = this.piles.find(
+          (pile) => flake.x >= pile.left && flake.x <= pile.right && oldY - 1 <= pile.y && flake.y >= topAt(pile, flake.x)
+        );
+        if (landed) {
+          depositSnow(landed, flake.x, flake.size * flake.size * 0.5, 6);
+          Object.assign(flake, this.makeFlake(false));
+        } else if (this.balls.ballAt(flake.x, flake.y) || this.tree.catchFlake(flake.x, flake.y, flake.size)) {
+          Object.assign(flake, this.makeFlake(false));
+        }
+      }
+    }
+    drawFlakes(context2, near) {
+      context2.fillStyle = snowColor(BRIGHT);
+      for (const flake of this.flakes) {
+        if (flake.size > 1.45 !== near) continue;
+        context2.globalAlpha = flake.alpha;
+        context2.beginPath();
+        context2.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2);
+        context2.fill();
+      }
+      context2.globalAlpha = 1;
+    }
+    draw(context2, colors) {
+      context2.clearRect(0, 0, this.width, this.height);
+      drawHill(context2, this.width, this.height, colors.hill);
+      this.drawFlakes(context2, false);
+      this.cabinArt.draw(context2, this.cabin, colors);
+      this.tree.draw(context2, colors.tree);
+      const [ground2, roof] = this.piles;
+      if (roof) this.drawPile(context2, roof);
+      this.balls.drawBalls(context2, colors.accent);
+      if (ground2) this.drawPile(context2, ground2);
+      this.balls.drawPowder(context2);
+      this.drawFlakes(context2, true);
+    }
+    drawPile(context2, pile) {
+      const { heights, left, right, y: y3, ground: ground2 } = pile;
+      const lip = ground2 ? 0 : this.height * 0.022;
+      context2.save();
+      context2.beginPath();
+      context2.moveTo(left, y3);
+      for (let i5 = 0; i5 < heights.length; i5++) {
+        const before = heights[Math.max(0, i5 - 1)];
+        const after = heights[Math.min(heights.length - 1, i5 + 1)];
+        const side = Math.min(i5, heights.length - 1 - i5) * COLUMN;
+        const end = ground2 ? 1 : Math.sqrt(clamp3(side / 9, 0, 1));
+        const h4 = (before + heights[i5] * 2 + after) / 4 * end;
+        context2.lineTo(Math.min(right, left + i5 * COLUMN), y3 - h4);
+      }
+      context2.lineTo(right, y3);
+      if (!ground2) {
+        for (let i5 = heights.length - 1; i5 >= 0; i5--) {
+          const x3 = Math.min(right, left + i5 * COLUMN);
+          const side = Math.min(x3 - left, right - x3);
+          const end = Math.sqrt(clamp3(side / 12, 0, 1));
+          const droop = lip * (0.7 + 0.5 * Math.sin(x3 / 9)) * end;
+          context2.lineTo(x3, y3 + Math.min(droop, heights[i5] * 0.8));
+        }
+      }
+      context2.closePath();
+      context2.fillStyle = litSnow();
+      context2.fill();
+      context2.clip();
+      shadeStippledPile(
+        context2,
+        heights,
+        COLUMN,
+        left,
+        y3,
+        y3 + lip * 2,
+        ground2 ? this.height * 0.1 : this.height * 0.06
+      );
+      context2.restore();
+    }
+    placeSnowman(x3) {
+      const size = this.height * 0.105;
+      this.balls.placeSnowman(x3, [size, size * 0.78, size * 0.66]);
+    }
+  };
+
+  // src/widgets/snow/snow-widget.ts
+  var HEIGHT_RATIO = 0.8;
+  var PREVIEW_WIDTH = 300;
+  function fitCanvas(canvas2, context2, width, height) {
+    const dpr = window.devicePixelRatio || 1;
+    canvas2.width = Math.round(width * dpr);
+    canvas2.height = Math.round(height * dpr);
+    context2.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  var SnowWidget = class extends WidgetBase {
+    #cleanup = null;
+    #colors = null;
+    get displayName() {
+      return "Sneeuw";
+    }
+    get category() {
+      return "games";
+    }
+    get description() {
+      return "Rol sneeuwballen, maak een sneeuwman en schud de boom leeg.";
+    }
+    get keywords() {
+      return ["snow", "snowman", "snowball", "sneeuwpop", "winter", "kerst"];
+    }
+    get icon() {
+      return widgetSnowIcon;
+    }
+    get previewFit() {
+      return "contain";
+    }
+    #build() {
+      const container = document.createElement("div");
+      container.classList.add("snow-widget");
+      const canvas2 = document.createElement("canvas");
+      canvas2.classList.add("snow-widget-canvas");
+      container.append(canvas2);
+      return { container, canvas: canvas2 };
+    }
+    async createContent() {
+      this.#cleanup?.();
+      const { container, canvas: canvas2 } = this.#build();
+      const context2 = canvas2.getContext("2d");
+      if (!context2) return container;
+      const scene = new SnowScene(animationsEnabled() ? 1 : 0.4);
+      refreshSnowTint();
+      this.#colors = readSceneColors();
+      const observer2 = new ResizeObserver(() => {
+        const width = canvas2.clientWidth;
+        if (!width) return;
+        const height = Math.round(width * HEIGHT_RATIO);
+        if (width === scene.width && height === scene.height) return;
+        scene.resize(width, height);
+        fitCanvas(canvas2, context2, width, height);
+      });
+      observer2.observe(canvas2);
+      const position = (event) => {
+        const rect = canvas2.getBoundingClientRect();
+        return [
+          (event.clientX - rect.left) / rect.width * scene.width,
+          (event.clientY - rect.top) / rect.height * scene.height
+        ];
+      };
+      let holding2 = false;
+      const updateCursor = (x3, y3) => {
+        canvas2.classList.toggle("snow-widget-holding", holding2);
+        canvas2.classList.toggle(
+          "snow-widget-grabbable",
+          !holding2 && scene.balls.ballAt(x3, y3) !== null
+        );
+        canvas2.classList.toggle(
+          "snow-widget-touchable",
+          !holding2 && scene.isTouchable(x3, y3)
+        );
+      };
+      canvas2.addEventListener("pointermove", (event) => {
+        if (widgetEditMode) return;
+        const [x3, y3] = position(event);
+        if (scene.tree.pulled) scene.tree.movePull(x3);
+        else scene.movePointer(x3, y3, performance.now());
+        updateCursor(x3, y3);
+      });
+      canvas2.addEventListener("pointerleave", () => scene.leavePointer());
+      canvas2.addEventListener("pointerdown", (event) => {
+        if (widgetEditMode || event.button !== 0) return;
+        const [x3, y3] = position(event);
+        scene.movePointer(x3, y3, performance.now());
+        holding2 = scene.balls.grab(x3, y3);
+        if (!holding2) {
+          if (scene.toggleWindow(x3, y3) || !scene.tree.contains(x3, y3)) return;
+          scene.tree.startPull(x3);
+        }
+        event.preventDefault();
+        canvas2.setPointerCapture(event.pointerId);
+        updateCursor(x3, y3);
+      });
+      const release2 = (event) => {
+        if (scene.tree.pulled) scene.tree.endPull(position(event)[0]);
+        if (!holding2) return;
+        holding2 = false;
+        scene.balls.release(performance.now());
+        updateCursor(...position(event));
+      };
+      canvas2.addEventListener("pointerup", release2);
+      canvas2.addEventListener("pointercancel", release2);
+      let lastTime = performance.now();
+      let frame2 = 0;
+      const loop = (now) => {
+        frame2 = requestAnimationFrame(loop);
+        const seconds = clampStep((now - lastTime) / 1e3);
+        lastTime = now;
+        if (!canvas2.isConnected || !scene.width) return;
+        scene.step(seconds);
+        this.#colors ??= readSceneColors();
+        scene.draw(context2, this.#colors);
+      };
+      frame2 = requestAnimationFrame(loop);
+      this.#cleanup = () => {
+        cancelAnimationFrame(frame2);
+        observer2.disconnect();
+        this.#cleanup = null;
+      };
+      return container;
+    }
+    createPreview() {
+      const { container, canvas: canvas2 } = this.#build();
+      const context2 = canvas2.getContext("2d");
+      if (!context2) return container;
+      const height = Math.round(PREVIEW_WIDTH * HEIGHT_RATIO);
+      const scene = new SnowScene();
+      refreshSnowTint();
+      scene.resize(PREVIEW_WIDTH, height);
+      scene.placeSnowman(PREVIEW_WIDTH * 0.52);
+      fitCanvas(canvas2, context2, PREVIEW_WIDTH, height);
+      scene.draw(context2, readSceneColors());
+      return container;
+    }
+    async onThemeChange() {
+      refreshSnowTint();
+      this.#colors = readSceneColors();
+    }
+    async onRemove() {
+      this.#cleanup?.();
+    }
+  };
+  var clampStep = (seconds) => Math.max(1e-3, Math.min(1 / 30, seconds));
+  registerWidget(new SnowWidget());
+
   // src/widgets/pomodoro.ts
   var blockEndTimer;
   var keyboardBlockInstalled = false;
@@ -24017,8 +27110,8 @@ ${code}`;
     const ss = String(secs).padStart(2, "0");
     return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
   }
-  function formatTimeOfDay(time) {
-    return new Date(time).toLocaleTimeString("nl-BE", {
+  function formatTimeOfDay(time2) {
+    return new Date(time2).toLocaleTimeString("nl-BE", {
       hour: "2-digit",
       minute: "2-digit"
     });
@@ -24084,7 +27177,7 @@ ${code}`;
       </div>
       <div class="smpp-pomo-note"></div>`;
       const q = (selector) => el4.querySelector(selector);
-      const time = q(".smpp-pomo-time");
+      const time2 = q(".smpp-pomo-time");
       const phase = q(".smpp-pomo-phase");
       const note = q(".smpp-pomo-note");
       const progress = q(".smpp-pomo-ring-progress");
@@ -24098,7 +27191,7 @@ ${code}`;
         const isFocus = view.phase === "focus";
         el4.dataset["phase"] = view.phase;
         el4.classList.toggle("is-running", view.running);
-        time.textContent = formatClock(view.remaining);
+        time2.textContent = formatClock(view.remaining);
         phase.textContent = isFocus ? "Focus" : "Pauze";
         const fraction = view.running && view.total > 0 ? view.remaining / view.total : 1;
         progress.style.strokeDashoffset = String(
@@ -24989,11 +28082,11 @@ ${code}`;
   var resolutionQuery = null;
   function drawTile(ratio) {
     const size = Math.round(TILE_SIZE * ratio);
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = size;
-    const context = canvas.getContext("2d");
-    if (!context) return null;
-    const image = context.createImageData(size, size);
+    const canvas2 = document.createElement("canvas");
+    canvas2.width = canvas2.height = size;
+    const context2 = canvas2.getContext("2d");
+    if (!context2) return null;
+    const image = context2.createImageData(size, size);
     const data = image.data;
     for (let i5 = 0; i5 < size * size; i5++) {
       const n4 = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
@@ -25002,8 +28095,8 @@ ${code}`;
       data[i5 * 4] = data[i5 * 4 + 1] = data[i5 * 4 + 2] = value;
       data[i5 * 4 + 3] = Math.round(alpha * 255);
     }
-    context.putImageData(image, 0, 0);
-    return canvas.toDataURL("image/png");
+    context2.putImageData(image, 0, 0);
+    return canvas2.toDataURL("image/png");
   }
   function paintTile() {
     const ratio = window.devicePixelRatio || 1;

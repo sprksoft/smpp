@@ -2070,7 +2070,7 @@ button.open-theme-editor-button:hover {
 
 .settings-page-random-background-interval-option:has(input:checked) {
   background-color: var(--color-accent);
-  color: var(--color-base00);
+  color: var(--color-on-accent);
 }
 
 /* Settings that only apply to the SMPP look are hidden in the Smartschool look */

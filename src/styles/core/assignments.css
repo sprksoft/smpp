@@ -68,7 +68,7 @@
   opacity: 1;
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-base01);
+  color: var(--color-on-accent) !important;
 }
 
 .assignment__item--done .assignment__check polyline {
@@ -77,7 +77,11 @@
 
 /* hovering a checked box hints that clicking undoes it */
 .assignment__item--done .assignment__check:hover {
-  background-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--color-accent) 85%,
+    var(--color-on-accent)
+  );
 }
 
 .assignment__item--done .listview__cell:not(.abvr__div) {

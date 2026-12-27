@@ -4,6 +4,8 @@ import { currentThemeName } from "./themes.js";
 import { isSmartschoolLook } from "./style-mode.js";
 import type { Settings } from "../settings/main-settings.js";
 import { setSnowfall } from "./snow-accumulation.js";
+import { pageWindAt, startPageWind, stopPageWind } from "./snow/page-wind.js";
+import { getSnowTint, snowColor } from "./snow-tint.js";
 
 export type WeatherOverlay = Settings["appearance"]["weatherOverlay"];
 export type WeatherOverlayType = WeatherOverlay["type"];
@@ -55,6 +57,8 @@ type Particle = {
   image: Sprite;
   // Not sent round again once it has fallen out of view.
   leaving: boolean;
+  windX: number;
+  windY: number;
 };
 
 const MAX_PARTICLES = 3000;
@@ -143,11 +147,11 @@ function drawNugget(): HTMLCanvasElement {
     center,
     radius * 1.05
   );
-  gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
-  gradient.addColorStop(0.6, "rgba(246, 249, 255, 0.95)");
-  gradient.addColorStop(1, "rgba(220, 230, 245, 0.8)");
+  gradient.addColorStop(0, snowColor([255, 255, 255]));
+  gradient.addColorStop(0.6, snowColor([246, 249, 255], 1, 0.95));
+  gradient.addColorStop(1, snowColor([220, 230, 245], 1, 0.8));
   context.fillStyle = gradient;
-  context.shadowColor = "rgba(255, 255, 255, 0.7)";
+  context.shadowColor = snowColor([255, 255, 255], 1, 0.7);
   context.shadowBlur = size * 0.12;
   context.fill();
   return canvas;
@@ -179,8 +183,12 @@ function rainStreak(): HTMLCanvasElement {
 }
 
 let nuggets: HTMLCanvasElement[] | null = null;
+let nuggetTint = 0;
 function snowNuggets(): HTMLCanvasElement[] {
-  nuggets ??= Array.from({ length: 16 }, drawNugget);
+  if (!nuggets || nuggetTint !== getSnowTint()) {
+    nuggetTint = getSnowTint();
+    nuggets = Array.from({ length: 16 }, drawNugget);
+  }
   return nuggets;
 }
 
@@ -194,6 +202,7 @@ class WeatherLayer {
   private opacity = 1;
   private frame: number | null = null;
   private lastTime = 0;
+  private nuggetPool: HTMLCanvasElement[] | null = null;
   private width = 0;
   private height = 0;
 
@@ -239,6 +248,7 @@ class WeatherLayer {
     this.context = context;
     this.resize();
     window.addEventListener("resize", this.resize);
+    if (this.kind === "snow") startPageWind(this);
     document.documentElement.appendChild(canvas);
     // After the first paint, so the fade to the real opacity shows.
     requestAnimationFrame(() => {
@@ -307,6 +317,8 @@ class WeatherLayer {
       swayPhase: Math.random() * Math.PI * 2,
       drift: 0,
       leaving: false,
+      windX: 0,
+      windY: 0,
     };
     if (!image && this.kind === "rain") {
       // Mostly far away: thin, faint and a bit slower. Near ones longer
@@ -383,10 +395,28 @@ class WeatherLayer {
     if (this.frame !== null) cancelAnimationFrame(this.frame);
     this.frame = null;
     window.removeEventListener("resize", this.resize);
+    if (this.kind === "snow") stopPageWind(this);
     this.canvas?.remove();
     this.canvas = null;
     this.context = null;
     this.particles = [];
+  }
+
+  private blow(p: Particle, dt: number, now: number) {
+    const progress = (p.y + MARGIN * this.height) / this.height;
+    const sway =
+      Math.sin((progress / (1 + 2 * MARGIN)) * Math.PI * 2 + p.swayPhase) *
+      p.sway;
+    const [windX, windY] = pageWindAt(p.x * this.width + sway, p.y, now);
+    if (!windX && !windY && !p.windX && !p.windY) return;
+    const follow = 1 - Math.exp(-Math.min(6, 16 / p.size) * dt);
+    p.windX += (windX - p.windX) * follow;
+    p.windY += (windY - p.windY) * follow;
+    if (Math.abs(p.windX) + Math.abs(p.windY) < 0.2) p.windX = p.windY = 0;
+    p.x += (p.windX * dt) / (this.width || 1);
+    p.y = Math.max(-MARGIN * this.height, p.y + p.windY * dt);
+    if (p.x < -0.06) p.x = 1.05;
+    if (p.x > 1.06) p.x = -0.05;
   }
 
   private readonly draw = (now: number) => {
@@ -405,6 +435,15 @@ class WeatherLayer {
     // A new image is only handed out once it has loaded, so nothing blinks.
     const lookReady = !this.image || isReady(this.image);
 
+    const pool = this.kind === "snow" ? snowNuggets() : null;
+    if (pool && pool !== this.nuggetPool) {
+      this.nuggetPool = pool;
+      for (const p of this.particles) {
+        if (!(p.image instanceof HTMLCanvasElement)) continue;
+        p.image = pool[Math.floor(Math.random() * pool.length)] ?? p.image;
+      }
+    }
+
     context.clearRect(0, 0, width, height);
     const kept: Particle[] = [];
     for (const p of this.particles) {
@@ -415,6 +454,7 @@ class WeatherLayer {
         continue;
       }
       p.y += (travel / p.duration) * dt;
+      if (this.kind === "snow") this.blow(p, dt, now);
       if (p.y > bottom) {
         if (p.leaving) continue;
         // Round again from the top, with the current look once it can be

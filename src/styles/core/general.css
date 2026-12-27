@@ -148,6 +148,31 @@ input:checked + .slider:before {
   pointer-events: none;
 }
 
+.smpp-snow-balls {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.smpp-snow-grip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.smpp-snow-grip[hidden] {
+  display: none;
+}
+
+.smpp-snow-grip-holding {
+  cursor: grabbing;
+}
+
 /* The weather canvas is kept when settings change: opacity changes fade. */
 .enableAnimations .smpp-weather-canvas {
   transition: opacity 0.8s ease;

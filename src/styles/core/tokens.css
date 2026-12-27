@@ -3,6 +3,7 @@
 html {
   --color-accent: #191817;
   --color-text: #191817;
+  --color-on-accent: var(--color-base00);
   --color-base00: #191817;
   --color-base01: #191817;
   --color-base02: #191817;

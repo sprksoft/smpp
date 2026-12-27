@@ -17,7 +17,7 @@ its.header__day,
 
 .highlight.header__day:not(.header__wholeday-column) > .day,
 .highlight.header__day:not(.header__wholeday-column) > .day--thin {
-  color: var(--color-base02) !important;
+  color: var(--color-on-accent) !important;
 }
 
 .highlight,
@@ -1994,7 +1994,7 @@ kbd.hint-BhrXn.bp-color-white.bp-tint-100,
 [class*="gridDayCell-module_gridDayCell__"]:focus:not([aria-disabled="true"])
   [class*="gridDayCell-module_gridDayCellTextContainer__"] {
   background-color: var(--color-accent) !important;
-  color: var(--color-base00) !important;
+  color: var(--color-on-accent) !important;
 }
 
 [class*="datepicker-module_navigationButton__"] {

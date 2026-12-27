@@ -241,6 +241,9 @@ const widgetIcon = (body: string) =>
 export const widgetGenericIcon = widgetIcon(
   `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>`
 );
+export const widgetSnowIcon = widgetIcon(
+  `<path d="M12 2v20"/><path d="m3.3 7 17.4 10"/><path d="M20.7 7 3.3 17"/><path d="m9 4 3 3 3-3"/><path d="m9 20 3-3 3 3"/>`
+);
 export const widgetTasksIcon = widgetIcon(
   `<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>`
 );

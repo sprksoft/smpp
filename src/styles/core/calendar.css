@@ -102,6 +102,6 @@
 
 .calendar-day.today {
   background-color: var(--color-accent);
-  color: var(--color-base00);
+  color: var(--color-on-accent);
   font-weight: 600;
 }

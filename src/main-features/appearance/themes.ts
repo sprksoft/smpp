@@ -10,6 +10,8 @@ import mixPlugin from "colord/plugins/mix";
 
 extend([lchPlugin, mixPlugin]);
 
+import { refreshOnAccentColor } from "./accent-contrast.js";
+import { refreshSnowTint } from "./snow-tint.js";
 import { widgetSystemNotifyThemeChange } from "../../widgets/widgets.js";
 import {
   browser,
@@ -104,6 +106,8 @@ export async function setTheme(themeName: ThemeId) {
   Object.entries(currentTheme.cssProperties).forEach(([key, value]) => {
     style.setProperty(key, value);
   });
+  refreshOnAccentColor();
+  refreshSnowTint();
 
   await widgetSystemNotifyThemeChange();
   recreateGlobalChat();
@@ -128,6 +132,8 @@ export async function setSmartschoolLookTheme(themeName: ThemeId) {
       );
     }
   }
+
+  refreshOnAccentColor();
 
   const tokenNames = Object.keys((await getTheme("default")).cssProperties);
   const computed = getComputedStyle(document.documentElement);

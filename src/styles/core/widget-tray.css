@@ -100,7 +100,7 @@
 .smpp-tray-tab[aria-selected="true"] {
   background-color: var(--color-accent);
   /* !important: the SMPP look colors every button with --color-text. */
-  color: var(--color-base00) !important;
+  color: var(--color-on-accent) !important;
 }
 
 .smpp-tray-actions {
@@ -141,7 +141,7 @@
 .smpp-tray-done {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-base00) !important;
+  color: var(--color-on-accent) !important;
   font-weight: 600;
 }
 

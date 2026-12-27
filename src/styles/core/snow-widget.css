@@ -1,0 +1,25 @@
+.snow-widget {
+  position: relative;
+  margin: -1.5rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.snow-widget-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  touch-action: none;
+}
+
+.snow-widget-touchable {
+  cursor: pointer;
+}
+
+.snow-widget-grabbable {
+  cursor: grab;
+}
+
+.snow-widget-holding {
+  cursor: grabbing;
+}

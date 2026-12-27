@@ -6,6 +6,7 @@ import {
   uiSearchIcon,
   uiChevronUpIcon,
   uiChevronDownIcon,
+  uiChevronLeftIcon,
   uiChevronRightIcon,
   widgetGenericIcon,
   widgetLinkIcon,
@@ -28,6 +29,10 @@ import {
   dmenuExerciseIcon,
   dmenuOpenIcon,
 } from "../../fixes-utils/svgs.js";
+import {
+  animateHeight,
+  animationsEnabled,
+} from "../appearance/height-animation.js";
 import { do_qm } from "./quick.js";
 import { usageBoost } from "./usage.js";
 
@@ -132,6 +137,11 @@ function mkHint(keys, label) {
 
 const PRELOAD_DELAY_MS = 120;
 const MAX_PRELOADS = 2;
+const SLIDE_DISTANCE = "6rem";
+const SLIDE_ANIMATION = {
+  duration: 260,
+  easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+};
 
 let active_dmenu = null;
 export let dmenuConfig = null;
@@ -160,6 +170,11 @@ class DMenu {
   #emptyEl;
   #countEl;
   #pathEl;
+  #viewEl;
+  #pageEl;
+  #leavingPageEl = null;
+  #backHintEl;
+  #pendingItem = null;
   #userText;
   #selectedIndex;
   #title = "";
@@ -168,6 +183,7 @@ class DMenu {
   #rowItems = new WeakMap();
   #refreshToken = 0;
   #renderedScopeKey = null;
+  #renderedDepth = 0;
   #preloadTimer = undefined;
   #preloadTarget = null;
   #activePreloads = 0;
@@ -301,6 +317,7 @@ class DMenu {
     if (item?.loadChildren && !item.onAccept && row != undefined) {
       const prefix = this.#scopePrefix();
       this.#inputEl.value = prefix + this.#norm(item.value) + " ";
+      this.#inputEl.focus();
       void this.#refresh();
       return;
     }
@@ -346,8 +363,80 @@ class DMenu {
     return true;
   }
 
+  #canGoBack() {
+    return this.#scope.length > 0 || this.#pendingItem != null;
+  }
+
+  #goBack() {
+    if (!this.#canGoBack()) {
+      return;
+    }
+    const returnTo = this.#pendingItem
+      ? { item: this.#pendingItem, scrollTop: this.#itemListEl.scrollTop }
+      : this.#scope.pop();
+    this.#inputEl.value = this.#scopePrefix();
+    this.#inputEl.focus();
+    void this.#refresh(returnTo);
+  }
+
+  #restoreScroll(returnTo) {
+    if (!returnTo) {
+      return;
+    }
+    this.#itemListEl.scrollTop = returnTo.scrollTop;
+    this.#selectedRow()?.scrollIntoView({ block: "nearest" });
+  }
+
+  #slide(direction, update) {
+    const animate =
+      animationsEnabled() &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.#leavingPageEl?.remove();
+    this.#leavingPageEl = null;
+    if (!animate) {
+      update();
+      return;
+    }
+
+    const leaving = this.#pageEl.cloneNode(true);
+    leaving.classList.add("dmenu-page-leaving");
+    leaving.inert = true;
+    leaving.style.height = this.#pageEl.offsetHeight + "px";
+    const scrollTop = this.#itemListEl.scrollTop;
+
+    animateHeight(this.menuEl, update);
+
+    this.#viewEl.appendChild(leaving);
+    leaving.querySelector(".dmenu-itemlist").scrollTop = scrollTop;
+    this.#leavingPageEl = leaving;
+
+    const [enterFrom, leaveTo] =
+      direction == "back"
+        ? ["-" + SLIDE_DISTANCE, SLIDE_DISTANCE]
+        : [SLIDE_DISTANCE, "-" + SLIDE_DISTANCE];
+    this.#pageEl.animate(
+      [
+        { transform: `translateX(${enterFrom})`, opacity: 0 },
+        { transform: "none", opacity: 1 },
+      ],
+      SLIDE_ANIMATION
+    );
+    leaving
+      .animate(
+        [
+          { transform: "none", opacity: 1 },
+          { opacity: 0, offset: 0.6 },
+          { transform: `translateX(${leaveTo})`, opacity: 0 },
+        ],
+        SLIDE_ANIMATION
+      )
+      .addEventListener("finish", () => leaving.remove());
+  }
+
   #onKeydown(e) {
-    if (e.key == "Enter") {
+    if (e.key == "Backspace" && e.shiftKey && this.#canGoBack()) {
+      if (!e.repeat) this.#goBack();
+    } else if (e.key == "Enter") {
       this.#accept();
     } else if (e.key == "Escape") {
       this.close();
@@ -369,7 +458,7 @@ class DMenu {
     return;
   }
 
-  async #refresh() {
+  async #refresh(returnTo = null) {
     const token = ++this.#refreshToken;
 
     while (this.#scope.length > 0) {
@@ -418,7 +507,12 @@ class DMenu {
           return;
         }
       }
-      this.#scope.push({ item: match, items: children, failed });
+      this.#scope.push({
+        item: match,
+        items: children,
+        failed,
+        scrollTop: this.#itemListEl.scrollTop,
+      });
       this.#inputEl.value = this.#scopePrefix() + rest;
     }
 
@@ -426,12 +520,19 @@ class DMenu {
       .map((entry) => String(entry.item.value))
       .join("\u0000");
     if (scopeKey !== this.#renderedScopeKey) {
+      const isBack = this.#scope.length < this.#renderedDepth;
       this.#renderedScopeKey = scopeKey;
-      this.#renderItems(this.#currentItems());
+      this.#renderedDepth = this.#scope.length;
+      this.#slide(isBack ? "back" : "forward", () => {
+        this.#setLoading(null);
+        this.#renderItems(this.#currentItems(), returnTo?.item);
+        this.#restoreScroll(returnTo);
+      });
+    } else {
+      this.#setLoading(null);
+      this.#sort(returnTo?.item);
+      this.#restoreScroll(returnTo);
     }
-
-    this.#setLoading(null);
-    this.#sort();
     this.#schedulePreload(this.#selectedRow());
   }
 
@@ -451,6 +552,17 @@ class DMenu {
     return crumb;
   }
 
+  #mkBackButton() {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.classList.add("dmenu-back");
+    button.title = "Terug (Shift + Backspace)";
+    button.setAttribute("aria-label", "Terug");
+    button.innerHTML = uiChevronLeftIcon;
+    button.addEventListener("click", () => this.#goBack());
+    return button;
+  }
+
   #renderPath(pendingItem = null) {
     if (!this.#pathEl) {
       return;
@@ -461,6 +573,10 @@ class DMenu {
     }
     this.#pathEl.replaceChildren();
     this.#pathEl.hidden = entries.length == 0;
+    this.#backHintEl.hidden = entries.length == 0;
+    if (entries.length > 0) {
+      this.#pathEl.appendChild(this.#mkBackButton());
+    }
     entries.forEach((item, i) => {
       if (i > 0) {
         const sep = document.createElement("span");
@@ -487,6 +603,7 @@ class DMenu {
     if (!this.menuEl) {
       return;
     }
+    this.#pendingItem = item;
     this.menuEl.classList.toggle("dmenu-loading", item != null);
     this.#renderPath(item);
     if (item && this.#countEl) {
@@ -524,7 +641,7 @@ class DMenu {
     this.#schedulePreload(newrow);
   }
 
-  #sort() {
+  #sort(preferredItem = null) {
     this.selectedIndex = 0;
     let searchq = this.#remaining().trim();
 
@@ -575,14 +692,23 @@ class DMenu {
       (entry) => !entry.htmlNode.classList.contains("hidden")
     );
 
+    const preferred = preferredItem
+      ? sortedItems.findIndex(
+          (entry) =>
+            this.#rowItems.get(entry.htmlNode) === preferredItem &&
+            !entry.htmlNode.classList.contains("hidden")
+        )
+      : -1;
+    const selected = preferred == -1 ? firstSelectable : preferred;
+
     for (let i = 0; i < sortedItems.length; i++) {
       let item = sortedItems[i];
-      item.htmlNode.classList.toggle("dmenu-selected", i == firstSelectable);
+      item.htmlNode.classList.toggle("dmenu-selected", i == selected);
       this.#itemListEl.appendChild(item.htmlNode);
     }
     this.#labelSections(sortedItems, searchq == "");
 
-    this.selectedIndex = firstSelectable == -1 ? 0 : firstSelectable;
+    this.selectedIndex = selected == -1 ? 0 : selected;
 
     const canFilter = totalRows > 0;
     const scopeEntry = this.#scope[this.#scope.length - 1];
@@ -778,7 +904,7 @@ class DMenu {
     return row;
   }
 
-  #renderItems(items) {
+  #renderItems(items, preferredItem = null) {
     this.#itemListEl.replaceChildren();
     let index = 0;
     for (let item of items) {
@@ -788,7 +914,7 @@ class DMenu {
       this.#mkRow(item, this.#itemListEl, index);
       index += 1;
     }
-    this.#sort();
+    this.#sort(preferredItem);
   }
 
   #mkDmenu(itemList, title) {
@@ -846,12 +972,19 @@ class DMenu {
     this.#itemListEl.addEventListener("mouseleave", () => {
       this.#schedulePreload(null);
     });
-    this.menuEl.appendChild(this.#itemListEl);
+    this.#pageEl = document.createElement("div");
+    this.#pageEl.classList.add("dmenu-page");
+    this.#pageEl.appendChild(this.#itemListEl);
 
     this.#emptyEl = document.createElement("div");
     this.#emptyEl.classList.add("dmenu-empty");
     this.#emptyEl.hidden = true;
-    this.menuEl.appendChild(this.#emptyEl);
+    this.#pageEl.appendChild(this.#emptyEl);
+
+    this.#viewEl = document.createElement("div");
+    this.#viewEl.classList.add("dmenu-view");
+    this.#viewEl.appendChild(this.#pageEl);
+    this.menuEl.appendChild(this.#viewEl);
 
     let footer = document.createElement("div");
     footer.classList.add("dmenu-footer");
@@ -859,7 +992,9 @@ class DMenu {
     hints.classList.add("dmenu-hints");
     hints.appendChild(mkHint([uiChevronUpIcon, uiChevronDownIcon], "Kiezen"));
     hints.appendChild(mkHint(["↵"], "Openen"));
-    hints.appendChild(mkHint(["⇥"], "Voltooien"));
+    this.#backHintEl = mkHint(["⇧", "⌫"], "Terug");
+    this.#backHintEl.hidden = true;
+    hints.appendChild(this.#backHintEl);
     hints.appendChild(mkHint(["Esc"], "Sluiten"));
     footer.appendChild(hints);
     this.#countEl = document.createElement("span");
@@ -903,10 +1038,11 @@ document.addEventListener("click", function (e) {
   if (active_dmenu == null || !active_dmenu.isOpen()) {
     return;
   }
-  if (
-    !active_dmenu.menuEl.contains(e.target) &&
-    e.target != active_dmenu.openerEl
-  ) {
+  const path = e.composedPath();
+  const isInsideMenu = path.some(
+    (node) => node instanceof Element && node.classList.contains("dmenu")
+  );
+  if (!isInsideMenu && !path.includes(active_dmenu.openerEl)) {
     active_dmenu.close();
     e.preventDefault();
   }

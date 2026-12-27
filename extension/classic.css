@@ -236,6 +236,32 @@ html {
 .dmenu-path[hidden] {
   display: none;
 }
+.dmenu .dmenu-path .dmenu-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 0.35rem 0 -0.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-base02);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.dmenu .dmenu-path .dmenu-back:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent) !important;
+}
+.enableAnimations .dmenu .dmenu-path .dmenu-back {
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+.dmenu-back svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
 .dmenu-crumb {
   display: inline-flex;
   align-items: center;
@@ -298,6 +324,27 @@ html {
 }
 .enableAnimations .dmenu-itemlist {
   transition: opacity 0.2s ease-in-out;
+}
+.dmenu-view {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: clip;
+}
+.dmenu-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.dmenu-page-leaving {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
 }
 .dmenu-itemlist {
   flex: 1 1 auto;
@@ -426,7 +473,7 @@ html {
   height: 2.75rem;
   border-radius: 999px;
   background: var(--color-accent);
-  color: var(--color-base01);
+  color: var(--color-on-accent);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 .dmenu-row-enter:empty {
@@ -475,12 +522,12 @@ html {
   opacity: 1;
 }
 .dmenu-selected .dmenu-badge {
-  background: var(--color-base01);
+  background: var(--color-on-accent);
   color: var(--color-accent);
   opacity: 1;
 }
 .dmenu-selected .dmenu-row-enter {
-  background: var(--color-base01);
+  background: var(--color-on-accent);
   color: var(--color-accent);
   box-shadow: none;
   transform: translateX(3px);
@@ -545,7 +592,7 @@ html {
 }
 .dmenu-selected {
   background: var(--color-accent) !important;
-  color: var(--color-base01) !important;
+  color: var(--color-on-accent) !important;
 }
 .dmenu-selected .dmenu-meta {
   opacity: 0.75;
@@ -554,7 +601,7 @@ html {
   opacity: 1;
 }
 .dmenu-selected .dmenu-score {
-  color: var(--color-base01) !important;
+  color: var(--color-on-accent) !important;
 }
 .dmenu-selected .dmenu-match {
   color: inherit;
@@ -565,7 +612,7 @@ html {
   opacity: 1;
 }
 .dmenu .dmenu-selected .dmenu-row[data-favorite=true] .dmenu-favorite-button {
-  color: var(--color-base01);
+  color: var(--color-on-accent) !important;
 }
 .dmenu-empty {
   display: none;
@@ -603,6 +650,9 @@ html {
   align-items: center;
   gap: 0.4rem;
   white-space: nowrap;
+}
+.dmenu-hint[hidden] {
+  display: none;
 }
 .dmenu-key {
   display: inline-flex;
@@ -1188,7 +1238,7 @@ body:has(.smsc-topnav) .smpp-background-image-container {
 }
 .smpp-picker-mark.smpp-picker-knob {
   background: var(--color-accent);
-  color: var(--color-base00);
+  color: var(--color-on-accent) !important;
   font-size: 1rem;
   font-weight: 700;
   pointer-events: none;
@@ -1309,7 +1359,7 @@ body:has(.smsc-topnav) .smpp-background-image-container {
 }
 .smpp-picker .smpp-picker-cell.is-selected {
   background: var(--color-accent);
-  color: var(--color-base00) !important;
+  color: var(--color-on-accent) !important;
   font-weight: 700;
   opacity: 1;
 }
@@ -2887,7 +2937,7 @@ html body .smpp-widget-preview .weather-location-input.inactive {
 }
 .calendar-day.today {
   background-color: var(--color-accent);
-  color: var(--color-base00);
+  color: var(--color-on-accent);
   font-weight: 600;
 }
 
@@ -3421,7 +3471,7 @@ svg .pencil {
 }
 .smpp-tray-tab[aria-selected=true] {
   background-color: var(--color-accent);
-  color: var(--color-base00) !important;
+  color: var(--color-on-accent) !important;
 }
 .smpp-tray-actions {
   display: flex;
@@ -3456,7 +3506,7 @@ svg .pencil {
 .smpp-tray-done {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-base00) !important;
+  color: var(--color-on-accent) !important;
   font-weight: 600;
 }
 .smpp-tray-done:hover {
@@ -3778,7 +3828,7 @@ svg .pencil {
 }
 .smpp-cmdbar-option[aria-selected=true] {
   background-color: var(--color-accent);
-  color: var(--color-base00);
+  color: var(--color-on-accent) !important;
 }
 .smpp-cmdbar-option[aria-selected=true] .smpp-cmdbar-option-description {
   opacity: 0.85;
@@ -3928,7 +3978,7 @@ svg .pencil {
 .smpp-cmdbar-add {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-base00) !important;
+  color: var(--color-on-accent) !important;
   font-weight: 600;
 }
 .smpp-cmdbar-add:hover {
@@ -3942,7 +3992,7 @@ svg .pencil {
 }
 .smpp-cmdbar-add .smpp-cmdbar-key {
   border-color: transparent;
-  background-color: color-mix(in srgb, var(--color-base00) 25%, transparent);
+  background-color: color-mix(in srgb, var(--color-on-accent) 20%, transparent);
   color: inherit;
 }
 .enableAnimations .smpp-cmdbar-backdrop:not([hidden]) {
@@ -5822,7 +5872,7 @@ button.open-theme-editor-button:hover {
 }
 .settings-page-random-background-interval-option:has(input:checked) {
   background-color: var(--color-accent);
-  color: var(--color-base00);
+  color: var(--color-on-accent);
 }
 #settings-page.settings-page-smartschool-look .smpp-look-only {
   display: none !important;
@@ -6035,13 +6085,13 @@ button.open-theme-editor-button:hover {
   opacity: 1;
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-base01);
+  color: var(--color-on-accent) !important;
 }
 .assignment__item--done .assignment__check polyline {
   stroke-dashoffset: 0;
 }
 .assignment__item--done .assignment__check:hover {
-  background-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 85%, var(--color-on-accent));
 }
 .assignment__item--done .listview__cell:not(.abvr__div) {
   opacity: 0.5;
@@ -7071,11 +7121,11 @@ a.volgende-vak-now:hover {
 .quicks-primary-button {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-base01);
+  color: var(--color-on-accent) !important;
 }
 .quicks-primary-button:hover {
   border-color: var(--color-accent);
-  background-color: color-mix(in srgb, var(--color-accent) 85%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 88%, var(--color-on-accent));
 }
 .enableAnimations .quicks-item {
   transition: background-color 0.2s ease-in-out;
@@ -7283,10 +7333,34 @@ a.volgende-vak-now:hover {
     scale 0.2s ease-in-out !important;
 }
 
+/* src/styles/core/snow-widget.css */
+.snow-widget {
+  position: relative;
+  margin: -1.5rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+.snow-widget-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  touch-action: none;
+}
+.snow-widget-touchable {
+  cursor: pointer;
+}
+.snow-widget-grabbable {
+  cursor: grab;
+}
+.snow-widget-holding {
+  cursor: grabbing;
+}
+
 /* src/styles/core/tokens.css */
 html {
   --color-accent: #191817;
   --color-text: #191817;
+  --color-on-accent: var(--color-base00);
   --color-base00: #191817;
   --color-base01: #191817;
   --color-base02: #191817;
@@ -7458,6 +7532,27 @@ input:checked + .slider:before {
   height: 100vh;
   z-index: 999999;
   pointer-events: none;
+}
+.smpp-snow-balls {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.smpp-snow-grip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.smpp-snow-grip[hidden] {
+  display: none;
+}
+.smpp-snow-grip-holding {
+  cursor: grabbing;
 }
 .enableAnimations .smpp-weather-canvas {
   transition: opacity 0.8s ease;
@@ -8829,18 +8924,15 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
   border: 2px solid var(--color-base03) !important;
   border-radius: 0.55rem !important;
   background-color: var(--color-base01) !important;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='white'%20stroke-width='4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%2012.5l5.5%205.5L20%206.5'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: 0% 0% !important;
+  background-image: none !important;
   cursor: pointer;
   box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 35%, transparent);
 }
 .enableAnimations .smpp-popup-check input {
-  transition:
-    background-color 0.2s ease-in-out,
-    border-color 0.2s ease-in-out,
-    background-size 0.2s cubic-bezier(0.01, 1.13, 0.32, 0.96);
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+.enableAnimations .smpp-popup-check input::before {
+  transition: scale 0.2s cubic-bezier(0.01, 1.13, 0.32, 0.96);
 }
 .smpp-popup-check:hover input {
   border-color: var(--color-accent, var(--color-green)) !important;
@@ -8855,7 +8947,17 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
 .smpp-popup-check input:checked {
   background-color: var(--color-accent, var(--color-green)) !important;
   border-color: var(--color-accent, var(--color-green)) !important;
-  background-size: 70% 70% !important;
+}
+.smpp-popup-check input::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  background-color: var(--color-on-accent);
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='white'%20stroke-width='4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%2012.5l5.5%205.5L20%206.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  scale: 0;
+}
+.smpp-popup-check input:checked::before {
+  scale: 1;
 }
 .glass .smpp-popup-check input:not(:checked) {
   background-color: color-mix(in srgb, var(--color-base01) 55%, transparent) !important;

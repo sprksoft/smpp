@@ -218,7 +218,7 @@
 
 .smpp-picker-mark.smpp-picker-knob {
   background: var(--color-accent);
-  color: var(--color-base00);
+  color: var(--color-on-accent) !important;
   font-size: 1rem;
   font-weight: 700;
   pointer-events: none;
@@ -367,7 +367,7 @@
 
 .smpp-picker .smpp-picker-cell.is-selected {
   background: var(--color-accent);
-  color: var(--color-base00) !important;
+  color: var(--color-on-accent) !important;
   font-weight: 700;
   opacity: 1;
 }

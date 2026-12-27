@@ -16,6 +16,17 @@
 // moves, scrolls and is dragged along with its widget, and anything that
 // covers the widget (windows, popups, the widget bag) covers its snow too.
 
+import {
+  addSnowSurface,
+  beginSnowSurfaces,
+  startSnowPlay,
+  stepSnowPlay,
+  stopSnowPlay,
+} from "./snow/page-snow.js";
+import { grainTile } from "./snow/snow-grain.js";
+import { litSnow, shadeStippledPile } from "./snow/snow-stipple.js";
+import { getSnowTint, snowColor } from "./snow-tint.js";
+
 // The look of the snow on widgets and cards:
 // - "lodge": even waves on top that hang over the edge in rounded droops,
 //   like snow on a cabin roof.
@@ -44,7 +55,7 @@ const MELT_SECONDS = 25;
 const ARRIVAL_MS = 8000;
 const ARRIVAL_FILL = 0.25;
 // Room on the canvas above and beside the widget.
-const ROOM_ABOVE = CAP_STYLE === "dune" ? 26 : 16;
+const ROOM_ABOVE = CAP_STYLE === "dune" ? 26 : 28;
 const ROOM_SIDE = 10;
 // Columns per CSS pixel of the height profile.
 const RESOLUTION = 2;
@@ -61,6 +72,11 @@ const FADE_IN_SECONDS = 1.2;
 const FADE_OUT_SECONDS = 0.6;
 
 const CANVAS_CLASS = "smpp-snow-cap";
+const CAP_TINT = 0.38;
+const EXCESS_KEPT = 0.996;
+const END_ROUNDING = 10;
+const CAP_PILE_LIMIT = 26;
+const GROUND_PILE_LIMIT = 46;
 
 // --- Snow on one surface ---------------------------------------------------
 
@@ -109,6 +125,8 @@ type Cap = {
   drift: Noise;
   maxHang: number;
   owed: number;
+  disturbed: boolean;
+  revision: number;
   alpha: number;
   lastFrame: number;
 };
@@ -207,6 +225,8 @@ function makeCap(
           Math.min(3 + 7 * scale, height * 0.2, Math.max(0, room - 2))
         ),
     owed: 0,
+    disturbed: false,
+    revision: (like?.revision ?? 0) + 1,
     alpha: like?.alpha ?? 0,
     lastFrame: like?.lastFrame ?? -1,
   };
@@ -285,7 +305,9 @@ function peakOf(cap: Cap): number {
 function fillOf(cap: Cap): number {
   if (cap.capacityTotal <= 0) return 0;
   let total = 0;
-  for (const value of cap.pile) total += value;
+  for (let i = 0; i < cap.pile.length; i++) {
+    total += Math.min(cap.pile[i] ?? 0, cap.capacity[i] ?? 0);
+  }
   return Math.min(1, total / cap.capacityTotal);
 }
 
@@ -301,8 +323,9 @@ function deposit(cap: Cap) {
   const to = Math.min(cap.pile.length - 1, Math.ceil(center + reach));
   for (let i = from; i <= to; i++) {
     const d = (i - center) / BUMP_SIGMA;
-    const value = (cap.pile[i] ?? 0) + BUMP_AMOUNT * Math.exp(-0.5 * d * d);
-    cap.pile[i] = Math.min(cap.capacity[i] ?? 0, value);
+    const current = cap.pile[i] ?? 0;
+    const value = current + BUMP_AMOUNT * Math.exp(-0.5 * d * d);
+    cap.pile[i] = Math.min(Math.max(current, cap.capacity[i] ?? 0), value);
   }
 }
 
@@ -314,10 +337,18 @@ function settle(cap: Cap) {
     const self = h[i] ?? 0;
     const left = h[i - 1] ?? self;
     const right = h[i + 1] ?? self;
+    const capacity = cap.capacity[i] ?? 0;
+    const excess = Math.max(0, self - capacity);
     next[i] = Math.min(
-      cap.capacity[i] ?? 0,
+      capacity + excess * EXCESS_KEPT,
       self + 0.2 * (left + right - 2 * self)
     );
+    if (excess > 0.05) cap.disturbed = true;
+  }
+  if (!cap.ground) {
+    for (const end of [0, h.length - 1]) {
+      next[end] = Math.min(next[end] ?? 0, cap.capacity[end] ?? 0);
+    }
   }
   cap.pile = next;
 }
@@ -334,6 +365,11 @@ function fillSeconds(): number {
 }
 
 function pileUp(cap: Cap, seconds: number): boolean {
+  if (cap.disturbed) {
+    cap.disturbed = false;
+    settle(cap);
+    cap.revision++;
+  }
   if (fillOf(cap) >= 0.995) return false;
   // Flakes per second, so the snow is about full after fillSeconds(). Some
   // snow lands where it is already full, hence the extra.
@@ -492,6 +528,16 @@ function outline(cap: Cap): [number, number][] | null {
   }
   // Keeps it soft, like snow sagging rather than shapes glued on.
   const softHang = blur(hang, 5 * RESOLUTION);
+  if (CAP_STYLE !== "dune" && !cap.ground) {
+    const reach = Math.min((cap.to - cap.from) / 2, END_ROUNDING);
+    for (let i = 0; i < columns; i++) {
+      const fromEnd = Math.min(i, columns - 1 - i) / RESOLUTION;
+      if (fromEnd >= reach) continue;
+      const round = Math.sqrt(1 - (1 - fromEnd / reach) ** 2);
+      pile[i] = (pile[i] ?? 0) * round;
+      softHang[i] = (softHang[i] ?? 0) * round;
+    }
+  }
 
   const top: [number, number][] = [];
   const bottom: [number, number][] = [];
@@ -526,36 +572,6 @@ function tracePath(
   context.closePath();
 }
 
-// A fine grain for dune snow: sparse bright and cool specks, like the
-// crystals catching the light. Made once.
-let grain: HTMLCanvasElement | null = null;
-function grainTile(): HTMLCanvasElement {
-  if (grain) return grain;
-  const size = 96;
-  grain = document.createElement("canvas");
-  grain.width = grain.height = size;
-  const context = grain.getContext("2d");
-  if (!context) return grain;
-  const image = context.createImageData(size, size);
-  for (let i = 0; i < size * size; i++) {
-    const roll = Math.random();
-    const o = i * 4;
-    if (roll < 0.24) {
-      // A cool, shaded speck.
-      image.data[o] = 160;
-      image.data[o + 1] = 178;
-      image.data[o + 2] = 212;
-      image.data[o + 3] = 18 + Math.random() * 42;
-    } else if (roll < 0.4) {
-      // A bright crystal.
-      image.data[o] = image.data[o + 1] = image.data[o + 2] = 255;
-      image.data[o + 3] = 90 + Math.random() * 140;
-    }
-  }
-  context.putImageData(image, 0, 0);
-  return grain;
-}
-
 // Bright on top, a cool shade where it curves under, and a soft shadow on
 // what it lies on. Dune snow gets a fine grain in it too.
 function drawCap(
@@ -566,27 +582,29 @@ function drawCap(
 ) {
   const points = outline(cap);
   if (!points) return;
-  if (CAP_STYLE === "dune" || cap.ground) {
+  if (CAP_STYLE === "dune") {
     drawDuneCap(context, cap, points, x, y);
     return;
   }
-  const gradient = context.createLinearGradient(
-    0,
-    y - 4,
-    0,
-    y + Math.max(4, cap.maxHang)
-  );
-  gradient.addColorStop(0, "rgb(253, 254, 255)");
-  gradient.addColorStop(0.45, "rgb(243, 247, 253)");
-  gradient.addColorStop(1, "rgb(206, 219, 236)");
-
+  const bottom = y + cap.maxHang + cap.radius + 4;
   context.save();
   tracePath(context, points, x, y);
   context.shadowColor = "rgba(10, 20, 45, 0.25)";
   context.shadowBlur = 4;
-  context.shadowOffsetY = 1.5;
-  context.fillStyle = gradient;
+  context.shadowOffsetY = cap.ground ? 0 : 1.5;
+  context.fillStyle = litSnow();
   context.fill();
+  context.shadowColor = "transparent";
+  context.clip();
+  shadeStippledPile(
+    context,
+    cap.pile,
+    1 / RESOLUTION,
+    x + cap.from,
+    y,
+    bottom,
+    cap.ground ? 13 : 5 + 7 * cap.scale
+  );
   context.restore();
 }
 
@@ -611,9 +629,9 @@ function drawDuneCap(
 
   // The body: white, a touch cooler towards the base.
   const body = context.createLinearGradient(0, top, 0, bottom);
-  body.addColorStop(0, "rgb(253, 254, 255)");
-  body.addColorStop(0.6, "rgb(244, 247, 253)");
-  body.addColorStop(1, "rgb(228, 235, 247)");
+  body.addColorStop(0, snowColor([253, 254, 255], CAP_TINT));
+  body.addColorStop(0.6, snowColor([244, 247, 253], CAP_TINT));
+  body.addColorStop(1, snowColor([228, 235, 247], CAP_TINT));
 
   context.save();
   tracePath(context, points, x, y);
@@ -1023,6 +1041,23 @@ function keepAlive(board: Board) {
   }
 }
 
+function addPlaySurface(cap: Cap, left: number, top: number, scale: number) {
+  addSnowSurface({
+    id: cap,
+    left: left + cap.from * scale,
+    right: left + cap.to * scale,
+    y: top,
+    column: scale / RESOLUTION,
+    heights: cap.pile,
+    limit: cap.ground ? GROUND_PILE_LIMIT : CAP_PILE_LIMIT,
+    ground: cap.ground,
+    touch: () => {
+      cap.disturbed = true;
+      cap.revision++;
+    },
+  });
+}
+
 function render(board: Board, seconds: number) {
   const { widget, canvas, context } = board;
   if (widget.classList.contains("smpp-widget-dragging")) {
@@ -1064,12 +1099,22 @@ function render(board: Board, seconds: number) {
   for (const surface of board.surfaces) place(surface, true);
   for (const surface of [...board.fading]) place(surface, false);
 
+  const panel = widget.closest(".smpp-widget-pannel")?.getBoundingClientRect();
+  for (const [cap, { x, y, scaleX }] of placed) {
+    const top = frame.top + y * frame.scaleY;
+    if (cap.alpha < 0.5) continue;
+    if (panel && (top < panel.top - 4 || top > panel.bottom)) continue;
+    const scale = scaleX * frame.scaleX;
+    const left = frame.left + x * frame.scaleX;
+    addPlaySurface(cap, left, top, scale);
+  }
+
   const key =
-    `${width}x${height}|` +
+    `${getSnowTint()}|${width}x${height}|` +
     placed
       .map(
         ([cap, { x, y, scaleX, scaleY }]) =>
-          `${x.toFixed(2)},${y.toFixed(2)},${scaleX.toFixed(4)},${scaleY.toFixed(4)},${cap.width},${fillOf(cap).toFixed(4)},${cap.alpha.toFixed(3)}`
+          `${x.toFixed(2)},${y.toFixed(2)},${scaleX.toFixed(4)},${scaleY.toFixed(4)},${cap.width},${cap.revision},${fillOf(cap).toFixed(4)},${cap.alpha.toFixed(3)}`
       )
       .join("|");
   if (key === board.drawnKey) return;
@@ -1136,6 +1181,7 @@ function step(now: number) {
   if (pileNow) lastPile = now;
   const melting = snowfall <= 0;
   let snowLeft = false;
+  beginSnowSurfaces();
 
   const widgets = new Set(findWidgets());
   for (const [widget, board] of boards) {
@@ -1178,6 +1224,7 @@ function step(now: number) {
   }
   if (GROUND_SNOW && stepGround(pileNow, seconds, melting, frameSeconds))
     snowLeft = true;
+  if (stepSnowPlay(now, frameSeconds, melting)) snowLeft = true;
   // All melted away.
   if (melting && !snowLeft) stopSnowAccumulation();
 }
@@ -1186,7 +1233,7 @@ function step(now: number) {
 
 // Drifts along the bottom edge of the screen, on a fixed canvas over the
 // page (it never takes clicks). Low, so it doesn't get in the way.
-const GROUND_HEIGHT = 24;
+const GROUND_HEIGHT = 50;
 
 type Ground = {
   canvas: HTMLCanvasElement;
@@ -1241,7 +1288,8 @@ function stepGround(
   }
 
   cap.alpha = Math.min(1, cap.alpha + frameSeconds / FADE_IN_SECONDS);
-  const key = `${width}|${fillOf(cap).toFixed(4)}|${cap.alpha.toFixed(3)}`;
+  addPlaySurface(cap, 0, window.innerHeight + 2, 1);
+  const key = `${getSnowTint()}|${width}|${cap.revision}|${fillOf(cap).toFixed(4)}|${cap.alpha.toFixed(3)}`;
   if (key !== ground.drawnKey) {
     ground.drawnKey = key;
     const dpr = window.devicePixelRatio || 1;
@@ -1275,6 +1323,7 @@ export function setSnowfall(amount: number, onArrival = false) {
   if (snowfall > 0 && frame === null) {
     lastPile = performance.now();
     lastFrameTime = lastPile;
+    startSnowPlay();
     frame = requestAnimationFrame(step);
   }
 }
@@ -1282,6 +1331,7 @@ export function setSnowfall(amount: number, onArrival = false) {
 function stopSnowAccumulation() {
   if (frame !== null) cancelAnimationFrame(frame);
   frame = null;
+  stopSnowPlay();
   for (const board of boards.values()) board.canvas.remove();
   boards.clear();
   ground?.canvas.remove();

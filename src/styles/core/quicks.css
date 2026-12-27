@@ -275,12 +275,16 @@
 .quicks-primary-button {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-base01);
+  color: var(--color-on-accent) !important;
 }
 
 .quicks-primary-button:hover {
   border-color: var(--color-accent);
-  background-color: color-mix(in srgb, var(--color-accent) 85%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--color-accent) 88%,
+    var(--color-on-accent)
+  );
 }
 
 .enableAnimations .quicks-item {

@@ -35,6 +35,7 @@ import "../widgets/volgende-vak.ts";
 import "../widgets/countdown.ts";
 import "../widgets/quicks.ts";
 import "../widgets/photo-widget.ts";
+import "../widgets/snow/snow-widget.ts";
 import { initPomodoroBlock } from "../widgets/pomodoro.js";
 import { initSmarterSmartschoolWarning } from "./smarter-smartschool.js";
 

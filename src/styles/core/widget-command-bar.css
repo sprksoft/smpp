@@ -144,7 +144,7 @@
 
 .smpp-cmdbar-option[aria-selected="true"] {
   background-color: var(--color-accent);
-  color: var(--color-base00);
+  color: var(--color-on-accent) !important;
 }
 
 /* Keep the description readable on the accent. */
@@ -324,7 +324,7 @@
 .smpp-cmdbar-add {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: var(--color-base00) !important;
+  color: var(--color-on-accent) !important;
   font-weight: 600;
 }
 
@@ -341,7 +341,7 @@
 
 .smpp-cmdbar-add .smpp-cmdbar-key {
   border-color: transparent;
-  background-color: color-mix(in srgb, var(--color-base00) 25%, transparent);
+  background-color: color-mix(in srgb, var(--color-on-accent) 20%, transparent);
   color: inherit;
 }
 
