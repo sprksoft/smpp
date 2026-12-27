@@ -638,6 +638,14 @@ export class SettingsWindow extends BaseWindow {
             await getWidgetSetting("PlannerWidget.monochrome");
         }
 
+        const hideHolidaysButton = document.getElementById(
+          "settings-page-calendar-hide-holidays-button"
+        );
+        if (hideHolidaysButton) {
+          (hideHolidaysButton as HTMLInputElement).checked =
+            await getWidgetSetting("CalendarWidget.hideHolidays");
+        }
+
         // Punten
         const puntenMonochromeButton = document.getElementById(
           "settings-page-punten-monochrome-button"
@@ -1007,6 +1015,12 @@ export class SettingsWindow extends BaseWindow {
         await updateWidgetSetting(
           "settings-page-planner-monochrome-button",
           "PlannerWidget.monochrome",
+          "boolean"
+        );
+
+        await updateWidgetSetting(
+          "settings-page-calendar-hide-holidays-button",
+          "CalendarWidget.hideHolidays",
           "boolean"
         );
 
@@ -1777,6 +1791,17 @@ export class SettingsWindow extends BaseWindow {
           createSettingsButtonWithLabel(
             "settings-page-planner-monochrome-button",
             "Monochrome"
+          )
+        );
+
+        this.settingsPage.appendChild(createSectionTitle("Calendar"));
+        this.settingsPage.appendChild(
+          createDescription("Hide holidays like Christmas and Sinterklaas.")
+        );
+        this.settingsPage.appendChild(
+          createSettingsButtonWithLabel(
+            "settings-page-calendar-hide-holidays-button",
+            "Hide holidays"
           )
         );
 

@@ -84,28 +84,6 @@
   outline: none;
 }
 
-.smpp-widget-input::-webkit-calendar-picker-indicator {
-  width: 1.1rem;
-  height: 1.1rem;
-  background: var(--color-text);
-  -webkit-mask: var(--smpp-picker-icon) center / contain no-repeat;
-  mask: var(--smpp-picker-icon) center / contain no-repeat;
-  opacity: 0.6;
-  cursor: pointer;
-}
-
-.smpp-widget-input::-webkit-calendar-picker-indicator:hover {
-  opacity: 1;
-}
-
-.smpp-widget-input[type="date"] {
-  --smpp-picker-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 11h18'/%3E%3C/svg%3E");
-}
-
-.smpp-widget-input[type="time"] {
-  --smpp-picker-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
-}
-
 .smpp-input-with-label {
   border-radius: 999999999px;
   min-width: 20rem;
@@ -160,10 +138,6 @@
     border-color 0.2s ease-in-out,
     color 0.2s ease-in-out,
     scale 0.2s ease-in-out !important;
-}
-
-.enableAnimations .smpp-widget-input::-webkit-calendar-picker-indicator {
-  transition: opacity 0.2s ease-in-out;
 }
 
 :where(.enableAnimations)

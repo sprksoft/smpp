@@ -7,6 +7,24 @@ import { resetPlant } from "../../widgets/plant.js";
 import { openURL, browser } from "../../common/utils.ts";
 import { showPopup } from "../../common/popup.ts";
 import { getCourseOptions } from "./course-options.js";
+import {
+  FREQUENT_LIMIT,
+  decayedScore,
+  loadUsage,
+  placeKeyFor,
+  rankFrequent,
+  recordUse,
+  saveOrder,
+} from "./usage.js";
+
+const UNTRACKED_COMMANDS = [
+  "unbloat",
+  "clearsettings",
+  "quick remove",
+  "breakdmenu",
+  "reset plant",
+  "remove current theme",
+];
 
 function loadGoogleFont(family: string) {
   const href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
@@ -333,8 +351,39 @@ export function unbloat() {
   document.body.innerHTML = "";
 }
 
+function applyUsage(items, usage) {
+  const now = Date.now();
+  const scores = new Map();
+  for (const item of items) {
+    const key = item.favoriteKey;
+    if (!key) continue;
+    if (item.kind == "cmd" && UNTRACKED_COMMANDS.includes(item.value)) continue;
+    item.onUse = () => recordUse(key);
+    let score = decayedScore(usage.entries[key], now);
+    if (item.kind == "goto" || item.kind == "vak") {
+      const place = placeKeyFor(item.url, location.href);
+      if (place) score += decayedScore(usage.entries[place], now);
+    }
+    item.usage = score;
+    if (!item.favorite) {
+      scores.set(key, Math.max(score, scores.get(key) ?? 0));
+    }
+  }
+  const order = rankFrequent(scores, usage.order);
+  if (order.join("\n") != usage.order.join("\n")) saveOrder(order);
+  const top = order.slice(0, FREQUENT_LIMIT);
+  for (const item of items) {
+    const rank = top.indexOf(item.favoriteKey);
+    if (rank != -1 && !item.favorite) item.frequentRank = rank;
+  }
+}
+
 export async function do_qm(opener = "") {
-  await Promise.all([loadFavoriteKeys(), ensureQuickData()]);
+  const [usage] = await Promise.all([
+    loadUsage(),
+    loadFavoriteKeys(),
+    ensureQuickData(),
+  ]);
 
   let cmd_list = [
     ...quick_cmd_list(),
@@ -374,6 +423,8 @@ export async function do_qm(opener = "") {
   if (dmenuConfig.toplevelConfig) {
     cmd_list = cmd_list.concat(await getDMenuOptionsForSettings(true));
   }
+
+  applyUsage(cmd_list, usage);
 
   dmenu(
     cmd_list,

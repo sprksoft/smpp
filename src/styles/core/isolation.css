@@ -1,0 +1,102 @@
+:where(
+  .dmenu,
+  .base-window,
+  .smpp-popup,
+  .toast-container,
+  .smpp-updates-splash
+) {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+:where(
+  .dmenu,
+  .base-window,
+  .smpp-popup,
+  .toast-container,
+  .smpp-updates-splash,
+  #quickSettings
+) {
+  line-height: 1.333;
+}
+
+:where(
+    .dmenu,
+    .base-window,
+    .smpp-popup,
+    .smpp-updates-splash,
+    #quickSettings,
+    #quickSettingsButtonWrapper
+  )
+  label:not(x) {
+  margin: 0 0 0 5px;
+  line-height: 16px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+:where(
+    .dmenu,
+    .base-window,
+    .smpp-popup,
+    .smpp-updates-splash,
+    #quickSettings,
+    #quickSettingsButtonWrapper
+  )
+  img:not(x) {
+  vertical-align: middle;
+}
+
+:where(.base-window, .smpp-popup, #quickSettings, #quickSettingsButtonWrapper)
+  input:not(x):where([type="checkbox"], [type="radio"]) {
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+:where(.base-window, .smpp-popup, #quickSettings, #quickSettingsButtonWrapper)
+  input:not(x):where(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="file"]
+  ) {
+  padding: 0;
+  background-color: transparent;
+}
+
+:where(
+    .dmenu,
+    .base-window,
+    .smpp-popup,
+    .smpp-updates-splash,
+    #quickSettings,
+    #quickSettingsButtonWrapper
+  )
+  :is(button, input, select, textarea, a):where(:focus-visible) {
+  box-shadow: none;
+}
+
+:where(.base-window, .smpp-popup, .smpp-updates-splash, #quickSettings)
+  :is(h1, h2, h3, h4, h5, h6):not(x) {
+  line-height: inherit;
+}
+
+.dmenu .dmenu-top input.dmenu-input[type="text"],
+.base-window .full-file-input-container input.smpp-text-input,
+#quickSettings .full-file-input-container input.smpp-text-input,
+#quickSettings #extraSettingsButton {
+  line-height: normal;
+}
+
+.base-window
+  p:is(.settings-page-description, .profile-settings-label-description) {
+  line-height: 1.333;
+}
+
+.smpp-popup .smpp-popup-buttons .smpp-popup-btn {
+  font-size: 1.4rem;
+}
+
+.smpp-updates-splash .smpp-updates-splash-card .smpp-updates-splash-button {
+  font-size: 1.35rem;
+}

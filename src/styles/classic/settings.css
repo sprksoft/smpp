@@ -238,7 +238,7 @@ input.settings-page-keybinding-input[type="text"]:not(.aaaaaa):read-only {
   background: rgba(0, 0, 0, 0.3);
 }
 
-.smpp-popup-btn,
+.smpp-popup .smpp-popup-btn,
 .smpp-popup-check {
   border: 1px solid var(--color-base03);
   border-radius: 0.5rem;

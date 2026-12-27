@@ -316,6 +316,26 @@ html {
   scrollbar-color: var(--color-base03) transparent;
 }
 
+.dmenu-row[data-section] {
+  position: relative;
+  margin-top: 2.4rem;
+  scroll-margin-top: 2.6rem;
+}
+
+.dmenu-row[data-section]::before {
+  content: attr(data-section);
+  position: absolute;
+  bottom: 100%;
+  left: 1rem;
+  padding-bottom: 0.35rem;
+  color: var(--color-text);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
 .dmenu-itemlist::-webkit-scrollbar {
   width: 8px;
 }
@@ -535,7 +555,7 @@ html {
   flex: 0 0 auto;
 }
 
-.dmenu-favorite-button {
+.dmenu .dmenu-row .dmenu-favorite-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -572,7 +592,7 @@ html {
   opacity: 1;
 }
 
-.dmenu-row[data-favorite="true"] .dmenu-favorite-button {
+.dmenu .dmenu-row[data-favorite="true"] .dmenu-favorite-button {
   color: var(--color-accent);
 }
 
@@ -603,7 +623,7 @@ html {
   opacity: 1;
 }
 
-.dmenu-selected .dmenu-row[data-favorite="true"] .dmenu-favorite-button {
+.dmenu .dmenu-selected .dmenu-row[data-favorite="true"] .dmenu-favorite-button {
   color: var(--color-base01);
 }
 

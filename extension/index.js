@@ -284,6 +284,7 @@
   var uiChevronDownIcon = widgetIcon(`<path d="m6 9 6 6 6-6"/>`);
   var uiChevronUpIcon = widgetIcon(`<path d="m18 15-6-6-6 6"/>`);
   var uiPlusIcon = widgetIcon(`<path d="M12 5v14M5 12h14"/>`);
+  var uiMinusIcon = widgetIcon(`<path d="M5 12h14"/>`);
   var uiGripIcon = widgetIcon(`<path d="M5 9h14M5 15h14"/>`);
   var uiCheckIcon = widgetIcon(`<path d="M20 6 9 17l-5-5"/>`);
   var dmenuQuickIcon = widgetIcon(
@@ -332,6 +333,48 @@
   );
   var dmenuOpenIcon = widgetIcon(
     `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`
+  );
+  var holidayCandleIcon = widgetIcon(
+    `<path d="M8 11h8v11H8z"/><path d="M12 8c-2-1.5-1.7-3.5 0-6 1.7 2.5 2 4.5 0 6z"/>`
+  );
+  var holidayCrownIcon = widgetIcon(
+    `<path d="M4 19h16L22 7l-5.5 4L12 4l-4.5 7L2 7z"/>`
+  );
+  var holidayEggIcon = widgetIcon(
+    `<path d="M12 2c-4 0-7.5 6-7.5 11.5a7.5 7.5 0 0 0 15 0C19.5 8 16 2 12 2z"/><path d="m5 14 2.5-2 2.3 2 2.2-2 2.2 2 2.3-2 2.5 2"/>`
+  );
+  var holidayFireworkIcon = widgetIcon(
+    `<path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.9 2.9M16.2 16.2l2.9 2.9M4.9 19.1l2.9-2.9M16.2 7.8l2.9-2.9"/><circle cx="12" cy="12" r="1.5"/>`
+  );
+  var holidayFlagIcon = widgetIcon(
+    `<path d="M5 22V4c5-3 9 3 14 0v11c-5 3-9-3-14 0"/>`
+  );
+  var holidayFlameIcon = widgetIcon(
+    `<path d="M12 2c1 4 6.5 6 6.5 12.5a6.5 6.5 0 0 1-13 0c0-2 1-3.5 2-4.5.3 1.5 1 2.2 2 2.5 0-4 .5-7.5 2.5-10.5z"/>`
+  );
+  var holidayFlowerIcon = widgetIcon(
+    `<circle cx="12" cy="6.5" r="4"/><circle cx="17.5" cy="12" r="4"/><circle cx="12" cy="17.5" r="4"/><circle cx="6.5" cy="12" r="4"/><circle cx="12" cy="12" r="2.5"/>`
+  );
+  var holidayGiftIcon = widgetIcon(
+    `<path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13"/><path d="M12 8C9 8 7 6.5 7.5 4.5S11 3 12 8c1-5 4-5.5 4.5-3.5S15 8 12 8z"/>`
+  );
+  var holidayHeartIcon = widgetIcon(
+    `<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>`
+  );
+  var holidayMitreIcon = widgetIcon(
+    `<path d="M5 21V11l7-9 7 9v10z"/><path d="M12 8v8M9 11h6"/>`
+  );
+  var holidayPumpkinIcon = widgetIcon(
+    `<path d="M12 8C6 5 2 9 2 14.5S6 23 12 21c6 2 10-1 10-6.5S18 5 12 8z"/><path d="M12 8c0-3 1-5 3-5M8 13h.01M16 13h.01M8 17c2.5 1.5 5.5 1.5 8 0"/>`
+  );
+  var holidayStarIcon = widgetIcon(
+    `<path d="m12 3 2.7 5.6 6.3.9-4.5 4.3 1 6.2-5.5-3-5.5 3 1-6.2L3 9.5l6.3-.9z"/>`
+  );
+  var holidayTreeIcon = widgetIcon(
+    `<path d="M12 2 6 9h3l-4 5h3l-5 5h18l-5-5h3l-4-5h3zM12 19v3"/>`
+  );
+  var holidayWorkIcon = widgetIcon(
+    `<rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20"/>`
   );
 
   // src/fixes-utils/login.ts
@@ -3238,6 +3281,87 @@ Is it scaring you off?`,
     return createSimpleUrl(originalPfpUrl) == createSimpleUrl(url);
   }
 
+  // src/main-features/quick-menu/usage.ts
+  var FREQUENT_LIMIT = 5;
+  var FREQUENT_MIN_SCORE = 2.5;
+  var OVERTAKE_RATIO = 1.25;
+  var HALF_LIFE_MS = 30 * 24 * 60 * 6e4;
+  var LAST_PLACE_KEY = "smpp-quick-menu-last-place";
+  function decayedScore(entry, now) {
+    if (!entry) return 0;
+    const age = Math.max(0, now - entry.time);
+    return entry.score * Math.pow(2, -age / HALF_LIFE_MS);
+  }
+  function placeKeyFor(url, base) {
+    let parsed;
+    let origin;
+    try {
+      parsed = new URL(url, base);
+      origin = new URL(base).origin;
+    } catch {
+      return null;
+    }
+    if (parsed.origin !== origin) return null;
+    const target = parsed.pathname + parsed.search;
+    const course = target.match(/courseID[=/](\d+)/i)?.[1];
+    if (course) return `place:course:${course}`;
+    const module = parsed.searchParams.get("module");
+    if (module) return `place:module:${module.toLowerCase()}`;
+    const segment = parsed.pathname.split("/").find(Boolean);
+    if (!segment || segment === "index.php" || segment === "login") return null;
+    return `place:path:${segment.toLowerCase()}`;
+  }
+  function rankFrequent(scores, previousOrder) {
+    const qualifies = (key) => (scores.get(key) ?? 0) >= FREQUENT_MIN_SCORE;
+    const kept = [...new Set(previousOrder)].filter(qualifies);
+    const added = [...scores.keys()].filter((key) => qualifies(key) && !kept.includes(key)).sort((a5, b3) => (scores.get(b3) ?? 0) - (scores.get(a5) ?? 0));
+    const order = [...kept];
+    for (const key of added) {
+      order.push(key);
+    }
+    for (let i5 = 1; i5 < order.length; i5++) {
+      for (let j2 = i5; j2 > 0; j2--) {
+        const above = order[j2 - 1] ?? "";
+        const below = order[j2] ?? "";
+        const overtakes = (scores.get(below) ?? 0) > (scores.get(above) ?? 0) * OVERTAKE_RATIO;
+        const bothNew = !kept.includes(above) && !kept.includes(below);
+        if (!overtakes || bothNew) break;
+        order[j2 - 1] = below;
+        order[j2] = above;
+      }
+    }
+    return order;
+  }
+  function usageBoost(usage) {
+    return 1 + 0.5 * usage / (usage + 5);
+  }
+  async function loadUsage() {
+    const stored = await browser.runtime.sendMessage({
+      action: "getQuickMenuUsage"
+    });
+    return {
+      entries: stored?.entries ?? {},
+      order: Array.isArray(stored?.order) ? stored.order : []
+    };
+  }
+  function recordUse(key) {
+    void browser.runtime.sendMessage({ action: "recordQuickMenuUse", key });
+  }
+  function saveOrder(order) {
+    void browser.runtime.sendMessage({ action: "setQuickMenuOrder", order });
+  }
+  function recordPlaceVisit() {
+    if (window !== window.top) return;
+    const key = placeKeyFor(location.href, location.href);
+    try {
+      if ((sessionStorage.getItem(LAST_PLACE_KEY) ?? "") === (key ?? "")) return;
+      sessionStorage.setItem(LAST_PLACE_KEY, key ?? "");
+    } catch {
+      return;
+    }
+    if (key) recordUse(key);
+  }
+
   // src/main-features/quick-menu/dmenu.ts
   var dmenuKindIcons = {
     quick: dmenuQuickIcon,
@@ -3331,6 +3455,8 @@ Is it scaring you off?`,
     hint.appendChild(labelEl);
     return hint;
   }
+  var PRELOAD_DELAY_MS = 120;
+  var MAX_PRELOADS = 2;
   var active_dmenu = null;
   var dmenuConfig = null;
   async function reloadDMenuConfig() {
@@ -3357,6 +3483,10 @@ Is it scaring you off?`,
     #rowItems = /* @__PURE__ */ new WeakMap();
     #refreshToken = 0;
     #renderedScopeKey = null;
+    #preloadTimer = void 0;
+    #preloadTarget = null;
+    #activePreloads = 0;
+    #queuedPreload = null;
     constructor(itemList, endFunc = void 0, title = "dmenu:", openerEl = void 0) {
       this.endFunc = endFunc;
       this.openerEl = openerEl;
@@ -3367,6 +3497,7 @@ Is it scaring you off?`,
       this.#mkDmenu(itemList, title);
       this.#sort();
       this.#inputEl.focus();
+      this.#schedulePreload(this.#selectedRow());
     }
     isOpen() {
       return this.menuEl != null;
@@ -3375,8 +3506,50 @@ Is it scaring you off?`,
       if (!this.isOpen()) {
         return;
       }
+      window.clearTimeout(this.#preloadTimer);
+      this.#queuedPreload = null;
       this.menuEl.remove();
       this.menuEl = null;
+    }
+    #loadChildren(item) {
+      if (!item.__loading) {
+        item.__loading = Promise.resolve().then(() => item.loadChildren()).then((loaded) => {
+          item.__children = Array.isArray(loaded) ? loaded : [];
+          return item.__children;
+        });
+        item.__loading.catch(() => {
+          item.__loading = void 0;
+        });
+      }
+      return item.__loading;
+    }
+    #schedulePreload(row2) {
+      const item = row2 ? this.#rowItems.get(row2) : void 0;
+      const target = typeof item?.loadChildren == "function" && !item.onAccept ? item : null;
+      if (target === this.#preloadTarget) return;
+      this.#preloadTarget = target;
+      window.clearTimeout(this.#preloadTimer);
+      if (!target || target.__loading) return;
+      this.#preloadTimer = window.setTimeout(
+        () => this.#preload(target),
+        PRELOAD_DELAY_MS
+      );
+    }
+    #preload(item) {
+      if (!this.isOpen() || item.__loading) return;
+      if (this.#activePreloads >= MAX_PRELOADS) {
+        this.#queuedPreload = item;
+        return;
+      }
+      this.#activePreloads += 1;
+      this.#loadChildren(item).catch(() => {
+        if (this.#preloadTarget === item) this.#preloadTarget = null;
+      }).finally(() => {
+        this.#activePreloads -= 1;
+        const queued = this.#queuedPreload;
+        this.#queuedPreload = null;
+        if (queued && queued === this.#preloadTarget) this.#preload(queued);
+      });
     }
     #norm(value) {
       return String(value).toLowerCase().replace(/\s+/g, " ").trim();
@@ -3421,6 +3594,9 @@ Is it scaring you off?`,
         this.#inputEl.value = prefix + this.#norm(item.value) + " ";
         void this.#refresh();
         return;
+      }
+      if (row2 != void 0) {
+        (this.#scope[0]?.item ?? item)?.onUse?.();
       }
       let content = this.#inputEl.value;
       if (row2 != void 0 && !row2.classList.contains("hidden")) {
@@ -3513,9 +3689,7 @@ Is it scaring you off?`,
         if (!children) {
           this.#setLoading(match);
           try {
-            const loaded = await match.loadChildren();
-            children = Array.isArray(loaded) ? loaded : [];
-            match.__children = children;
+            children = await this.#loadChildren(match);
           } catch {
             children = [];
             failed = true;
@@ -3534,6 +3708,7 @@ Is it scaring you off?`,
       }
       this.#setLoading(null);
       this.#sort();
+      this.#schedulePreload(this.#selectedRow());
     }
     #mkCrumb(item, pending = false) {
       const crumb = document.createElement("span");
@@ -3613,6 +3788,7 @@ Is it scaring you off?`,
       let newrow = this.#itemListEl.childNodes[this.selectedIndex];
       newrow.classList.add("dmenu-selected");
       newrow.scrollIntoView(false);
+      this.#schedulePreload(newrow);
     }
     #sort() {
       this.selectedIndex = 0;
@@ -3632,10 +3808,12 @@ Is it scaring you off?`,
           visibleRows += 1;
           this.#highlight(node, match);
         }
+        const usageItem = this.#rowItems.get(node);
         items.push({
-          score,
+          score: score * usageBoost(usageItem?.usage ?? 0),
           htmlNode: node,
           favorite: isFavorite,
+          frequentRank: searchq == "" && !isFavorite ? usageItem?.frequentRank ?? Infinity : Infinity,
           index: Number(node.dataset.index)
         });
         if (dmenuConfig.itemScore) {
@@ -3646,6 +3824,9 @@ Is it scaring you off?`,
         if (a5.favorite != b3.favorite) return a5.favorite ? -1 : 1;
         if (a5.score < b3.score) return 1;
         if (a5.score > b3.score) return -1;
+        if (a5.frequentRank != b3.frequentRank) {
+          return a5.frequentRank < b3.frequentRank ? -1 : 1;
+        }
         return a5.index - b3.index;
       });
       const firstSelectable = sortedItems.findIndex(
@@ -3656,6 +3837,7 @@ Is it scaring you off?`,
         item.htmlNode.classList.toggle("dmenu-selected", i5 == firstSelectable);
         this.#itemListEl.appendChild(item.htmlNode);
       }
+      this.#labelSections(sortedItems, searchq == "");
       this.selectedIndex = firstSelectable == -1 ? 0 : firstSelectable;
       const canFilter = totalRows > 0;
       const scopeEntry = this.#scope[this.#scope.length - 1];
@@ -3677,6 +3859,23 @@ Is it scaring you off?`,
       }
       if (this.#countEl) {
         this.#countEl.innerText = canFilter && searchq ? visibleRows + (visibleRows == 1 ? " resultaat" : " resultaten") : "";
+      }
+    }
+    #labelSections(sortedItems, enabled) {
+      const sectionOf = (entry) => {
+        if (entry.favorite) return "Favorieten";
+        return entry.frequentRank != Infinity ? "Vaak gebruikt" : "Alles";
+      };
+      const show = enabled && this.#scope.length == 0 && sortedItems.some((entry) => sectionOf(entry) != "Alles");
+      let previous = "";
+      for (const entry of sortedItems) {
+        const section = show ? sectionOf(entry) : "";
+        if (section != previous) {
+          entry.htmlNode.dataset.section = section;
+        } else {
+          delete entry.htmlNode.dataset.section;
+        }
+        previous = section;
       }
     }
     #matchInfo(str, match) {
@@ -3792,6 +3991,7 @@ Is it scaring you off?`,
       row2.addEventListener("click", function(e5) {
         klass.#accept(row2);
       });
+      row2.addEventListener("mousemove", () => this.#schedulePreload(row2));
       parent.appendChild(row2);
       return row2;
     }
@@ -3852,6 +4052,9 @@ Is it scaring you off?`,
       this.menuEl.appendChild(this.#pathEl);
       this.#itemListEl = document.createElement("div");
       this.#itemListEl.classList.add("dmenu-itemlist");
+      this.#itemListEl.addEventListener("mouseleave", () => {
+        this.#schedulePreload(null);
+      });
       this.menuEl.appendChild(this.#itemListEl);
       this.#emptyEl = document.createElement("div");
       this.#emptyEl.classList.add("dmenu-empty");
@@ -6170,9 +6373,9 @@ Is it scaring you off?`,
         if (node.offsetWidth === 0 && node.offsetHeight === 0) continue;
         rect = node.getBoundingClientRect();
       } else if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) {
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        rect = range.getBoundingClientRect();
+        const range2 = document.createRange();
+        range2.selectNodeContents(node);
+        rect = range2.getBoundingClientRect();
       }
       if (rect && rect.height > 0) room = Math.min(room, rect.top - top);
     }
@@ -7789,6 +7992,12 @@ Is it scaring you off?`,
           if (plannerMonochromeButton) {
             plannerMonochromeButton.checked = await getWidgetSetting("PlannerWidget.monochrome");
           }
+          const hideHolidaysButton = document.getElementById(
+            "settings-page-calendar-hide-holidays-button"
+          );
+          if (hideHolidaysButton) {
+            hideHolidaysButton.checked = await getWidgetSetting("CalendarWidget.hideHolidays");
+          }
           const puntenMonochromeButton = document.getElementById(
             "settings-page-punten-monochrome-button"
           );
@@ -8051,6 +8260,11 @@ Is it scaring you off?`,
           await updateWidgetSetting(
             "settings-page-planner-monochrome-button",
             "PlannerWidget.monochrome",
+            "boolean"
+          );
+          await updateWidgetSetting(
+            "settings-page-calendar-hide-holidays-button",
+            "CalendarWidget.hideHolidays",
             "boolean"
           );
           await updateWidgetSetting(
@@ -8681,6 +8895,16 @@ Is it scaring you off?`,
             createSettingsButtonWithLabel(
               "settings-page-planner-monochrome-button",
               "Monochrome"
+            )
+          );
+          this.settingsPage.appendChild(createSectionTitle("Calendar"));
+          this.settingsPage.appendChild(
+            createDescription("Hide holidays like Christmas and Sinterklaas.")
+          );
+          this.settingsPage.appendChild(
+            createSettingsButtonWithLabel(
+              "settings-page-calendar-hide-holidays-button",
+              "Hide holidays"
             )
           );
           this.settingsPage.appendChild(createSectionTitle("Punten"));
@@ -11459,10 +11683,10 @@ Is it scaring you off?`,
       const TILE_HEIGHT = 104;
       const TILE_WIDTH = 168;
       const style = getComputedStyle(this.content);
-      const GAP = parseFloat(style.columnGap) || 8;
-      const ROW_GAP = parseFloat(style.rowGap) || GAP;
+      const GAP2 = parseFloat(style.columnGap) || 8;
+      const ROW_GAP = parseFloat(style.rowGap) || GAP2;
       const totalWidth = this.contentWidth;
-      const tilesPerRow = Math.floor((totalWidth + GAP) / (TILE_WIDTH + GAP));
+      const tilesPerRow = Math.floor((totalWidth + GAP2) / (TILE_WIDTH + GAP2));
       const numRows = Math.ceil(tileAmount / tilesPerRow);
       const totalHeight = numRows * TILE_HEIGHT + (numRows - 1) * ROW_GAP;
       return totalHeight;
@@ -13561,6 +13785,14 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   }
 
   // src/main-features/quick-menu/quick.ts
+  var UNTRACKED_COMMANDS = [
+    "unbloat",
+    "clearsettings",
+    "quick remove",
+    "breakdmenu",
+    "reset plant",
+    "remove current theme"
+  ];
   function loadGoogleFont(family) {
     const href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
     if (document.querySelector(`link[href="${href}"]`)) return;
@@ -13847,8 +14079,38 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
   function unbloat() {
     document.body.innerHTML = "";
   }
+  function applyUsage(items, usage) {
+    const now = Date.now();
+    const scores = /* @__PURE__ */ new Map();
+    for (const item of items) {
+      const key = item.favoriteKey;
+      if (!key) continue;
+      if (item.kind == "cmd" && UNTRACKED_COMMANDS.includes(item.value)) continue;
+      item.onUse = () => recordUse(key);
+      let score = decayedScore(usage.entries[key], now);
+      if (item.kind == "goto" || item.kind == "vak") {
+        const place = placeKeyFor(item.url, location.href);
+        if (place) score += decayedScore(usage.entries[place], now);
+      }
+      item.usage = score;
+      if (!item.favorite) {
+        scores.set(key, Math.max(score, scores.get(key) ?? 0));
+      }
+    }
+    const order = rankFrequent(scores, usage.order);
+    if (order.join("\n") != usage.order.join("\n")) saveOrder(order);
+    const top = order.slice(0, FREQUENT_LIMIT);
+    for (const item of items) {
+      const rank = top.indexOf(item.favoriteKey);
+      if (rank != -1 && !item.favorite) item.frequentRank = rank;
+    }
+  }
   async function do_qm(opener = "") {
-    await Promise.all([loadFavoriteKeys(), ensureQuickData()]);
+    const [usage] = await Promise.all([
+      loadUsage(),
+      loadFavoriteKeys(),
+      ensureQuickData()
+    ]);
     let cmd_list = [
       ...quick_cmd_list(),
       ...goto_items.map(
@@ -13886,6 +14148,7 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     if (dmenuConfig.toplevelConfig) {
       cmd_list = cmd_list.concat(await getDMenuOptionsForSettings(true));
     }
+    applyUsage(cmd_list, usage);
     dmenu(
       cmd_list,
       async function(cmd, _shift, item) {
@@ -15404,8 +15667,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     #resetPipe(pipe) {
       const gap_size = this.#calcGap();
       pipe.x = this.canvas.width + PIPE_W;
-      const MARGIN2 = gap_size * 0.5 + FLOOR_H + 10;
-      pipe.y = Math.random() * (this.canvas.height - MARGIN2 * 2) + MARGIN2;
+      const MARGIN3 = gap_size * 0.5 + FLOOR_H + 10;
+      pipe.y = Math.random() * (this.canvas.height - MARGIN3 * 2) + MARGIN3;
       pipe.checked = false;
     }
     #drawBird(ctx) {
@@ -17830,8 +18093,8 @@ Your version: <b>${data.plantVersion}</b> is not the newest available version`;
     return { text: `Nog ${days} dagen`, urgency: "normal" };
   }
   function toDateKey(date) {
-    const pad = (n4) => String(n4).padStart(2, "0");
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+    const pad3 = (n4) => String(n4).padStart(2, "0");
+    return `${date.getFullYear()}-${pad3(date.getMonth() + 1)}-${pad3(
       date.getDate()
     )}`;
   }
@@ -20778,6 +21041,96 @@ ${code}`;
   };
   registerWidget(new ClockWidget());
 
+  // src/common/holidays.ts
+  var holiday = (name, icon, tone) => ({
+    name,
+    icon,
+    tone
+  });
+  var FIXED = {
+    "1-1": holiday("Nieuwjaar", holidayFireworkIcon, "yellow"),
+    "1-6": holiday("Driekoningen", holidayCrownIcon, "yellow"),
+    "2-14": holiday("Valentijn", holidayHeartIcon, "red"),
+    "5-1": holiday("Dag van de Arbeid", holidayWorkIcon, "red"),
+    "7-11": holiday(
+      "Feest van de Vlaamse Gemeenschap",
+      holidayFlagIcon,
+      "yellow"
+    ),
+    "7-21": holiday("Nationale feestdag", holidayFireworkIcon, "red"),
+    "8-15": holiday("O.L.V.-Hemelvaart", holidayStarIcon, "blue"),
+    "10-31": holiday("Halloween", holidayPumpkinIcon, "orange"),
+    "11-1": holiday("Allerheiligen", holidayCandleIcon, "orange"),
+    "11-11": holiday("Wapenstilstand", holidayFlowerIcon, "red"),
+    "12-6": holiday("Sinterklaas", holidayMitreIcon, "red"),
+    "12-24": holiday("Kerstavond", holidayTreeIcon, "green"),
+    "12-25": holiday("Kerstmis", holidayTreeIcon, "green"),
+    "12-26": holiday("Tweede kerstdag", holidayTreeIcon, "green"),
+    "12-31": holiday("Oudejaar", holidayFireworkIcon, "yellow")
+  };
+  var AROUND_EASTER = [
+    [0, holiday("Pasen", holidayEggIcon, "yellow")],
+    [1, holiday("Paasmaandag", holidayEggIcon, "yellow")],
+    [39, holiday("O.L.H.-Hemelvaart", holidayStarIcon, "blue")],
+    [49, holiday("Pinksteren", holidayFlameIcon, "orange")],
+    [50, holiday("Pinkstermaandag", holidayFlameIcon, "orange")]
+  ];
+  var MOTHERS_DAY = holiday("Moederdag", holidayHeartIcon, "red");
+  var FATHERS_DAY = holiday("Vaderdag", holidayGiftIcon, "blue");
+  var cache2 = /* @__PURE__ */ new Map();
+  var keyOf = (date) => `${date.getMonth() + 1}-${date.getDate()}`;
+  function easterSunday(year) {
+    const a5 = year % 19;
+    const b3 = Math.floor(year / 100);
+    const c5 = year % 100;
+    const d3 = Math.floor((8 * b3 + 13) / 25);
+    const e5 = (19 * a5 + b3 - Math.floor(b3 / 4) - d3 + 15) % 30;
+    const f5 = (32 + 2 * (b3 % 4) + 2 * Math.floor(c5 / 4) - e5 - c5 % 4) % 7;
+    const g2 = Math.floor((a5 + 11 * e5 + 22 * f5) / 451);
+    const days = e5 + f5 - 7 * g2 + 114;
+    return new Date(year, Math.floor(days / 31) - 1, days % 31 + 1);
+  }
+  function secondSunday(year, month) {
+    const firstWeekday = new Date(year, month, 1).getDay();
+    return new Date(year, month, 8 + (7 - firstWeekday) % 7);
+  }
+  function holidaysIn(year) {
+    const cached2 = cache2.get(year);
+    if (cached2) return cached2;
+    const days = new Map(Object.entries(FIXED));
+    const add = (date, entry) => {
+      const key = keyOf(date);
+      const existing = days.get(key);
+      days.set(
+        key,
+        existing ? { ...existing, name: `${existing.name} en ${entry.name}` } : entry
+      );
+    };
+    const easter = easterSunday(year);
+    for (const [offset, entry] of AROUND_EASTER) {
+      add(new Date(year, easter.getMonth(), easter.getDate() + offset), entry);
+    }
+    add(secondSunday(year, 4), MOTHERS_DAY);
+    add(secondSunday(year, 5), FATHERS_DAY);
+    cache2.set(year, days);
+    return days;
+  }
+  function getHoliday(date) {
+    return holidaysIn(date.getFullYear()).get(keyOf(date)) ?? null;
+  }
+  function markHoliday(cell, date) {
+    const found = getHoliday(date);
+    if (!found) return null;
+    cell.classList.add("smpp-holiday");
+    cell.dataset["tone"] = found.tone;
+    cell.title = found.name;
+    const icon = document.createElement("span");
+    icon.className = "smpp-holiday-icon";
+    icon.innerHTML = found.icon;
+    cell.appendChild(icon);
+    return found;
+  }
+
   // src/widgets/calendar.ts
   var CalendarWidget = class extends WidgetBase {
     get displayName() {
@@ -20787,10 +21140,18 @@ ${code}`;
       return "school";
     }
     get description() {
-      return "Een maandkalender met vandaag aangeduid.";
+      return "Een maandkalender met vandaag en de feestdagen aangeduid.";
     }
     get keywords() {
-      return ["datum", "maand", "calendar", "date", "month"];
+      return [
+        "datum",
+        "maand",
+        "feestdag",
+        "calendar",
+        "date",
+        "month",
+        "holiday"
+      ];
     }
     get icon() {
       return widgetCalendarIcon;
@@ -20799,17 +21160,21 @@ ${code}`;
       return "contain";
     }
     defaultSettings() {
-      return {};
+      return { hideHolidays: false };
+    }
+    async onSettingsChange() {
+      this.replaceContent(this.generateCalendar());
     }
     currentDate = /* @__PURE__ */ new Date();
     // Renders the month of `date`. The preview passes interactive = false.
     generateCalendar(date = this.currentDate, interactive = true) {
+      const showHolidays = !interactive || !this.settings.hideHolidays;
       const year = date.getFullYear();
       const month = date.getMonth();
-      const monthName = new Intl.DateTimeFormat("en-US", {
+      const monthName = new Intl.DateTimeFormat("nl-BE", {
         month: "long"
       }).format(date);
-      const firstDay = new Date(year, month, 1).getDay();
+      const firstDay = (new Date(year, month, 1).getDay() + 6) % 7;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const container = document.createElement("div");
       container.className = "calendar-widget";
@@ -20821,9 +21186,7 @@ ${code}`;
       if (interactive)
         prevBtn.addEventListener("click", () => {
           this.currentDate.setMonth(this.currentDate.getMonth() - 1);
-          const parent = container.parentElement;
-          const newCalendar = this.generateCalendar();
-          parent?.replaceChild(newCalendar, container);
+          this.replaceContent(this.generateCalendar());
         });
       const title = document.createElement("h3");
       title.textContent = `${monthName} ${year}`;
@@ -20833,16 +21196,14 @@ ${code}`;
       if (interactive)
         nextBtn.addEventListener("click", () => {
           this.currentDate.setMonth(this.currentDate.getMonth() + 1);
-          const parent = container.parentElement;
-          const newCalendar = this.generateCalendar();
-          parent?.replaceChild(newCalendar, container);
+          this.replaceContent(this.generateCalendar());
         });
       header.appendChild(prevBtn);
       header.appendChild(title);
       header.appendChild(nextBtn);
       const weekdays = document.createElement("div");
       weekdays.className = "calendar-weekdays";
-      ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach((day) => {
+      ["ma", "di", "wo", "do", "vr", "za", "zo"].forEach((day) => {
         const dayEl = document.createElement("div");
         dayEl.className = "calendar-weekday";
         dayEl.textContent = day;
@@ -20861,6 +21222,7 @@ ${code}`;
         const isToday = day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
         dayEl.className = isToday ? "calendar-day today" : "calendar-day";
         dayEl.textContent = String(day);
+        if (showHolidays) markHoliday(dayEl, new Date(year, month, day));
         days.appendChild(dayEl);
       }
       container.appendChild(header);
@@ -20888,11 +21250,61 @@ ${code}`;
   function formatProcent(waarde) {
     return `${nummer.format(waarde)}%`;
   }
+  var scoreNummer = new Intl.NumberFormat("nl-BE", {
+    maximumFractionDigits: 2,
+    useGrouping: false
+  });
+  var DETAIL_OPEN_DELAY_MS = 60;
+  var DETAIL_SLUIT_DELAY_MS = 160;
+  var GRAFIEK_MIN_BEREIK = 10;
+  var GRAFIEK_LABEL_AFSTAND = 20;
+  function parseScore(beschrijving) {
+    if (typeof beschrijving !== "string") return null;
+    const match = beschrijving.match(
+      /^\s*(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)\s*$/
+    );
+    if (!match?.[1] || !match[2]) return null;
+    const maximum = parseFloat(match[2].replace(",", "."));
+    if (maximum <= 0) return null;
+    return { behaald: parseFloat(match[1].replace(",", ".")), maximum };
+  }
+  function parseDatum(datum) {
+    if (typeof datum !== "string") return null;
+    const parsed = new Date(datum);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+  function formatScore(score) {
+    return `${scoreNummer.format(score.behaald)}/${scoreNummer.format(
+      score.maximum
+    )}`;
+  }
+  function scoreTekst({ score, waarde }) {
+    return score ? formatScore(score) : formatProcent(waarde);
+  }
+  function formatAantal(aantal) {
+    return `${aantal} ${aantal === 1 ? "resultaat" : "resultaten"}`;
+  }
+  function gemiddelde(resultaten) {
+    return resultaten.reduce((som, resultaat) => som + resultaat.waarde, 0) / resultaten.length;
+  }
+  function sorteerOudNaarNieuw(resultaten) {
+    const omgekeerd = [...resultaten].reverse();
+    if (omgekeerd.some((resultaat) => !resultaat.datum)) return omgekeerd;
+    return omgekeerd.sort(
+      (a5, b3) => (a5.datum?.getTime() ?? 0) - (b3.datum?.getTime() ?? 0)
+    );
+  }
+  function maakElement(className, tekst) {
+    const element = document.createElement("div");
+    element.className = className;
+    if (tekst !== void 0) element.textContent = tekst;
+    return element;
+  }
   function korteVakNaam(naam) {
     const zonderCode = naam.replace(/^\s*[A-Z0-9]{2,}[A-Za-z0-9._]*\s*[-–:|]\s+/, "").replace(/^\s*\[[^\]]+\]\s*/, "").replace(/^\s*\([^)]+\)\s*/, "").trim();
     return zonderCode || naam;
   }
-  var EVALUATIES_CACHE_KEY = "smpp-punten-evaluaties";
+  var EVALUATIES_CACHE_KEY = "smpp-punten-evaluaties-v4";
   var EVALUATIES_CACHE_TTL_MS = 5 * 6e4;
   function readCachedEvaluaties(schoolName) {
     try {
@@ -20909,7 +21321,13 @@ ${code}`;
   }
   function writeCachedEvaluaties(schoolName, evaluaties) {
     const trimmed = evaluaties.map((evaluatie) => ({
-      graphic: { value: evaluatie?.graphic?.value },
+      identifier: evaluatie?.identifier,
+      name: evaluatie?.name,
+      date: evaluatie?.date,
+      graphic: {
+        value: evaluatie?.graphic?.value,
+        description: evaluatie?.graphic?.description
+      },
       courses: [{ name: evaluatie?.courses?.[0]?.name }]
     }));
     try {
@@ -20979,31 +21397,36 @@ ${code}`;
     }
     berekenGemiddeldes(evaluaties) {
       const perVak = /* @__PURE__ */ new Map();
-      let totaal = 0;
-      let aantal = 0;
       for (const evaluatie of evaluaties) {
         const raw = evaluatie?.graphic?.value;
         const waarde = typeof raw === "string" ? parseFloat(raw) : raw;
         if (typeof waarde !== "number" || Number.isNaN(waarde)) continue;
         const vakNaam = evaluatie.courses?.[0]?.name || "Onbekend vak";
-        const vak = perVak.get(vakNaam) || { name: vakNaam, total: 0, count: 0 };
-        vak.total += waarde;
-        vak.count += 1;
-        perVak.set(vakNaam, vak);
-        totaal += waarde;
-        aantal += 1;
+        const resultaten = perVak.get(vakNaam) ?? [];
+        resultaten.push({
+          id: evaluatie.identifier || null,
+          name: evaluatie.name || "Naamloos resultaat",
+          waarde,
+          datum: parseDatum(evaluatie.date),
+          score: parseScore(evaluatie.graphic?.description)
+        });
+        perVak.set(vakNaam, resultaten);
       }
-      const vakken2 = Array.from(perVak.values()).map((vak) => ({
-        name: vak.name,
-        average: vak.total / vak.count,
-        count: vak.count
+      const vakken2 = Array.from(perVak.entries()).map(([name, resultaten]) => ({
+        name,
+        average: gemiddelde(resultaten),
+        resultaten: sorteerOudNaarNieuw(resultaten)
       })).sort(
         (a5, b3) => korteVakNaam(a5.name).localeCompare(korteVakNaam(b3.name), "nl-BE", {
           sensitivity: "base"
         })
       );
-      const overallAverage = aantal > 0 ? totaal / aantal : null;
-      return { vakken: vakken2, overallAverage, aantal };
+      const alles = [...perVak.values()].flat();
+      return {
+        vakken: vakken2,
+        overallAverage: gemiddelde(alles),
+        aantal: alles.length
+      };
     }
     niveauVoorWaarde(waarde) {
       if (waarde < VOLDOENDE_GRENS) return "tekort";
@@ -21039,7 +21462,6 @@ ${code}`;
       const naam = document.createElement("span");
       naam.classList.add("punten-vak-name");
       naam.innerText = korteVakNaam(vak.name);
-      naam.title = `${vak.name} (${vak.count} ${vak.count === 1 ? "resultaat" : "resultaten"})`;
       const waarde = document.createElement("span");
       waarde.classList.add("punten-vak-value");
       waarde.innerText = formatProcent(vak.average);
@@ -21049,13 +21471,193 @@ ${code}`;
       fill.classList.add("punten-vak-fill");
       fill.style.width = `${Math.min(100, Math.max(0, vak.average))}%`;
       track.appendChild(fill);
-      row2.append(naam, track, waarde);
+      const kop = maakElement("punten-vak-kop");
+      kop.append(naam, track, waarde);
+      row2.appendChild(kop);
       return row2;
     }
-    renderPunten(body, evaluaties, monochrome) {
+    maakGrafiek(vak) {
+      const { resultaten, average } = vak;
+      const waarden = resultaten.map((resultaat) => resultaat.waarde);
+      const hoogste = Math.max(...waarden);
+      const laagste = Math.min(...waarden);
+      const bereik = Math.max(
+        GRAFIEK_MIN_BEREIK,
+        hoogste - average,
+        average - laagste
+      );
+      const positie = (waarde) => 50 - (waarde - average) / bereik * 50;
+      const grafiek = maakElement("punten-grafiek");
+      const vlak = maakElement("punten-grafiek-vlak");
+      const labels = maakElement("punten-grafiek-labels");
+      grafiek.append(vlak, labels);
+      const geplaatst = [];
+      const plaatsLabel = (tekst, top, extraClass) => {
+        if (geplaatst.some((y3) => Math.abs(y3 - top) < GRAFIEK_LABEL_AFSTAND)) {
+          return;
+        }
+        geplaatst.push(top);
+        const label = maakElement("punten-grafiek-label", tekst);
+        if (extraClass) label.classList.add(extraClass);
+        label.style.top = `${top}%`;
+        labels.appendChild(label);
+      };
+      plaatsLabel("gem.", 50, "punten-grafiek-label--gemiddelde");
+      plaatsLabel(`${Math.round(hoogste)}%`, positie(hoogste));
+      plaatsLabel(`${Math.round(laagste)}%`, positie(laagste));
+      const grens = positie(VOLDOENDE_GRENS);
+      if (grens >= 0 && grens <= 100) {
+        const grensLijn = maakElement("punten-grafiek-grens");
+        grensLijn.style.top = `${grens}%`;
+        vlak.appendChild(grensLijn);
+        plaatsLabel(`${VOLDOENDE_GRENS}%`, grens);
+      }
+      vlak.appendChild(maakElement("punten-grafiek-gemiddelde"));
+      const breedte = 100 / resultaten.length;
+      const tip = maakElement("punten-grafiek-tip");
+      tip.setAttribute("aria-hidden", "true");
+      const verbergTip = () => tip.remove();
+      const toonTip = (resultaat, stip) => {
+        tip.replaceChildren(
+          maakElement("punten-grafiek-tip-naam", resultaat.name),
+          maakElement("punten-grafiek-tip-score", scoreTekst(resultaat))
+        );
+        grafiek.appendChild(tip);
+        const kader = grafiek.getBoundingClientRect();
+        const doel = stip.getBoundingClientRect();
+        const midden = doel.left + doel.width / 2 - kader.left;
+        const links2 = Math.min(
+          Math.max(0, midden - tip.offsetWidth / 2),
+          kader.width - tip.offsetWidth
+        );
+        tip.style.left = `${links2}px`;
+        tip.style.top = `${doel.top - kader.top}px`;
+      };
+      resultaten.forEach((resultaat, index) => {
+        const top = positie(resultaat.waarde);
+        const punt = document.createElement("a");
+        punt.className = "punten-grafiek-punt";
+        punt.draggable = false;
+        punt.setAttribute(
+          "aria-label",
+          `${resultaat.name}: ${scoreTekst(resultaat)}`
+        );
+        if (resultaat.id) {
+          punt.href = `/results/main/results/details/${encodeURIComponent(
+            resultaat.id
+          )}`;
+        }
+        punt.dataset["niveau"] = this.niveauVoorWaarde(resultaat.waarde);
+        punt.style.left = `${index * breedte}%`;
+        punt.style.width = `${breedte}%`;
+        const steel = maakElement("punten-grafiek-steel");
+        steel.style.top = `${Math.min(50, top)}%`;
+        steel.style.height = `${Math.abs(50 - top)}%`;
+        const stip = maakElement("punten-grafiek-stip");
+        stip.style.top = `${top}%`;
+        punt.append(steel, stip);
+        punt.addEventListener("pointerenter", () => toonTip(resultaat, stip));
+        punt.addEventListener("pointerleave", verbergTip);
+        punt.addEventListener("focus", () => toonTip(resultaat, stip));
+        punt.addEventListener("blur", verbergTip);
+        vlak.appendChild(punt);
+      });
+      grafiek.classList.toggle("punten-grafiek--dicht", resultaten.length > 18);
+      return grafiek;
+    }
+    maakVakDetail(vak) {
+      const { resultaten } = vak;
+      const detail = maakElement("punten-detail");
+      const info = maakElement("punten-detail-info");
+      info.appendChild(maakElement("", formatAantal(resultaten.length)));
+      const scores = resultaten.flatMap(({ score }) => score ? [score] : []);
+      if (scores.length > 0 && scores.length === resultaten.length) {
+        const totaal = formatScore({
+          behaald: scores.reduce((som, score) => som + score.behaald, 0),
+          maximum: scores.reduce((som, score) => som + score.maximum, 0)
+        });
+        info.appendChild(maakElement("punten-detail-punten", `${totaal} punten`));
+      }
+      detail.append(info, this.maakGrafiek(vak));
+      return detail;
+    }
+    koppelVakDetails(list2, rijen) {
+      let actieveRij = null;
+      let timer;
+      let muisX = NaN;
+      let muisY = NaN;
+      const sluit = () => {
+        window.clearTimeout(timer);
+        const rij = actieveRij;
+        if (!rij) return;
+        actieveRij = null;
+        animateHeight(rij, () => {
+          rij.classList.remove("punten-vak--open");
+          rij.querySelector(".punten-detail")?.remove();
+        });
+      };
+      const open = (rij) => {
+        window.clearTimeout(timer);
+        const vak = rijen.get(rij);
+        if (!vak || !rij.isConnected || rij === actieveRij) return;
+        sluit();
+        actieveRij = rij;
+        animateHeight(rij, () => {
+          rij.classList.add("punten-vak--open");
+          rij.appendChild(this.maakVakDetail(vak));
+        });
+      };
+      const rijVan = (target) => target instanceof Element ? target.closest(".punten-vak") : null;
+      let doelRij = null;
+      list2.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        if (event.screenX === muisX && event.screenY === muisY) return;
+        muisX = event.screenX;
+        muisY = event.screenY;
+        const rij = rijVan(event.target);
+        if (!rij || rij === doelRij) return;
+        doelRij = rij;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => open(rij), DETAIL_OPEN_DELAY_MS);
+      });
+      list2.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "touch") return;
+        doelRij = null;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(sluit, DETAIL_SLUIT_DELAY_MS);
+      });
+      list2.addEventListener("focusin", (event) => {
+        const rij = rijVan(event.target);
+        if (rij) open(rij);
+      });
+      list2.addEventListener("focusout", (event) => {
+        if (event.relatedTarget && rijVan(event.relatedTarget)) return;
+        sluit();
+      });
+      list2.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && actieveRij) {
+          event.stopPropagation();
+          sluit();
+        }
+      });
+      for (const [rij, vak] of rijen) {
+        const waarden = vak.resultaten.map(({ waarde }) => waarde);
+        rij.tabIndex = 0;
+        rij.setAttribute("role", "group");
+        rij.setAttribute(
+          "aria-label",
+          `${vak.name}: gemiddeld ${formatProcent(vak.average)}, ${formatAantal(
+            waarden.length
+          )}, hoogste ${formatProcent(
+            Math.max(...waarden)
+          )}, laagste ${formatProcent(Math.min(...waarden))}`
+        );
+      }
+    }
+    renderPunten(body, evaluaties, monochrome, interactive = true) {
       const { vakken: vakken2, overallAverage, aantal } = this.berekenGemiddeldes(evaluaties);
       body.classList.toggle("punten-body--monochrome", monochrome);
-      if (overallAverage === null) {
+      if (vakken2.length === 0) {
         const geen = document.createElement("div");
         geen.classList.add("punten-geen-data");
         geen.innerText = "Nog geen resultaten gevonden.";
@@ -21072,9 +21674,11 @@ ${code}`;
       overallMeta.classList.add("punten-overall-meta");
       const overallLabel = document.createElement("span");
       overallLabel.classList.add("punten-overall-label");
-      overallLabel.innerText = `${aantal} ${aantal === 1 ? "resultaat" : "resultaten"}`;
+      overallLabel.innerText = formatAantal(aantal);
       overallMeta.appendChild(overallLabel);
-      const tekorten = vakken2.filter((v3) => v3.average < VOLDOENDE_GRENS).length;
+      const tekorten = vakken2.filter(
+        ({ average }) => average < VOLDOENDE_GRENS
+      ).length;
       const status = document.createElement("span");
       status.classList.add("punten-overall-status");
       if (tekorten > 0) {
@@ -21096,9 +21700,13 @@ ${code}`;
         children.push(lijstHeader);
         const list2 = document.createElement("div");
         list2.classList.add("punten-vakken-list");
+        const rijen = /* @__PURE__ */ new Map();
         for (const vak of vakken2) {
-          list2.appendChild(this.maakVakRij(vak));
+          const rij = this.maakVakRij(vak);
+          rijen.set(rij, vak);
+          list2.appendChild(rij);
         }
+        if (interactive) this.koppelVakDetails(list2, rijen);
         children.push(list2);
       }
       body.replaceChildren(...children);
@@ -21142,6 +21750,7 @@ ${code}`;
           graphic: { value },
           courses: [{ name }]
         })),
+        false,
         false
       );
       return container;
@@ -21526,6 +22135,787 @@ ${code}`;
   };
   registerWidget(new VolgendeVakWidget());
 
+  // src/main-features/modules/date-time-picker/values.ts
+  var MONTHS = [
+    "januari",
+    "februari",
+    "maart",
+    "april",
+    "mei",
+    "juni",
+    "juli",
+    "augustus",
+    "september",
+    "oktober",
+    "november",
+    "december"
+  ];
+  var pad = (value) => String(value).padStart(2, "0");
+  function startOfDay2(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+  function addDays2(date, amount) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + amount);
+  }
+  function addMonths(date, amount) {
+    const first = new Date(date.getFullYear(), date.getMonth() + amount, 1);
+    const lastDay = new Date(
+      first.getFullYear(),
+      first.getMonth() + 1,
+      0
+    ).getDate();
+    first.setDate(Math.min(date.getDate(), lastDay));
+    return first;
+  }
+  function toDateValue(date) {
+    const year = String(date.getFullYear()).padStart(4, "0");
+    return `${year}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  }
+  function toTimeValue(hours, minutes) {
+    return `${pad(hours)}:${pad(minutes)}`;
+  }
+  function makeDate(year, month, day) {
+    if (year < 1900 || year > 2999) return null;
+    const date = new Date(year, month - 1, day);
+    const matches = date.getMonth() === month - 1 && date.getDate() === day;
+    return matches ? date : null;
+  }
+  function fromDateValue(value) {
+    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return null;
+    return makeDate(Number(match[1]), Number(match[2]), Number(match[3]));
+  }
+  function fromTimeValue(value) {
+    const match = value.match(/^(\d{2}):(\d{2})$/);
+    if (!match) return null;
+    const hours = Number(match[1]);
+    const minutes = Number(match[2]);
+    return hours < 24 && minutes < 60 ? { hours, minutes } : null;
+  }
+  function formatDateValue(value) {
+    const date = fromDateValue(value);
+    if (!date) return "";
+    const month = (MONTHS[date.getMonth()] ?? "").slice(0, 3);
+    const short = month === "maa" ? "mrt" : month;
+    return `${date.getDate()} ${short} ${date.getFullYear()}`;
+  }
+  function monthFromName(name) {
+    if (name === "mrt") return 3;
+    if (name.length < 3) return 0;
+    return MONTHS.findIndex((month) => month.startsWith(name)) + 1;
+  }
+  function parseDateText(text, now = /* @__PURE__ */ new Date()) {
+    const input2 = text.trim().toLowerCase();
+    const today = startOfDay2(now);
+    const relative = ["vandaag", "morgen", "overmorgen"].indexOf(input2);
+    if (relative !== -1) return toDateValue(addDays2(today, relative));
+    if (fromDateValue(input2)) return input2;
+    const match = input2.match(
+      /^(\d{1,2})[\s/.-]+(\d{1,2}|[a-z]+)\.?(?:[\s/.-]+(\d{4}|\d{2}))?$/
+    );
+    if (!match?.[1] || !match[2]) return null;
+    const day = Number(match[1]);
+    const month = /^\d/.test(match[2]) ? Number(match[2]) : monthFromName(match[2]);
+    if (match[3]) {
+      const year = Number(match[3]) + (match[3].length === 2 ? 2e3 : 0);
+      const date = makeDate(year, month, day);
+      return date && toDateValue(date);
+    }
+    const thisYear = makeDate(today.getFullYear(), month, day);
+    if (thisYear && thisYear >= today) return toDateValue(thisYear);
+    const nextYear = makeDate(today.getFullYear() + 1, month, day);
+    return nextYear && toDateValue(nextYear);
+  }
+  function parseTimeText(text) {
+    const input2 = text.trim().toLowerCase();
+    const match = input2.match(/^(\d{1,2})(?:\s*(?::|\.|uur|u|h)\s*(\d{2})?)?$/) ?? input2.match(/^(\d{1,2})(\d{2})$/);
+    if (!match) return null;
+    const value = toTimeValue(Number(match[1]), Number(match[2] ?? 0));
+    return fromTimeValue(value) ? value : null;
+  }
+
+  // src/main-features/modules/date-time-picker/calendar-panel.ts
+  var YEARS_PER_PAGE = 12;
+  var LEVELS = ["days", "months", "years"];
+  var WEEKDAYS = ["ma", "di", "wo", "do", "vr", "za", "zo"];
+  var format = (options) => {
+    const formatter = new Intl.DateTimeFormat("nl-BE", options);
+    return (date) => formatter.format(date);
+  };
+  var yearPageStart = (date) => {
+    const base = (/* @__PURE__ */ new Date()).getFullYear() - 1;
+    const pages = Math.floor((date.getFullYear() - base) / YEARS_PER_PAGE);
+    return base + pages * YEARS_PER_PAGE;
+  };
+  var range = (length) => Array.from({ length }, (_, index) => index);
+  var VIEWS = {
+    days: {
+      columns: 7,
+      title: format({ month: "long", year: "numeric" }),
+      cells: (cursor) => {
+        const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+        const offset = (first.getDay() + 6) % 7;
+        return range(42).map((index) => addDays2(first, index - offset));
+      },
+      label: (date) => String(date.getDate()),
+      description: format({
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }),
+      key: toDateValue,
+      step: addDays2,
+      page: addMonths,
+      isOutside: (date, cursor) => date.getMonth() !== cursor.getMonth(),
+      lastDay: (date) => date
+    },
+    months: {
+      columns: 3,
+      title: (cursor) => String(cursor.getFullYear()),
+      cells: (cursor) => range(12).map((month) => new Date(cursor.getFullYear(), month, 1)),
+      label: format({ month: "short" }),
+      description: format({ month: "long", year: "numeric" }),
+      key: (date) => toDateValue(date).slice(0, 7),
+      step: addMonths,
+      page: (date, amount) => addMonths(date, amount * 12),
+      isOutside: () => false,
+      lastDay: (date) => new Date(date.getFullYear(), date.getMonth() + 1, 0)
+    },
+    years: {
+      columns: 3,
+      title: (cursor) => {
+        const start = yearPageStart(cursor);
+        return `${start} \u2013 ${start + YEARS_PER_PAGE - 1}`;
+      },
+      cells: (cursor) => range(YEARS_PER_PAGE).map(
+        (index) => new Date(yearPageStart(cursor) + index, 0, 1)
+      ),
+      label: (date) => String(date.getFullYear()),
+      description: (date) => String(date.getFullYear()),
+      key: (date) => toDateValue(date).slice(0, 4),
+      step: (date, amount) => addMonths(date, amount * 12),
+      page: (date, amount) => addMonths(date, amount * 12 * YEARS_PER_PAGE),
+      isOutside: () => false,
+      lastDay: (date) => new Date(date.getFullYear(), 11, 31)
+    }
+  };
+  function navButton(icon, onClick) {
+    const button2 = document.createElement("button");
+    button2.type = "button";
+    button2.className = "smpp-picker-nav";
+    button2.innerHTML = icon;
+    button2.addEventListener("click", onClick);
+    return button2;
+  }
+  function createCalendarPanel(options) {
+    let value = options.value;
+    let level = "days";
+    let cursor = clamp(fromDateValue(value) ?? /* @__PURE__ */ new Date());
+    const element = document.createElement("div");
+    element.className = "smpp-picker-calendar";
+    const header = document.createElement("div");
+    header.className = "smpp-picker-header";
+    const title = document.createElement("button");
+    title.type = "button";
+    title.className = "smpp-picker-title";
+    title.setAttribute("aria-live", "polite");
+    const previous = navButton(uiChevronLeftIcon, () => turnPage(-1));
+    previous.setAttribute("aria-label", "Vorige");
+    const next = navButton(uiChevronRightIcon, () => turnPage(1));
+    next.setAttribute("aria-label", "Volgende");
+    header.append(previous, title, next);
+    const grid = document.createElement("div");
+    grid.className = "smpp-picker-grid";
+    element.append(header, grid);
+    function clamp(date) {
+      const key = toDateValue(date);
+      if (options.min && key < options.min) {
+        return fromDateValue(options.min) ?? date;
+      }
+      if (options.max && key > options.max) {
+        return fromDateValue(options.max) ?? date;
+      }
+      return date;
+    }
+    function isDisabled(date) {
+      const lastDay = VIEWS[level].lastDay(date);
+      return !!options.min && toDateValue(lastDay) < options.min || !!options.max && toDateValue(date) > options.max;
+    }
+    function turnPage(amount) {
+      cursor = clamp(VIEWS[level].page(cursor, amount));
+      render3();
+    }
+    function setLevel(nextLevel) {
+      const zoomIn = LEVELS.indexOf(nextLevel) < LEVELS.indexOf(level);
+      level = nextLevel;
+      render3(zoomIn ? "in" : "out");
+    }
+    function pick(date) {
+      if (level === "days") {
+        value = toDateValue(date);
+        cursor = date;
+        render3();
+        options.onPick(value);
+        return;
+      }
+      const day = level === "years" ? addMonths(date, cursor.getMonth()) : date;
+      const lastDay = addDays2(addMonths(day, 1), -1).getDate();
+      cursor = clamp(
+        new Date(
+          day.getFullYear(),
+          day.getMonth(),
+          Math.min(cursor.getDate(), lastDay)
+        )
+      );
+      setLevel(level === "years" ? "months" : "days");
+      focus();
+    }
+    function render3(zoom) {
+      const view = VIEWS[level];
+      const selected2 = fromDateValue(value);
+      const selectedKey = selected2 ? view.key(selected2) : "";
+      const todayKey = view.key(/* @__PURE__ */ new Date());
+      const cursorKey = view.key(cursor);
+      const cells = view.cells(cursor);
+      title.textContent = view.title(cursor);
+      title.disabled = level === "years";
+      title.title = level === "years" ? "" : "Andere maand of ander jaar";
+      const outside = (date) => view.isOutside(date, cursor);
+      const inside = cells.filter((date) => !outside(date));
+      const first = inside[0];
+      const last = inside[inside.length - 1];
+      previous.disabled = !!first && isDisabled(view.step(first, -1));
+      next.disabled = !!last && isDisabled(view.step(last, 1));
+      grid.dataset["level"] = level;
+      grid.replaceChildren();
+      if (level === "days") {
+        for (const day of WEEKDAYS) {
+          const label = document.createElement("span");
+          label.className = "smpp-picker-weekday";
+          label.textContent = day;
+          grid.appendChild(label);
+        }
+      }
+      for (const date of cells) {
+        const key = view.key(date);
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "smpp-picker-cell";
+        cell.textContent = view.label(date);
+        const holiday2 = level === "days" ? markHoliday(cell, date) : null;
+        const description = view.description(date);
+        cell.setAttribute(
+          "aria-label",
+          holiday2 ? `${description}, ${holiday2.name}` : description
+        );
+        cell.disabled = isDisabled(date);
+        cell.tabIndex = key === cursorKey ? 0 : -1;
+        cell.classList.toggle("is-cursor", key === cursorKey);
+        cell.classList.toggle("is-outside", outside(date));
+        cell.classList.toggle("is-today", key === todayKey);
+        cell.classList.toggle("is-selected", key === selectedKey);
+        cell.setAttribute("aria-pressed", String(key === selectedKey));
+        cell.addEventListener("click", () => pick(date));
+        grid.appendChild(cell);
+      }
+      if (zoom) {
+        grid.classList.remove("zoom-in", "zoom-out");
+        void grid.offsetWidth;
+        grid.classList.add(`zoom-${zoom}`);
+      }
+    }
+    function focus() {
+      grid.querySelector(".is-cursor")?.focus();
+    }
+    title.addEventListener("click", () => {
+      setLevel(level === "days" ? "months" : "years");
+    });
+    grid.addEventListener("keydown", (event) => {
+      const view = VIEWS[level];
+      const moves = {
+        ArrowLeft: () => view.step(cursor, -1),
+        ArrowRight: () => view.step(cursor, 1),
+        ArrowUp: () => view.step(cursor, -view.columns),
+        ArrowDown: () => view.step(cursor, view.columns),
+        PageUp: () => view.page(cursor, -1),
+        PageDown: () => view.page(cursor, 1)
+      };
+      const move = moves[event.key];
+      if (!move) return;
+      event.preventDefault();
+      cursor = clamp(move());
+      render3();
+      focus();
+    });
+    render3();
+    return {
+      element,
+      focus,
+      setValue(nextValue) {
+        value = nextValue;
+        const date = fromDateValue(value);
+        if (date) cursor = clamp(date);
+        level = "days";
+        render3();
+      }
+    };
+  }
+
+  // src/main-features/modules/date-time-picker/popover.ts
+  var MARGIN2 = 8;
+  var GAP = 6;
+  function createPopover(host, label, onClose) {
+    let element = null;
+    function position() {
+      if (!element) return;
+      const anchor = host.getBoundingClientRect();
+      const visible = anchor.bottom > 0 && anchor.top < window.innerHeight;
+      if (!host.isConnected || !visible) {
+        close2();
+        return;
+      }
+      const width = element.offsetWidth;
+      const height = element.offsetHeight;
+      const below = anchor.bottom + GAP;
+      const above = anchor.top - GAP - height;
+      const opensUp = below + height > window.innerHeight - MARGIN2 && above >= MARGIN2;
+      const maxLeft = window.innerWidth - width - MARGIN2;
+      const maxTop = window.innerHeight - height - MARGIN2;
+      const left = Math.max(MARGIN2, Math.min(anchor.left, maxLeft));
+      const top = opensUp ? above : Math.max(MARGIN2, Math.min(below, maxTop));
+      element.style.left = `${left}px`;
+      element.style.top = `${top}px`;
+      element.classList.toggle("opens-up", opensUp);
+    }
+    function onPointerDown(event) {
+      if (!event.composedPath().includes(host)) close2();
+    }
+    function onFocusOut(event) {
+      const target = event.relatedTarget;
+      if (target instanceof Node && !host.contains(target)) close2();
+    }
+    function close2() {
+      if (!element) return;
+      const closing = element;
+      element = null;
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      window.removeEventListener("scroll", position, true);
+      window.removeEventListener("resize", position);
+      host.removeEventListener("focusout", onFocusOut);
+      closing.remove();
+      onClose();
+    }
+    return {
+      get isOpen() {
+        return element !== null;
+      },
+      open(content) {
+        if (element) return;
+        element = document.createElement("div");
+        element.className = "smpp-picker";
+        element.setAttribute("role", "dialog");
+        element.setAttribute("aria-label", label);
+        element.appendChild(content);
+        host.appendChild(element);
+        if (typeof element.showPopover === "function") {
+          element.popover = "manual";
+          element.showPopover();
+        }
+        position();
+        document.addEventListener("pointerdown", onPointerDown, true);
+        window.addEventListener("scroll", position, true);
+        window.addEventListener("resize", position);
+        host.addEventListener("focusout", onFocusOut);
+      },
+      close: close2
+    };
+  }
+
+  // src/main-features/modules/date-time-picker/time-panel.ts
+  var DAY_MINUTES = 24 * 60;
+  var DRAG_THRESHOLD = 4;
+  var pad2 = (value) => String(value).padStart(2, "0");
+  function createRing(options) {
+    const { size } = options;
+    let selected2;
+    let knobAngle = null;
+    const element = document.createElement("div");
+    element.className = "smpp-picker-ring";
+    element.dataset["ring"] = options.name;
+    element.tabIndex = 0;
+    element.setAttribute("role", "slider");
+    element.setAttribute("aria-label", options.label);
+    element.setAttribute("aria-valuemin", "0");
+    element.setAttribute("aria-valuemax", String(size - 1));
+    const labels = [];
+    for (let value = 0; value < size; value += options.labelStep) {
+      const label = document.createElement("span");
+      label.className = "smpp-picker-mark";
+      label.textContent = pad2(value);
+      label.style.setProperty("--angle", `${value / size * 360}deg`);
+      label.classList.toggle("is-quarter", value % (size / 4) === 0);
+      labels.push({ value, element: label });
+      element.appendChild(label);
+    }
+    const knob = document.createElement("span");
+    knob.className = "smpp-picker-mark smpp-picker-knob";
+    knob.hidden = true;
+    element.appendChild(knob);
+    function valueAt(event, step2) {
+      const box = element.getBoundingClientRect();
+      const x3 = event.clientX - box.left - box.width / 2;
+      const y3 = event.clientY - box.top - box.height / 2;
+      const turn = Math.atan2(x3, -y3) / (2 * Math.PI) + 1;
+      return Math.round(turn * size / step2) * step2 % size;
+    }
+    element.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      element.classList.add("is-pointer");
+      element.focus({ preventScroll: true });
+      element.setPointerCapture(event.pointerId);
+      const start = { x: event.clientX, y: event.clientY };
+      let dragging = false;
+      options.onPick(valueAt(event, options.clickStep));
+      const onMove = (move) => {
+        const distance = Math.hypot(
+          move.clientX - start.x,
+          move.clientY - start.y
+        );
+        if (!dragging && distance < DRAG_THRESHOLD) return;
+        dragging = true;
+        element.classList.add("is-dragging");
+        const value = valueAt(move, 1);
+        if (value !== selected2) options.onPick(value);
+      };
+      const onEnd = () => {
+        element.classList.remove("is-dragging");
+        element.removeEventListener("pointermove", onMove);
+        element.removeEventListener("lostpointercapture", onEnd);
+      };
+      element.addEventListener("pointermove", onMove);
+      element.addEventListener("lostpointercapture", onEnd);
+    });
+    element.addEventListener("keydown", (event) => {
+      const current = options.current();
+      const steps = {
+        ArrowLeft: current - 1,
+        ArrowDown: current - 1,
+        ArrowRight: current + 1,
+        ArrowUp: current + 1,
+        PageDown: current - options.pageStep,
+        PageUp: current + options.pageStep,
+        Home: 0,
+        End: size - 1
+      };
+      const next = steps[event.key];
+      if (next === void 0) return;
+      event.preventDefault();
+      element.classList.remove("is-pointer");
+      options.onPick((next + size) % size);
+    });
+    return {
+      element,
+      render(value) {
+        selected2 = value;
+        knob.hidden = value === void 0;
+        element.setAttribute("aria-valuenow", String(value ?? 0));
+        element.setAttribute(
+          "aria-valuetext",
+          value === void 0 ? "Niet gekozen" : pad2(value)
+        );
+        for (const label of labels) {
+          const distance = Math.abs(label.value - (value ?? Infinity));
+          const covered = Math.min(distance, size - distance) < options.coverDistance;
+          label.element.classList.toggle("is-covered", covered);
+        }
+        if (value === void 0) {
+          knobAngle = null;
+          return;
+        }
+        const angle = value / size * 360;
+        const from = knobAngle ?? angle;
+        const turn = ((angle - from) % 360 + 540) % 360 - 180;
+        knobAngle = from + turn;
+        knob.textContent = pad2(value);
+        knob.style.setProperty("--angle", `${knobAngle}deg`);
+      }
+    };
+  }
+  function createTimePanel(options) {
+    let time = fromTimeValue(options.value);
+    const element = document.createElement("div");
+    element.className = "smpp-picker-time";
+    const dial = document.createElement("div");
+    dial.className = "smpp-picker-dial";
+    const hours = createRing({
+      name: "hours",
+      label: "Uur",
+      size: 24,
+      labelStep: 1,
+      coverDistance: 1,
+      clickStep: 1,
+      pageStep: 6,
+      current: () => currentTime().hours,
+      onPick: (hour) => change(hour, time?.minutes ?? 0)
+    });
+    const minutes = createRing({
+      name: "minutes",
+      label: "Minuten",
+      size: 60,
+      labelStep: 5,
+      coverDistance: 3,
+      clickStep: 5,
+      pageStep: 5,
+      current: () => time?.minutes ?? 0,
+      onPick: (minute) => change(currentTime().hours, minute)
+    });
+    const center = document.createElement("div");
+    center.className = "smpp-picker-center";
+    const display = document.createElement("div");
+    display.className = "smpp-picker-clock";
+    display.setAttribute("aria-live", "polite");
+    const hourText = document.createElement("span");
+    hourText.dataset["part"] = "hours";
+    const separator = document.createElement("span");
+    separator.textContent = ":";
+    const minuteText = document.createElement("span");
+    minuteText.dataset["part"] = "minutes";
+    display.append(hourText, separator, minuteText);
+    const steppers = document.createElement("div");
+    steppers.className = "smpp-picker-steppers";
+    steppers.append(
+      stepButton(uiMinusIcon, "Minuut vroeger", -1),
+      stepButton(uiPlusIcon, "Minuut later", 1)
+    );
+    center.append(display, steppers);
+    dial.append(hours.element, minutes.element, center);
+    element.appendChild(dial);
+    function currentTime() {
+      const now = /* @__PURE__ */ new Date();
+      return time ?? { hours: now.getHours(), minutes: now.getMinutes() };
+    }
+    function stepButton(icon, label, amount) {
+      const button2 = document.createElement("button");
+      button2.type = "button";
+      button2.className = "smpp-picker-step";
+      button2.innerHTML = icon;
+      button2.setAttribute("aria-label", label);
+      button2.title = label;
+      button2.addEventListener("click", () => {
+        const current = currentTime();
+        const total = (current.hours * 60 + current.minutes + amount + DAY_MINUTES) % DAY_MINUTES;
+        change(Math.floor(total / 60), total % 60);
+      });
+      return button2;
+    }
+    function change(nextHours, nextMinutes) {
+      time = { hours: nextHours, minutes: nextMinutes };
+      render3();
+      options.onChange(toTimeValue(nextHours, nextMinutes));
+    }
+    function render3() {
+      hourText.textContent = time ? pad2(time.hours) : "\u2013";
+      minuteText.textContent = time ? pad2(time.minutes) : "\u2013";
+      hours.render(time?.hours);
+      minutes.render(time?.minutes);
+    }
+    dial.addEventListener("keydown", (event) => {
+      const onRing = event.target instanceof Element && event.target.closest(".smpp-picker-ring");
+      if (event.key !== "Enter" || !onRing) return;
+      event.preventDefault();
+      options.onDone();
+    });
+    render3();
+    return {
+      element,
+      focus: () => hours.element.focus(),
+      setValue(value) {
+        time = fromTimeValue(value);
+        render3();
+      }
+    };
+  }
+
+  // src/main-features/modules/date-time-picker/picker-field.ts
+  function createField(kind, options) {
+    let value = options.value ?? "";
+    let invalid = false;
+    let panel = null;
+    const element = document.createElement("div");
+    element.className = "smpp-picker-field";
+    const input2 = document.createElement("input");
+    input2.type = "text";
+    input2.className = "smpp-widget-input";
+    input2.autocomplete = "off";
+    input2.spellcheck = false;
+    input2.placeholder = options.placeholder ?? "";
+    input2.value = kind.format(value);
+    input2.setAttribute("role", "combobox");
+    input2.setAttribute("aria-label", options.label);
+    input2.setAttribute("aria-haspopup", "dialog");
+    input2.setAttribute("aria-expanded", "false");
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "smpp-picker-toggle";
+    toggle.tabIndex = -1;
+    toggle.innerHTML = kind.icon;
+    toggle.setAttribute("aria-label", `${options.label} kiezen`);
+    element.append(input2, toggle);
+    const popover = createPopover(element, `${options.label} kiezen`, () => {
+      panel = null;
+      input2.setAttribute("aria-expanded", "false");
+    });
+    function setInvalid(nextInvalid) {
+      invalid = nextInvalid;
+      input2.setAttribute("aria-invalid", String(nextInvalid));
+    }
+    function setValue(nextValue) {
+      setInvalid(false);
+      if (nextValue === value) return;
+      value = nextValue;
+      options.onChange?.(value);
+    }
+    function choose(nextValue) {
+      setValue(nextValue);
+      input2.value = kind.format(nextValue);
+    }
+    function closeToInput() {
+      input2.focus();
+      popover.close();
+    }
+    function createFooter() {
+      const footer = document.createElement("div");
+      footer.className = "smpp-picker-footer";
+      const add = (text, nextValue) => {
+        const button2 = document.createElement("button");
+        button2.type = "button";
+        button2.className = "smpp-picker-action";
+        button2.textContent = text;
+        button2.addEventListener("click", () => {
+          if (nextValue) choose(nextValue());
+          closeToInput();
+        });
+        footer.appendChild(button2);
+      };
+      add("Wissen", () => "");
+      add(kind.shortcut, kind.shortcutValue);
+      if (kind.staysOpen) add("Klaar");
+      return footer;
+    }
+    function open() {
+      if (popover.isOpen) return;
+      if (kind.openValue && input2.value.trim() === "") {
+        choose(kind.openValue);
+        input2.select();
+      }
+      panel = kind.createPanel(value, choose, closeToInput);
+      const content = document.createElement("div");
+      content.className = "smpp-picker-content";
+      content.append(panel.element, createFooter());
+      popover.open(content);
+      input2.setAttribute("aria-expanded", "true");
+    }
+    function commitText() {
+      const text = input2.value.trim();
+      const parsed = text === "" ? "" : kind.parse(text);
+      if (parsed === null) {
+        setValue("");
+        setInvalid(true);
+        return;
+      }
+      choose(parsed);
+    }
+    input2.addEventListener("click", open);
+    input2.addEventListener("change", commitText);
+    input2.addEventListener("input", () => {
+      setInvalid(false);
+      const parsed = kind.parse(input2.value);
+      if (parsed) panel?.setValue(parsed);
+    });
+    toggle.addEventListener("click", () => {
+      if (popover.isOpen) {
+        popover.close();
+        return;
+      }
+      open();
+      input2.focus();
+    });
+    element.addEventListener("keydown", (event) => {
+      const fromInput = event.target === input2;
+      if (event.key === "Escape" && popover.isOpen) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closeToInput();
+      } else if (event.key === "ArrowDown" && fromInput) {
+        event.preventDefault();
+        if (input2.value !== kind.format(value)) commitText();
+        open();
+        panel?.focus();
+      } else if (event.key === "Enter" && fromInput) {
+        commitText();
+        if (popover.isOpen) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          popover.close();
+        }
+      } else if (event.key === "Enter") {
+        event.stopImmediatePropagation();
+      }
+    });
+    return {
+      element,
+      input: input2,
+      get value() {
+        return value;
+      },
+      get isInvalid() {
+        return invalid;
+      }
+    };
+  }
+  function createDateField(options) {
+    return createField(
+      {
+        icon: widgetCalendarIcon,
+        shortcut: "Vandaag",
+        shortcutValue: () => toDateValue(/* @__PURE__ */ new Date()),
+        staysOpen: false,
+        format: formatDateValue,
+        parse: parseDateText,
+        createPanel: (value, onChange, onDone) => createCalendarPanel({
+          value,
+          min: options.min,
+          max: options.max,
+          onPick: (picked) => {
+            onChange(picked);
+            onDone();
+          }
+        })
+      },
+      options
+    );
+  }
+  function createTimeField(options) {
+    return createField(
+      {
+        icon: widgetClockIcon,
+        shortcut: "Nu",
+        shortcutValue: () => {
+          const now = /* @__PURE__ */ new Date();
+          return toTimeValue(now.getHours(), now.getMinutes());
+        },
+        staysOpen: true,
+        openValue: "00:00",
+        format: (value) => value,
+        parse: parseTimeText,
+        createPanel: (value, onChange, onDone) => createTimePanel({ value, onChange, onDone })
+      },
+      options
+    );
+  }
+
   // src/widgets/countdown.ts
   var DAY_MS = 1e3 * 60 * 60 * 24;
   var HOUR_MS = 1e3 * 60 * 60;
@@ -21539,26 +22929,26 @@ ${code}`;
     const hours = Math.floor(diff % DAY_MS / HOUR_MS);
     const minutes = Math.floor(diff % HOUR_MS / MINUTE_MS);
     const seconds = Math.floor(diff % MINUTE_MS / 1e3);
-    const pad = (n4) => String(n4).padStart(2, "0");
+    const pad3 = (n4) => String(n4).padStart(2, "0");
     if (days > 0) {
       return {
         value: String(days),
         unit: plural(days, "dag", "dagen"),
-        rest: `${hours} u ${pad(minutes)} min ${pad(seconds)} s`
+        rest: `${hours} u ${pad3(minutes)} min ${pad3(seconds)} s`
       };
     }
     if (hours > 0) {
       return {
         value: String(hours),
         unit: "uur",
-        rest: `${pad(minutes)} min ${pad(seconds)} s`
+        rest: `${pad3(minutes)} min ${pad3(seconds)} s`
       };
     }
     if (minutes > 0) {
       return {
         value: String(minutes),
         unit: plural(minutes, "minuut", "minuten"),
-        rest: `${pad(seconds)} s`
+        rest: `${pad3(seconds)} s`
       };
     }
     return {
@@ -21616,14 +23006,15 @@ ${code}`;
         this.#tickInterval = void 0;
       }
     }
-    #createField(labelText, input2) {
-      const field = document.createElement("label");
+    #createField(labelText, control) {
+      const isInput = control instanceof HTMLInputElement;
+      const field = document.createElement(isInput ? "label" : "div");
       field.classList.add("countdown-field");
       const label = document.createElement("span");
       label.classList.add("countdown-field-label");
       label.textContent = labelText;
-      input2.classList.add("smpp-widget-input", "countdown-input");
-      field.append(label, input2);
+      if (isInput) control.classList.add("smpp-widget-input", "countdown-input");
+      field.append(label, control);
       return field;
     }
     #renderSetup() {
@@ -21643,17 +23034,25 @@ ${code}`;
       labelInput.spellcheck = false;
       labelInput.maxLength = 40;
       labelInput.value = this.settings.label;
-      const dateInput = document.createElement("input");
-      dateInput.type = "date";
-      dateInput.value = current.date;
-      const timeInput = document.createElement("input");
-      timeInput.type = "time";
-      timeInput.value = current.time === "00:00" ? "" : current.time;
+      const clearError = () => error.textContent = "";
+      const dateField = createDateField({
+        label: "Datum",
+        value: current.date,
+        placeholder: "Kies",
+        min: toDateValue(/* @__PURE__ */ new Date()),
+        onChange: clearError
+      });
+      const timeField = createTimeField({
+        label: "Uur",
+        value: current.time === "00:00" ? "" : current.time,
+        placeholder: "00:00",
+        onChange: clearError
+      });
       const when = document.createElement("div");
       when.classList.add("countdown-when");
       when.append(
-        this.#createField("Datum", dateInput),
-        this.#createField("Uur", timeInput)
+        this.#createField("Datum", dateField.element),
+        this.#createField("Uur", timeField.element)
       );
       const error = document.createElement("div");
       error.classList.add("countdown-error");
@@ -21681,12 +23080,22 @@ ${code}`;
       save.textContent = hasTarget ? "Opslaan" : "Start aftellen";
       actions.appendChild(save);
       const submit = () => {
-        if (!dateInput.value) {
-          error.textContent = "Kies een datum.";
-          dateInput.focus();
+        if (dateField.isInvalid) {
+          error.textContent = "Die datum klopt niet. Typ bijvoorbeeld 24/12.";
+          dateField.input.focus();
           return;
         }
-        const value = `${dateInput.value}T${timeInput.value || "00:00"}`;
+        if (timeField.isInvalid) {
+          error.textContent = "Dat uur klopt niet. Typ bijvoorbeeld 16:30.";
+          timeField.input.focus();
+          return;
+        }
+        if (!dateField.value) {
+          error.textContent = "Kies een datum.";
+          dateField.input.focus();
+          return;
+        }
+        const value = `${dateField.value}T${timeField.value || "00:00"}`;
         const target = new Date(value);
         if (isNaN(target.getTime())) {
           error.textContent = "Dat is geen geldige datum.";
@@ -21700,14 +23109,14 @@ ${code}`;
         void this.#saveTarget(value, labelInput.value.trim());
       };
       save.addEventListener("click", submit);
-      for (const input2 of [labelInput, dateInput, timeInput]) {
+      for (const input2 of [labelInput, dateField.element, timeField.element]) {
         input2.addEventListener("keydown", (event) => {
           if (event.key === "Enter") {
             event.preventDefault();
             submit();
           }
         });
-        input2.addEventListener("input", () => error.textContent = "");
+        input2.addEventListener("input", clearError);
       }
       root.append(
         title,
@@ -24084,6 +25493,7 @@ ${code}`;
       createTopButtons();
     }
     await apply();
+    if (!onLoginPage) recordPlaceVisit();
     void initUpdates(!onLoginPage);
     initPomodoroBlock();
     void initSmarterSmartschoolWarning();

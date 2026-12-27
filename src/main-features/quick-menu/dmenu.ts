@@ -29,6 +29,7 @@ import {
   dmenuOpenIcon,
 } from "../../fixes-utils/svgs.js";
 import { do_qm } from "./quick.js";
+import { usageBoost } from "./usage.js";
 
 const dmenuKindIcons = {
   quick: dmenuQuickIcon,
@@ -129,6 +130,9 @@ function mkHint(keys, label) {
   return hint;
 }
 
+const PRELOAD_DELAY_MS = 120;
+const MAX_PRELOADS = 2;
+
 let active_dmenu = null;
 export let dmenuConfig = null;
 
@@ -164,6 +168,10 @@ class DMenu {
   #rowItems = new WeakMap();
   #refreshToken = 0;
   #renderedScopeKey = null;
+  #preloadTimer = undefined;
+  #preloadTarget = null;
+  #activePreloads = 0;
+  #queuedPreload = null;
 
   constructor(
     itemList,
@@ -182,6 +190,7 @@ class DMenu {
     this.#mkDmenu(itemList, title);
     this.#sort();
     this.#inputEl.focus();
+    this.#schedulePreload(this.#selectedRow());
   }
   isOpen() {
     return this.menuEl != null;
@@ -190,8 +199,58 @@ class DMenu {
     if (!this.isOpen()) {
       return;
     }
+    window.clearTimeout(this.#preloadTimer);
+    this.#queuedPreload = null;
     this.menuEl.remove();
     this.menuEl = null;
+  }
+
+  #loadChildren(item) {
+    if (!item.__loading) {
+      item.__loading = Promise.resolve()
+        .then(() => item.loadChildren())
+        .then((loaded) => {
+          item.__children = Array.isArray(loaded) ? loaded : [];
+          return item.__children;
+        });
+      item.__loading.catch(() => {
+        item.__loading = undefined;
+      });
+    }
+    return item.__loading;
+  }
+
+  #schedulePreload(row) {
+    const item = row ? this.#rowItems.get(row) : undefined;
+    const target =
+      typeof item?.loadChildren == "function" && !item.onAccept ? item : null;
+    if (target === this.#preloadTarget) return;
+    this.#preloadTarget = target;
+    window.clearTimeout(this.#preloadTimer);
+    if (!target || target.__loading) return;
+    this.#preloadTimer = window.setTimeout(
+      () => this.#preload(target),
+      PRELOAD_DELAY_MS
+    );
+  }
+
+  #preload(item) {
+    if (!this.isOpen() || item.__loading) return;
+    if (this.#activePreloads >= MAX_PRELOADS) {
+      this.#queuedPreload = item;
+      return;
+    }
+    this.#activePreloads += 1;
+    this.#loadChildren(item)
+      .catch(() => {
+        if (this.#preloadTarget === item) this.#preloadTarget = null;
+      })
+      .finally(() => {
+        this.#activePreloads -= 1;
+        const queued = this.#queuedPreload;
+        this.#queuedPreload = null;
+        if (queued && queued === this.#preloadTarget) this.#preload(queued);
+      });
   }
 
   #norm(value) {
@@ -244,6 +303,10 @@ class DMenu {
       this.#inputEl.value = prefix + this.#norm(item.value) + " ";
       void this.#refresh();
       return;
+    }
+
+    if (row != undefined) {
+      (this.#scope[0]?.item ?? item)?.onUse?.();
     }
 
     let content = this.#inputEl.value;
@@ -346,9 +409,7 @@ class DMenu {
       if (!children) {
         this.#setLoading(match);
         try {
-          const loaded = await match.loadChildren();
-          children = Array.isArray(loaded) ? loaded : [];
-          match.__children = children;
+          children = await this.#loadChildren(match);
         } catch {
           children = [];
           failed = true;
@@ -371,6 +432,7 @@ class DMenu {
 
     this.#setLoading(null);
     this.#sort();
+    this.#schedulePreload(this.#selectedRow());
   }
 
   #mkCrumb(item, pending = false) {
@@ -459,6 +521,7 @@ class DMenu {
     let newrow = this.#itemListEl.childNodes[this.selectedIndex];
     newrow.classList.add("dmenu-selected");
     newrow.scrollIntoView(false);
+    this.#schedulePreload(newrow);
   }
 
   #sort() {
@@ -481,10 +544,15 @@ class DMenu {
         visibleRows += 1;
         this.#highlight(node, match);
       }
+      const usageItem = this.#rowItems.get(node);
       items.push({
-        score: score,
+        score: score * usageBoost(usageItem?.usage ?? 0),
         htmlNode: node,
         favorite: isFavorite,
+        frequentRank:
+          searchq == "" && !isFavorite
+            ? (usageItem?.frequentRank ?? Infinity)
+            : Infinity,
         index: Number(node.dataset.index),
       });
 
@@ -497,6 +565,9 @@ class DMenu {
       if (a.favorite != b.favorite) return a.favorite ? -1 : 1;
       if (a.score < b.score) return 1;
       if (a.score > b.score) return -1;
+      if (a.frequentRank != b.frequentRank) {
+        return a.frequentRank < b.frequentRank ? -1 : 1;
+      }
       return a.index - b.index;
     });
 
@@ -509,6 +580,7 @@ class DMenu {
       item.htmlNode.classList.toggle("dmenu-selected", i == firstSelectable);
       this.#itemListEl.appendChild(item.htmlNode);
     }
+    this.#labelSections(sortedItems, searchq == "");
 
     this.selectedIndex = firstSelectable == -1 ? 0 : firstSelectable;
 
@@ -539,6 +611,27 @@ class DMenu {
         canFilter && searchq
           ? visibleRows + (visibleRows == 1 ? " resultaat" : " resultaten")
           : "";
+    }
+  }
+
+  #labelSections(sortedItems, enabled) {
+    const sectionOf = (entry) => {
+      if (entry.favorite) return "Favorieten";
+      return entry.frequentRank != Infinity ? "Vaak gebruikt" : "Alles";
+    };
+    const show =
+      enabled &&
+      this.#scope.length == 0 &&
+      sortedItems.some((entry) => sectionOf(entry) != "Alles");
+    let previous = "";
+    for (const entry of sortedItems) {
+      const section = show ? sectionOf(entry) : "";
+      if (section != previous) {
+        entry.htmlNode.dataset.section = section;
+      } else {
+        delete entry.htmlNode.dataset.section;
+      }
+      previous = section;
     }
   }
 
@@ -680,6 +773,7 @@ class DMenu {
     row.addEventListener("click", function (e) {
       klass.#accept(row);
     });
+    row.addEventListener("mousemove", () => this.#schedulePreload(row));
     parent.appendChild(row);
     return row;
   }
@@ -749,6 +843,9 @@ class DMenu {
 
     this.#itemListEl = document.createElement("div");
     this.#itemListEl.classList.add("dmenu-itemlist");
+    this.#itemListEl.addEventListener("mouseleave", () => {
+      this.#schedulePreload(null);
+    });
     this.menuEl.appendChild(this.#itemListEl);
 
     this.#emptyEl = document.createElement("div");

@@ -1811,11 +1811,11 @@
   }
 
   // src/background-scripts/api-background-script.ts
-  async function fetchWeatherData(location) {
+  async function fetchWeatherData(location2) {
     const apiKey = "2b6f9b6dbe5064dd770f29d4b229a22c";
     try {
       const response = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${apiKey}&units=metric`
+        `https://api.openweathermap.org/data/2.5/weather?q=${location2}&appid=${apiKey}&units=metric`
       );
       const data = await response.json();
       return data;
@@ -2330,14 +2330,14 @@
     const id = crypto.randomUUID();
     const customThemes = await getAllCustomThemes();
     customThemes[id] = file.theme;
-    const update = { customThemes };
+    const update2 = { customThemes };
     if (file.background) {
       const images = (await browser.storage.local.get("images")).images || {};
       images[id] = file.background.metaData;
-      update["images"] = images;
-      update["SMPPImage-" + id] = file.background.imageData;
+      update2["images"] = images;
+      update2["SMPPImage-" + id] = file.background.imageData;
     }
-    await browser.storage.local.set(update);
+    await browser.storage.local.set(update2);
     customThemesCache.invalidate();
     return id;
   }
@@ -2768,6 +2768,55 @@
     });
   }
 
+  // src/main-features/quick-menu/usage.ts
+  var HALF_LIFE_MS = 30 * 24 * 60 * 6e4;
+  function decayedScore(entry, now) {
+    if (!entry) return 0;
+    const age = Math.max(0, now - entry.time);
+    return entry.score * Math.pow(2, -age / HALF_LIFE_MS);
+  }
+
+  // src/background-scripts/quick-menu-usage.ts
+  var STORAGE_KEY = "quickMenuUsage";
+  var MAX_ENTRIES = 200;
+  var MIN_SCORE = 0.05;
+  var queue2 = Promise.resolve();
+  async function getQuickMenuUsage() {
+    const stored = (await browser.storage.local.get(STORAGE_KEY))[STORAGE_KEY];
+    return { entries: stored?.entries ?? {}, order: stored?.order ?? [] };
+  }
+  function update(change) {
+    const run = queue2.then(async () => {
+      const data = await getQuickMenuUsage();
+      change(data);
+      await browser.storage.local.set({ [STORAGE_KEY]: data });
+    });
+    queue2 = run.catch(() => void 0);
+    return run;
+  }
+  function recordQuickMenuUse(key) {
+    if (typeof key !== "string" || key === "" || key.length > 300) {
+      return Promise.resolve();
+    }
+    return update((data) => {
+      const now = Date.now();
+      const entries = new Map(Object.entries(data.entries));
+      entries.set(key, {
+        score: decayedScore(entries.get(key), now) + 1,
+        time: now
+      });
+      data.entries = Object.fromEntries(
+        [...entries].filter(([, entry]) => decayedScore(entry, now) >= MIN_SCORE).sort((a4, b3) => decayedScore(b3[1], now) - decayedScore(a4[1], now)).slice(0, MAX_ENTRIES)
+      );
+    });
+  }
+  function setQuickMenuOrder(order) {
+    if (!Array.isArray(order)) return Promise.resolve();
+    return update((data) => {
+      data.order = order.filter((key) => typeof key === "string").slice(0, MAX_ENTRIES);
+    });
+  }
+
   // src/background-scripts/index.ts
   initStyleRegistration();
   browser.runtime.onMessage.addListener(
@@ -2935,6 +2984,17 @@
       }
       if (message.action === "setUpdateState") {
         await browser.storage.local.set({ updateState: message.state });
+        sendResponse({ success: true });
+      }
+      if (message.action === "getQuickMenuUsage") {
+        sendResponse(await getQuickMenuUsage());
+      }
+      if (message.action === "recordQuickMenuUse") {
+        await recordQuickMenuUse(message.key);
+        sendResponse({ success: true });
+      }
+      if (message.action === "setQuickMenuOrder") {
+        await setQuickMenuOrder(message.order);
         sendResponse({ success: true });
       }
       if (message.action === "getWidgetLayout") {

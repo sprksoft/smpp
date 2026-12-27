@@ -38,6 +38,11 @@ import {
   initStyleRegistration,
   syncStyleRegistration,
 } from "./style-registration.js";
+import {
+  getQuickMenuUsage,
+  recordQuickMenuUse,
+  setQuickMenuOrder,
+} from "./quick-menu-usage.js";
 
 initStyleRegistration();
 
@@ -227,6 +232,18 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
     }
     if (message.action === "setUpdateState") {
       await browser.storage.local.set({ updateState: message.state });
+      sendResponse({ success: true });
+    }
+
+    if (message.action === "getQuickMenuUsage") {
+      sendResponse(await getQuickMenuUsage());
+    }
+    if (message.action === "recordQuickMenuUse") {
+      await recordQuickMenuUse(message.key);
+      sendResponse({ success: true });
+    }
+    if (message.action === "setQuickMenuOrder") {
+      await setQuickMenuOrder(message.order);
       sendResponse({ success: true });
     }
 

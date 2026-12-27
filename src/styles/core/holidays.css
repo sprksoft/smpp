@@ -1,0 +1,41 @@
+.smpp-holiday {
+  --holiday-color: var(--color-red);
+  position: relative;
+  background-color: color-mix(in srgb, var(--holiday-color) 20%, transparent);
+  font-weight: 700;
+}
+
+.smpp-holiday[data-tone="orange"] {
+  --holiday-color: var(--color-orange);
+}
+
+.smpp-holiday[data-tone="yellow"] {
+  --holiday-color: var(--color-yellow);
+}
+
+.smpp-holiday[data-tone="green"] {
+  --holiday-color: var(--color-green);
+}
+
+.smpp-holiday[data-tone="blue"] {
+  --holiday-color: var(--color-blue);
+}
+
+.smpp-holiday-icon {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.3rem;
+  display: flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: color-mix(in srgb, var(--holiday-color) 80%, var(--color-text));
+  pointer-events: none;
+}
+
+.smpp-holiday-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: color-mix(in srgb, var(--holiday-color) 45%, var(--color-base01));
+  stroke: currentColor;
+  stroke-width: 2;
+}

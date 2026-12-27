@@ -37,12 +37,12 @@
   backdrop-filter: var(--surface-blur);
 }
 
-.smpp-popup-title {
+.smpp-popup .smpp-popup-title {
   margin: 0 0 1rem 0;
   font-size: 1.8rem;
 }
 
-.smpp-popup-message {
+.smpp-popup .smpp-popup-message {
   margin: 0 0 1.5rem 0;
   font-size: 1.4rem;
   line-height: 1.5;
@@ -131,7 +131,7 @@
   justify-content: center;
 }
 
-.smpp-popup-btn {
+.smpp-popup .smpp-popup-btn {
   flex: 1;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--color-base02);
@@ -141,6 +141,7 @@
   font-family: inherit;
   font-size: 1.4rem;
   font-weight: 500;
+  line-height: normal;
   cursor: pointer;
 }
 
@@ -155,22 +156,22 @@
   scale: 0.95;
 }
 
-.smpp-popup-btn:only-child {
+.smpp-popup .smpp-popup-btn:only-child {
   flex: 0 1 auto;
   min-width: 12rem;
 }
 
-.smpp-popup-cancel:hover {
+.smpp-popup .smpp-popup-cancel:hover {
   background-color: var(--color-base02);
   border-color: var(--color-base03);
 }
 
-.smpp-popup-confirm {
+.smpp-popup .smpp-popup-confirm {
   background-color: var(--color-base02);
   border-color: var(--color-base03);
 }
 
-.smpp-popup-confirm:hover {
+.smpp-popup .smpp-popup-confirm:hover {
   background-color: var(--color-base03);
   border-color: var(--color-accent, var(--color-green));
 }

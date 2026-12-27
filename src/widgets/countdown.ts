@@ -1,4 +1,9 @@
 import { widgetHourglassIcon } from "../fixes-utils/svgs.js";
+import {
+  createDateField,
+  createTimeField,
+} from "../main-features/modules/date-time-picker/picker-field.js";
+import { toDateValue } from "../main-features/modules/date-time-picker/values.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 
 const DAY_MS = 1000 * 60 * 60 * 24;
@@ -111,14 +116,15 @@ class CountdownWidget extends WidgetBase {
     }
   }
 
-  #createField(labelText: string, input: HTMLInputElement) {
-    const field = document.createElement("label");
+  #createField(labelText: string, control: HTMLElement) {
+    const isInput = control instanceof HTMLInputElement;
+    const field = document.createElement(isInput ? "label" : "div");
     field.classList.add("countdown-field");
     const label = document.createElement("span");
     label.classList.add("countdown-field-label");
     label.textContent = labelText;
-    input.classList.add("smpp-widget-input", "countdown-input");
-    field.append(label, input);
+    if (isInput) control.classList.add("smpp-widget-input", "countdown-input");
+    field.append(label, control);
     return field;
   }
 
@@ -143,19 +149,26 @@ class CountdownWidget extends WidgetBase {
     labelInput.maxLength = 40;
     labelInput.value = this.settings.label;
 
-    const dateInput = document.createElement("input");
-    dateInput.type = "date";
-    dateInput.value = current.date;
-
-    const timeInput = document.createElement("input");
-    timeInput.type = "time";
-    timeInput.value = current.time === "00:00" ? "" : current.time;
+    const clearError = () => (error.textContent = "");
+    const dateField = createDateField({
+      label: "Datum",
+      value: current.date,
+      placeholder: "Kies",
+      min: toDateValue(new Date()),
+      onChange: clearError,
+    });
+    const timeField = createTimeField({
+      label: "Uur",
+      value: current.time === "00:00" ? "" : current.time,
+      placeholder: "00:00",
+      onChange: clearError,
+    });
 
     const when = document.createElement("div");
     when.classList.add("countdown-when");
     when.append(
-      this.#createField("Datum", dateInput),
-      this.#createField("Uur", timeInput)
+      this.#createField("Datum", dateField.element),
+      this.#createField("Uur", timeField.element)
     );
 
     const error = document.createElement("div");
@@ -188,12 +201,22 @@ class CountdownWidget extends WidgetBase {
     actions.appendChild(save);
 
     const submit = () => {
-      if (!dateInput.value) {
-        error.textContent = "Kies een datum.";
-        dateInput.focus();
+      if (dateField.isInvalid) {
+        error.textContent = "Die datum klopt niet. Typ bijvoorbeeld 24/12.";
+        dateField.input.focus();
         return;
       }
-      const value = `${dateInput.value}T${timeInput.value || "00:00"}`;
+      if (timeField.isInvalid) {
+        error.textContent = "Dat uur klopt niet. Typ bijvoorbeeld 16:30.";
+        timeField.input.focus();
+        return;
+      }
+      if (!dateField.value) {
+        error.textContent = "Kies een datum.";
+        dateField.input.focus();
+        return;
+      }
+      const value = `${dateField.value}T${timeField.value || "00:00"}`;
       const target = new Date(value);
       if (isNaN(target.getTime())) {
         error.textContent = "Dat is geen geldige datum.";
@@ -208,14 +231,14 @@ class CountdownWidget extends WidgetBase {
     };
 
     save.addEventListener("click", submit);
-    for (const input of [labelInput, dateInput, timeInput]) {
+    for (const input of [labelInput, dateField.element, timeField.element]) {
       input.addEventListener("keydown", (event) => {
         if (event.key === "Enter") {
           event.preventDefault();
           submit();
         }
       });
-      input.addEventListener("input", () => (error.textContent = ""));
+      input.addEventListener("input", clearError);
     }
 
     root.append(

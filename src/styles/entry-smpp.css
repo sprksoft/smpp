@@ -1,14 +1,17 @@
 /* SMPP look: our features (core/) + the full Smartschool restyle (smpp/).
    Order matters, it is the cascade order. */
+@import "./core/isolation.css";
 @import "./core/dmenu.css";
 @import "./core/smpp.css";
 @import "./core/ui.css";
+@import "./core/date-time-picker.css";
 @import "./core/games.css";
 @import "./core/weather.css";
 @import "./core/delijn.css";
 @import "./core/nmbs.css";
 @import "./core/plant.css";
 @import "./core/clock.css";
+@import "./core/holidays.css";
 @import "./core/calendar.css";
 @import "./core/widgets.css";
 @import "./core/widget-tray.css";

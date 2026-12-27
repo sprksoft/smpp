@@ -3,7 +3,7 @@
 }
 
 .smpp-widget.smpp-widget-photo > .photo-widget {
-  border-radius: inherit;
+  border-radius: calc(1.75rem - 2px);
   overflow: hidden;
 }
 

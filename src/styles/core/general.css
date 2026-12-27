@@ -88,7 +88,7 @@ input:checked + .slider:before {
 
 .popupinput {
   margin-bottom: 0px;
-  font: bold;
+  font-size: 1rem !important;
 }
 
 .popupinput:focus-visible {

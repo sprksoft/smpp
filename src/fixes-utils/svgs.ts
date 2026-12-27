@@ -304,6 +304,7 @@ export const uiChevronRightIcon = widgetIcon(`<path d="m9 18 6-6-6-6"/>`);
 export const uiChevronDownIcon = widgetIcon(`<path d="m6 9 6 6 6-6"/>`);
 export const uiChevronUpIcon = widgetIcon(`<path d="m18 15-6-6-6 6"/>`);
 export const uiPlusIcon = widgetIcon(`<path d="M12 5v14M5 12h14"/>`);
+export const uiMinusIcon = widgetIcon(`<path d="M5 12h14"/>`);
 export const uiGripIcon = widgetIcon(`<path d="M5 9h14M5 15h14"/>`);
 export const uiCheckIcon = widgetIcon(`<path d="M20 6 9 17l-5-5"/>`);
 
@@ -353,4 +354,47 @@ export const dmenuExerciseIcon = widgetIcon(
 );
 export const dmenuOpenIcon = widgetIcon(
   `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`
+);
+
+export const holidayCandleIcon = widgetIcon(
+  `<path d="M8 11h8v11H8z"/><path d="M12 8c-2-1.5-1.7-3.5 0-6 1.7 2.5 2 4.5 0 6z"/>`
+);
+export const holidayCrownIcon = widgetIcon(
+  `<path d="M4 19h16L22 7l-5.5 4L12 4l-4.5 7L2 7z"/>`
+);
+export const holidayEggIcon = widgetIcon(
+  `<path d="M12 2c-4 0-7.5 6-7.5 11.5a7.5 7.5 0 0 0 15 0C19.5 8 16 2 12 2z"/><path d="m5 14 2.5-2 2.3 2 2.2-2 2.2 2 2.3-2 2.5 2"/>`
+);
+export const holidayFireworkIcon = widgetIcon(
+  `<path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.9 2.9M16.2 16.2l2.9 2.9M4.9 19.1l2.9-2.9M16.2 7.8l2.9-2.9"/><circle cx="12" cy="12" r="1.5"/>`
+);
+export const holidayFlagIcon = widgetIcon(
+  `<path d="M5 22V4c5-3 9 3 14 0v11c-5 3-9-3-14 0"/>`
+);
+export const holidayFlameIcon = widgetIcon(
+  `<path d="M12 2c1 4 6.5 6 6.5 12.5a6.5 6.5 0 0 1-13 0c0-2 1-3.5 2-4.5.3 1.5 1 2.2 2 2.5 0-4 .5-7.5 2.5-10.5z"/>`
+);
+export const holidayFlowerIcon = widgetIcon(
+  `<circle cx="12" cy="6.5" r="4"/><circle cx="17.5" cy="12" r="4"/><circle cx="12" cy="17.5" r="4"/><circle cx="6.5" cy="12" r="4"/><circle cx="12" cy="12" r="2.5"/>`
+);
+export const holidayGiftIcon = widgetIcon(
+  `<path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13"/><path d="M12 8C9 8 7 6.5 7.5 4.5S11 3 12 8c1-5 4-5.5 4.5-3.5S15 8 12 8z"/>`
+);
+export const holidayHeartIcon = widgetIcon(
+  `<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>`
+);
+export const holidayMitreIcon = widgetIcon(
+  `<path d="M5 21V11l7-9 7 9v10z"/><path d="M12 8v8M9 11h6"/>`
+);
+export const holidayPumpkinIcon = widgetIcon(
+  `<path d="M12 8C6 5 2 9 2 14.5S6 23 12 21c6 2 10-1 10-6.5S18 5 12 8z"/><path d="M12 8c0-3 1-5 3-5M8 13h.01M16 13h.01M8 17c2.5 1.5 5.5 1.5 8 0"/>`
+);
+export const holidayStarIcon = widgetIcon(
+  `<path d="m12 3 2.7 5.6 6.3.9-4.5 4.3 1 6.2-5.5-3-5.5 3 1-6.2L3 9.5l6.3-.9z"/>`
+);
+export const holidayTreeIcon = widgetIcon(
+  `<path d="M12 2 6 9h3l-4 5h3l-5 5h18l-5-5h3l-4-5h3zM12 19v3"/>`
+);
+export const holidayWorkIcon = widgetIcon(
+  `<rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20"/>`
 );

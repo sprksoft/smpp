@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { widgetCalendarIcon } from "../fixes-utils/svgs.js";
+import { markHoliday } from "../common/holidays.js";
 import { chevronLeftSvg } from "../fixes-utils/svgs.js";
 import { WidgetBase, registerWidget } from "./widgets.js";
 
@@ -13,11 +14,19 @@ class CalendarWidget extends WidgetBase {
   }
 
   override get description() {
-    return "Een maandkalender met vandaag aangeduid.";
+    return "Een maandkalender met vandaag en de feestdagen aangeduid.";
   }
 
   override get keywords() {
-    return ["datum", "maand", "calendar", "date", "month"];
+    return [
+      "datum",
+      "maand",
+      "feestdag",
+      "calendar",
+      "date",
+      "month",
+      "holiday",
+    ];
   }
 
   override get icon() {
@@ -29,20 +38,25 @@ class CalendarWidget extends WidgetBase {
   }
 
   defaultSettings() {
-    return {};
+    return { hideHolidays: false };
+  }
+
+  async onSettingsChange() {
+    this.replaceContent(this.generateCalendar());
   }
 
   private currentDate = new Date();
 
   // Renders the month of `date`. The preview passes interactive = false.
   private generateCalendar(date = this.currentDate, interactive = true) {
+    const showHolidays = !interactive || !this.settings.hideHolidays;
     const year = date.getFullYear();
     const month = date.getMonth();
-    const monthName = new Intl.DateTimeFormat("en-US", {
+    const monthName = new Intl.DateTimeFormat("nl-BE", {
       month: "long",
     }).format(date);
 
-    const firstDay = new Date(year, month, 1).getDay();
+    const firstDay = (new Date(year, month, 1).getDay() + 6) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
     const container = document.createElement("div");
@@ -57,9 +71,7 @@ class CalendarWidget extends WidgetBase {
     if (interactive)
       prevBtn.addEventListener("click", () => {
         this.currentDate.setMonth(this.currentDate.getMonth() - 1);
-        const parent = container.parentElement;
-        const newCalendar = this.generateCalendar();
-        parent?.replaceChild(newCalendar, container);
+        this.replaceContent(this.generateCalendar());
       });
 
     const title = document.createElement("h3");
@@ -71,9 +83,7 @@ class CalendarWidget extends WidgetBase {
     if (interactive)
       nextBtn.addEventListener("click", () => {
         this.currentDate.setMonth(this.currentDate.getMonth() + 1);
-        const parent = container.parentElement;
-        const newCalendar = this.generateCalendar();
-        parent?.replaceChild(newCalendar, container);
+        this.replaceContent(this.generateCalendar());
       });
 
     header.appendChild(prevBtn);
@@ -82,7 +92,7 @@ class CalendarWidget extends WidgetBase {
 
     const weekdays = document.createElement("div");
     weekdays.className = "calendar-weekdays";
-    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach((day) => {
+    ["ma", "di", "wo", "do", "vr", "za", "zo"].forEach((day) => {
       const dayEl = document.createElement("div");
       dayEl.className = "calendar-weekday";
       dayEl.textContent = day;
@@ -110,6 +120,7 @@ class CalendarWidget extends WidgetBase {
 
       dayEl.className = isToday ? "calendar-day today" : "calendar-day";
       dayEl.textContent = String(day);
+      if (showHolidays) markHoliday(dayEl, new Date(year, month, day));
       days.appendChild(dayEl);
     }
 

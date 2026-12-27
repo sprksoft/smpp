@@ -12,7 +12,7 @@
 
 .calendar-header h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 0 !important;
 }
@@ -50,6 +50,10 @@
 .calendar-prev:hover,
 .calendar-next:hover {
   background-color: var(--color-base02);
+}
+
+.calendar-header h3::first-letter {
+  text-transform: uppercase;
 }
 
 .calendar-weekdays {
@@ -90,6 +94,10 @@
 .calendar-day.empty {
   cursor: default;
   background-color: transparent;
+}
+
+.calendar-day.smpp-holiday {
+  background-color: color-mix(in srgb, var(--holiday-color) 20%, transparent);
 }
 
 .calendar-day.today {

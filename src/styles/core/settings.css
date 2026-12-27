@@ -1319,6 +1319,7 @@ button .bottom-container-button:active {
 }
 
 .current-category {
+  margin-top: 0 !important;
   margin-bottom: 0 !important;
   font-size: 1.6rem;
 }
