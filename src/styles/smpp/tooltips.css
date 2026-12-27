@@ -1,8 +1,10 @@
-.arrow-_JyEf {
+.arrow-_JyEf,
+[class*="bubble-module_arrow__"] {
   display: none;
 }
 
-.tooltip-TtRmZ {
+.tooltip-TtRmZ,
+[class*="bubble-module_tooltip__"] {
   border-radius: 1000rem !important;
   background: var(--color-base01) !important;
   border: 2px solid var(--color-base02) !important;
