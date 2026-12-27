@@ -869,7 +869,10 @@ export class SettingsWindow extends BaseWindow {
         ) as HTMLInputElement | null;
         const newRandomThemeInterval =
           (checkedRandomThemeInterval?.value as
-            "week" | "day" | "afternoon" | "hour") ?? "day";
+            | "week"
+            | "day"
+            | "afternoon"
+            | "hour") ?? "day";
         const randomThemeIntervalChanged =
           previousSettings.appearance.randomThemeInterval !==
           newRandomThemeInterval;
@@ -1647,16 +1650,14 @@ export class SettingsWindow extends BaseWindow {
           )
         );
 
-        this.settingsPage.appendChild(
-          createSectionTitle("Original Smartschool Look")
-        );
+        this.settingsPage.appendChild(createSectionTitle("Disable themes"));
         this.settingsPage.appendChild(
           createDescription("Keep the original Smartschool look.")
         );
         this.settingsPage.appendChild(
           createSettingsButtonWithLabel(
             "settings-page-smartschool-look-button",
-            "Original Smartschool look"
+            "Disable themes"
           )
         );
 

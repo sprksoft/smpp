@@ -10963,16 +10963,14 @@ Is it scaring you off?`,
               "Show news"
             )
           );
-          this.settingsPage.appendChild(
-            createSectionTitle("Original Smartschool Look")
-          );
+          this.settingsPage.appendChild(createSectionTitle("Disable themes"));
           this.settingsPage.appendChild(
             createDescription("Keep the original Smartschool look.")
           );
           this.settingsPage.appendChild(
             createSettingsButtonWithLabel(
               "settings-page-smartschool-look-button",
-              "Original Smartschool look"
+              "Disable themes"
             )
           );
           break;
