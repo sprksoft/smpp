@@ -63,6 +63,9 @@ html {
   background: var(--darken-background) !important;
   backdrop-filter: var(--surface-blur) !important;
 }
+.glass:has(> .dmenu) .smpp-widget {
+  backdrop-filter: none !important;
+}
 .dmenu {
   overflow: clip;
   background: var(--color-base00);
