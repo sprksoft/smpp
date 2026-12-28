@@ -84,6 +84,11 @@ div:not(.smpp-news-container)
   border-radius: 1rem;
 }
 
+.smpp-achievement-toast-card {
+  background: var(--color-base00);
+  box-shadow: 0 0.6rem 2.2rem rgb(0 0 0 / 28%);
+}
+
 .smpp-tooltip {
   border: 1px solid var(--color-base03);
   border-radius: 1rem;

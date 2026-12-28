@@ -2817,6 +2817,38 @@
     });
   }
 
+  // src/main-features/achievements/registry.ts
+  var achievements = [];
+  function isAchievementId(id) {
+    return achievements.some((achievement) => achievement.id === id);
+  }
+
+  // src/background-scripts/achievements.ts
+  var STORAGE_KEY2 = "achievements";
+  var queue3 = Promise.resolve();
+  function enqueue(task) {
+    const run = queue3.then(task);
+    queue3 = run.catch(() => void 0);
+    return run;
+  }
+  async function getAchievements() {
+    const stored = await browser.storage.local.get(STORAGE_KEY2);
+    return stored[STORAGE_KEY2] ?? {};
+  }
+  function unlockAchievement(id) {
+    return enqueue(async () => {
+      if (!isAchievementId(id)) throw new Error(`Unknown achievement: ${id}`);
+      const unlocked = await getAchievements();
+      if (unlocked[id] !== void 0) return false;
+      unlocked[id] = Date.now();
+      await browser.storage.local.set({ [STORAGE_KEY2]: unlocked });
+      return true;
+    });
+  }
+  function resetAchievements() {
+    return enqueue(() => browser.storage.local.remove(STORAGE_KEY2));
+  }
+
   // src/background-scripts/index.ts
   initStyleRegistration();
   browser.runtime.onMessage.addListener(
@@ -2995,6 +3027,16 @@
       }
       if (message.action === "setQuickMenuOrder") {
         await setQuickMenuOrder(message.order);
+        sendResponse({ success: true });
+      }
+      if (message.action === "getAchievements") {
+        sendResponse(await getAchievements());
+      }
+      if (message.action === "unlockAchievement") {
+        sendResponse({ unlocked: await unlockAchievement(message.id) });
+      }
+      if (message.action === "resetAchievements") {
+        await resetAchievements();
         sendResponse({ success: true });
       }
       if (message.action === "getWidgetLayout") {

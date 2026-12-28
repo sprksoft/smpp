@@ -9281,6 +9281,214 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
   scale: 0.97;
 }
 
+/* src/styles/core/achievements.css */
+.smpp-achievement-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background-color: var(--color-base02);
+  color: var(--color-text);
+}
+.smpp-achievement-icon svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  fill: none;
+  stroke: currentColor;
+}
+.smpp-achievement.is-unlocked .smpp-achievement-icon,
+.smpp-achievement-toast .smpp-achievement-icon {
+  background-color: color-mix(in srgb, var(--color-base02) 75%, var(--color-accent));
+  color: var(--color-accent);
+}
+#achievements-window {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-sizing: border-box;
+  max-width: min(84rem, 92%);
+  max-height: 85%;
+  padding: 1.5rem;
+  color: var(--color-text);
+}
+.smpp-achievements-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0 4rem 0 0.25rem;
+}
+.smpp-achievements-header h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.smpp-achievements-count {
+  font-size: 1.3rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+.smpp-achievements-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.smpp-achievement {
+  box-sizing: border-box;
+  width: 19rem;
+  margin: 0;
+  padding: 0.5rem 0.5rem 1rem 0.5rem;
+  border: var(--border-size) solid var(--color-base02);
+  border-radius: 1.5rem;
+  background-color: var(--color-base01);
+  text-align: center;
+  cursor: default;
+}
+.smpp-achievement:only-child {
+  width: 100%;
+}
+.smpp-achievement .smpp-achievement-icon {
+  height: 8rem;
+  margin-bottom: 0.75rem;
+}
+.smpp-achievement:not(.is-unlocked) .smpp-achievement-icon svg,
+.smpp-achievement:not(.is-unlocked) .smpp-achievement-title {
+  opacity: 0.6;
+}
+.smpp-achievement-title {
+  padding: 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.smpp-achievement-description {
+  margin-top: 0.2rem;
+  padding: 0 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  opacity: 0.7;
+  overflow-wrap: anywhere;
+}
+.smpp-achievement-toast {
+  --folded-size: calc(6.5rem + 4px);
+  position: fixed;
+  right: 1.5rem;
+  z-index: 1000000000;
+  max-width: min(36rem, calc(100vw - 3rem));
+  color: var(--color-text);
+  cursor: pointer;
+}
+.smpp-achievement-toast-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-sizing: border-box;
+  min-height: var(--folded-size);
+  padding: 0.75rem 2.25rem 0.75rem 0.75rem;
+  border: 2px solid var(--color-base03);
+  border-radius: 2rem;
+  background: var(--color-base02);
+  box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 30%), 0 0.8rem 2.5rem 0.2rem rgb(0 0 0 / 45%);
+}
+.glass .smpp-achievement-toast-card {
+  background: color-mix(in srgb, var(--color-base02) 80%, transparent);
+  backdrop-filter: var(--medium-blur);
+}
+.smpp-achievement-toast .smpp-achievement-icon {
+  background-color: color-mix(in srgb, var(--color-base03) 75%, var(--color-accent));
+  width: 5rem;
+  height: 5rem;
+  border-radius: 1.25rem;
+}
+.smpp-achievement-toast .smpp-achievement-icon svg {
+  width: 3rem;
+  height: 3rem;
+}
+.smpp-achievement-toast-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.smpp-achievement-toast-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.smpp-achievement-toast-subtitle {
+  margin-top: 0.15rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  opacity: 0.7;
+}
+.enableAnimations .smpp-achievement-toast {
+  animation: achievement-slide 1.3s backwards;
+}
+.enableAnimations .smpp-achievement-toast-card {
+  animation: achievement-unfold 1.3s backwards;
+}
+.enableAnimations .smpp-achievement-toast .smpp-achievement-icon svg * {
+  stroke-dasharray: 1;
+  animation: achievement-draw 0.6s 0.25s ease-in-out backwards;
+}
+.enableAnimations .smpp-achievement-toast-text {
+  animation: achievement-text 0.35s 0.9s ease-out backwards;
+}
+.enableAnimations .smpp-achievement-toast.being-removed {
+  animation: achievement-leave 0.3s ease-in-out forwards;
+}
+@keyframes achievement-slide {
+  0% {
+    transform: translateX(calc(100% + 2rem));
+    animation-timing-function: cubic-bezier(0.33, 1.31, 0.65, 0.98);
+  }
+  27%, 60% {
+    transform: translateX(calc(100% - var(--folded-size)));
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes achievement-unfold {
+  0%, 60% {
+    clip-path: inset(0 calc(100% - var(--folded-size)) 0 0 round 2rem);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  100% {
+    clip-path: inset(-4rem round 2rem);
+  }
+}
+@keyframes achievement-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes achievement-text {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes achievement-leave {
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% + 2rem));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enableAnimations .smpp-achievement-toast,
+  .enableAnimations .smpp-achievement-toast * {
+    animation: none;
+  }
+}
+
 /* src/styles/classic/tokens.css */
 html {
   --color-accent: #1b96f1;
@@ -9374,6 +9582,10 @@ div:not(.smpp-news-container) + .smpp-widget-insertion-point-pannel + .smpp-widg
   background: var(--color-base00);
   border: 1px solid var(--color-base03);
   border-radius: 1rem;
+}
+.smpp-achievement-toast-card {
+  background: var(--color-base00);
+  box-shadow: 0 0.6rem 2.2rem rgb(0 0 0 / 28%);
 }
 .smpp-tooltip {
   border: 1px solid var(--color-base03);

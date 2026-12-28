@@ -55,6 +55,7 @@
 @import "./core/pomodoro.css";
 @import "./core/popup.css";
 @import "./core/updates.css";
+@import "./core/achievements.css";
 
 /* Lets the content script see which stylesheet was injected. */
 html {

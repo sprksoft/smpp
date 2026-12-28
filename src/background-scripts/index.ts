@@ -43,6 +43,11 @@ import {
   recordQuickMenuUse,
   setQuickMenuOrder,
 } from "./quick-menu-usage.js";
+import {
+  getAchievements,
+  resetAchievements,
+  unlockAchievement,
+} from "./achievements.js";
 
 initStyleRegistration();
 
@@ -244,6 +249,17 @@ async function handleMessage(message: any, sendResponse: (resp: any) => void) {
     }
     if (message.action === "setQuickMenuOrder") {
       await setQuickMenuOrder(message.order);
+      sendResponse({ success: true });
+    }
+
+    if (message.action === "getAchievements") {
+      sendResponse(await getAchievements());
+    }
+    if (message.action === "unlockAchievement") {
+      sendResponse({ unlocked: await unlockAchievement(message.id) });
+    }
+    if (message.action === "resetAchievements") {
+      await resetAchievements();
       sendResponse({ success: true });
     }
 

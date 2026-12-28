@@ -379,6 +379,9 @@
   var holidayWorkIcon = widgetIcon(
     `<rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20"/>`
   );
+  var achievementLockIcon = widgetIcon(
+    `<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15.5v1.5"/>`
+  );
 
   // src/fixes-utils/login.ts
   function updateLoginPanel() {
