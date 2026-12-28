@@ -120,3 +120,9 @@
   transition: opacity 0.2s ease-in-out;
   appearance: none;
 }
+
+.smpp-widget.smpp-game-focused {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 0.75rem;
+}
