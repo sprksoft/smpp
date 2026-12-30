@@ -48,8 +48,10 @@ import {
   resetAchievements,
   unlockAchievement,
 } from "./achievements.js";
+import { initUpdateState } from "./update-state.js";
 
 initStyleRegistration();
+initUpdateState();
 
 browser.runtime.onMessage.addListener(
   (message: any, _sender: any, sendResponse: (resp: any) => void) => {

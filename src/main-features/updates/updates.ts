@@ -1,4 +1,4 @@
-import { browser, getExtensionImage } from "../../common/utils.js";
+import { browser, getExtensionImage, releaseOf } from "../../common/utils.js";
 import { animateHeight } from "../appearance/height-animation.js";
 import patchNotesSource from "./patch-notes.md";
 
@@ -55,13 +55,6 @@ function parsePatchNotes(source: string): PatchNotes {
   }
   flush();
   return { version, notes };
-}
-
-function releaseOf(version: string | null | undefined): string | null {
-  if (!version) return null;
-  const [major, minor] = version.split(".");
-  if (!major) return null;
-  return major + "." + (minor ?? "0");
 }
 
 function asString(value: unknown): string | null {

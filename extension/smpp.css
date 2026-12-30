@@ -6692,7 +6692,7 @@ a.volgende-vak-now:hover {
   color: var(--planner-ink-soft);
 }
 .volgende-vak-subject {
-  margin: 0;
+  margin: 0 !important;
   overflow: hidden;
   font-size: 1.35rem;
   font-weight: 700;
@@ -6717,7 +6717,7 @@ a.volgende-vak-now:hover {
 }
 .volgende-vak-topic {
   display: -webkit-box;
-  margin: 4px 0 0;
+  margin: 4px 0 0 !important;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -8351,6 +8351,10 @@ span.js-badge-msg.topnav__badge {
 #profileMenu,
 #notifsMenu {
   top: 110% !important;
+}
+#notifsMenu {
+  right: -150px !important;
+  left: unset !important;
 }
 .enableAnimations #shortcutsMenu,
 .enableAnimations #coursesMenu,
@@ -11519,6 +11523,7 @@ button.tox-tbtn.tox-tbtn--enabled {
 .notifs__content {
   width: 100% !important;
   padding: 5px !important;
+  max-height: 85vh;
 }
 ul.js-notifs-list.notifs__list {
   display: flex !important;
@@ -13741,6 +13746,16 @@ body:has(.timegrid) * {
 .wide-toolbar__item:after,
 .wide-toolbar__item:before {
   display: none !important;
+}
+.progress-ring__svg {
+  fill: var(--color-base01) !important;
+}
+.goals__goal.goals__goal--leaf {
+  background-color: var(--color-base02) !important;
+  color: var(--color-text) !important;
+}
+.evaluation-graphic.evaluation-graphic--goal.evaluation-graphic--percentage.goals__goal__graphic {
+  color: var(--color-text) !important;
 }
 .wide-toolbar__item {
   background-color: var(--color-base01) !important;
@@ -20147,7 +20162,7 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
   justify-content: center;
   align-items: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--color-shadow) 50%, transparent);
+  background: color-mix(in srgb, var(--color-shadow) 75%, transparent);
   animation: popup-fade 0.2s ease-out;
 }
 .smpp-updates-splash .smpp-updates-splash-card {
@@ -20155,7 +20170,7 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 34rem;
+  max-width: 50rem;
   box-sizing: border-box;
   padding: 2.5rem 2.5rem 2rem 2.5rem;
   border: 3px solid var(--color-base02);

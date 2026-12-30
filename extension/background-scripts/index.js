@@ -1809,6 +1809,12 @@
     }
     return hash.toString();
   }
+  function releaseOf(version) {
+    if (!version) return null;
+    const [major, minor] = version.split(".");
+    if (!major) return null;
+    return major + "." + (minor ?? "0");
+  }
 
   // src/background-scripts/api-background-script.ts
   async function fetchWeatherData(location2) {
@@ -2849,8 +2855,30 @@
     return enqueue(() => browser.storage.local.remove(STORAGE_KEY2));
   }
 
+  // src/background-scripts/update-state.ts
+  var STORAGE_KEY3 = "updateState";
+  function initUpdateState() {
+    browser.runtime.onInstalled.addListener(
+      async (details) => {
+        if (details.reason !== "update") return;
+        const previous = releaseOf(details.previousVersion);
+        const current = releaseOf(browser.runtime.getManifest().version);
+        if (!previous || previous === current) return;
+        await browser.storage.local.set({
+          [STORAGE_KEY3]: {
+            seenRelease: previous,
+            readRelease: previous,
+            splashRelease: previous,
+            collapsed: false
+          }
+        });
+      }
+    );
+  }
+
   // src/background-scripts/index.ts
   initStyleRegistration();
+  initUpdateState();
   browser.runtime.onMessage.addListener(
     (message, _sender, sendResponse) => {
       handleMessage(message, sendResponse);

@@ -49,7 +49,8 @@
     "neonmclaren",
     "dragon",
     "party",
-    "grassy"
+    "grassy",
+    "beamngdark"
   ],
   "light": [
     "white",
@@ -68,7 +69,9 @@
     "sm",
     "dunes",
     "misty",
-    "softwinter"
+    "softwinter",
+    "beamnglight",
+    "dreamyvalley"
   ],
   "mountain": [
     "mountain",
@@ -80,7 +83,9 @@
     "bigsur",
     "alps",
     "darkfuji",
-    "misty"
+    "misty",
+    "beamngdark",
+    "beamnglight"
   ],
   "japan": ["japan", "fuji", "nightlife", "tokyo", "greenneon", "darkfuji"],
   "car": [
@@ -92,7 +97,9 @@
     "audi",
     "rallyaudi",
     "monaco",
-    "neonmclaren"
+    "neonmclaren",
+    "beamngdark",
+    "beamnglight"
   ],
   "space": [
     "galaxy",
@@ -114,7 +121,8 @@
     "matcha",
     "misty",
     "softwinter",
-    "grassy"
+    "grassy",
+    "dreamyvalley"
   ],
   "animal": ["otters", "lonelycat", "dino", "keith", "dragon"],
   "other": [

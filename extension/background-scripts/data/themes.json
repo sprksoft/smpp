@@ -977,5 +977,61 @@
       "--darken-background": "#f1dcb066"
     },
     "displayName": "Misty Mountains"
+  },
+  "beamnglight": {
+    "displayName": "North Cascades",
+    "cssProperties": {
+      "--color-accent": "#82748c",
+      "--color-text": "#391516",
+      "--color-base00": "#dfc3b7",
+      "--color-base01": "#d8b5a5",
+      "--color-base02": "#d0a693",
+      "--color-base03": "#c1896f",
+      "--color-splashtext": "#391516",
+      "--darken-background": "#dbc5bb66",
+      "--color-homepage-sidebars-bg": "#dbc5bb1a"
+    }
+  },
+  "beamngdark": {
+    "displayName": "Dark Cascades",
+    "cssProperties": {
+      "--color-accent": "#c69d8c",
+      "--color-text": "#c28684",
+      "--color-base00": "#141015",
+      "--color-base01": "#302533",
+      "--color-base02": "#4c3b50",
+      "--color-base03": "#68516d",
+      "--color-splashtext": "#c28684",
+      "--darken-background": "#0b090c4d",
+      "--color-homepage-sidebars-bg": "#0b090c1a"
+    }
+  },
+  "dreamyvalley": {
+    "displayName": "Dreamy Valley",
+    "cssProperties": {
+      "--color-accent": "#e8a121",
+      "--color-text": "#695e07",
+      "--color-base00": "#ebe6c9",
+      "--color-base01": "#e4ddb7",
+      "--color-base02": "#ddd4a4",
+      "--color-base03": "#cfc27f",
+      "--color-splashtext": "#695e07",
+      "--darken-background": "#e1dcc466",
+      "--color-homepage-sidebars-bg": "#e1dcc41a"
+    }
+  },
+  "bleh": {
+    "displayName": "bleh",
+    "cssProperties": {
+      "--color-accent": "#94645c",
+      "--color-text": "#584137",
+      "--color-base00": "#e1d8cb",
+      "--color-base01": "#d8cbba",
+      "--color-base02": "#cfbfaa",
+      "--color-base03": "#bda689",
+      "--color-splashtext": "#584137",
+      "--darken-background": "#dad1c766",
+      "--color-homepage-sidebars-bg": "#dad1c71a"
+    }
   }
 }

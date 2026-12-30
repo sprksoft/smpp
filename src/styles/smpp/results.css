@@ -49,6 +49,19 @@
   display: none !important;
 }
 
+.progress-ring__svg {
+  fill: var(--color-base01) !important;
+}
+
+.goals__goal.goals__goal--leaf {
+  background-color: var(--color-base02) !important;
+  color: var(--color-text) !important;
+}
+
+.evaluation-graphic.evaluation-graphic--goal.evaluation-graphic--percentage.goals__goal__graphic {
+  color: var(--color-text) !important;
+}
+
 .wide-toolbar__item {
   background-color: var(--color-base01) !important;
   color: var(--color-text) !important;

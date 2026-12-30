@@ -60,7 +60,7 @@ a.volgende-vak-now:hover {
 }
 
 .volgende-vak-subject {
-  margin: 0;
+  margin: 0 !important;
   overflow: hidden;
   font-size: 1.35rem;
   font-weight: 700;
@@ -89,7 +89,7 @@ a.volgende-vak-now:hover {
 
 .volgende-vak-topic {
   display: -webkit-box;
-  margin: 4px 0 0;
+  margin: 4px 0 0 !important;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;

@@ -1,31 +1,42 @@
 # 7.0.0
 
-## Smartschool-look
-
-Kies in de instellingen voor de Smartschool-look: alle functies van Smartschool++, in de vertrouwde stijl van Smartschool.
-
-## Nieuwe widget-lade en zoekbalk
+## Nieuwe widget-tray en zoekbalk 🔍
 
 Widgets toevoegen gaat nu via een lade onderaan met categorieën. Druk op W om meteen een widget te zoeken.
 
-## Widgets meerdere keren toevoegen
+## Widgets meerdere keren toevoegen ➕
 
-## Nieuw: Quicks en Foto widgets
+Voeg nu zoveel widgets van elk type toe!
 
-Quicks bewaart je favoriete links, één klik en je bent er. Met Foto zet je je eigen afbeelding op je startpagina.
+## Quicks en Foto widgets 🖼️
 
-## Vernieuwde planner
+Met Quicks kan je je favoriete links op je startpagina zetten.
+Met Foto zet je je eigen afbeeldingen op je startpagina.
 
-De planner-widget is volledig herschreven en volgt de kleuren van je thema. Taken open je in de planner en vink je af, met ongedaan maken.
+## Smartschool-look 🏫
 
-## Pomodoro, Punten, Notities en Aftellen in een nieuw jasje
+Kies in de instellingen voor "disable themes" om de originele stijl van Smartschool terug te brengen.
 
-Duidelijkere opmaak en meer ruimte. Pomodoro krijgt pauzes, Punten toont al je vakken in één oogopslag en in Notities schrijf je meteen op de lijntjes.
-
-## Pipet en grain voor thema's
+## Pipet en grain voor thema's 🎨
 
 Kies in de thema-editor kleuren rechtstreeks uit je achtergrond, en geef je thema een subtiele grain.
 
-## Slimmer quickmenu
+## Nieuwe thema's 🏔️
+
+Extra thema's zoals North Cascades en Dark Cascades.
+
+## Nieuwe weer overlays en sneeuw widget ⛄
+
+Volledig herontworpen weer-overlay, maak nu ook een sneeuwman en test de nieuwe sneeuw-widget.
+
+## Vernieuwde Planner en Todo widgets ✅
+
+De planner-widget is volledig herschreven en volgt de kleuren van je thema. Taken open je in de planner en vink je af, met ongedaan maken.
+
+## Slimmer herontworpen quickmenu ⚡
 
 Het quickmenu zoekt beter en je bladert er nu tot diep in je vakken.
+
+## Pomodoro, Punten, Kalender, Notities en Aftellen verfijnd ✨
+
+Een vernieuwde stijl voor deze widgets, hierdoor passen ze beter bij de rest.

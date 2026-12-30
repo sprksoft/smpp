@@ -2443,6 +2443,12 @@ Is it scaring you off?`,
       return await imageCompression.getDataUrlFromFile(file);
     }
   }
+  function releaseOf(version) {
+    if (!version) return null;
+    const [major, minor] = version.split(".");
+    if (!major) return null;
+    return major + "." + (minor ?? "0");
+  }
 
   // src/fixes-utils/utils.ts
   function isValidImage(src) {
@@ -27710,7 +27716,49 @@ ${code}`;
   }
 
   // src/main-features/updates/patch-notes.md
-  var patch_notes_default = "# 7.0.0\n\n## Smartschool-look\n\nKies in de instellingen voor de Smartschool-look: alle functies van Smartschool++, in de vertrouwde stijl van Smartschool.\n\n## Nieuwe widget-lade en zoekbalk\n\nWidgets toevoegen gaat nu via een lade onderaan met categorie\xEBn. Druk op W om meteen een widget te zoeken.\n\n## Widgets meerdere keren toevoegen\n\n## Nieuw: Quicks en Foto widgets\n\nQuicks bewaart je favoriete links, \xE9\xE9n klik en je bent er. Met Foto zet je je eigen afbeelding op je startpagina.\n\n## Vernieuwde planner\n\nDe planner-widget is volledig herschreven en volgt de kleuren van je thema. Taken open je in de planner en vink je af, met ongedaan maken.\n\n## Pomodoro, Punten, Notities en Aftellen in een nieuw jasje\n\nDuidelijkere opmaak en meer ruimte. Pomodoro krijgt pauzes, Punten toont al je vakken in \xE9\xE9n oogopslag en in Notities schrijf je meteen op de lijntjes.\n\n## Pipet en grain voor thema's\n\nKies in de thema-editor kleuren rechtstreeks uit je achtergrond, en geef je thema een subtiele grain.\n\n## Slimmer quickmenu\n\nHet quickmenu zoekt beter en je bladert er nu tot diep in je vakken.\n";
+  var patch_notes_default = `# 7.0.0
+
+## Nieuwe widget-tray en zoekbalk \u{1F50D}
+
+Widgets toevoegen gaat nu via een lade onderaan met categorie\xEBn. Druk op W om meteen een widget te zoeken.
+
+## Widgets meerdere keren toevoegen \u2795
+
+Voeg nu zoveel widgets van elk type toe!
+
+## Quicks en Foto widgets \u{1F5BC}\uFE0F
+
+Met Quicks kan je je favoriete links op je startpagina zetten.
+Met Foto zet je je eigen afbeeldingen op je startpagina.
+
+## Smartschool-look \u{1F3EB}
+
+Kies in de instellingen voor "disable themes" om de originele stijl van Smartschool terug te brengen.
+
+## Pipet en grain voor thema's \u{1F3A8}
+
+Kies in de thema-editor kleuren rechtstreeks uit je achtergrond, en geef je thema een subtiele grain.
+
+## Nieuwe thema's \u{1F3D4}\uFE0F
+
+Extra thema's zoals North Cascades en Dark Cascades.
+
+## Nieuwe weer overlays en sneeuw widget \u26C4
+
+Volledig herontworpen weer-overlay, maak nu ook een sneeuwman en test de nieuwe sneeuw-widget.
+
+## Vernieuwde Planner en Todo widgets \u2705
+
+De planner-widget is volledig herschreven en volgt de kleuren van je thema. Taken open je in de planner en vink je af, met ongedaan maken.
+
+## Slimmer herontworpen quickmenu \u26A1
+
+Het quickmenu zoekt beter en je bladert er nu tot diep in je vakken.
+
+## Pomodoro, Punten, Kalender, Notities en Aftellen verfijnd \u2728
+
+Een vernieuwde stijl voor deze widgets, hierdoor passen ze beter bij de rest.
+`;
 
   // src/main-features/updates/updates.ts
   var chevronSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
@@ -27745,12 +27793,6 @@ ${code}`;
     }
     flush();
     return { version, notes };
-  }
-  function releaseOf(version) {
-    if (!version) return null;
-    const [major, minor] = version.split(".");
-    if (!major) return null;
-    return major + "." + (minor ?? "0");
   }
   function asString(value) {
     return typeof value === "string" ? value : null;

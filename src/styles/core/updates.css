@@ -176,7 +176,7 @@
   justify-content: center;
   align-items: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--color-shadow) 50%, transparent);
+  background: color-mix(in srgb, var(--color-shadow) 75%, transparent);
   animation: popup-fade 0.2s ease-out;
 }
 
@@ -185,7 +185,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 34rem;
+  max-width: 50rem;
   box-sizing: border-box;
   padding: 2.5rem 2.5rem 2rem 2.5rem;
   border: 3px solid var(--color-base02);

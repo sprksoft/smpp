@@ -1132,6 +1132,11 @@ span.js-badge-msg.topnav__badge {
   top: 110% !important;
 }
 
+#notifsMenu {
+  right: -150px !important;
+  left: unset !important;
+}
+
 .enableAnimations #shortcutsMenu,
 .enableAnimations #coursesMenu,
 .enableAnimations #linksMenu,

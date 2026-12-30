@@ -178,3 +178,10 @@ export async function getCompressedData(
     return await imageCompression.getDataUrlFromFile(file);
   }
 }
+
+export function releaseOf(version: string | null | undefined): string | null {
+  if (!version) return null;
+  const [major, minor] = version.split(".");
+  if (!major) return null;
+  return major + "." + (minor ?? "0");
+}
