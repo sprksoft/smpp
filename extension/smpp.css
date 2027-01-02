@@ -20171,6 +20171,8 @@ body.smpp-pomodoro-active .smpp-widget[data-widget-name=PomodoroWidget] .smpp-wi
   align-items: center;
   width: 100%;
   max-width: 50rem;
+  max-height: 95vh;
+  overflow-y: auto;
   box-sizing: border-box;
   padding: 2.5rem 2.5rem 2rem 2.5rem;
   border: 3px solid var(--color-base02);

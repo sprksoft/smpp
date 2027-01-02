@@ -192,7 +192,12 @@ function createList(): HTMLElement {
 
   const meta = document.createElement("p");
   meta.classList.add("smpp-updates-version");
-  meta.textContent = "Versie " + patchNotes.version;
+  if (patchNotes.version == "7.0.0") {
+    meta.textContent =
+      "Software version 7.0,\n looking at life through the eyes of a tirehub.";
+  } else {
+    meta.textContent = "Versie " + patchNotes.version;
+  }
 
   const unread = !isRead();
   const entries = document.createElement("ul");
@@ -379,7 +384,13 @@ function showUpdateSplash(onContinue: () => void): void {
 
   const text = document.createElement("p");
   text.classList.add("smpp-updates-splash-text");
-  text.textContent = "Versie " + patchNotes.version;
+
+  if (patchNotes.version == "7.0.0") {
+    text.textContent =
+      "Software version 7.0,\n looking at life through the eyes of a tirehub.";
+  } else {
+    text.textContent = "Versie " + patchNotes.version;
+  }
 
   const highlights = document.createElement("ul");
   highlights.classList.add("smpp-updates-splash-list");

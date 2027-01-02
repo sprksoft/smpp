@@ -31,7 +31,7 @@ function isValidColor(value: unknown): value is string {
 
 // dus omdat veel mensen custom themes nog hebben gemaakt op de vorige versies van smpp heb ik hier een blok tegevoegd dat nu ook die theme formats compatibel maken met te downloaden
 function repairThemeColors(
-  colors: Record<string, unknown>,
+  colors: Record<string, unknown>
 ): Record<string, string> {
   const result: Record<string, string> = {};
 
@@ -110,4 +110,3 @@ export function validateThemeFile(value: unknown): ThemeFile {
     background,
   };
 }
-
